@@ -201,6 +201,9 @@ func checkStructTypes(m *schema.OntologyModel, r *ModelValidationReport) {
 				r.add(SeverityError, "struct.field_name_missing", loc, "struct field name cannot be empty")
 				continue
 			}
+			if fdef.HasRetiredValueType() {
+				r.add(SeverityError, "struct.field_value_type_retired", floc, "%v", schema.ErrValueTypeRetired)
+			}
 			if !schema.ValidStructFieldType(fdef.Type) {
 				r.add(SeverityError, "struct.field_type_invalid", floc, "field type %q is not a supported scalar or struct type", fdef.Type)
 				continue
@@ -208,6 +211,9 @@ func checkStructTypes(m *schema.OntologyModel, r *ModelValidationReport) {
 			if fdef.Type == "enum" && (fdef.Validation == nil || len(fdef.Validation.Enum) == 0) {
 				r.add(SeverityError, "struct.enum_values_missing", floc+".validation.enum",
 					"enum struct field %q requires non-empty validation.enum values", fname)
+			}
+			if err := schema.ValidateValidationDef(fdef.Validation); err != nil {
+				r.add(SeverityError, "struct.field_validation_invalid", floc+".validation", "%v", err)
 			}
 			checkStructRefClosure(m, floc, "struct.field", fdef.Type, fdef.StructRef, r)
 		}
@@ -279,17 +285,9 @@ func checkStructRefClosure(m *schema.OntologyModel, loc, codePrefix, typeName, s
 	}
 }
 
-func checkPropertyValueTypeClosure(loc, typeName, valueTypeRef, valueTypeVersion string, r *ModelValidationReport) {
-	ref, ver := strings.TrimSpace(valueTypeRef), strings.TrimSpace(valueTypeVersion)
-	if ref == "" && ver == "" {
-		return
-	}
-	if ref == "" || ver == "" {
-		r.add(SeverityError, "property.value_type_incomplete", loc, "value_type_ref and value_type_version must be specified together")
-		return
-	}
-	if typeName != "" && !schema.SupportsValueTypeBinding(typeName) {
-		r.add(SeverityError, "property.value_type_unsupported_type", loc, "value_type_ref %q is not supported on property type %q", ref, typeName)
+func checkPropertyRetiredValueType(loc, codePrefix string, hasRetired bool, r *ModelValidationReport) {
+	if hasRetired {
+		r.add(SeverityError, codePrefix+".value_type_retired", loc, "%v", schema.ErrValueTypeRetired)
 	}
 }
 
@@ -321,6 +319,10 @@ func checkInterfaces(m *schema.OntologyModel, r *ModelValidationReport) {
 			ploc = fmt.Sprintf("%s.shared_property.%s", loc, sp.Name)
 			if _, dup := sharedProps[sp.Name]; dup {
 				r.add(SeverityError, "interface.prop_duplicate", loc, "duplicate shared property %q", sp.Name)
+			}
+			checkPropertyRetiredValueType(ploc, "interface.prop", sp.HasRetiredValueType(), r)
+			if err := schema.ValidateValidationDef(sp.Validation); err != nil {
+				r.add(SeverityError, "interface.prop_validation_invalid", ploc+".validation", "%v", err)
 			}
 			if strings.TrimSpace(sp.Type) == "" {
 				r.add(SeverityError, "interface.prop_type_missing", ploc, "shared property %q type is required", sp.Name)
@@ -555,8 +557,11 @@ func checkEntityVerificationExtensions(
 		if pd.Type != "" && !schema.ValidPropertyType(pd.Type) {
 			r.add(SeverityError, "property.type_invalid", ploc, "property type %q is not a supported logical type", pd.Type)
 		}
+		if err := schema.ValidateValidationDef(pd.Validation); err != nil {
+			r.add(SeverityError, "property.validation_invalid", ploc+".validation", "%v", err)
+		}
 		checkStructRefClosure(m, ploc, "property.struct", pd.Type, pd.StructRef, r)
-		checkPropertyValueTypeClosure(ploc, pd.Type, pd.ValueTypeRef, pd.ValueTypeVersion, r)
+		checkPropertyRetiredValueType(ploc, "property", pd.HasRetiredValueType(), r)
 		checkTruthPolicy(ploc+".truth_policy", pd.TruthPolicy, materialCodes, mappingKeys, r)
 	}
 
@@ -611,8 +616,17 @@ func checkEntityVerificationExtensions(
 		}
 	}
 
-	// 校验证面三级证明力映射 FieldProofs
+	// 校验目标同构映射 TargetBindings 及证面三级证明力映射 FieldProofs
+	dictKeys := make(map[string]struct{}, len(m.Dictionaries))
+	for _, d := range m.Dictionaries {
+		if d.Key != "" {
+			dictKeys[d.Key] = struct{}{}
+		}
+	}
 	for _, bs := range et.BoundMappings {
+		if len(bs.TargetBindings) > 0 {
+			checkTargetBindings(m, ename, et, bs.Key, bs.TargetBindings, dictKeys, r)
+		}
 		if len(bs.FieldProofs) == 0 {
 			continue
 		}
@@ -660,6 +674,123 @@ func checkEntityVerificationExtensions(
 					"proof_level %q must be direct_proof, clue_only or artifact_metadata", fp.ProofLevel)
 			}
 		}
+	}
+}
+
+func checkTargetBindings(
+	m *schema.OntologyModel,
+	ename string,
+	et *schema.EntityTypeDef,
+	mappingKey string,
+	bindings map[string]schema.FieldBindingDef,
+	dictKeys map[string]struct{},
+	r *ModelValidationReport,
+) {
+	mloc := fmt.Sprintf("entity.%s.bound_source.%s.target_bindings", ename, mappingKey)
+	targetKeys := make([]string, 0, len(bindings))
+	for tk := range bindings {
+		targetKeys = append(targetKeys, tk)
+	}
+	sort.Strings(targetKeys)
+	for _, tk := range targetKeys {
+		b := bindings[tk]
+		bloc := mloc + "." + tk
+		pd, exists := et.Properties[tk]
+		if !exists {
+			r.add(SeverityError, "mapping.target_binding_dangling", bloc,
+				"target_binding %q is not a declared property on %s", tk, ename)
+			continue
+		}
+		checkFieldBindingNode(m, bloc, pd.Type, pd.StructRef, b, dictKeys, r)
+	}
+}
+
+func checkFieldBindingNode(
+	m *schema.OntologyModel,
+	loc, typeName, structRef string,
+	b schema.FieldBindingDef,
+	dictKeys map[string]struct{},
+	r *ModelValidationReport,
+) {
+	if !schema.ValidNormalizer(b.Normalizer) {
+		r.add(SeverityError, "mapping.normalizer_invalid", loc+".normalizer",
+			"normalizer %q is not in the platform whitelist", b.Normalizer)
+	}
+	if b.DictRef != "" {
+		if _, ok := dictKeys[b.DictRef]; !ok {
+			r.add(SeverityError, "mapping.dict_ref_dangling", loc+".dict_ref",
+				"dict_ref %q is not declared in model dictionaries", b.DictRef)
+		}
+	}
+	col := strings.TrimSpace(b.Column)
+	if typeName == schema.ValueTypeStruct {
+		if col != "" && len(b.Fields) > 0 {
+			r.add(SeverityError, "mapping.struct_ambiguous_binding", loc,
+				"struct binding cannot declare both top-level column %q and fields subtree", col)
+			return
+		}
+		if col == "" && len(b.Fields) == 0 {
+			r.add(SeverityError, "mapping.struct_binding_empty", loc,
+				"struct binding must declare either a struct column or fields subtree")
+			return
+		}
+		if len(b.Fields) > 0 {
+			sdef, ok := schema.ResolveStructType(m.StructTypes, structRef)
+			if !ok {
+				return
+			}
+			subKeys := make([]string, 0, len(b.Fields))
+			for sk := range b.Fields {
+				subKeys = append(subKeys, sk)
+			}
+			sort.Strings(subKeys)
+			for _, sk := range subKeys {
+				subLoc := loc + ".fields." + sk
+				subBind := b.Fields[sk]
+				fdef, declared := sdef.Fields[sk]
+				if !declared {
+					if !schema.ValidNormalizer(subBind.Normalizer) {
+						r.add(SeverityError, "mapping.normalizer_invalid", subLoc+".normalizer",
+							"normalizer %q is not in the platform whitelist", subBind.Normalizer)
+					}
+					if subBind.DictRef != "" {
+						if _, ok := dictKeys[subBind.DictRef]; !ok {
+							r.add(SeverityError, "mapping.dict_ref_dangling", subLoc+".dict_ref",
+								"dict_ref %q is not declared in model dictionaries", subBind.DictRef)
+						}
+					}
+					r.add(SeverityError, "mapping.struct_field_unknown", subLoc,
+						"field %q is not declared on struct %s", sk, structRef)
+					continue
+				}
+				checkFieldBindingNode(m, subLoc, fdef.Type, fdef.StructRef, subBind, dictKeys, r)
+			}
+			reqNames := make([]string, 0, len(sdef.Fields))
+			for fn, fd := range sdef.Fields {
+				if fd.Required {
+					reqNames = append(reqNames, fn)
+				}
+			}
+			sort.Strings(reqNames)
+			for _, fn := range reqNames {
+				sb, covered := b.Fields[fn]
+				if !covered || (strings.TrimSpace(sb.Column) == "" && sb.Default == nil && len(sb.Fields) == 0) {
+					r.add(SeverityError, "mapping.struct_required_field_missing", loc+".fields."+fn,
+						"required struct field %s.%s must be bound to a column, default, or nested fields", structRef, fn)
+				}
+			}
+		}
+		return
+	}
+	// Scalar or array leaf binding
+	if len(b.Fields) > 0 {
+		r.add(SeverityError, "mapping.scalar_fields_forbidden", loc+".fields",
+			"non-struct target of type %q cannot declare fields subtree", typeName)
+		return
+	}
+	if col == "" && b.Default == nil {
+		r.add(SeverityError, "mapping.leaf_source_missing", loc,
+			"binding must specify column or default value")
 	}
 }
 

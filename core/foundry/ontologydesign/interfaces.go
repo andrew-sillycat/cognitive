@@ -11,10 +11,12 @@ import (
 )
 
 type SharedProperty struct {
-	Key       string `json:"key"`
-	Type      string `json:"type"`
-	StructRef string `json:"struct_ref,omitempty"`
-	Required  bool   `json:"required"`
+	Key        string                `json:"key"`
+	Type       string                `json:"type"`
+	StructRef  string                `json:"struct_ref,omitempty"`
+	TermRef    string                `json:"term_ref,omitempty"`
+	Validation *schema.ValidationDef `json:"validation,omitempty"`
+	Required   bool                  `json:"required"`
 }
 
 type InterfaceImplementation struct {
@@ -166,10 +168,12 @@ func (d *draft) describeInterfaces(doc *Document) {
 		doc.Dirty = doc.Dirty || item.Changed
 		for _, sp := range def.SharedProperties {
 			item.SharedProperties = append(item.SharedProperties, SharedProperty{
-				Key:       sp.Name,
-				Type:      sp.Type,
-				StructRef: sp.StructRef,
-				Required:  sp.Required,
+				Key:        sp.Name,
+				Type:       sp.Type,
+				StructRef:  sp.StructRef,
+				TermRef:    sp.TermRef,
+				Validation: sp.Validation,
+				Required:   sp.Required,
 			})
 		}
 		for _, impl := range def.Implementations {
@@ -270,11 +274,11 @@ func changeInterface(m *schema.OntologyModel, c Change) error {
 	if len(c.SharedProperties) == 0 {
 		return invalid("接口至少需要声明一个共享属性")
 	}
-	prevRoles := map[string]string{}
+	prevProps := map[string]schema.InterfacePropDef{}
 	var prevImpls []schema.InterfaceImplDef
 	if idx >= 0 {
 		for _, sp := range m.Interfaces[idx].SharedProperties {
-			prevRoles[sp.Name] = sp.SemanticRole
+			prevProps[sp.Name] = sp
 		}
 		prevImpls = slices.Clone(m.Interfaces[idx].Implementations)
 	}
@@ -292,11 +296,28 @@ func changeInterface(m *schema.OntologyModel, c Change) error {
 		if err := checkPropertyType(m, sp.Type, sp.StructRef); err != nil {
 			return err
 		}
+		termRef, err := validateTermRef(sp.TermRef)
+		if err != nil {
+			return err
+		}
+		prev := prevProps[name]
+		if termRef == "" && sp.TermRef == "" {
+			termRef = prev.TermRef
+		}
+		valDef := sp.Validation
+		if valDef == nil {
+			valDef = prev.Validation
+		}
+		if err := schema.ValidateValidationDef(valDef); err != nil {
+			return invalid("共享属性 %s 校验规则无效: %v", name, err)
+		}
 		props = append(props, schema.InterfacePropDef{
 			Name:         name,
 			Type:         sp.Type,
 			StructRef:    sp.StructRef,
-			SemanticRole: prevRoles[name],
+			TermRef:      termRef,
+			Validation:   valDef,
+			SemanticRole: prev.SemanticRole,
 			Required:     sp.Required,
 		})
 	}

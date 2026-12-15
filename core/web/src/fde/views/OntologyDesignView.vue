@@ -238,13 +238,13 @@
                       <div v-else class="type-cell">
                         <code class="type-pill">{{ p.type }}</code>
                         <router-link
-                          v-if="p.value_type_ref"
+                          v-if="p.term_ref"
                           class="vt-chip"
-                          :title="`值类型约束 · ${p.value_type_ref}@${p.value_type_version || '1.0.0'}`"
-                          :to="{ name: 'CognitiveDataStandards', query: workspaceQuery(route.query) }"
+                          :title="`关联业务术语 · ${p.term_ref}`"
+                          :to="{ name: 'CognitiveGlossary', query: { ...workspaceQuery(route.query), tab: 'compliance' } }"
                         >
-                          <OntologyBadge :kind="p.value_type_ref" resource="value_type" :size="15" />
-                          <span>{{ p.value_type_ref }}<small v-if="p.value_type_version">@{{ p.value_type_version }}</small></span>
+                          <OntologyBadge :kind="p.term_ref" resource="property" :size="15" />
+                          <span>{{ p.term_ref }}</span>
                         </router-link>
                       </div>
                     </td>
@@ -493,7 +493,7 @@ const filteredEntityProps = computed(() => {
   const q = propSearch.value.trim().toLowerCase()
   if (!q) return byConstraint
   return byConstraint.filter(p =>
-    [p.label, p.key, p.type, p.struct_ref, p.value_type_ref, p.source_column, p.description]
+    [p.label, p.key, p.type, p.struct_ref, p.term_ref, p.source_column, p.description]
       .some(v => v?.toLowerCase().includes(q)),
   )
 })
@@ -791,7 +791,7 @@ function editSelected(method = false) {
 
 function editProperty(p: DesignProperty) {
   editor.value = { action: 'update', kind: 'property', owner: entity.value!.key, key: p.key, type: p.type,
-    label: p.label, struct_ref: p.struct_ref, value_type_ref: p.value_type_ref, value_type_version: p.value_type_version,
+    label: p.label, struct_ref: p.struct_ref, term_ref: p.term_ref,
     required: p.required, description: p.description }
 }
 

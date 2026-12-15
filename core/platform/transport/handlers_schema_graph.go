@@ -15,7 +15,7 @@ type schemaGraphNode struct {
 	Description   string   `json:"description"`
 	PropertyCount int      `json:"property_count"`
 	PropertyTypes []string `json:"property_types"`
-	ValueTypes    []string `json:"value_types,omitempty"`
+	TermRefs      []string `json:"term_refs,omitempty"`
 	Interfaces    []string `json:"interfaces,omitempty"`
 	GroupIDs      []string `json:"group_ids"`
 }
@@ -66,25 +66,17 @@ func (s *server) handleSchemaGraph(w http.ResponseWriter, r *http.Request) {
 	}
 	for id, def := range m.EntityTypes {
 		types := map[string]bool{}
-		vtypes := map[string]bool{}
+		trefs := map[string]bool{}
 		for _, p := range def.Properties {
 			types[p.Type] = true
-			if p.ValueTypeRef != "" {
-				ref := p.ValueTypeRef
-				if p.ValueTypeVersion != "" {
-					ref += "@" + p.ValueTypeVersion
-				}
-				vtypes[ref] = true
+			if p.TermRef != "" {
+				trefs[p.TermRef] = true
 			}
 		}
 		for _, p := range def.Features {
 			types[p.Type] = true
-			if p.ValueTypeRef != "" {
-				ref := p.ValueTypeRef
-				if p.ValueTypeVersion != "" {
-					ref += "@" + p.ValueTypeVersion
-				}
-				vtypes[ref] = true
+			if p.TermRef != "" {
+				trefs[p.TermRef] = true
 			}
 		}
 		n := schemaGraphNode{ID: id, Label: def.Alias, Description: def.Description, PropertyCount: len(def.Properties) + len(def.Features), PropertyTypes: []string{}, GroupIDs: []string{}}
@@ -92,10 +84,10 @@ func (s *server) handleSchemaGraph(w http.ResponseWriter, r *http.Request) {
 			n.PropertyTypes = append(n.PropertyTypes, typ)
 		}
 		sort.Strings(n.PropertyTypes)
-		for vt := range vtypes {
-			n.ValueTypes = append(n.ValueTypes, vt)
+		for tr := range trefs {
+			n.TermRefs = append(n.TermRefs, tr)
 		}
-		sort.Strings(n.ValueTypes)
+		sort.Strings(n.TermRefs)
 		if ifaces := entityInterfaces[id]; len(ifaces) > 0 {
 			n.Interfaces = append([]string{}, ifaces...)
 			sort.Strings(n.Interfaces)
@@ -135,5 +127,5 @@ func (s *server) handleSchemaGraph(w http.ResponseWriter, r *http.Request) {
 	for _, g := range registry {
 		gs = append(gs, map[string]string{"id": g.ID, "name": g.Name})
 	}
-	writeJSON(w, map[string]any{"version": m.Version, "nodes": nodes, "edges": edges, "groups": gs, "unresolved_links": unresolved, "binding_note": "Property Types reflect declared schema types; bound Value Types and Interfaces are projected on each node."})
+	writeJSON(w, map[string]any{"version": m.Version, "nodes": nodes, "edges": edges, "groups": gs, "unresolved_links": unresolved, "binding_note": "Property Types reflect declared schema types; bound Glossary Terms and Interfaces are projected on each node."})
 }

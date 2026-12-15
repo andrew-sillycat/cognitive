@@ -202,33 +202,22 @@ func (s *Service) changeProperty(ctx context.Context, m *schema.OntologyModel, c
 			return invalid("此属性包含结构、校验或绑定约束，不能直接修改类型")
 		}
 	}
-	nextVTRef, nextVTVer := p.ValueTypeRef, p.ValueTypeVersion
 	if c.ValueTypeRef != nil || c.ValueTypeVersion != nil {
-		rawRef, rawVer := "", ""
-		if c.ValueTypeRef != nil {
-			rawRef = *c.ValueTypeRef
-		}
-		if c.ValueTypeVersion != nil {
-			rawVer = *c.ValueTypeVersion
-		}
-		var vtErr error
-		nextVTRef, nextVTVer, vtErr = validateValueTypePair(c.Type, rawRef, rawVer)
-		if vtErr != nil {
-			return vtErr
-		}
-	} else if nextVTRef != "" && !schema.SupportsValueTypeBinding(c.Type) {
-		return invalid("属性类型 %q 不支持保留已绑定的标量值类型 %s@%s", c.Type, nextVTRef, nextVTVer)
+		return invalid("%s", schema.ErrValueTypeRetired.Error())
 	}
-	vtChanged := nextVTRef != p.ValueTypeRef || nextVTVer != p.ValueTypeVersion
-	if nextVTRef != "" && (!exists || vtChanged || typeChanged) {
-		if err := s.verifyValueTypeInScope(ctx, c.Type, nextVTRef, nextVTVer, c.ValueNamespaces); err != nil {
-			return err
+	nextTermRef := p.TermRef
+	if c.TermRef != nil {
+		var termErr error
+		nextTermRef, termErr = validateTermRef(*c.TermRef)
+		if termErr != nil {
+			return termErr
 		}
 	}
 	p.Type = c.Type
 	p.StructRef = c.StructRef
-	p.ValueTypeRef = nextVTRef
-	p.ValueTypeVersion = nextVTVer
+	p.TermRef = nextTermRef
+	p.ValueTypeRef = ""
+	p.ValueTypeVersion = ""
 	if p.Required != c.Required && p.Cardinality != schema.CardinalityMany {
 		p.Cardinality = schema.CardinalityOptional
 		if c.Required {

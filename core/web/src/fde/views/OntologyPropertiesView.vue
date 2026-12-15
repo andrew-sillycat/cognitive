@@ -66,9 +66,9 @@
           </span>
           <span class="type-col">
             <code class="type">{{ type }}</code>
-            <span v-if="property.value_type_ref" class="vt-tag" :title="`值类型 · ${property.value_type_ref}@${property.value_type_version || '1.0.0'}`">
-              <OntologyBadge :kind="property.value_type_ref" resource="value_type" :size="14" />
-              {{ property.value_type_ref }}
+            <span v-if="property.term_ref" class="vt-tag" :title="`关联业务术语 · ${property.term_ref}`">
+              <OntologyBadge :kind="property.term_ref" resource="property" :size="14" />
+              {{ property.term_ref }}
             </span>
           </span>
           <span class="constraint">
@@ -119,7 +119,7 @@ const rows = computed(() => {
     const { struct_ref: struct, type: raw } = property
     const type = struct ? struct + (raw === 'struct[]' ? '[]' : '') : raw
     const search = [property.label, owner.key + '.' + property.key, owner.label, raw, type,
-      property.value_type_ref, property.value_type_version,
+      property.term_ref,
       struct && labels.get(struct), struct && (raw === 'struct[]' ? '结构体数组' : '结构体')].join(' ').toLowerCase()
     return { owner, property, type, search }
   })) ?? []

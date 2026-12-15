@@ -302,7 +302,7 @@ const pkDeclaredCount = computed(() =>
 
 const typedPropertyCount = computed(() =>
   (draft.value?.entities ?? []).reduce(
-    (sum, e) => sum + e.properties.filter(p => Boolean(p.struct_ref || p.value_type_ref)).length,
+    (sum, e) => sum + e.properties.filter(p => Boolean(p.struct_ref || p.term_ref)).length,
     0,
   ),
 )
@@ -405,13 +405,13 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
     for (const p of e.properties) {
-      if ([p.label, p.key, `${e.key}.${p.key}`, p.struct_ref, p.value_type_ref].some(v => v?.toLowerCase().includes(q))) {
+      if ([p.label, p.key, `${e.key}.${p.key}`, p.struct_ref, p.term_ref].some(v => v?.toLowerCase().includes(q))) {
         hits.push({
           id: `prop:${e.key}.${p.key}`,
           label: `${p.label}（${e.label}）`,
           code: `${e.key}.${p.key}`,
           kindLabel: '对象属性',
-          meta: p.value_type_ref ? `${p.type} · ${p.value_type_ref}` : p.struct_ref || p.type,
+          meta: p.term_ref ? `${p.type} · ${p.term_ref}` : p.struct_ref || p.type,
           badgeKind: e.key,
           resource: 'object',
           targetQuery: { category: 'entity', copilotEntity: e.key, focusProperty: p.key, modelBase: base },

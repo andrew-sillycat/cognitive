@@ -1,8 +1,6 @@
 package transport
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
@@ -74,30 +72,6 @@ func (field *relationText) UnmarshalJSON(data []byte) error {
 
 func hasOntologyPublishPermission(r *http.Request) bool {
 	return hasFactoryPermission(r, "factory:publish") || hasFactoryPermission(r, "ontology:publish")
-}
-
-func valueTypeNamespaceHash(tenant, org, scope, ref string) string {
-	value, _ := json.Marshal([]string{tenant, org, scope, ref})
-	sum := sha256.Sum256(value)
-	return hex.EncodeToString(sum[:])
-}
-
-func valueTypeNamespaces(r *http.Request) []string {
-	tenant, org := TenantID(r.Context()), OrgID(r.Context())
-	scope := strings.TrimSpace(r.URL.Query().Get("scope"))
-	ref := strings.TrimSpace(r.URL.Query().Get("workspace_id"))
-	if scope == "" {
-		if ref != "" {
-			scope = "project"
-		} else {
-			scope = "enterprise"
-		}
-	}
-	enterpriseNS := valueTypeNamespaceHash(tenant, org, "enterprise", "")
-	if (scope == "project" || scope == "domain") && ref != "" && len(ref) <= 192 {
-		return []string{valueTypeNamespaceHash(tenant, org, scope, ref), enterpriseNS}
-	}
-	return []string{enterpriseNS}
 }
 
 func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
@@ -255,7 +229,6 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			if key != "" {
 				change.Key = key
 			}
-			change.ValueNamespaces = valueTypeNamespaces(r)
 			doc, err = service.ChangeForScope(ctx, tenant, org, actor, change)
 		}
 		switch {

@@ -16,7 +16,6 @@ import (
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/schema"
 )
 
@@ -43,7 +42,7 @@ func TestLogicAssetBrowserWorkflow(t *testing.T) {
 		}
 	}
 	model := snapshot.NewLive(&schema.OntologyModel{Logic: []schema.LogicDef{{ID: "legacy_identity", Name: "旧基础逻辑", Version: "1.0.0", Intent: "返回输入", Expression: "input", Resolution: schema.ResolutionDef{Kind: schema.ResolutionDeterministic}, Inputs: []schema.LogicPortDef{{Name: "input", Type: "String", Required: true}}, Output: &schema.LogicPortDef{Name: "result", Type: "String"}}}})
-	fs, err := functions.NewService(context.Background(), db, nil, model)
+	fs, err := functions.NewService(context.Background(), db, model)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,22 +50,12 @@ func TestLogicAssetBrowserWorkflow(t *testing.T) {
 	if !ok {
 		t.Fatal("legacy namespace")
 	}
-	values, err := valuetypes.NewService(context.Background(), db)
-	if err != nil {
-		t.Fatal(err)
-	}
-	runtime.Values = values
-	for _, v := range []valuetypes.ValueType{{ID: "LegacyInput", Name: "旧输入", Version: "1.0.0", BaseType: "string", Constraints: map[string]any{"min_length": float64(1), "max_length": float64(8)}}, {ID: "LegacyOutput", Name: "旧输出", Version: "1.0.0", BaseType: "string", Constraints: map[string]any{"regex": "!$", "max_length": float64(9)}}} {
-		if _, err = values.Create(context.Background(), ns, v); err != nil {
-			t.Fatal(err)
-		}
-	}
-	legacy := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "legacy_format", Name: "旧文本处理", Version: "1.0.0"}, Inputs: []schema.FunctionPort{{Name: "input", Type: "string", Required: true, ValueTypeRef: "LegacyInput", ValueTypeVersion: "1.0.0"}}, Outputs: []schema.FunctionPort{{Name: "result", Type: "string", ValueTypeRef: "LegacyOutput", ValueTypeVersion: "1.0.0"}}}, Implementation: functions.Implementation{Kind: "expression", Source: "input + '!'"}, Revision: 1}
+	legacy := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "legacy_format", Name: "旧文本处理", Version: "1.0.0"}, Inputs: []schema.FunctionPort{{Name: "input", Type: "string", Required: true, Validation: &schema.ValidationDef{Pattern: "^.{1,8}$"}}}, Outputs: []schema.FunctionPort{{Name: "result", Type: "string", Validation: &schema.ValidationDef{Pattern: "!$"}}}}, Implementation: functions.Implementation{Kind: "expression", Source: "input + '!'"}, Revision: 1}
 	raw, _ := json.Marshal(legacy)
 	if _, err = db.Exec(`INSERT INTO ontology_function_revision(namespace,id,version,revision,payload) VALUES(?,?,?,?,?)`, ns, legacy.Spec.ID, legacy.Spec.Version, legacy.Revision, string(raw)); err != nil {
 		t.Fatal(err)
 	}
-	api := NewHandler(Deps{LogicAssets: store, LogicRuntime: runtime, Functions: fs, ValueTypes: values, Snapshot: model, LogicList: aiplogic.NewLogicListService(model)})
+	api := NewHandler(Deps{LogicAssets: store, LogicRuntime: runtime, Functions: fs, Snapshot: model, LogicList: aiplogic.NewLogicListService(model)})
 	root, err := filepath.Abs("../..")
 	if err != nil {
 		t.Fatal(err)

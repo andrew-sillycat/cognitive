@@ -15,6 +15,7 @@ func (s *taxStubStore) List(_ context.Context, _ SourceTermFilter) ([]SourceTerm
 func (s *taxStubStore) GetByID(context.Context, string) (*SourceTerm, error) { return nil, nil }
 func (s *taxStubStore) Create(context.Context, *SourceTerm) error            { return nil }
 func (s *taxStubStore) Update(context.Context, *SourceTerm) error            { return nil }
+func (s *taxStubStore) Delete(context.Context, string) error                 { return nil }
 
 // stubSynStore 测试用同义词仓储。
 type stubSynStore struct{ items []Synonym }

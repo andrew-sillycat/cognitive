@@ -56,7 +56,7 @@ func (s *server) handleLogicAssetMigration(w http.ResponseWriter, r *http.Reques
 			logicAssetError(w, logicassets.ErrConflict)
 			return
 		}
-		definition, err = logicassets.ConvertFunctionWithValues(r.Context(), ns, r.URL.Query().Get("workspace_id"), *source, s.deps.ValueTypes)
+		definition, err = logicassets.ConvertFunctionWithValidations(ns, r.URL.Query().Get("workspace_id"), *source)
 	case "logic":
 		if s.deps.Snapshot == nil {
 			http.Error(w, "Logic source unavailable", 503)

@@ -11,12 +11,12 @@ import (
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/logicassets"
+	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
@@ -493,7 +493,7 @@ func enterpriseNamespace() string {
 
 var creditScope = sceneview.Scope{Tenant: "synthetic-credit", Org: "demo"}
 
-func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.Service, vtSvc *valuetypes.Service, tenant string, doc *ontologydesign.Document) *ontologydesign.Document {
+func seedInterfaceContracts(ctx context.Context, design *ontologydesign.Service, termStore glossary.SourceTermStore, tenant string, doc *ontologydesign.Document) *ontologydesign.Document {
 	ifaceChanges := []ontologydesign.Change{
 		{
 			Kind:        "interface",
@@ -502,9 +502,9 @@ func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.
 			Label:       "授信关联主体",
 			Description: "统一抽象企业法人与自然人授信关联主体的身份编码、登记名称及可核验净资产契约。",
 			SharedProperties: []ontologydesign.SharedProperty{
-				{Key: "subject_identity_code", Type: "string", Required: false},
+				{Key: "subject_identity_code", Type: "string", TermRef: "统一社会信用代码", Required: false},
 				{Key: "subject_display_name", Type: "text", Required: false},
-				{Key: "verifiable_net_worth_fen", Type: "money_fen", Required: false},
+				{Key: "verifiable_net_worth_fen", Type: "money_fen", TermRef: "可核验净资产", Required: false},
 			},
 		},
 		{
@@ -578,47 +578,15 @@ func seedInterfaceAndValueContracts(ctx context.Context, design *ontologydesign.
 		doc, err = design.Change(ctx, tenant, "demo", ch)
 		check(err)
 	}
-
-	ns := enterpriseNamespace()
-	vts := []valuetypes.ValueType{
-		{
-			ID:          "MoneyAmountFen",
-			Version:     "1.0.0",
-			Name:        "人民币金额(分)",
-			BaseType:    "long",
-			Constraints: map[string]any{"min": 0, "max": 900000000000000},
-			Source:      "JR/T 0197 金融数据元金额分值规范",
-		},
-		{
-			ID:          "BasisPointRate",
-			Version:     "1.0.0",
-			Name:        "抵质押率与保证金比例(bps)",
-			BaseType:    "integer",
-			Constraints: map[string]any{"min": 0, "max": 10000},
-			Source:      "授信风险敞口与抵质押率计量规范",
-		},
-		{
-			ID:          "CollateralCertCode",
-			Version:     "1.0.0",
-			Name:        "不动产及中登权属证书编号",
-			BaseType:    "string",
-			Constraints: map[string]any{"min_length": 4, "max_length": 64},
-			Source:      "不动产登记与动产融资统一登记规范",
-		},
-		{
-			ID:          "DesensitizedIdHash",
-			Version:     "1.0.0",
-			Name:        "自然人证件脱敏摘要标识",
-			BaseType:    "string",
-			Constraints: map[string]any{"regex": "^[A-Za-z0-9_-]{4,64}$", "min_length": 4, "max_length": 64},
-			Source:      "JR/T 0171 个人金融信息保护技术规范",
-		},
-	}
-	for _, vt := range vts {
-		_, err = vtSvc.Create(ctx, ns, vt)
-		check(err)
-		_, err = vtSvc.Create(ctx, creditScope.Namespace(), vt)
-		check(err)
+	if termStore != nil {
+		seedTerms := []glossary.SourceTerm{
+			{ID: "sterm-credit-code", Term: "统一社会信用代码", Aliases: []string{"社会信用码", "USCC", "税号"}, Definition: "法人和其他组织登记的 18 位主体唯一识别码。", Note: "工商营业执照 M01 主键核验", StandardCode: "GB:32100-2015", Category: "授信主体域"},
+			{ID: "sterm-money-fen", Term: "可核验净资产", Aliases: []string{"审计净资产", "所有者权益"}, Definition: "经审计或法定凭证核验的主体净资产分值。", Note: "财报附注 M09 / 审计报告 M11", StandardCode: "JR/T:0197-2020", Category: "授信财务域"},
+			{ID: "sterm-ltv-bps", Term: "抵质押率", Aliases: []string{"LTV", "押品折扣率"}, Definition: "授信风险敞口与押品评估净值的万分比计量。", Note: "风控计量部 · 按评估净值口径", StandardCode: "EAST:v5.0", Category: "押品风控域"},
+		}
+		for i := range seedTerms {
+			_ = termStore.Create(ctx, &seedTerms[i])
+		}
 	}
 	return doc
 }
@@ -723,11 +691,11 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 				Mode:          "calculation",
 				Deterministic: true,
 				Inputs: []schema.FunctionPort{
-					{Kind: "value", Name: "exposure_amount_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
-					{Kind: "value", Name: "appraised_value_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "exposure_amount_fen", Type: "money_fen", TermRef: "风险敞口金额", Required: true},
+					{Kind: "value", Name: "appraised_value_fen", Type: "money_fen", TermRef: "押品评估净值", Required: true},
 				},
 				Outputs: []schema.FunctionPort{
-					{Kind: "value", Name: "ltv_bps", ValueTypeRef: "BasisPointRate", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "ltv_bps", Type: "rate_bps", TermRef: "抵质押率", Required: true},
 				},
 			},
 			Implementation: functions.Implementation{
@@ -746,11 +714,11 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 				Mode:          "calculation",
 				Deterministic: true,
 				Inputs: []schema.FunctionPort{
-					{Kind: "value", Name: "appraised_value_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
-					{Kind: "value", Name: "discount_cap_bps", ValueTypeRef: "BasisPointRate", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "appraised_value_fen", Type: "money_fen", TermRef: "押品评估净值", Required: true},
+					{Kind: "value", Name: "discount_cap_bps", Type: "rate_bps", TermRef: "抵质押率", Required: true},
 				},
 				Outputs: []schema.FunctionPort{
-					{Kind: "value", Name: "effective_limit_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "effective_limit_fen", Type: "money_fen", TermRef: "最高可担保额度", Required: true},
 				},
 			},
 			Implementation: functions.Implementation{
@@ -780,7 +748,7 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 					{Kind: "object_ref", Name: "subject", ObjectTypeRef: "Organization", Required: true},
 				},
 				Outputs: []schema.FunctionPort{
-					{Kind: "value", Name: "guarantee_exposure_fen", ValueTypeRef: "MoneyAmountFen", ValueTypeVersion: "1.0.0", Required: true},
+					{Kind: "value", Name: "guarantee_exposure_fen", Type: "money_fen", TermRef: "对外担保敞口", Required: true},
 				},
 			},
 			Implementation: functions.Implementation{
@@ -901,6 +869,41 @@ func main() {
 			m.Relations[index].ForwardAPI = "guarantee"
 		}
 	}
+	if org, ok := m.EntityTypes["Organization"]; ok {
+		if p, exists := org.Properties["credit_code"]; exists {
+			p.TermRef = "统一社会信用代码"
+			org.Properties["credit_code"] = p
+		}
+		if p, exists := org.Properties["net_assets_fen"]; exists {
+			p.TermRef = "可核验净资产"
+			org.Properties["net_assets_fen"] = p
+		}
+		m.EntityTypes["Organization"] = org
+	}
+	if len(m.Dictionaries) == 0 {
+		m.Dictionaries = []schema.DictionaryDef{
+			{
+				Key:   "currency_dict",
+				Alias: "币种代码",
+				Entries: []schema.DictEntryDef{
+					{Code: "01", Label: "CNY · 人民币", Meaning: "境内本币授信与押品评估默认结算币种"},
+					{Code: "14", Label: "USD · 美元", Meaning: "跨境贸易融资及外币授信敞口折算币种"},
+					{Code: "13", Label: "HKD · 港元", Meaning: "离岸及粤港澳跨境担保合同登记币种"},
+					{Code: "38", Label: "EUR · 欧元", Meaning: "进出口设备采购信用证结算币种"},
+				},
+			},
+			{
+				Key:   "guarantee_mode",
+				Alias: "担保方式码",
+				Entries: []schema.DictEntryDef{
+					{Code: "10", Label: "抵押担保", Meaning: "不动产或动产抵押权登记"},
+					{Code: "20", Label: "质押担保", Meaning: "权利凭证或应收账款质押"},
+					{Code: "30", Label: "连带责任保证", Meaning: "第三方企业或自然人保证担保"},
+					{Code: "40", Label: "信用免担保", Meaning: "纯信用授信敞口"},
+				},
+			},
+		}
+	}
 	dir, err := os.MkdirTemp("", "credit-demo-")
 	check(err)
 	db, err := sqlite.Open(ctx, dir+"/demo.sqlite")
@@ -912,9 +915,9 @@ func main() {
 	check(repo.Migrate(ctx))
 	logicStore, err := logicassets.NewStore(ctx, db)
 	check(err)
-	vtSvc, err := valuetypes.NewService(ctx, db)
+	termStore, err := glossary.NewSQLiteSourceTermStore(ctx, db)
 	check(err)
-	fnSvc, err := functions.NewService(ctx, db, vtSvc, snapshot.NewLive(m))
+	fnSvc, err := functions.NewService(ctx, db, snapshot.NewLive(m))
 	check(err)
 	design, err := ontologydesign.New(ctx, db, "sqlite", snapshot.NewLive(m))
 	check(err)
@@ -988,7 +991,7 @@ func main() {
 			log.Fatal(r.Key)
 		}
 	}
-	doc = seedInterfaceAndValueContracts(ctx, design, vtSvc, tenant, doc)
+	doc = seedInterfaceContracts(ctx, design, termStore, tenant, doc)
 	doc = seedActionContracts(ctx, design, tenant, doc)
 	doc = seedJourneysAndFunctions(ctx, design, fnSvc, tenant, doc)
 	raw, err := design.Export(ctx, tenant, doc.Base, doc.Revision)
@@ -1011,7 +1014,7 @@ func main() {
 	setSvc, err := objectset.New(ctx, db, snapshot.NewLive(model))
 	check(err)
 	seedGraphInstances(ctx, graphreasoning.New(db, snapshot.NewLive(model), setSvc), tenant)
-	apps, err := osdk.NewStore(ctx, db, snapshot.NewLive(model), fnSvc, logicStore, vtSvc)
+	apps, err := osdk.NewStore(ctx, db, snapshot.NewLive(model), fnSvc, logicStore)
 	check(err)
 	_, err = apps.UpsertSeededApp(ctx, enterpriseNamespace(), osdk.Application{
 		ID: "APP_CREDIT_DD_OSDK", Name: "对公授信尽调套件", Package: "@cognitive/credit-dd-osdk", Domain: "njcb_corporate_credit_dd",

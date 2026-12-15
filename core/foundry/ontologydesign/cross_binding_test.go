@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/schema"
 	_ "modernc.org/sqlite"
@@ -14,37 +13,13 @@ import (
 
 func strPtr(v string) *string { return &v }
 
-func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
+func TestTermWeakBindingAndInterfaceLifecycle(t *testing.T) {
 	db, err := sql.Open("sqlite", ":memory:")
 	if err != nil {
 		t.Fatal(err)
 	}
 	db.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = db.Close() })
-
-	vs, err := valuetypes.NewService(t.Context(), db)
-	if err != nil {
-		t.Fatal(err)
-	}
-	const nsA = "ns-project-a"
-	const nsB = "ns-project-b"
-	if _, err := vs.Create(t.Context(), nsA, valuetypes.ValueType{
-		ID:          "UnifiedCreditCode",
-		Version:     "1.0.0",
-		Name:        "统一社会信用代码",
-		BaseType:    "string",
-		Constraints: map[string]any{"regex": "^[0-9A-HJ-NPQRTUWXY]{18}$"},
-	}); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := vs.Create(t.Context(), nsA, valuetypes.ValueType{
-		ID:       "RiskScore",
-		Version:  "1.0.0",
-		Name:     "风险评分",
-		BaseType: "integer",
-	}); err != nil {
-		t.Fatal(err)
-	}
 
 	m := exampleModel()
 	m.Interfaces = []schema.InterfaceDef{{
@@ -57,43 +32,30 @@ func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s.WithValueTypes(vs)
 
 	doc := read(t, s, "a")
 	if len(doc.Interfaces) != 1 || doc.Interfaces[0].Key != "Auditable" {
 		t.Fatalf("expected seeded interface, got %+v", doc.Interfaces)
 	}
 
-	// 1. Property -> Value Type validation (missing in scope, base_type mismatch, struct incompatibility, incomplete pair).
+	// 1. Retired ValueType fields must be explicitly rejected (CE-1).
 	reject(t, s, doc, Change{
 		Action: "create", Kind: "property", Owner: "Company", Key: "credit_code", Label: "统一社会信用代码",
 		Type: "string", ValueTypeRef: strPtr("UnifiedCreditCode"),
 	}, ErrInvalid)
 	reject(t, s, doc, Change{
 		Action: "create", Kind: "property", Owner: "Company", Key: "credit_code", Label: "统一社会信用代码",
-		Type: "string", ValueTypeRef: strPtr("UnifiedCreditCode"), ValueTypeVersion: strPtr("1.0.0"),
-		ValueNamespaces: []string{nsB},
-	}, ErrInvalid)
-	reject(t, s, doc, Change{
-		Action: "create", Kind: "property", Owner: "Company", Key: "credit_code", Label: "统一社会信用代码",
-		Type: "string", ValueTypeRef: strPtr("RiskScore"), ValueTypeVersion: strPtr("1.0.0"),
-		ValueNamespaces: []string{nsA},
-	}, ErrInvalid)
-	reject(t, s, doc, Change{
-		Action: "create", Kind: "property", Owner: "Company", Key: "capital", Label: "资本",
-		Type: "struct", StructRef: "Money", ValueTypeRef: strPtr("RiskScore"), ValueTypeVersion: strPtr("1.0.0"),
-		ValueNamespaces: []string{nsA},
+		Type: "string", ValueTypeRef: strPtr(""), ValueTypeVersion: strPtr(""),
 	}, ErrInvalid)
 
+	// Built-in domain scalar + TermRef weak association succeeds cleanly.
 	doc = change(t, s, doc, Change{
 		Action: "create", Kind: "property", Owner: "Company", Key: "credit_code", Label: "统一社会信用代码",
-		Type: "string", Required: true, ValueTypeRef: strPtr("UnifiedCreditCode"), ValueTypeVersion: strPtr("1.0.0"),
-		ValueNamespaces: []string{nsA},
+		Type: "credit_code", Required: true, TermRef: strPtr("统一社会信用代码"),
 	})
 	doc = change(t, s, doc, Change{
 		Action: "create", Kind: "property", Owner: "Company", Key: "risk_score", Label: "风险评分",
-		Type: "int", ValueTypeRef: strPtr("RiskScore"), ValueTypeVersion: strPtr("1.0.0"),
-		ValueNamespaces: []string{nsA},
+		Type: "int", TermRef: strPtr("主体风险评分"),
 	})
 
 	var creditProp Property
@@ -102,33 +64,33 @@ func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
 			creditProp = p
 		}
 	}
-	if creditProp.ValueTypeRef != "UnifiedCreditCode" || creditProp.ValueTypeVersion != "1.0.0" {
-		t.Fatalf("value type binding missing from document: %+v", creditProp)
+	if creditProp.Type != "credit_code" || creditProp.TermRef != "统一社会信用代码" {
+		t.Fatalf("term_ref or built-in scalar missing from document: %+v", creditProp)
 	}
 
-	// Legacy PATCH omitting ValueTypeRef preserves existing binding.
+	// PATCH omitting TermRef preserves existing weak binding.
 	doc = change(t, s, doc, Change{
 		Action: "update", Kind: "property", Owner: "Company", Key: "credit_code", Label: "信用代码",
-		Type: "string", Required: true, Description: "工商登记18位代码",
+		Type: "credit_code", Required: true, Description: "工商登记18位代码",
 	})
 	for _, p := range doc.Entities[0].Properties {
-		if p.Key == "credit_code" && p.ValueTypeRef != "UnifiedCreditCode" {
-			t.Fatalf("legacy property update wiped value type binding: %+v", p)
+		if p.Key == "credit_code" && p.TermRef != "统一社会信用代码" {
+			t.Fatalf("property update wiped term_ref binding: %+v", p)
 		}
 	}
 
-	// Explicit empty ValueTypeRef unbinds cleanly on risk_score, then re-bind.
+	// Explicit empty TermRef unbinds cleanly on risk_score.
 	doc = change(t, s, doc, Change{
 		Action: "update", Kind: "property", Owner: "Company", Key: "risk_score", Label: "风险评分",
-		Type: "int", ValueTypeRef: strPtr(""), ValueTypeVersion: strPtr(""),
+		Type: "int", TermRef: strPtr(""),
 	})
 	for _, p := range doc.Entities[0].Properties {
-		if p.Key == "risk_score" && p.ValueTypeRef != "" {
-			t.Fatalf("expected risk_score unbound, got %+v", p)
+		if p.Key == "risk_score" && p.TermRef != "" {
+			t.Fatalf("expected risk_score term_ref unbound, got %+v", p)
 		}
 	}
 
-	// 2. Interface creation & Entity -> Interface implementation binding.
+	// 2. Interface creation (carrying SharedProperty Validation + TermRef) & Entity -> Interface binding.
 	reject(t, s, doc, Change{
 		Action: "create", Kind: "interface", Key: "Company", Label: "同名冲突",
 		SharedProperties: []SharedProperty{{Key: "name", Type: "string", Required: true}},
@@ -138,7 +100,7 @@ func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
 		Action: "create", Kind: "interface", Key: "SubjectEntity", Label: "受信主体", Description: "企业或自然人主体契约",
 		SharedProperties: []SharedProperty{
 			{Key: "display_name", Type: "string", Required: true},
-			{Key: "unified_code", Type: "string", Required: false},
+			{Key: "unified_code", Type: "credit_code", TermRef: "统一社会信用代码", Required: false},
 		},
 	})
 
@@ -183,8 +145,8 @@ func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
 	if err != nil {
 		t.Fatalf("exported YAML failed loader.Parse: %v\n%s", err, string(rawYAML))
 	}
-	if parsed.EntityTypes["Company"].Properties["credit_code"].ValueTypeRef != "UnifiedCreditCode" || len(parsed.Interfaces) != 1 {
-		t.Fatalf("exported YAML missing value_type_ref or interface: %+v", parsed)
+	if parsed.EntityTypes["Company"].Properties["credit_code"].TermRef != "统一社会信用代码" || len(parsed.Interfaces) != 1 {
+		t.Fatalf("exported YAML missing term_ref or interface: %+v", parsed)
 	}
 
 	report, err := s.Precheck(t.Context(), "a", "org-1", doc.Base, doc.Revision)
@@ -194,18 +156,18 @@ func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
 	if report.BlockingCount != 0 {
 		t.Fatalf("expected 0 precheck blockers, got %+v", report.Issues)
 	}
-	sawValueTypeDiff, sawInterfaceDiff := false, false
+	sawTermDiff, sawInterfaceDiff := false, false
 	for _, diff := range report.Diffs {
 		joined := strings.Join(diff.Details, "; ")
-		if diff.Kind == "entity" && strings.Contains(joined, "UnifiedCreditCode@1.0.0") {
-			sawValueTypeDiff = true
+		if diff.Kind == "entity" && strings.Contains(joined, "统一社会信用代码") {
+			sawTermDiff = true
 		}
 		if diff.Kind == "interface" && diff.Key == "SubjectEntity" && diff.Action == "added" {
 			sawInterfaceDiff = true
 		}
 	}
-	if !sawValueTypeDiff || !sawInterfaceDiff {
-		t.Fatalf("expected value type and interface diffs in precheck, got %+v", report.Diffs)
+	if !sawTermDiff || !sawInterfaceDiff {
+		t.Fatalf("expected term_ref and interface diffs in precheck, got %+v", report.Diffs)
 	}
 
 	outcome, err := s.Publish(t.Context(), "a", "org-1", "alice", PublishRequest{
@@ -217,7 +179,7 @@ func TestValueTypeAndInterfaceBindingLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	if outcome.Document.Dirty || live.CurrentModel().Version != "1.2.0" ||
-		live.CurrentModel().EntityTypes["Company"].Properties["credit_code"].ValueTypeRef != "UnifiedCreditCode" ||
+		live.CurrentModel().EntityTypes["Company"].Properties["credit_code"].TermRef != "统一社会信用代码" ||
 		len(live.CurrentModel().Interfaces) != 1 || live.CurrentModel().Interfaces[0].Name != "SubjectEntity" {
 		t.Fatalf("published live model missing cross-resource bindings: %+v", live.CurrentModel())
 	}

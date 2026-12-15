@@ -94,8 +94,9 @@ func featureMetaDef() MetaModelDef {
 		Description: "对象的一项可寻址认知：语义、模态、基数、时态与物理承载彼此正交",
 		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
-			{Name: "type", Alias: "逻辑类型", Type: "string", Required: true, Description: "值的逻辑结构: string/integer/int64/decimal/money_fen/rate_bps/float/boolean/date/datetime/enum/struct/struct[]/object/array/asset_set/file"},
+			{Name: "type", Alias: "逻辑类型", Type: "string", Required: true, Description: "值的逻辑结构: string/integer/int64/decimal/money_fen/rate_bps/credit_code/id_card/phone/email/float/boolean/date/datetime/enum/struct/struct[]/object/array/asset_set/file"},
 			{Name: "struct_ref", Alias: "结构体引用", Type: "string", Required: false, Description: "type=struct/struct[] 时引用的复合结构体名称", RefTarget: "struct_type"},
+			{Name: "term_ref", Alias: "业务术语引用", Type: "string", Required: false, Description: "弱关联源域术语词典（管业务释义、同义词与数据标准贯标追溯，不驱动运行时校验）"},
 			{Name: "truth_policy", Alias: "真值融合策略", Type: "object", Required: false, Description: "多源权威顺位、冲突偏差容忍度、五锚点门禁、时效上限与真人确权要求"},
 			{Name: "modality", Alias: "模态", Type: "enum", Required: false, Description: "特征的感知或检索模态", EnumValues: []string{"structured", "text", "image", "audio", "video", "timeseries", "vector"}, DefaultValue: "structured"},
 			{Name: "cardinality", Alias: "基数", Type: "enum", Required: false, Description: "每个对象拥有该特征值的数量约束", EnumValues: []string{"one", "optional", "many"}, DefaultValue: "optional"},

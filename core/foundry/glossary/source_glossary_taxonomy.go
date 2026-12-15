@@ -84,10 +84,14 @@ func (s *SourceGlossaryService) GetTaxonomy(ctx context.Context, kind string) (*
 		}
 		leaf := ensure(cat)
 		leaf.count++
-		// 别名来自独立同义词表（按标准词匹配），不再在 SourceTerm 上。
+		for _, a := range t.Aliases {
+			if trimmed := strings.TrimSpace(a); trimmed != "" && trimmed != t.Term {
+				leaf.aliases[trimmed] = struct{}{}
+			}
+		}
 		for _, a := range synByTerm[t.Term] {
-			if strings.TrimSpace(a) != "" {
-				leaf.aliases[a] = struct{}{}
+			if trimmed := strings.TrimSpace(a); trimmed != "" && trimmed != t.Term {
+				leaf.aliases[trimmed] = struct{}{}
 			}
 		}
 	}

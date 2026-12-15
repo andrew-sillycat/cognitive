@@ -88,6 +88,14 @@
       </div>
 
       <div class="gr-top-actions">
+        <button
+          v-if="isSandboxMode"
+          type="button"
+          class="gr-sandbox-exit-btn"
+          @click="exitSandboxMode"
+        >
+          × 退出沙箱还原事实
+        </button>
         <router-link
           class="gr-action-btn"
           :to="{ name: 'CognitiveObjectSets', query: workspaceQuery(route.query) }"
@@ -103,10 +111,17 @@
         >
           另存对象集
         </button>
+        <router-link
+          v-if="primaryHandoffLink"
+          class="gr-action-btn handoff"
+          :to="primaryHandoffLink"
+        >
+          转办案台处置 →
+        </router-link>
         <button
           type="button"
           class="gr-icon-btn"
-          title="同步最新本体事实与规则判决"
+          title="同步最新事实与规则核验"
           aria-label="刷新图谱"
           :disabled="loadingOverview || runningQuery || hydratingGraph"
           @click="refreshCurrentFacts"
@@ -120,7 +135,7 @@
     <div v-if="linkedRouteSet && !handoffDismissed" class="gr-strip info" role="status">
       <div class="gr-strip-body">
         <strong>已从对象集工作台带入：{{ linkedRouteSet.name }} · v{{ linkedRouteSet.revision }}</strong>
-        <span>输出类型 <code>{{ linkedRouteSet.output }}</code>，可一键追加并入当前子图或单独构图。</span>
+        <span>对象类型「{{ entityTypeLabel(linkedRouteSet.output) }}」，可一键追加并入当前子图或单独构图。</span>
       </div>
       <div class="gr-strip-btns">
         <button type="button" class="gr-cta-inline" :disabled="runningQuery" @click="runLinkedObjectSetExpand">
@@ -196,16 +211,16 @@
         </label>
         <template v-if="graphSaveMode === 'template'">
           <label>
-            <span>输入根类型 / 多态接口</span>
+            <span>适用起点角色 / 对象类型</span>
             <select v-model="templateRootSpec" aria-label="模板输入根对象类型">
-              <optgroup v-if="skeletonInterfaces.length" label="多态本体接口 (Interface)">
+              <optgroup v-if="skeletonInterfaces.length" label="通用业务角色">
                 <option v-for="ifc in skeletonInterfaces" :key="`iface:${ifc.name}`" :value="`iface:${ifc.name}`">
-                  ◈ {{ ifc.label }} ({{ ifc.name }})
+                  ◈ {{ ifc.label }}
                 </option>
               </optgroup>
-              <optgroup label="实体对象类型 (ObjectType)">
+              <optgroup label="具体对象类型">
                 <option v-for="et in overview?.entityTypes ?? []" :key="`type:${et.key}`" :value="`type:${et.key}`">
-                  {{ et.label }} ({{ et.key }})
+                  {{ et.label }}
                 </option>
               </optgroup>
             </select>
@@ -284,7 +299,7 @@
         </label>
       </div>
       <div class="gr-export-actions">
-        <small>将固定保存 {{ currentExportIds.length }} 个 <code>{{ exportEntityType }}</code> 实例标识</small>
+        <small>将固定保存 {{ currentExportIds.length }} 个「{{ entityTypeLabel(exportEntityType) }}」对象</small>
         <button type="button" class="gr-action-btn compact" @click="exportBarOpen = false">取消</button>
         <button
           type="button"
@@ -299,7 +314,7 @@
 
     <!-- Honest Loading & Overview Failure States -->
     <div v-if="loadingOverview && !overview" class="gr-state-box" role="status">
-      <p>正在装载领域本体推理骨架、挂载规则与子图目录…</p>
+      <p>正在装载图谱目录与风险核验规则…</p>
     </div>
 
     <div v-else-if="overviewLoadFailed && !overview" class="gr-state-box error" role="alert">
@@ -420,7 +435,7 @@
                   展开 {{ tpl.template?.maxHops || 2 }} 跳
                 </small>
                 <small v-if="tpl.template?.boundRuleIds?.length || tpl.template?.boundFunctionIds?.length">
-                  挂载 {{ tpl.template?.boundRuleIds?.length || 0 }} 规则 · {{ tpl.template?.boundFunctionIds?.length || 0 }} 函数 · {{ tpl.template?.boundActionIds?.length || 0 }} 行动
+                  自动核验 {{ tpl.template?.boundRuleIds?.length || 0 }} 条风控规则 · {{ tpl.template?.boundFunctionIds?.length || 0 }} 项指标
                 </small>
                 <div class="gr-tpl-apply">
                   <select
@@ -510,60 +525,62 @@
           </footer>
         </template>
 
-        <!-- Left Tab 3: Deterministic Graph Reasoning Algorithms -->
+        <!-- Left Tab 3: Two-Stage Progressive Analysis (What-Is Fact Verification vs What-If Stress Sandbox) -->
         <template v-else>
           <div class="gr-rail-scroll">
-            <!-- 5-Item Segmented Mode Switcher -->
-            <div
-              class="gr-mode-switcher"
-              role="tablist"
-              aria-label="图谱推演模式"
-              @keydown="onModeTabKeydown"
-            >
-              <button
-                v-for="tab in modeTabs"
-                :id="`gr-mode-tab-${tab.key}`"
-                :key="tab.key"
-                type="button"
-                role="tab"
-                class="gr-mode-btn"
-                :class="{ active: activeMode === tab.key }"
-                :aria-selected="activeMode === tab.key"
-                aria-controls="gr-results-panel"
-                :tabindex="activeMode === tab.key ? 0 : -1"
-                @click="switchMode(tab.key)"
+            <div v-if="!isSandboxMode" class="gr-analysis-group">
+              <span class="gr-section-kicker">现状关系查证 (What-Is)</span>
+              <div
+                class="gr-mode-switcher two-by-two"
+                role="tablist"
+                aria-label="图谱推演模式"
+                @keydown="onModeTabKeydown"
               >
-                {{ tab.shortLabel }}
-              </button>
-            </div>
-            <!-- Reasoning Scope Selector (Current Subgraph vs Whole Domain Ontology) -->
-            <div v-if="activeMode !== 'expand'" class="gr-control-group">
-              <span class="gr-label">推演实体边界</span>
-              <div class="gr-seg-track two" role="group" aria-label="推演实体边界">
                 <button
+                  v-for="tab in whatIsModeTabs"
+                  :id="`gr-mode-tab-${tab.key}`"
+                  :key="tab.key"
                   type="button"
-                  :aria-pressed="queryWithinSubgraph"
-                  :class="{ active: queryWithinSubgraph }"
-                  @click="queryWithinSubgraph = true"
+                  role="tab"
+                  class="gr-mode-btn"
+                  :class="{ active: activeMode === tab.key }"
+                  :aria-selected="activeMode === tab.key"
+                  aria-controls="gr-results-panel"
+                  :tabindex="activeMode === tab.key ? 0 : -1"
+                  @click="switchMode(tab.key)"
                 >
-                  当前子图 ({{ canvasGraph.nodes.length }})
-                </button>
-                <button
-                  type="button"
-                  :aria-pressed="!queryWithinSubgraph"
-                  :class="{ active: !queryWithinSubgraph }"
-                  @click="queryWithinSubgraph = false"
-                >
-                  全域本体图谱
+                  {{ tab.shortLabel }}
                 </button>
               </div>
+              <p class="gr-hint">
+                基于全域授权客观事实计算；右键画布节点可逐跳展开关联。
+              </p>
             </div>
+            <div v-if="!isSandboxMode" class="gr-whatif-entry-group">
+              <span class="gr-section-kicker">反事实压力推演 (What-If)</span>
+              <button
+                type="button"
+                class="gr-whatif-entry-card"
+                @click="enterSandboxMode()"
+              >
+                <div class="gr-whatif-entry-top">
+                  <strong>开启冲击沙箱推演</strong>
+                  <span aria-hidden="true">→</span>
+                </div>
+                <small>模拟押品折价或主体违约传染，不改动真实事实</small>
+                <span v-if="canvasScenarios.length" class="gr-whatif-scen-count">
+                  底稿已存 {{ canvasScenarios.length }} 个压力情景
+                </span>
+              </button>
+            </div>
+            <button v-else type="button" class="gr-back-fact-btn" @click="exitSandboxMode">
+              ← 返回现状查证
+            </button>
 
             <!-- Mode 1: Expand / Search Around -->
             <template v-if="activeMode === 'expand'">
               <div class="gr-rail-head">
-                <h2>画布邻域与对象集扩展</h2>
-                <code>EXPAND</code>
+                <h2>邻域与对象集构图</h2>
               </div>
 
               <div class="gr-control-group">
@@ -691,11 +708,10 @@
             <template v-else-if="activeMode === 'paths'">
               <div class="gr-rail-head">
                 <h2>受约束多跳寻径</h2>
-                <code>K-PATHS</code>
               </div>
 
               <div class="gr-control-group">
-                <label class="gr-label" for="gr-path-source">起点对象 (Source)</label>
+                <label class="gr-label" for="gr-path-source">起点对象</label>
                 <select id="gr-path-source" v-model="pathSourceId">
                   <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
                     {{ n.id }} · {{ n.label }}
@@ -708,7 +724,7 @@
               </div>
 
               <div class="gr-control-group">
-                <label class="gr-label" for="gr-path-target">终点对象 (Target)</label>
+                <label class="gr-label" for="gr-path-target">终点对象</label>
                 <select id="gr-path-target" v-model="pathTargetId">
                   <option v-for="n in activeScopeCandidateNodes" :key="n.id" :value="n.id">
                     {{ n.id }} · {{ n.label }}
@@ -749,7 +765,6 @@
             <template v-else-if="activeMode === 'cycles'">
               <div class="gr-rail-head">
                 <h2>互保与闭环检测</h2>
-                <code>CYCLES</code>
               </div>
 
               <div class="gr-control-group">
@@ -766,7 +781,7 @@
                       <strong>对外担保互保环专项</strong>
                       <span v-if="activeCyclePreset === 'guarantee'" class="gr-sc-check">✓</span>
                     </div>
-                    <small>external_guarantee · 连环互保敞口</small>
+                    <small>识别多方连环担保风险锁定敞口</small>
                   </button>
                   <button
                     type="button"
@@ -779,7 +794,7 @@
                       <strong>股权与实控循环交叉</strong>
                       <span v-if="activeCyclePreset === 'control'" class="gr-sc-check">✓</span>
                     </div>
-                    <small>equity_ownership + actual_control</small>
+                    <small>识别交叉持股与隐性实控闭环</small>
                   </button>
                 </div>
               </div>
@@ -817,8 +832,7 @@
             <!-- Mode 4: Equity Penetration -->
             <template v-else-if="activeMode === 'penetrate'">
               <div class="gr-rail-head">
-                <h2>股权与控制穿透</h2>
-                <code>INT64 BPS</code>
+                <h2>股权与受益人穿透</h2>
               </div>
 
               <div class="gr-control-group">
@@ -833,7 +847,7 @@
               <div class="gr-control-group">
                 <div class="gr-label-line">
                   <label class="gr-label" for="gr-pen-threshold">实控认定阈值 (%)</label>
-                  <code class="gr-val-pill">{{ validPenetrateThresholdBps }} bps</code>
+                  <code class="gr-val-pill">{{ penetrateThresholdPct }}%</code>
                 </div>
                 <input
                   id="gr-pen-threshold"
@@ -866,10 +880,10 @@
             </template>
 
             <!-- Mode 5: Read-Only What-If Shock Sandbox -->
-            <template v-else-if="activeMode === 'simulate'">
+            <div v-else-if="activeMode === 'simulate'" class="gr-sandbox-rail-box">
               <div class="gr-rail-head">
-                <h2>冲击沙箱参数</h2>
-                <code>SANDBOX</code>
+                <h2>沙箱假设参数</h2>
+                <span class="gr-sandbox-tag">只读模拟</span>
               </div>
 
               <div class="gr-control-group">
@@ -962,9 +976,12 @@
                     class="gr-range"
                   />
                   <div class="gr-range-ticks">
-                    <span>-80%</span>
-                    <span>-40%</span>
-                    <span>0%</span>
+                    <span v-if="shockSliderPreviewText" class="gr-shock-preview-line">{{ shockSliderPreviewText }}</span>
+                    <template v-else>
+                      <span>-80%</span>
+                      <span>-40%</span>
+                      <span>0%</span>
+                    </template>
                   </div>
                 </div>
               </template>
@@ -978,7 +995,7 @@
                     </option>
                   </select>
                 </div>
-                <div v-if="availableSets.length && !queryWithinSubgraph" class="gr-control-group">
+                <div v-if="availableSets.length" class="gr-control-group">
                   <label class="gr-label" for="gr-sim-set">或按对象集批量作为风险源</label>
                   <select id="gr-sim-set" v-model="shockSetKey">
                     <option value="">按上方单个风险源</option>
@@ -1007,7 +1024,7 @@
                   </button>
                 </div>
               </div>
-            </template>
+            </div>
           </div>
 
           <footer class="gr-rail-footer">
@@ -1045,20 +1062,29 @@
               :disabled="runningQuery || !penetrateTargetId || !isPenetrateThresholdValid"
               @click="executePenetrate"
             >
-              {{ runningQuery ? '正在计算穿透…' : '▷ 计算精确 bps 穿透' }}
+              {{ runningQuery ? '正在计算穿透…' : '▷ 计算穿透持股比例' }}
             </button>
-            <button
-              v-else
-              type="button"
-              class="gr-primary-btn"
-              :disabled="runningQuery || (shockKind === 'collateral' ? (!shockEntityId || !shockPropertyKey) : (!shockContagionEntityId && !shockSetAsset))"
-              @click="executeSimulate()"
-            >
-              {{ runningQuery ? '正在推演冲击波及…' : '▷ 运行只读冲击推演' }}
-            </button>
+            <template v-else>
+              <button
+                type="button"
+                class="gr-primary-btn sandbox"
+                :disabled="runningQuery || (shockKind === 'collateral' ? (!shockEntityId || !shockPropertyKey) : (!shockContagionEntityId && !shockSetAsset))"
+                @click="executeSimulate()"
+              >
+                {{ runningQuery ? '正在推演冲击波及…' : '▷ 运行只读冲击推演' }}
+              </button>
+              <button
+                v-if="simulationReport && overview.canWriteGraphs"
+                type="button"
+                class="gr-action-btn full-width"
+                @click="pinCurrentSimulationAsScenario"
+              >
+                保存情景至底稿
+              </button>
+            </template>
 
             <div class="gr-rail-caption">
-              <span>{{ activeMode === 'simulate' ? '只读本体沙箱推演 · 零事实变更' : '基于本体实体、函数与规则确定性求值' }}</span>
+              <span>{{ isSandboxMode ? '只读假设推演 · 零真实事实变更' : '基于全域授权事实与规则确定性核验' }}</span>
             </div>
           </footer>
         </template>
@@ -1066,7 +1092,38 @@
 
       <!-- CENTER COLUMN: Vertex Incremental Canvas Toolbar + Directed SVG + Saved Scenarios & Evidence -->
       <div class="gr-center-stage">
-        <div class="gr-canvas-area">
+        <div class="gr-canvas-area" :class="{ 'is-sandbox': isSandboxMode }">
+          <!-- Explicit Amber Sandbox Boundary Banner (ONLY in Sandbox What-If Mode) -->
+          <div
+            v-if="isSandboxMode"
+            class="gr-sandbox-banner"
+            role="status"
+            aria-label="沙箱模拟警示条"
+          >
+            <div class="gr-sandbox-banner-text">
+              <span class="gr-sandbox-dot" aria-hidden="true" />
+              <strong>沙箱模拟中 · {{ activeSandboxBannerText }}</strong>
+              <span>（只读假设推演 · 零真实事实变更）</span>
+            </div>
+            <div class="gr-sandbox-banner-actions">
+              <button
+                v-if="simulationReport && overview.canWriteGraphs"
+                type="button"
+                class="gr-sandbox-mini-btn"
+                @click="pinCurrentSimulationAsScenario"
+              >
+                保存情景
+              </button>
+              <button
+                type="button"
+                class="gr-sandbox-mini-btn exit"
+                @click="exitSandboxMode"
+              >
+                × 退出沙箱
+              </button>
+            </div>
+          </div>
+
           <!-- Vertex-Style Incremental Canvas Action & Status Toolbar -->
           <div class="gr-canvas-toolbar" aria-label="子图增量编辑与视图工具栏">
             <div class="gr-canvas-edit-group">
@@ -1075,7 +1132,7 @@
               </button>
               <button v-if="selectedNode" type="button" class="gr-tool-pill" :disabled="runningQuery"
                 @click="showAround($event, selectedNode.id)">探索关联 ▾</button>
-              <button v-if="activeMode !== 'expand'" class="gr-tool-pill" @click="switchMode('expand')">返回画布</button>
+              <button v-if="activeMode !== 'expand'" type="button" class="gr-tool-pill" @click="exitToFactCanvas">返回画布</button>
               <div v-if="undoStack.length || redoStack.length" class="gr-undo-group" role="group" aria-label="撤销与重做">
                 <button type="button" :disabled="!undoStack.length" title="撤销上一步画布变更" @click="undoCanvas">
                   ↶ 撤销
@@ -1085,26 +1142,21 @@
                 </button>
               </div>
               <button
-                v-if="hasUnmergedQueryNodes"
+                v-if="hasUnmergedQueryNodes && !isSandboxMode"
                 type="button"
                 class="gr-tool-pill merge"
                 @click="mergeQueryGraphIntoCanvas"
               >
-                ＋ 将检出结果并入当前子图
+                ＋ 补入画布 ({{ unmergedQueryNodeCount }})
               </button>
             </div>
 
             <div class="gr-canvas-view-group">
               <div v-if="displayGraph.nodes.length" class="gr-stats-pill">
-                <span>子图 <strong>{{ displayGraph.nodes.length }}</strong> 实体</span>
+                <span><strong>{{ displayGraph.nodes.length }}</strong> 主体</span>
                 <i>·</i>
                 <span><strong>{{ displayGraph.edges.length }}</strong> 关系</span>
-
-                <template v-if="canvasRuleViolationCount > 0 && activeMode === 'expand'">
-                  <i>·</i>
-                  <span class="breach-stat">规则阻断 <strong>{{ canvasRuleViolationCount }}</strong></span>
-                </template>
-                <template v-if="activeMode === 'simulate' && currentModeResponse?.simulation">
+                <template v-if="isSandboxMode && currentModeResponse?.simulation">
                   <i>·</i>
                   <span class="breach-stat">红线突破 <strong>{{ redlineBreachCount }}</strong></span>
                 </template>
@@ -1118,15 +1170,7 @@
                   :class="{ active: stageView === 'canvas' }"
                   @click="stageView = 'canvas'"
                 >
-                  实例推演图
-                </button>
-                <button
-                  type="button"
-                  :aria-pressed="stageView === 'skeleton'"
-                  :class="{ active: stageView === 'skeleton' }"
-                  @click="openSkeletonView"
-                >
-                  本体推理骨架
+                  关系画布
                 </button>
                 <button
                   type="button"
@@ -1134,9 +1178,21 @@
                   :class="{ active: stageView === 'table' }"
                   @click="stageView = 'table'"
                 >
-                  实体清单
+                  明细清单
                 </button>
               </div>
+
+              <button
+                v-if="stageView === 'canvas' && displayGraph.nodes.length && !isSandboxMode"
+                type="button"
+                class="gr-risk-toggle"
+                :class="{ active: showRiskMarkers }"
+                :aria-pressed="showRiskMarkers"
+                @click="showRiskMarkers = !showRiskMarkers"
+              >
+                <i aria-hidden="true" />
+                风险角标
+              </button>
 
               <div v-if="stageView === 'canvas' && displayGraph.nodes.length" class="gr-zoom-pill">
                 <button type="button" aria-label="缩小画布" @click="adjustZoom(-0.15)">−</button>
@@ -1251,11 +1307,12 @@
                 </g>
               </g>
 
-              <!-- Nodes + Persisted Sticky Annotations Layer -->
+              <!-- Nodes Layer: Clean Two-Line Fact Cards + Micro Indicators + Sandbox/Diagnostic Delta Capsules -->
               <g class="gr-nodes-layer">
                 <g
                   v-for="node in layoutGraph.nodes"
                   :key="node.id"
+                  :data-node-id="node.id"
                   class="gr-node-card"
                   :class="{
                     selected: selectedNodeId === node.id,
@@ -1267,60 +1324,81 @@
                   role="button"
                   :aria-label="`选择或拖拽节点 ${node.id} ${node.label}`"
                   @pointerdown.stop="onNodePointerDown($event, node)"
-                  @click="onNodeClick(node.id)"
+                  @click.stop="onNodeClick(node.id)"
                   @contextmenu.prevent.stop="showAround($event, node.id)"
                   @keydown.enter.prevent="selectNode(node.id)"
                   @keydown.space.prevent="selectNode(node.id)"
                 >
+                  <title>{{ node.id }} · {{ node.label }}</title>
                   <rect
                     v-if="selectedNodeId === node.id"
-                    x="-3"
-                    y="-3"
-                    :width="NODE_W + 6"
-                    :height="NODE_H + 6"
-                    rx="10"
+                    x="-2.5"
+                    y="-2.5"
+                    :width="NODE_W + 5"
+                    :height="NODE_H + 5"
+                    rx="7"
                     fill="none"
-                    stroke="rgba(37, 99, 235, 0.2)"
-                    stroke-width="4"
+                    stroke="rgba(33, 86, 194, 0.18)"
+                    stroke-width="3"
                   />
                   <rect
                     :width="NODE_W"
                     :height="NODE_H"
-                    rx="8"
+                    rx="5"
                     class="gr-node-rect"
                     :stroke="nodeBorderColor(node)"
-                    :stroke-width="selectedNodeId === node.id ? 2 : node.highlighted ? 1.6 : 1.1"
+                    :stroke-width="selectedNodeId === node.id ? 1.8 : node.highlighted ? 1.5 : 1"
+                    :stroke-dasharray="isSandboxMode && node.highlighted ? '4,2' : undefined"
                   />
                   <rect
                     x="0.5"
-                    y="3"
-                    width="3.8"
-                    :height="NODE_H - 6"
-                    rx="2"
+                    y="1"
+                    width="3.2"
+                    :height="NODE_H - 2"
+                    rx="1.5"
                     :fill="entityColor(node.entityType)"
                   />
-                  <text x="12" y="19" class="gr-node-id" :fill="selectedNodeId === node.id ? entityColor(node.entityType) : '#434655'">
-                    {{ node.id }}
-                  </text>
-                  <text x="160" y="19" text-anchor="end" class="gr-node-type" :fill="entityColor(node.entityType)">
-                    {{ shortTypeLabel(node.entityType) }}
-                  </text>
-                  <text x="12" y="40" class="gr-node-title">{{ truncateText(node.label, 12) }}</text>
+                  <text x="12" y="22" class="gr-node-title">{{ truncateText(node.label, 12) }}</text>
+                  <text x="12" y="40" class="gr-node-subtitle">{{ truncateText(node.subtitle, 21) }}</text>
 
-                  <!-- Top-Right Status Pill Badge -->
-                  <g v-if="node.badge" :transform="`translate(${NODE_W - 6}, -10)`">
+                  <!-- Micro Note Indicator (Replaces bulky yellow sticky note underneath node) -->
+                  <g
+                    v-if="node.annotationText"
+                    class="gr-node-note-icon"
+                    :transform="`translate(${node.riskDotColor && showRiskMarkers ? NODE_W - 28 : NODE_W - 16}, 15.5)`"
+                  >
+                    <title>研判批注：{{ node.annotationText }}</title>
+                    <rect x="-5.5" y="-5.5" width="11" height="11" rx="2" fill="#fffbeb" stroke="#fcd34d" />
+                    <path d="M-2.8 -1.5h5.6M-2.8 1.5h3.8" stroke="#b45309" stroke-width="1.1" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Micro Risk Dot Indicator (Replaces text plaster pill in Fact Mode) -->
+                  <circle
+                    v-if="showRiskMarkers && node.riskDotColor"
+                    :cx="NODE_W - 12"
+                    cy="15.5"
+                    r="4.2"
+                    class="gr-node-risk-dot"
+                    :fill="node.riskDotColor"
+                  >
+                    <title>{{ node.primaryBadge || '命中风险规则' }}</title>
+                  </circle>
+
+                  <!-- Analytical Focus or Sandbox Before->After Delta Capsule (NEVER rendered in default Fact Mode) -->
+                  <g v-if="node.badge" class="gr-node-delta-pill" :transform="`translate(${NODE_W}, -19)`">
                     <rect
                       :x="-node.badgeWidth"
                       y="0"
                       :width="node.badgeWidth"
-                      height="18"
+                      height="17"
                       rx="4"
                       :fill="statusBadgeBg(node.statusTone)"
                       :stroke="statusBadgeStroke(node.statusTone)"
+                      :stroke-dasharray="isSandboxMode ? '3,2' : undefined"
                     />
                     <text
                       :x="-node.badgeWidth / 2"
-                      y="9.5"
+                      y="9"
                       text-anchor="middle"
                       dominant-baseline="central"
                       class="gr-node-status-text"
@@ -1329,323 +1407,21 @@
                       {{ node.badge }}
                     </text>
                   </g>
-
-                  <!-- Persisted Sticky Annotation Note Underneath Node (Stitch V2) -->
-                  <g v-if="node.annotationText" :transform="`translate(0, ${NODE_H + 6})`">
-                    <rect
-                      width="172"
-                      height="22"
-                      rx="5"
-                      fill="#fefce8"
-                      stroke="#fde047"
-                    />
-                    <text x="7" y="11.5" dominant-baseline="central" class="gr-node-note-text">
-                      📌 {{ truncateText(node.annotationText, 13) }}
-                    </text>
-                  </g>
                 </g>
               </g>
             </svg>
           </div>
 
-          <!-- T-Box Ontology Reasoning Skeleton View (Palantir Vertex Dual-Layer T-Box ↔ A-Box) -->
-          <div v-else-if="stageView === 'skeleton'" class="gr-skeleton-stage" aria-label="本体类型推理骨架">
-            <div class="gr-skeleton-summary">
-              <div class="gr-sk-domain">
-                <strong>{{ overview.domainLabel || overview.domain }}</strong>
-                <code>v{{ overview.modelVersion }}</code>
-              </div>
-              <div class="gr-sk-counts">
-                <span>对象类型 <b>{{ skeletonEntityTypes.length }}</b></span>
-                <span>多态接口 <b>{{ skeletonInterfaces.length }}</b></span>
-                <span>有向关系 <b>{{ skeletonRelations.length }}</b></span>
-                <span>确定性函数 <b>{{ skeletonFunctions.length }}</b></span>
-                <span>规则逻辑 <b>{{ skeletonRules.length }}</b></span>
-                <span>受控行动 <b>{{ skeletonActions.length }}</b></span>
-              </div>
-            </div>
-
-            <div class="gr-skeleton-body">
-              <svg
-                class="gr-skeleton-svg"
-                viewBox="0 0 1180 410"
-                preserveAspectRatio="xMidYMid meet"
-                role="group"
-                aria-label="本体对象类型、多态接口与挂载规则函数行动拓扑"
-              >
-                <defs>
-                  <marker id="gr-sk-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b" />
-                  </marker>
-                  <marker id="gr-sk-arrow-human" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed" />
-                  </marker>
-                </defs>
-
-                <!-- Interface Implementation Dashed Lines -->
-                <g class="gr-sk-iface-links">
-                  <line
-                    v-for="il in skeletonLayout.ifaceLinks"
-                    :key="il.key"
-                    :x1="il.x1"
-                    :y1="il.y1"
-                    :x2="il.x2"
-                    :y2="il.y2"
-                    stroke="#93c5fd"
-                    stroke-width="1.3"
-                    stroke-dasharray="4,3"
-                  />
-                </g>
-
-                <!-- Type-to-Type Ontology Relation Arcs -->
-                <g class="gr-sk-rel-links">
-                  <g v-for="rl in skeletonLayout.relArcs" :key="rl.key">
-                    <path
-                      :d="rl.d"
-                      fill="none"
-                      :stroke="rl.humanOnly ? '#7c3aed' : '#64748b'"
-                      :stroke-width="rl.highlighted ? 2.1 : 1.35"
-                      :stroke-dasharray="rl.humanOnly ? '5,3' : undefined"
-                      :marker-end="rl.humanOnly ? 'url(#gr-sk-arrow-human)' : 'url(#gr-sk-arrow)'"
-                    />
-                    <g :transform="`translate(${rl.lx}, ${rl.ly})`">
-                      <rect
-                        :x="-rl.w / 2"
-                        y="-9"
-                        :width="rl.w"
-                        height="18"
-                        rx="9"
-                        fill="#ffffff"
-                        :stroke="rl.humanOnly ? '#c4b5fd' : '#cbd5e1'"
-                      />
-                      <text
-                        text-anchor="middle"
-                        dominant-baseline="central"
-                        class="gr-edge-pill-text"
-                        :fill="rl.humanOnly ? '#6d28d9' : '#334155'"
-                      >
-                        {{ rl.label }}
-                      </text>
-                    </g>
-                  </g>
-                </g>
-
-                <!-- Polymorphic Interface Nodes (Interactive & Filterable) -->
-                <g
-                  v-for="ifc in skeletonLayout.ifaces"
-                  :key="ifc.meta.name"
-                  class="gr-node-card gr-sk-iface-node"
-                  :class="{ selected: selectedSkeletonInterface?.name === ifc.meta.name }"
-                  :transform="`translate(${ifc.x - 108}, ${ifc.y - 22})`"
-                  tabindex="0"
-                  role="button"
-                  :aria-label="`检视多态本体接口 ${ifc.meta.label}`"
-                  @click="selectSkeletonInterface(ifc.meta.name)"
-                  @keydown.enter.prevent="selectSkeletonInterface(ifc.meta.name)"
-                  @keydown.space.prevent="selectSkeletonInterface(ifc.meta.name)"
-                >
-                  <rect
-                    width="216"
-                    height="44"
-                    rx="22"
-                    fill="#eff6ff"
-                    :stroke="selectedSkeletonInterface?.name === ifc.meta.name ? '#1d4ed8' : '#60a5fa'"
-                    :stroke-width="selectedSkeletonInterface?.name === ifc.meta.name ? 2.2 : 1.4"
-                    stroke-dasharray="4,2"
-                  />
-                  <text x="108" y="16" text-anchor="middle" class="gr-node-id" fill="#1d4ed8">
-                    ◈ 多态接口 · {{ ifc.meta.name }}
-                  </text>
-                  <text x="108" y="32" text-anchor="middle" class="gr-node-status-text" fill="#1e3a8a">
-                    {{ ifc.meta.label }} ({{ ifc.meta.implementers.length }} 类实现 · {{ ifc.meta.count }} 实例)
-                  </text>
-                </g>
-
-                <!-- Object Type Cards with Mounted Function / Rule / Action Chips -->
-                <g
-                  v-for="et in skeletonLayout.entities"
-                  :key="et.meta.key"
-                  class="gr-node-card"
-                  :class="{ selected: !selectedSkeletonInterface && selectedSkeletonEntity?.key === et.meta.key }"
-                  :transform="`translate(${et.x - 84}, ${et.y - 40})`"
-                  tabindex="0"
-                  role="button"
-                  :aria-label="`检视本体对象类型 ${et.meta.label}`"
-                  @click="selectSkeletonEntityType(et.meta.key)"
-                  @keydown.enter.prevent="selectSkeletonEntityType(et.meta.key)"
-                  @keydown.space.prevent="selectSkeletonEntityType(et.meta.key)"
-                >
-                  <rect
-                    width="168"
-                    height="80"
-                    rx="9"
-                    fill="#ffffff"
-                    :stroke="!selectedSkeletonInterface && selectedSkeletonEntity?.key === et.meta.key ? entityColor(et.meta.key) : '#cbd5e1'"
-                    :stroke-width="!selectedSkeletonInterface && selectedSkeletonEntity?.key === et.meta.key ? 2.2 : 1.2"
-                  />
-                  <rect x="0.5" y="4" width="4" height="72" rx="2" :fill="entityColor(et.meta.key)" />
-                  <text x="12" y="19" class="gr-node-id" :fill="entityColor(et.meta.key)">{{ et.meta.key }}</text>
-                  <text x="158" y="19" text-anchor="end" class="gr-node-type" fill="#475569">{{ et.meta.count }} 实例</text>
-                  <text x="12" y="38" class="gr-node-title">{{ et.meta.label }}</text>
-                  <text x="12" y="57" class="gr-node-status-text" fill="#334155">
-                    fx {{ et.meta.boundFunctions.length }} · ⚡ {{ et.meta.boundRules.length }} · ▶ {{ et.meta.boundActions.length }}
-                  </text>
-                  <text x="12" y="71" class="gr-node-status-text" fill="#64748b">
-                    {{ et.meta.properties.length }} 项契约属性
-                  </text>
-                </g>
-              </svg>
-
-              <!-- Selected Polymorphic Interface Contract Detail Card -->
-              <aside v-if="selectedSkeletonInterface" class="gr-skeleton-detail" aria-label="多态接口推理契约">
-                <div class="gr-sk-detail-head">
-                  <div>
-                    <span class="gr-section-kicker">◈ 多态接口 · {{ selectedSkeletonInterface.name }}</span>
-                    <h4>{{ selectedSkeletonInterface.label }}</h4>
-                  </div>
-                  <button
-                    type="button"
-                    class="gr-primary-btn compact"
-                    @click="filterInstancesBySkeletonInterface(selectedSkeletonInterface.name)"
-                  >
-                    检索此接口实例 →
-                  </button>
-                </div>
-                <p class="gr-hint">{{ selectedSkeletonInterface.description }}</p>
-
-                <div class="gr-sk-chip-group">
-                  <span class="gr-label">实现该接口的本体对象类型 ({{ selectedSkeletonInterface.implementers.length }})</span>
-                  <div class="gr-chip-wrap">
-                    <button
-                      v-for="ek in selectedSkeletonInterface.implementers"
-                      :key="ek"
-                      type="button"
-                      class="gr-iface-pill clickable"
-                      @click="selectSkeletonEntityType(ek)"
-                    >
-                      {{ entityTypeLabel(ek) }} ({{ ek }})
-                    </button>
-                  </div>
-                </div>
-
-                <div class="gr-sk-chip-group">
-                  <span class="gr-label">共享契约属性 ({{ selectedSkeletonInterface.sharedProperties.length }})</span>
-                  <div class="gr-sk-asset-list">
-                    <div v-for="sp in selectedSkeletonInterface.sharedProperties" :key="sp.key" class="gr-sk-asset-item">
-                      <div class="gr-sk-asset-top">
-                        <strong>{{ sp.label }}</strong>
-                        <code>{{ sp.type }}</code>
-                      </div>
-                      <code>{{ sp.key }}</code>
-                    </div>
-                  </div>
-                </div>
-              </aside>
-
-              <!-- Selected Object Type Reasoning Contract Detail Card -->
-              <aside v-else-if="selectedSkeletonEntity" class="gr-skeleton-detail" aria-label="对象类型推理契约">
-                <div class="gr-sk-detail-head">
-                  <div>
-                    <span class="gr-section-kicker">{{ selectedSkeletonEntity.key }}</span>
-                    <h4>{{ selectedSkeletonEntity.label }}</h4>
-                  </div>
-                  <button
-                    type="button"
-                    class="gr-primary-btn compact"
-                    @click="filterInstancesBySkeletonType(selectedSkeletonEntity.key)"
-                  >
-                    检索此类型实例 →
-                  </button>
-                </div>
-                <p class="gr-hint">{{ selectedSkeletonEntity.description }}</p>
-
-                <div v-if="selectedSkeletonEntity.interfaces.length" class="gr-sk-chip-group">
-                  <span class="gr-label">实现多态接口</span>
-                  <div class="gr-chip-wrap">
-                    <button
-                      v-for="iname in selectedSkeletonEntity.interfaces"
-                      :key="iname"
-                      type="button"
-                      class="gr-iface-pill clickable"
-                      @click="selectSkeletonInterface(iname)"
-                    >
-                      ◈ {{ interfaceLabelByName(iname) }}
-                    </button>
-                  </div>
-                </div>
-
-                <div v-if="selectedSkeletonEntity.properties.length" class="gr-sk-chip-group">
-                  <span class="gr-label">契约属性与身份主键 ({{ selectedSkeletonEntity.properties.length }})</span>
-                  <div class="gr-chip-wrap">
-                    <span
-                      v-for="p in selectedSkeletonEntity.properties"
-                      :key="p.key"
-                      class="gr-prop-chip"
-                      :class="{ pk: p.identity }"
-                    >
-                      {{ p.identity ? '🔑 ' : '' }}{{ p.label }}
-                    </span>
-                  </div>
-                </div>
-
-                <div class="gr-sk-chip-group">
-                  <span class="gr-label">挂载规则逻辑 ({{ selectedSkeletonRules.length }})</span>
-                  <p v-if="!selectedSkeletonRules.length" class="gr-hint">该类型无直接挂载规则。</p>
-                  <div v-else class="gr-sk-asset-list">
-                    <div v-for="r in selectedSkeletonRules" :key="r.id" class="gr-sk-asset-item">
-                      <div class="gr-sk-asset-top">
-                        <strong>⚡ {{ r.name }}</strong>
-                        <span class="gr-badge" :class="r.status === 'active' ? 'danger' : 'muted'">
-                          {{ r.status === 'active' ? r.severity : '待激活草稿' }}
-                        </span>
-                      </div>
-                      <code>{{ r.expression }}</code>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="gr-sk-chip-group">
-                  <span class="gr-label">挂载派生函数 ({{ selectedSkeletonFunctions.length }})</span>
-                  <p v-if="!selectedSkeletonFunctions.length" class="gr-hint">该类型无直接派生函数。</p>
-                  <div v-else class="gr-sk-asset-list">
-                    <div v-for="fn in selectedSkeletonFunctions" :key="fn.id" class="gr-sk-asset-item">
-                      <div class="gr-sk-asset-top">
-                        <strong>fx {{ fn.name }}</strong>
-                        <code>{{ fn.mode === 'calculation' ? '确定性计算' : '本体查询' }}</code>
-                      </div>
-                      <code v-if="fn.formula">{{ fn.formula }}</code>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="gr-sk-chip-group">
-                  <span class="gr-label">挂载受控行动 ({{ selectedSkeletonActions.length }})</span>
-                  <p v-if="!selectedSkeletonActions.length" class="gr-hint">该类型无直接受控行动。</p>
-                  <div v-else class="gr-sk-asset-list">
-                    <div v-for="act in selectedSkeletonActions" :key="act.id" class="gr-sk-asset-item">
-                      <div class="gr-sk-asset-top">
-                        <strong>▶ {{ act.label }}</strong>
-                        <span class="gr-badge" :class="act.requiresApproval ? 'warn' : 'safe'">
-                          {{ act.requiresApproval ? '双签审批' : '确定性管线' }}
-                        </span>
-                      </div>
-                      <small>{{ act.description }}</small>
-                    </div>
-                  </div>
-                </div>
-              </aside>
-            </div>
-          </div>
-
           <!-- Entity List Alternative View -->
-          <div v-else class="gr-node-table-scroll" aria-label="当前子图实体清单">
+          <div v-else class="gr-node-table-scroll" aria-label="当前子图明细清单">
             <table class="gr-table">
               <thead>
                 <tr>
-                  <th>实体标识</th>
-                  <th>实体名称</th>
-                  <th>本体类型 / 接口</th>
-                  <th>规则判决与派生指标</th>
+                  <th>主体名称</th>
+                  <th>编码</th>
+                  <th>对象类型</th>
+                  <th>核心事实指标</th>
+                  <th>规则核验</th>
                   <th>研判批注</th>
                   <th class="num">操作</th>
                 </tr>
@@ -1659,21 +1435,14 @@
                   @click="selectNode(n.id)"
                   @keydown.enter.prevent="selectNode(n.id)"
                 >
-                  <td><code class="pk-code">{{ n.id }}</code></td>
                   <td><strong>{{ n.label }}</strong></td>
+                  <td><code class="pk-code">{{ n.id }}</code></td>
+                  <td>{{ entityTypeLabel(n.entityType) }}</td>
+                  <td class="mono">{{ conciseNodeFactMetric(n) || '—' }}</td>
                   <td>
-                    <span>{{ entityTypeLabel(n.entityType) }}</span>
-                    <span v-for="ifc in n.interfaces ?? []" :key="ifc" class="gr-iface-pill mini">
-                      ◈ {{ interfaceLabelByName(ifc) }}
-                    </span>
-                  </td>
-                  <td>
-                    <span v-if="n.primaryBadge" class="gr-badge danger">{{ n.primaryBadge }}</span>
-                    <span v-else-if="n.riskStatus === 'missing_evidence'" class="gr-badge warn">缺证停算</span>
+                    <span v-if="n.riskStatus === 'violation'" class="gr-badge danger">{{ n.primaryBadge || '规则阻断' }}</span>
+                    <span v-else-if="n.riskStatus === 'missing_evidence'" class="gr-badge warn">待补证据</span>
                     <span v-else class="gr-badge safe">核验通过</span>
-                    <small v-if="n.functionMetrics?.[0]?.state === 'computed'" class="gr-inline-metric">
-                      {{ n.functionMetrics[0].display }}
-                    </small>
                   </td>
                   <td>{{ annotationByNodeId(n.id)?.label || '—' }}</td>
                   <td class="num">
@@ -1726,33 +1495,33 @@
             @pointerdown.stop
             @click.stop="resultsCollapsed = !resultsCollapsed"
           >
-            {{ resultsCollapsed ? '▲ 展开明细' : '▼ 收起明细' }}
+            {{ resultsCollapsed ? `▲ 展开关系明细表（${displayGraph.edges.length} 条已核事实关系）` : '▼ 收起明细' }}
           </button>
         </div>
 
-        <!-- Bottom Half: Fixed-Height Scrollable Saved Scenarios Strip + Mode Evidence Panel -->
+        <!-- Bottom Half: Fixed-Height Scrollable Evidence Panel (Sandbox Scenarios Strip strictly isolated to Sandbox Mode) -->
         <section
           v-show="displayGraph.nodes.length || activeMode !== 'expand'"
           id="gr-results-panel"
           class="gr-results"
-          :class="{ collapsed: resultsCollapsed }"
-          :style="{ '--gr-results-h': resultsCollapsed ? '38px' : `${resultsPanelHeight}px` }"
+          :class="{ collapsed: resultsCollapsed, 'sandbox-results': isSandboxMode }"
+          :style="{ '--gr-results-h': resultsCollapsed ? '0px' : `${resultsPanelHeight}px` }"
           role="tabpanel"
           :aria-label="currentModeTitle + '推演结果'"
         >
-          <!-- Saved Subgraph Scenarios Pill Bar (Stitch V2) -->
-          <div v-if="canvasScenarios.length || activeMode === 'simulate'" class="gr-scenarios-strip" aria-label="子图挂载的压力测试情景">
-            <span class="gr-scenarios-label">子图沙箱情景：</span>
+          <!-- Saved Subgraph Scenarios Pill Bar (STRICTLY ONLY in Sandbox What-If Mode) -->
+          <div v-if="isSandboxMode" class="gr-scenarios-strip" aria-label="子图挂载的压力测试情景">
+            <span class="gr-scenarios-label">压力推演情景：</span>
             <span
               v-for="(sc, idx) in canvasScenarios"
               :key="sc.id"
               class="gr-scenario-pill-group"
-              :class="{ active: activeSavedScenarioId === sc.id && activeMode === 'simulate' }"
+              :class="{ active: activeSavedScenarioId === sc.id }"
             >
               <button
                 type="button"
                 class="gr-scenario-pill"
-                :class="{ active: activeSavedScenarioId === sc.id && activeMode === 'simulate' }"
+                :class="{ active: activeSavedScenarioId === sc.id }"
                 @click="runSavedScenario(sc)"
               >
                 情景 {{ idx + 1 }}：{{ sc.name }}
@@ -1769,12 +1538,12 @@
               </button>
             </span>
             <button
-              v-if="activeMode === 'simulate' && simulationReport && overview.canWriteGraphs"
+              v-if="simulationReport && overview.canWriteGraphs"
               type="button"
               class="gr-scenario-add-btn"
               @click="pinCurrentSimulationAsScenario"
             >
-              ＋ 挂载当前推演至子图情景
+              ＋ 新建保存当前情景
             </button>
           </div>
 
@@ -1912,21 +1681,31 @@
                   </h3>
                   <small>
                     实控认定阈值：<code>{{ formatBps(penetrationReport?.thresholdBps ?? validPenetrateThresholdBps) }}</code>
-                    · 定点 <code>int64 bps</code> 折算
+                    · 多层股权路径乘积与分支累加核验
                   </small>
                 </div>
-                <button
-                  v-if="overview.canWriteSets && penetrationHolders.length"
-                  type="button"
-                  class="gr-action-btn compact"
-                  @click="openExportBar('penetration')"
-                >
-                  另存穿透股东为对象集
-                </button>
+                <div class="gr-head-actions">
+                  <button
+                    v-if="hasUnmergedQueryNodes"
+                    type="button"
+                    class="gr-action-btn compact"
+                    @click="mergeQueryGraphIntoCanvas"
+                  >
+                    ＋ 补入未展开股东 ({{ unmergedQueryNodeCount }})
+                  </button>
+                  <button
+                    v-if="overview.canWriteSets && penetrationHolders.length"
+                    type="button"
+                    class="gr-action-btn compact"
+                    @click="openExportBar('penetration')"
+                  >
+                    另存穿透股东为对象集
+                  </button>
+                </div>
               </header>
 
               <p v-if="!penetrationHolders.length" class="gr-empty-note">
-                {{ currentModeResponse ? '目标主体在当前范围内无上游股权或实际控制关系。' : '选择目标企业并点击左栏「计算精确 bps 穿透」查看直接与间接持股汇总。' }}
+                {{ currentModeResponse ? '目标主体在当前范围内无上游股权或实际控制关系。' : '选择目标企业并点击左栏「计算穿透持股比例」查看直接与间接持股汇总。' }}
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" aria-label="股权穿透计算结果表">
@@ -1959,7 +1738,6 @@
                       <td class="num mono">{{ formatBps(h.indirectBps) }}</td>
                       <td class="num mono">
                         <strong class="primary-num">{{ formatBps(h.totalBps) }}</strong>
-                        <small class="bps-sub">{{ h.totalBps }} bps</small>
                       </td>
                       <td>
                         <div class="gr-verdict-cell">
@@ -1995,10 +1773,10 @@
             <template v-else-if="activeMode === 'simulate'">
               <header class="gr-results-head">
                 <div>
-                  <h3>本体假设对比、规则跃迁与行动模拟验证</h3>
+                  <h3>假设冲击对比、规则跃迁与修复模拟</h3>
                   <small v-if="simulationReport">
-                    {{ simulationReport.shockSummary }}
-                    <template v-if="simulationReport.actionSummary"> · <strong>{{ simulationReport.actionSummary }}</strong></template>
+                    {{ cleanBusinessText(simulationReport.shockSummary) }}
+                    <template v-if="simulationReport.actionSummary"> · <strong>{{ cleanBusinessText(simulationReport.actionSummary) }}</strong></template>
                     · 波及 <strong>{{ simulationReport.impactedCount }}</strong> 个实体 ·
                     受险敞口 <strong>{{ formatFenToWan(simulationReport.totalAtRiskExposureFen) }}</strong>
                   </small>
@@ -2036,12 +1814,12 @@
                   <div class="gr-action-prop-main">
                     <div class="gr-title-inline">
                       <span class="gr-badge" :class="prop.simulated ? 'safe' : prop.requiresApproval ? 'warn' : 'controller'">
-                        {{ prop.simulated && prop.resolvedViolation ? '✓ 模拟已消除阻断' : prop.simulated ? '✓ 已模拟执行' : prop.requiresApproval ? '双签审批行动' : '受控修复行动' }}
+                        {{ prop.simulated && prop.resolvedViolation ? '✓ 模拟已消除阻断' : prop.simulated ? '✓ 已模拟执行' : prop.requiresApproval ? '增信修复预案' : '风险缓释预案' }}
                       </span>
                       <strong>{{ prop.label }}</strong>
                       <code class="pk-code">{{ prop.targetId }} · {{ prop.targetLabel }}</code>
                     </div>
-                    <small>{{ prop.effectPreview }}</small>
+                    <small>{{ cleanBusinessText(prop.effectPreview) }}</small>
                   </div>
                   <div class="gr-action-prop-btns">
                     <button
@@ -2098,14 +1876,14 @@
                         <strong>{{ rt.nodeLabel }}</strong>
                         <code class="pk-code">{{ rt.nodeId }}</code>
                       </td>
-                      <td>{{ rt.ruleName }}</td>
-                      <td><code>{{ rt.severity }}</code></td>
+                      <td>{{ cleanBusinessText(rt.ruleName) }}</td>
+                      <td><span class="gr-badge muted">{{ severityLabel(rt.severity) }}</span></td>
                       <td>
                         <span class="gr-badge" :class="ruleStateBadgeClass(rt.beforeState)">{{ ruleStateLabel(rt.beforeState) }}</span>
                         <span> → </span>
                         <span class="gr-badge" :class="ruleStateBadgeClass(rt.afterState)">{{ ruleStateLabel(rt.afterState) }}</span>
                       </td>
-                      <td>{{ rt.summary }}</td>
+                      <td>{{ cleanBusinessText(rt.summary) }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2206,7 +1984,7 @@
                         <span v-else-if="imp.severity === 'high'" class="gr-badge warn">高危波及</span>
                         <span v-else class="gr-badge muted">关联波及</span>
                       </td>
-                      <td>{{ imp.reason }}</td>
+                      <td>{{ cleanBusinessText(imp.reason) }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -2260,10 +2038,11 @@
         </section>
       </div>
 
-      <!-- RIGHT COLUMN (292px): Ontology Entity Inspector (Rules -> Functions & Interfaces -> Actions -> Notes & Properties) -->
-      <aside v-if="selectedNode" class="gr-right-rail" aria-label="本体实体推理检视面板" :key="selectedNode.id">
-          <div class="gr-inspector-top">
-            <div class="gr-inspector-meta">
+      <!-- RIGHT COLUMN (316px): Progressive 3-Section Business Inspector (Clean Financial Language · Zero TBox Leaks) -->
+      <aside v-if="selectedNode" class="gr-right-rail" aria-label="对象详情与风险研判面板" :key="selectedNode.id">
+        <div class="gr-inspector-top">
+          <div class="gr-inspector-meta">
+            <div class="gr-inspector-id-group">
               <span
                 class="gr-semantic-badge"
                 :style="{
@@ -2274,164 +2053,195 @@
                 <i aria-hidden="true" />
                 {{ entityTypeLabel(selectedNode.entityType) }}
               </span>
-              <span v-if="selectedNode.riskStatus === 'violation'" class="gr-badge danger">
-                {{ selectedNode.primaryBadge || '规则阻断' }}
-              </span>
-              <span v-else-if="selectedNode.riskStatus === 'missing_evidence'" class="gr-badge warn">
-                缺证停算
-              </span>
-              <span v-else class="gr-live-pill">本体核验就绪</span>
+              <code class="gr-inspector-code">{{ selectedNode.id }}</code>
             </div>
-
-            <h2 class="gr-inspector-title">{{ selectedNode.id }} · {{ selectedNode.label }}</h2>
-
-            <div v-if="selectedNode.interfaces?.length" class="gr-chip-wrap" aria-label="实体实现的多态本体接口">
-              <span v-for="iname in selectedNode.interfaces" :key="iname" class="gr-iface-pill">
-                ◈ {{ interfaceLabelByName(iname) }}
-              </span>
-            </div>
-
-            <div
-              class="gr-inspector-btns"
-              :class="{ two: !matchingPublishedScenes(selectedNode.entityType).length }"
-            >
-              <button
-                type="button"
-                class="gr-mini-btn accent-fill"
-                :disabled="runningQuery"
-                @click="incrementalExpandSelectedNode"
-              >
-                展开一跳
-              </button>
+            <div class="gr-inspector-top-tools">
               <button
                 ref="drawerTriggerBtn"
                 type="button"
-                class="gr-mini-btn"
+                class="gr-evidence-btn"
                 :disabled="drawerLoading"
                 @click="openSceneDrawerForNode(selectedNode)"
               >
-                {{ drawerLoading ? '读取中…' : '场景摘要抽屉' }}
+                {{ drawerLoading ? '读取中…' : '查看原件证据' }}
               </button>
-              <router-link
-                v-if="matchingPublishedScenes(selectedNode.entityType)[0]"
-                class="gr-mini-btn accent"
-                :to="{
-                  name: 'CognitiveSceneViewPublished',
-                  params: { viewId: matchingPublishedScenes(selectedNode.entityType)[0]!.id },
-                  query: {
-                    ...workspaceQuery(route.query),
-                    base: scenes?.base || overview.base,
-                    revision: matchingPublishedScenes(selectedNode.entityType)[0]!.published_revision,
-                    record: selectedNode.id
-                  }
-                }"
+              <button
+                type="button"
+                class="gr-close-rail-btn"
+                aria-label="收起详情面板"
+                title="收起详情面板"
+                @click="clearNodeSelection"
               >
-                办案台 →
-              </router-link>
+                ×
+              </button>
             </div>
           </div>
 
-          <!-- 1. Ontology Rule Logic Verdicts (Top Priority) -->
-          <section
-            v-if="selectedNode.ruleVerdicts?.length"
-            class="gr-inspector-block"
-            aria-label="本体规则实时判决"
+          <h2 class="gr-inspector-title">{{ selectedNode.label }}</h2>
+
+          <div
+            class="gr-inspector-btns"
+            :class="{ single: !sceneLinkForEntity(selectedNode.entityType, selectedNode.id) }"
           >
-            <div class="gr-block-head">
-              <h3>本体规则实时判决</h3>
-              <code>{{ selectedNode.ruleVerdicts.length }} 条规则</code>
+            <button
+              type="button"
+              class="gr-mini-btn accent-fill"
+              :disabled="runningQuery"
+              @click="incrementalExpandSelectedNode"
+            >
+              展开一跳
+            </button>
+            <router-link
+              v-if="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)"
+              class="gr-mini-btn accent"
+              :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
+            >
+              转办案台处置 →
+            </router-link>
+          </div>
+        </div>
+
+        <!-- Sandbox Top Priority Block: Before -> After Delta Comparison (ONLY in Sandbox Mode) -->
+        <section
+          v-if="isSandboxMode && selectedNodeSandboxImpact"
+          class="gr-inspector-block sandbox-impact-box"
+          aria-label="本情景推演影响"
+        >
+          <div class="gr-block-head">
+            <h3>本情景推演影响（假设对比）</h3>
+            <span class="gr-sandbox-tag">沙箱模拟</span>
+          </div>
+          <dl class="gr-kv-table sandbox-kv">
+            <div v-for="row in selectedNodeSandboxImpact.rows" :key="row.label" class="gr-kv-row">
+              <dt>{{ row.label }}</dt>
+              <dd :class="{ 'crimson-dd': row.critical }">{{ row.value }}</dd>
             </div>
-            <div class="gr-onto-cards">
-              <div
-                v-for="rv in selectedNode.ruleVerdicts"
-                :key="rv.ruleId"
-                class="gr-onto-card"
-                :class="`state-${rv.state}`"
-              >
-                <div class="gr-onto-card-top">
-                  <strong>{{ rv.name }}</strong>
-                  <span class="gr-badge" :class="ruleStateBadgeClass(rv.state)">
-                    {{ ruleStateLabel(rv.state, rv.severity) }}
-                  </span>
-                </div>
-                <small>{{ rv.summary }}</small>
+          </dl>
+          <router-link
+            v-if="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)"
+            class="gr-sandbox-handoff-btn"
+            :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
+          >
+            携带此推演底稿转办案台处置 →
+          </router-link>
+        </section>
+
+        <!-- Section 1: Core Fact Attributes (Default Expanded in Fact Mode, Collapsible in Sandbox Mode) -->
+        <section class="gr-inspector-block" aria-label="核心事实属性">
+          <button
+            v-if="isSandboxMode && selectedNodeSandboxImpact"
+            type="button"
+            class="gr-accordion-head"
+            :aria-expanded="!inspectorFactsCollapsedInSandbox"
+            @click="inspectorFactsCollapsedInSandbox = !inspectorFactsCollapsedInSandbox"
+          >
+            <span>{{ inspectorFactsCollapsedInSandbox ? '▸' : '▾' }} 核心事实属性（现状未变）</span>
+            <code>{{ selectedNodeFactRows.length }} 项</code>
+          </button>
+          <div v-else class="gr-block-head">
+            <h3>核心事实属性</h3>
+            <code>{{ selectedNodeFactRows.length }} 项</code>
+          </div>
+
+          <dl
+            v-if="!(isSandboxMode && selectedNodeSandboxImpact && inspectorFactsCollapsedInSandbox)"
+            class="gr-kv-table"
+          >
+            <div v-for="row in selectedNodeFactRows" :key="row.key" class="gr-kv-row">
+              <dt>{{ row.label }}</dt>
+              <dd :class="{ 'crimson-dd': row.danger }">{{ row.value }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Section 2: Progressive Risk Rule Hits (1-Line Summary by Default -> Expand for Clause & Case Handoff) -->
+        <section
+          v-if="selectedNodeAlertVerdicts.length"
+          class="gr-inspector-block"
+          aria-label="风险规则命中"
+        >
+          <div class="gr-block-head">
+            <h3>风险规则命中 ({{ selectedNodeAlertVerdicts.length }})</h3>
+          </div>
+
+          <div class="gr-rule-disclosure" :class="`tone-${selectedNodeAlertVerdicts[0]!.state}`">
+            <button
+              type="button"
+              class="gr-rule-summary-btn"
+              :aria-expanded="inspectorRuleExpanded"
+              @click="inspectorRuleExpanded = !inspectorRuleExpanded"
+            >
+              <div class="gr-rule-summary-main">
+                <span class="gr-rule-dot" aria-hidden="true" />
+                <strong>{{ cleanBusinessText(selectedNodeAlertVerdicts[0]!.name) }}</strong>
+              </div>
+              <div class="gr-rule-summary-meta">
+                <span class="gr-badge" :class="ruleStateBadgeClass(selectedNodeAlertVerdicts[0]!.state)">
+                  {{ ruleStateLabel(selectedNodeAlertVerdicts[0]!.state, selectedNodeAlertVerdicts[0]!.severity) }}
+                </span>
+                <span class="gr-chevron" aria-hidden="true">{{ inspectorRuleExpanded ? '▴' : '▾' }}</span>
+              </div>
+            </button>
+
+            <div v-if="!inspectorRuleExpanded" class="gr-rule-collapsed-hint" @click="inspectorRuleExpanded = true">
+              点击展开条款与核验依据
+            </div>
+
+            <div v-else class="gr-rule-expanded-body">
+              <div v-for="rv in selectedNodeAlertVerdicts" :key="rv.ruleId" class="gr-rule-detail-item">
+                <strong v-if="selectedNodeAlertVerdicts.length > 1">{{ cleanBusinessText(rv.name) }}</strong>
+                <p>{{ cleanBusinessText(rv.summary) }}</p>
+              </div>
+              <div v-if="selectedNode.candidateActions?.length && !isSandboxMode" class="gr-rule-sim-tip">
+                <button
+                  type="button"
+                  class="gr-text-btn"
+                  :disabled="runningQuery"
+                  @click="launchActionSandboxFromInspector(selectedNode, selectedNode.candidateActions[0]!)"
+                >
+                  在冲击沙箱模拟增信修复效果 →
+                </button>
               </div>
             </div>
-          </section>
+          </div>
 
-          <!-- 2. Derived Ontology Function Metrics & Interface Projections -->
-          <section
-            v-if="selectedNode.functionMetrics?.length || selectedNode.interfaceProjections?.length"
-            class="gr-inspector-block"
-            aria-label="派生函数指标与接口契约"
+          <router-link
+            v-if="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)"
+            class="gr-handoff-outline-btn"
+            :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
           >
-            <div class="gr-block-head">
-              <h3>派生函数指标与接口契约</h3>
-              <code>fx &amp; Interface</code>
-            </div>
-            <dl class="gr-kv-table">
-              <div v-for="fm in selectedNode.functionMetrics ?? []" :key="fm.functionId" class="gr-kv-row">
-                <dt :title="fm.formula">fx {{ fm.name }}</dt>
-                <dd :class="{ 'crimson-dd': fm.functionId === 'calc_collateral_ltv_bps' && Number(fm.value) > 7000 }">
-                  {{ fm.display }}
-                </dd>
-              </div>
-              <template v-for="ip in selectedNode.interfaceProjections ?? []" :key="ip.interface">
-                <div v-for="(val, key) in ip.values" :key="`${ip.interface}:${String(key)}`" class="gr-kv-row">
-                  <dt>◈ {{ interfacePropLabel(String(key)) }}</dt>
-                  <dd>{{ formatGraphValue(String(key), val) }}</dd>
-                </div>
-              </template>
-            </dl>
-          </section>
+            {{ selectedNode.candidateActions?.[0]?.label ? `去办案台发起${selectedNode.candidateActions[0].label} →` : '去办案台发起处置 →' }}
+          </router-link>
+        </section>
 
-          <!-- 3. Executable Ontology Actions -->
-          <section
-            v-if="selectedNode.candidateActions?.length"
-            class="gr-inspector-block"
-            aria-label="可执行本体行动"
+        <!-- Section 3: Progressive Research Annotation (1-Line Quote by Default -> Click Edit to Open Textarea) -->
+        <section class="gr-inspector-block" aria-label="研判批注">
+          <div class="gr-block-head">
+            <h3>研判批注{{ annotationByNodeId(selectedNode.id) ? ' (1)' : '' }}</h3>
+            <button
+              v-if="!inspectorNoteEditing"
+              type="button"
+              class="gr-text-btn"
+              :aria-expanded="false"
+              @click="openNoteEditor"
+            >
+              {{ annotationByNodeId(selectedNode.id) ? '编辑' : '＋ 添加批注' }}
+            </button>
+          </div>
+
+          <div
+            v-if="!inspectorNoteEditing && annotationByNodeId(selectedNode.id)"
+            class="gr-note-summary-card"
+            @click="openNoteEditor"
           >
-            <div class="gr-block-head">
-              <h3>可执行本体行动</h3>
-              <code>{{ selectedNode.candidateActions.length }} 项就绪</code>
-            </div>
-            <div class="gr-onto-cards">
-              <div v-for="act in selectedNode.candidateActions" :key="act.actionId" class="gr-onto-card action-ready">
-                <div class="gr-onto-card-top">
-                  <strong>▶ {{ act.label }}</strong>
-                  <span class="gr-badge" :class="act.requiresApproval ? 'warn' : 'safe'">
-                    {{ act.requiresApproval ? '双签审批' : '受控执行' }}
-                  </span>
-                </div>
-                <small>{{ act.reason }}</small>
-                <div class="gr-onto-card-actions">
-                  <button
-                    type="button"
-                    class="gr-primary-btn compact"
-                    :disabled="runningQuery"
-                    @click="launchActionSandboxFromInspector(selectedNode, act)"
-                  >
-                    ⚡ 沙箱模拟验证
-                  </button>
-                  <router-link
-                    v-if="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)"
-                    class="gr-action-btn compact"
-                    :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
-                  >
-                    办案台发起 →
-                  </router-link>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 4. Node Annotation Card -->
-          <section class="gr-inspector-block" aria-label="节点研判批注">
-            <div class="gr-block-head">
-              <h3>实体研判批注</h3>
-              <code>{{ annotationByNodeId(selectedNode.id) ? '已标记' : '无批注' }}</code>
-            </div>
+            <span>“{{ annotationByNodeId(selectedNode.id)!.label }}”</span>
+          </div>
+          <p v-else-if="!inspectorNoteEditing" class="gr-hint">
+            暂无批注，可记录针对该主体的风险结论或待核查线索。
+          </p>
+          <template v-else>
             <textarea
+              ref="noteTextareaRef"
               v-model.trim="annotationDraftText"
               rows="2"
               maxlength="200"
@@ -2451,80 +2261,21 @@
               <button
                 type="button"
                 class="gr-action-btn compact"
+                @click="cancelNoteEditor"
+              >
+                取消
+              </button>
+              <button
+                type="button"
+                class="gr-primary-btn compact"
                 :disabled="!annotationDraftText"
                 @click="applySelectedNodeAnnotation"
               >
                 应用批注至子图
               </button>
             </div>
-          </section>
-
-          <!-- 5. Vertex Search Around: Unmerged Ontology Neighbors -->
-          <section class="gr-inspector-block" aria-label="可增量展开的邻接关系">
-            <div class="gr-block-head">
-              <h3>探索关联</h3>
-            </div>
-            <p v-if="loadingNeighbors" class="gr-hint">正在探测本体未并入关系…</p>
-            <p v-else-if="!unmergedRelationGroups.length" class="gr-hint">
-              {{ neighborFailed ? '关联查询失败，请重试。' : '暂无更多可见关联。' }}
-            </p>
-            <div v-else class="gr-unmerged-list">
-              <div v-for="grp in unmergedRelationGroups" :key="grp.relationType" class="gr-unmerged-card">
-                <div>
-                  <strong>{{ grp.label }} ({{ grp.edges.length }})</strong>
-                  <small>未并入子图 · 含 {{ grp.newPeerIds.join(', ') || '新增关联边' }}</small>
-                </div>
-                <button type="button" class="gr-action-btn compact" @click="mergeRelationGroup(grp.relationType)">
-                  ＋ 并入
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- 6. Ontology Entity Properties -->
-          <section class="gr-inspector-block" aria-label="本体实体属性契约">
-            <div class="gr-block-head">
-              <h3>本体实体属性契约</h3>
-              <code>{{ sortedNodeProperties(selectedNode).length }} 项</code>
-            </div>
-            <dl class="gr-kv-table">
-              <div v-for="[k, v] in sortedNodeProperties(selectedNode)" :key="k" class="gr-kv-row">
-                <dt>{{ entityPropertyLabel(selectedNode.entityType, k) }}</dt>
-                <dd>{{ formatEntityPropertyValue(selectedNode.entityType, k, v) }}</dd>
-              </div>
-            </dl>
-          </section>
-
-          <!-- Connected Subgraph Edges -->
-          <section class="gr-inspector-block" aria-label="子图内直接邻接有向边">
-            <div class="gr-block-head">
-              <h3>子图内直接邻接有向边</h3>
-              <code>{{ selectedNodeEdges.length }} 条</code>
-            </div>
-            <p v-if="!selectedNodeEdges.length" class="gr-hint">该节点在当前子图中无连接边。</p>
-            <div v-else class="gr-edge-cards">
-              <div
-                v-for="item in selectedNodeEdges"
-                :key="item.edge.id"
-                class="gr-edge-card"
-                tabindex="0"
-                role="button"
-                @click="selectNode(item.peerId)"
-                @keydown.enter.prevent="selectNode(item.peerId)"
-              >
-                <div class="gr-edge-card-row">
-                  <div class="gr-edge-card-title">
-                    <span class="dir-tag">{{ item.outbound ? '出边' : '入边' }}</span>
-                    <strong>{{ item.edge.label || relationLabel(item.edge.relationType) }}</strong>
-                  </div>
-                  <span v-if="compactEdgeMetric(item.edge)" class="gr-edge-metric">
-                    {{ compactEdgeMetric(item.edge) }}
-                  </span>
-                </div>
-                <code class="gr-edge-endpoints">{{ item.edge.from }} → {{ item.edge.to }}</code>
-              </div>
-            </div>
-          </section>
+          </template>
+        </section>
       </aside>
     </div>
 
@@ -2633,25 +2384,27 @@ import {
   type GraphSavedScenario,
   type GraphTemplateSpec,
   type NodeActionCandidate,
-  type SkeletonActionMeta,
+  type NodeRuleVerdict,
   type SkeletonEntityType,
-  type SkeletonFunctionMeta,
   type SkeletonInterfaceMeta,
   type SkeletonPropertyMeta,
-  type SkeletonRelationType,
-  type SkeletonRuleMeta
+  type SkeletonRelationType
 } from '../api/graphReasoning.api'
 
-const NODE_W = 172
-const NODE_H = 56
+const NODE_W = 180
+const NODE_H = 54
 
 const route = useRoute()
 
-const modeTabs: { key: GraphReasoningMode; shortLabel: string; label: string }[] = [
+const whatIsModeTabs: { key: GraphReasoningMode; shortLabel: string; label: string }[] = [
   { key: 'expand', shortLabel: '画布探索', label: '画布邻域与对象集构图' },
   { key: 'paths', shortLabel: '多跳寻径', label: '受约束多跳寻径' },
-  { key: 'cycles', shortLabel: '互保闭环', label: '互保与闭环检测' },
   { key: 'penetrate', shortLabel: '股权穿透', label: '股权与控制穿透' },
+  { key: 'cycles', shortLabel: '互保闭环', label: '互保与闭环检测' }
+]
+
+const modeTabs: { key: GraphReasoningMode; shortLabel: string; label: string }[] = [
+  ...whatIsModeTabs,
   { key: 'simulate', shortLabel: '冲击沙箱', label: '风险传染与冲击推演' }
 ]
 
@@ -2708,14 +2461,6 @@ const propLabels: Record<string, string> = {
   id_hash: '证件脱敏摘要'
 }
 
-const interfacePropLabels: Record<string, string> = {
-  subject_identity_code: '主体唯一登记编码',
-  subject_display_name: '主体登记名称',
-  verifiable_net_worth_fen: '可核验净资产',
-  provider_cert_no: '权属/主体登记编号',
-  guarantee_capacity_fen: '可折算担保净值'
-}
-
 // Core Data & Stateful Subgraph Canvas
 const overview = shallowRef<GraphOverview>()
 const scenes = shallowRef<SceneCatalog>()
@@ -2731,9 +2476,12 @@ const statusNotice = ref('')
 
 const leftTab = ref<'library' | 'histogram' | 'compute'>('library')
 const activeMode = ref<GraphReasoningMode>('expand')
-const stageView = ref<'canvas' | 'skeleton' | 'table'>('canvas')
-const selectedSkeletonTypeKey = ref('Organization')
-const selectedSkeletonInterfaceName = ref('')
+const stageView = ref<'canvas' | 'table'>('canvas')
+const showRiskMarkers = ref(true)
+const inspectorRuleExpanded = ref(false)
+const inspectorNoteEditing = ref(false)
+const inspectorFactsCollapsedInSandbox = ref(true)
+const noteTextareaRef = ref<HTMLTextAreaElement>()
 const zoom = ref(1)
 const panX = ref(0)
 const panY = ref(0)
@@ -2742,7 +2490,7 @@ const svgRef = ref<SVGSVGElement | null>(null)
 // Fixed-height bottom preview/evidence panel + draggable split resizer
 const DEFAULT_RESULTS_HEIGHT = 224
 const resultsPanelHeight = ref(DEFAULT_RESULTS_HEIGHT)
-const resultsCollapsed = ref(false)
+const resultsCollapsed = ref(true)
 const isResizingSplit = ref(false)
 
 // Interactive canvas pan & node drag state
@@ -2917,149 +2665,15 @@ const relationCatalog = computed(() => overview.value?.relationTypes ?? [])
 const skeletonEntityTypes = computed<SkeletonEntityType[]>(() => overview.value?.skeleton?.entityTypes ?? [])
 const skeletonInterfaces = computed<SkeletonInterfaceMeta[]>(() => overview.value?.skeleton?.interfaces ?? [])
 const skeletonRelations = computed<SkeletonRelationType[]>(() => overview.value?.skeleton?.relations ?? [])
-const skeletonFunctions = computed<SkeletonFunctionMeta[]>(() => overview.value?.skeleton?.functions ?? [])
-const skeletonRules = computed<SkeletonRuleMeta[]>(() => overview.value?.skeleton?.rules ?? [])
-const skeletonActions = computed<SkeletonActionMeta[]>(() => overview.value?.skeleton?.actions ?? [])
-
-const selectedSkeletonInterface = computed<SkeletonInterfaceMeta | undefined>(() =>
-  selectedSkeletonInterfaceName.value
-    ? skeletonInterfaces.value.find(i => i.name === selectedSkeletonInterfaceName.value)
-    : undefined
-)
-const selectedSkeletonEntity = computed<SkeletonEntityType | undefined>(
-  () =>
-    skeletonEntityTypes.value.find(e => e.key === selectedSkeletonTypeKey.value) ??
-    skeletonEntityTypes.value[0]
-)
-const selectedSkeletonRules = computed<SkeletonRuleMeta[]>(() => {
-  const ids = new Set(selectedSkeletonEntity.value?.boundRules ?? [])
-  return skeletonRules.value.filter(r => ids.has(r.id))
-})
-const selectedSkeletonFunctions = computed<SkeletonFunctionMeta[]>(() => {
-  const ids = new Set(selectedSkeletonEntity.value?.boundFunctions ?? [])
-  return skeletonFunctions.value.filter(f => ids.has(f.id))
-})
-const selectedSkeletonActions = computed<SkeletonActionMeta[]>(() => {
-  const ids = new Set(selectedSkeletonEntity.value?.boundActions ?? [])
-  return skeletonActions.value.filter(a => ids.has(a.id))
-})
-
-const skeletonLayout = computed(() => {
-  const ifaces = skeletonInterfaces.value.map((meta, idx) => ({
-    meta,
-    x: skeletonInterfaces.value.length === 1 ? 590 : 320 + idx * 520,
-    y: 48
-  }))
-  const preferredOrder = ['NaturalPerson', 'Organization', 'CreditFacility', 'CollateralAsset', 'BusinessContract']
-  const sortedTypes = skeletonEntityTypes.value.slice().sort((a, b) => {
-    const ia = preferredOrder.indexOf(a.key)
-    const ib = preferredOrder.indexOf(b.key)
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib) || a.key.localeCompare(b.key)
-  })
-  const fixedPos: Record<string, { x: number; y: number }> = {
-    NaturalPerson: { x: 135, y: 205 },
-    Organization: { x: 435, y: 205 },
-    CreditFacility: { x: 755, y: 175 },
-    BusinessContract: { x: 755, y: 335 },
-    CollateralAsset: { x: 1055, y: 205 }
-  }
-  const entities = sortedTypes.map((meta, idx) => ({
-    meta,
-    x: fixedPos[meta.key]?.x ?? 140 + idx * 235,
-    y: fixedPos[meta.key]?.y ?? 205
-  }))
-  const entityCoords = new Map(entities.map(e => [e.meta.key, { x: e.x, y: e.y }]))
-  const ifaceLinks: { key: string; x1: number; y1: number; x2: number; y2: number }[] = []
-  for (const ifc of ifaces) {
-    for (const impl of ifc.meta.implementers) {
-      const pt = entityCoords.get(impl)
-      if (pt) {
-        ifaceLinks.push({
-          key: `${ifc.meta.name}->${impl}`,
-          x1: ifc.x,
-          y1: ifc.y + 22,
-          x2: pt.x,
-          y2: pt.y - 40
-        })
-      }
-    }
-  }
-  const pairSeen = new Map<string, { rels: SkeletonRelationType[]; src: string; dst: string }>()
-  for (const rel of skeletonRelations.value) {
-    for (const s of rel.sourceTypes) {
-      for (const t of rel.targetTypes) {
-        if (!entityCoords.has(s) || !entityCoords.has(t)) continue
-        const key = `${s}->${t}`
-        const entry = pairSeen.get(key) ?? { rels: [], src: s, dst: t }
-        entry.rels.push(rel)
-        pairSeen.set(key, entry)
-      }
-    }
-  }
-  const relArcs: {
-    key: string
-    d: string
-    lx: number
-    ly: number
-    w: number
-    label: string
-    humanOnly: boolean
-    highlighted: boolean
-  }[] = []
-  for (const [key, grp] of pairSeen.entries()) {
-    const p1 = entityCoords.get(grp.src)!
-    const p2 = entityCoords.get(grp.dst)!
-    const primary = grp.rels.find(r => r.humanOnly) ?? grp.rels[0]!
-    const label =
-      grp.rels.length > 1
-        ? `${primary.label} 等${grp.rels.length}类`
-        : primary.humanOnly
-          ? `${primary.label}·人工`
-          : primary.label
-    const highlighted =
-      selectedSkeletonEntity.value?.key === grp.src || selectedSkeletonEntity.value?.key === grp.dst
-    if (grp.src === grp.dst) {
-      const d = `M ${p1.x - 28} ${p1.y + 40} C ${p1.x - 56} ${p1.y + 98}, ${p1.x + 56} ${p1.y + 98}, ${p1.x + 28} ${p1.y + 40}`
-      relArcs.push({
-        key,
-        d,
-        lx: p1.x,
-        ly: p1.y + 84,
-        w: estimateTextWidth(label) + 14,
-        label,
-        humanOnly: grp.rels.some(r => r.humanOnly),
-        highlighted
-      })
-      continue
-    }
-    const reverseExists = pairSeen.has(`${grp.dst}->${grp.src}`)
-    const curve = reverseExists ? (grp.src < grp.dst ? -36 : 36) : Math.abs(p2.x - p1.x) > 450 ? -64 : 0
-    const mx = Math.round((p1.x + p2.x) / 2)
-    const my = Math.round((p1.y + p2.y) / 2 + curve)
-    const sPt = clipBoxBorder(p1.x, p1.y, mx, my, 86, 42)
-    const ePt = clipBoxBorder(p2.x, p2.y, mx, my, 88, 44)
-    const d = curve === 0 ? `M ${sPt.x} ${sPt.y} L ${ePt.x} ${ePt.y}` : `M ${sPt.x} ${sPt.y} Q ${mx} ${my} ${ePt.x} ${ePt.y}`
-    relArcs.push({
-      key,
-      d,
-      lx: curve === 0 ? mx : Math.round(0.25 * sPt.x + 0.5 * mx + 0.25 * ePt.x),
-      ly: curve === 0 ? my : Math.round(0.25 * sPt.y + 0.5 * my + 0.25 * ePt.y),
-      w: estimateTextWidth(label) + 14,
-      label,
-      humanOnly: grp.rels.some(r => r.humanOnly),
-      highlighted
-    })
-  }
-  return { ifaces, entities, ifaceLinks, relArcs }
-})
+const isSandboxMode = computed(() => activeMode.value === 'simulate')
 
 const templateRootDisplayLabel = computed(() => {
   if (templateRootSpec.value.startsWith('iface:')) {
     const iname = templateRootSpec.value.slice(6)
-    return `接口 ${interfaceLabelByName(iname)} (${iname})`
+    return interfaceLabelByName(iname)
   }
   const et = templateRootSpec.value.replace(/^type:/, '')
-  return `${entityTypeLabel(et)} (${et})`
+  return entityTypeLabel(et)
 })
 
 function filteredPositionsForNodes(
@@ -3129,6 +2743,15 @@ const hasUnmergedQueryNodes = computed(() => {
     currentModeResponse.value.graph.nodes.some(n => !existing.has(n.id)) ||
     currentModeResponse.value.graph.edges.some(e => !existingEdges.has(e.id))
   )
+})
+
+const unmergedQueryNodeCount = computed(() => {
+  if (!currentModeResponse.value?.graph) return 0
+  const existingNodes = new Set(canvasGraph.value.nodes.map(n => n.id))
+  const newNodes = currentModeResponse.value.graph.nodes.filter(n => !existingNodes.has(n.id)).length
+  if (newNodes > 0) return newNodes
+  const existingEdges = new Set(canvasGraph.value.edges.map(e => e.id))
+  return currentModeResponse.value.graph.edges.filter(e => !existingEdges.has(e.id)).length
 })
 
 const isGraphTruncated = computed(() =>
@@ -3256,9 +2879,6 @@ const simulationRuleTransitions = computed<GraphRuleTransition[]>(
 const simulationActionProposals = computed<GraphActionProposal[]>(
   () => simulationReport.value?.actionProposals ?? []
 )
-const canvasRuleViolationCount = computed(
-  () => displayGraph.value.nodes.filter(n => n.riskStatus === 'violation').length
-)
 const redlineBreachCount = computed(
   () =>
     simulationFacilities.value.filter(f => f.afterState === 'breach').length ||
@@ -3272,16 +2892,147 @@ const selectedNode = computed<GraphNode | undefined>(() =>
   selectableNodes.value.find(n => n.id === selectedNodeId.value)
 )
 
-const selectedNodeEdges = computed(() => {
-  if (!selectedNode.value) return []
+const primaryHandoffLink = computed(() => {
+  if (selectedNode.value) {
+    const direct = sceneLinkForEntity(selectedNode.value.entityType, selectedNode.value.id)
+    if (direct) return direct
+  }
+  for (const n of displayGraph.value.nodes) {
+    const hit = sceneLinkForEntity(n.entityType, n.id)
+    if (hit) return hit
+  }
+  return undefined
+})
+
+const activeSandboxBannerText = computed(() => {
+  const saved = canvasScenarios.value.find(s => s.id === activeSavedScenarioId.value)
+  if (saved) return `情景：${saved.name}`
+  if (simulationReport.value?.shockSummary) return cleanBusinessText(simulationReport.value.shockSummary)
+  return '押品估值折价 / 违约传染假设推演'
+})
+
+const shockSliderPreviewText = computed(() => {
+  if (shockKind.value !== 'collateral' || !shockEntityId.value || !shockPropertyKey.value) return ''
+  const target = numericShockCandidateNodes.value.find(n => n.id === shockEntityId.value)
+  const raw = target ? numProp(target.properties, shockPropertyKey.value) : undefined
+  if (raw === undefined) return ''
+  const nextVal = Math.round(raw * (1 + shockDeltaPct.value / 100))
+  if (shockPropertyKey.value.endsWith('_fen')) {
+    return `${formatFenToWan(raw)} → ${formatFenToWan(nextVal)}`
+  }
+  if (shockPropertyKey.value.endsWith('_bps')) {
+    return `${formatBps(raw)} → ${formatBps(Math.min(10000, Math.max(0, nextVal)))}`
+  }
+  return ''
+})
+
+const selectedNodeFactRows = computed<{ key: string; label: string; value: string; danger?: boolean }[]>(() => {
+  const node = selectedNode.value
+  if (!node) return []
+  const rows: { key: string; label: string; value: string; danger?: boolean }[] = []
+  const seenLabels = new Set<string>()
+
+  for (const m of node.functionMetrics ?? []) {
+    const label = cleanBusinessLabel(m.name)
+    const val = m.state === 'computed' ? cleanBusinessText(m.display) : '待补证据'
+    if (!label || !val) continue
+    const isDanger =
+      node.riskStatus === 'violation' &&
+      (m.functionId.includes('ltv') || m.outputKey.includes('ltv') || m.functionId.includes('debt'))
+    rows.push({ key: `fn:${m.functionId}`, label, value: val, danger: isDanger })
+    seenLabels.add(label)
+  }
+
+  for (const [k, v] of sortedNodeProperties(node)) {
+    const formatted = cleanBusinessText(formatEntityPropertyValue(node.entityType, k, v))
+    if (!formatted || formatted === node.label || formatted === node.id) continue
+    const label = cleanBusinessLabel(entityPropertyLabel(node.entityType, k))
+    if (!label || seenLabels.has(label)) continue
+    rows.push({ key: `prop:${k}`, label, value: formatted })
+    seenLabels.add(label)
+  }
+  return rows
+})
+
+const selectedNodeAlertVerdicts = computed<NodeRuleVerdict[]>(() =>
+  (selectedNode.value?.ruleVerdicts ?? []).filter(
+    rv => rv.state === 'violation' || rv.state === 'missing_evidence'
+  )
+)
+
+const selectedNodeSandboxImpact = computed<{ rows: { label: string; value: string; critical?: boolean }[] } | null>(() => {
+  if (!isSandboxMode.value || !selectedNode.value || !simulationReport.value) return null
   const id = selectedNode.value.id
-  return displayGraph.value.edges
-    .filter(e => e.from === id || e.to === id)
-    .map(edge => ({
-      edge,
-      outbound: edge.from === id,
-      peerId: edge.from === id ? edge.to : edge.from
-    }))
+  const fac = simulationFacilities.value.find(f => f.facilityId === id)
+  if (fac) {
+    const rows: { label: string; value: string; critical?: boolean }[] = [
+      {
+        label: '押品估值 (推演前 → 后)',
+        value: `${formatFenToWan(fac.beforeCollateralFen)} → ${formatFenToWan(fac.afterCollateralFen)}`,
+        critical: fac.afterCollateralFen < fac.beforeCollateralFen
+      }
+    ]
+    if (fac.afterExposureFen !== undefined && fac.afterExposureFen !== fac.exposureAmountFen) {
+      rows.push({
+        label: '风险敞口 (修复前 → 后)',
+        value: `${formatFenToWan(fac.exposureAmountFen)} → ${formatFenToWan(fac.afterExposureFen)}`
+      })
+    }
+    rows.push(
+      {
+        label: '模拟抵质押率 (前 → 后)',
+        value: `${formatBps(fac.beforeLtvBps)} → ${formatBps(fac.afterLtvBps)}`,
+        critical: fac.afterState === 'breach'
+      },
+      {
+        label: '推演规则判决',
+        value:
+          fac.afterState === 'breach'
+            ? '突破红线 · 阻断'
+            : fac.afterState === 'warn'
+              ? '预警区间'
+              : '规则通过',
+        critical: fac.afterState === 'breach'
+      }
+    )
+    return { rows }
+  }
+  const imp = simulationImpacts.value.find(i => i.nodeId === id)
+  if (imp) {
+    const rows: { label: string; value: string; critical?: boolean }[] = [
+      {
+        label: '沙箱波及定位',
+        value:
+          imp.severity === 'source'
+            ? `假设冲击源${executedShockBadgeSuffix.value}`
+            : imp.severity === 'critical'
+              ? '红线突破主体'
+              : `关联波及（第 ${imp.hop} 跳）`,
+        critical: imp.severity === 'critical'
+      }
+    ]
+    if (imp.atRiskExposureFen > 0) {
+      rows.push({
+        label: '关联受险敞口',
+        value: formatFenToWan(imp.atRiskExposureFen),
+        critical: imp.severity === 'critical'
+      })
+    }
+    if (imp.viaPath && imp.viaPath.length > 1) {
+      rows.push({
+        label: '传导路径',
+        value: imp.viaPath.join(' → ')
+      })
+    }
+    if (imp.reason) {
+      rows.push({
+        label: '传导归因',
+        value: cleanBusinessText(imp.reason)
+      })
+    }
+    return { rows }
+  }
+  return null
 })
 
 // Unmerged Database Neighbors for Palantir Vertex "Search Around"
@@ -3520,6 +3271,8 @@ const currentExportIds = computed(
 interface PositionedNode extends GraphNode {
   x: number
   y: number
+  subtitle: string
+  riskDotColor?: string
   highlighted: boolean
   dimmed: boolean
   badge?: string
@@ -3559,16 +3312,7 @@ const layoutGraph = computed<{
   const nodeBadges = new Map<string, { text: string; tone: PositionedNode['statusTone'] }>()
   let activeTone: 'default' | 'path' | 'cycle' | 'danger' = 'default'
 
-  if (activeMode.value === 'expand') {
-    for (const n of rawNodes) {
-      if (n.primaryBadge) {
-        nodeBadges.set(n.id, {
-          text: n.primaryBadge,
-          tone: n.primaryBadge.startsWith('复核') ? 'cycle' : 'danger'
-        })
-      }
-    }
-  } else if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
+  if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
     const p = pathResults.value[selectedPathIndex.value]!
     activeTone = 'path'
     p.nodeIds.forEach((id, idx) => {
@@ -3647,11 +3391,13 @@ const layoutGraph = computed<{
         })
       } else if (imp.severity === 'critical' || fac?.afterState === 'breach') {
         nodeBadges.set(imp.nodeId, {
-          text: fac ? `红线 ${formatBps(fac.afterLtvBps)}` : '突破红线',
+          text: fac
+            ? `LTV ${formatBps(fac.beforeLtvBps)} → ${formatBps(fac.afterLtvBps)}`
+            : '突破红线',
           tone: 'danger'
         })
       } else {
-        nodeBadges.set(imp.nodeId, { text: `波及 H${imp.hop}`, tone: 'cycle' })
+        nodeBadges.set(imp.nodeId, { text: `担保波及 H${imp.hop}`, tone: 'cycle' })
       }
       const pathIds = imp.viaPath ?? []
       for (let i = 0; i < pathIds.length - 1; i++) {
@@ -3701,16 +3447,7 @@ const layoutGraph = computed<{
     canvasH = Math.max(cy + radius + 94, 100 + Math.min(others.length, 5) * 98)
   } else {
     const colOf = (n: GraphNode): number => {
-      if (activeMode.value === 'expand') {
-    for (const n of rawNodes) {
-      if (n.primaryBadge) {
-        nodeBadges.set(n.id, {
-          text: n.primaryBadge,
-          tone: n.primaryBadge.startsWith('复核') ? 'cycle' : 'danger'
-        })
-      }
-    }
-  } else if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
+      if (activeMode.value === 'paths' && pathResults.value[selectedPathIndex.value]) {
         const idx = pathResults.value[selectedPathIndex.value]!.nodeIds.indexOf(n.id)
         if (idx >= 0) return idx
       }
@@ -3787,10 +3524,18 @@ const layoutGraph = computed<{
     const pt = coords.get(n.id) ?? { x: 140, y: 120 }
     const badgeInfo = nodeBadges.get(n.id)
     const badgeText = badgeInfo?.text
+    const riskDotColor =
+      n.riskStatus === 'violation'
+        ? '#b52e37'
+        : n.riskStatus === 'missing_evidence'
+          ? '#d97706'
+          : undefined
     return {
       ...n,
       x: pt.x,
       y: pt.y,
+      subtitle: conciseNodeSubtitle(n),
+      riskDotColor,
       highlighted: highlightNodes.has(n.id),
       dimmed: hasFocus && !highlightNodes.has(n.id),
       badge: badgeText,
@@ -3947,8 +3692,12 @@ function redoCanvas() {
 
 function restoreSelection() {
   selectedHistogramBuckets.value = []
-  if (canvasGraph.value.nodes.some(n => n.id === selectedNodeId.value)) syncAnnotationDraft()
-  else selectNode(canvasGraph.value.nodes[0]?.id || '')
+  if (!selectedNodeId.value) return
+  if (canvasGraph.value.nodes.some(n => n.id === selectedNodeId.value)) {
+    syncAnnotationDraft()
+  } else {
+    clearNodeSelection()
+  }
 }
 
 function mergeIntoCanvas(incoming: GraphData): { addedNodes: number; addedEdges: number } {
@@ -4022,13 +3771,78 @@ function replaceCanvas(
     )
   }
   if (!graph.nodes.length) {
-    selectedNodeId.value = ''
+    clearNodeSelection()
     probedNeighborGraph.value = null
-  } else if (!graph.nodes.some(n => n.id === selectedNodeId.value)) {
-    selectedNodeId.value = graph.nodes[0]!.id
+  } else if (selectedNodeId.value && !graph.nodes.some(n => n.id === selectedNodeId.value)) {
+    clearNodeSelection()
+    probedNeighborGraph.value = null
+  } else if (selectedNodeId.value) {
     probedNeighborGraph.value = deriveLocalNeighborGraph(selectedNodeId.value)
   }
   syncAnnotationDraft()
+}
+
+function clearSandboxState() {
+  delete modeResponses.simulate
+  simulatedActionSpec.value = null
+  lastExecutedSimSnapshot.value = null
+  executedShockBadgeSuffix.value = ''
+  activeSavedScenarioId.value = ''
+}
+
+function enterSandboxMode() {
+  leftTab.value = 'compute'
+  stageView.value = 'canvas'
+  activeMode.value = 'simulate'
+  resultsCollapsed.value = false
+  inspectorFactsCollapsedInSandbox.value = true
+  errorMsg.value = ''
+  if (canvasScenarios.value.length > 0) {
+    runSavedScenario(canvasScenarios.value[0]!)
+    return
+  }
+  if (shockKind.value === 'collateral' && !shockEntityId.value) {
+    shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
+    syncShockPropertyForEntity()
+  }
+  if (
+    (shockKind.value === 'collateral' && shockEntityId.value && shockPropertyKey.value) ||
+    (shockKind.value === 'contagion' && (shockContagionEntityId.value || shockSetAsset.value))
+  ) {
+    executeSimulate()
+  }
+}
+
+function exitSandboxMode() {
+  clearSandboxState()
+  activeMode.value = 'expand'
+  resultsCollapsed.value = true
+  errorMsg.value = ''
+}
+
+function exitToFactCanvas() {
+  clearSandboxState()
+  activeMode.value = 'expand'
+  resultsCollapsed.value = true
+  errorMsg.value = ''
+}
+
+function clearNodeSelection() {
+  aroundMenu.value?.hidePopover()
+  selectedNodeId.value = ''
+  inspectorRuleExpanded.value = false
+  inspectorNoteEditing.value = false
+}
+
+function openNoteEditor() {
+  syncAnnotationDraft()
+  inspectorNoteEditing.value = true
+  void nextTick(() => noteTextareaRef.value?.focus())
+}
+
+function cancelNoteEditor() {
+  syncAnnotationDraft()
+  inspectorNoteEditing.value = false
 }
 
 function dismissStaleBanner() {
@@ -4055,7 +3869,7 @@ function clearModeResponses() {
   delete modeResponses.paths
   delete modeResponses.cycles
   delete modeResponses.penetrate
-  delete modeResponses.simulate
+  clearSandboxState()
 }
 
 function reportError(title: string, err: unknown) {
@@ -4091,6 +3905,7 @@ function applySelectedNodeAnnotation() {
       tone: 'warn'
     }
   ]
+  inspectorNoteEditing.value = false
 }
 
 function clearSelectedNodeAnnotation() {
@@ -4100,11 +3915,13 @@ function clearSelectedNodeAnnotation() {
     a => !(a.targetKind === 'node' && a.targetId === selectedNodeId.value)
   )
   annotationDraftText.value = ''
+  inspectorNoteEditing.value = false
 }
 
 // Subgraph Instance Lifecycle Operations
 async function openSubgraphInstance(id: string, revision?: number, skipDirtyConfirm = false) {
   if (!skipDirtyConfirm && !confirmDiscardDirty('切换子图或版本')) return
+  const switchingGraph = currentInstance.value?.id !== id
   cancelInFlightCanvasRequests()
   const seq = ++hydrateSeq
   hydrateAbort?.abort()
@@ -4115,12 +3932,18 @@ async function openSubgraphInstance(id: string, revision?: number, skipDirtyConf
   try {
     const res = await graphHydrate(id, { revision }, hydrateAbort.signal)
     if (seq !== hydrateSeq) return
+    if (switchingGraph) clearNodeSelection()
+    else {
+      inspectorRuleExpanded.value = false
+      inspectorNoteEditing.value = false
+    }
     currentInstance.value = res.instance
     instanceHistory.value = res.history
     staleNodeIds.value = res.staleNodeIds ?? []
     staleEdgeIds.value = res.staleEdgeIds ?? []
     clearModeResponses()
     activeMode.value = 'expand'
+    resultsCollapsed.value = true
     replaceCanvas(
       res.hydrated,
       res.instance.annotations ?? [],
@@ -4175,7 +3998,9 @@ function createNewBlankSubgraph(skipDirtyConfirm = false) {
   staleEdgeIds.value = []
   draftGraphTitle.value = '新建研判子图'
   clearModeResponses()
+  clearNodeSelection()
   activeMode.value = 'expand'
+  resultsCollapsed.value = true
   leftTab.value = 'library'
   stageView.value = 'canvas'
   expandMergeIntoCanvas.value = false
@@ -4219,10 +4044,6 @@ function interfaceLabelByName(name: string): string {
   return skeletonInterfaces.value.find(i => i.name === name)?.label || name
 }
 
-function interfacePropLabel(key: string): string {
-  return interfacePropLabels[key] || key
-}
-
 function templateContractLabel(tpl?: GraphTemplateSpec): string {
   if (!tpl) return '授信关联主体'
   if (tpl.rootInterface) {
@@ -4252,33 +4073,6 @@ function defaultRootForTemplate(tpl?: GraphTemplateSpec): string {
   return nodesForTemplate(tpl)[0]?.id || ''
 }
 
-function openSkeletonView() {
-  if (selectedNode.value?.entityType) {
-    selectedSkeletonTypeKey.value = selectedNode.value.entityType
-    selectedSkeletonInterfaceName.value = ''
-  }
-  stageView.value = 'skeleton'
-}
-
-function selectSkeletonEntityType(key: string) {
-  selectedSkeletonInterfaceName.value = ''
-  selectedSkeletonTypeKey.value = key
-}
-
-function selectSkeletonInterface(name: string) {
-  selectedSkeletonInterfaceName.value = name
-}
-
-function filterInstancesBySkeletonType(entityType: string) {
-  stageView.value = 'canvas'
-  openPicker(`type:${entityType}`)
-}
-
-function filterInstancesBySkeletonInterface(ifaceName: string) {
-  stageView.value = 'canvas'
-  openPicker(`iface:${ifaceName}`)
-}
-
 async function applyGraphTemplate(tpl: GraphInstance) {
   const rootId = templateTargetMap[tpl.id] || defaultRootForTemplate(tpl.template)
   if (!rootId) return
@@ -4299,7 +4093,9 @@ async function applyGraphTemplate(tpl: GraphInstance) {
     staleEdgeIds.value = []
     draftGraphTitle.value = `${nodeLabelById(rootId)} · ${tpl.name}`
     clearModeResponses()
+    clearNodeSelection()
     activeMode.value = 'expand'
+    resultsCollapsed.value = true
     stageView.value = 'canvas'
     replaceCanvas(res.hydrated, [], [], false)
     baselineSignature.value = 'template-unsaved'
@@ -4604,6 +4400,8 @@ function syncShockPropertyForEntity() {
 function runSavedScenario(sc: GraphSavedScenario) {
   activeSavedScenarioId.value = sc.id
   activeMode.value = 'simulate'
+  resultsCollapsed.value = false
+  inspectorFactsCollapsedInSandbox.value = true
   leftTab.value = 'compute'
   simulatedActionSpec.value = null
   shockMaxHops.value = sc.maxHops || 3
@@ -4742,6 +4540,14 @@ function entityTypeLabel(entityType: string): string {
 }
 
 function shortTypeLabel(entityType: string): string {
+  const shortMap: Record<string, string> = {
+    Organization: '企业',
+    NaturalPerson: '自然人',
+    CreditFacility: '授信',
+    CollateralAsset: '押品',
+    BusinessContract: '合同'
+  }
+  if (shortMap[entityType]) return shortMap[entityType]
   const hit = overview.value?.entityTypes?.find(t => t.key === entityType)
   if (hit?.label) return hit.label.length > 5 ? hit.label.slice(0, 5) : hit.label
   return entityType
@@ -4773,17 +4579,69 @@ function conciseEdgeLabel(e: GraphEdge): string {
   return base
 }
 
-function compactEdgeMetric(e: GraphEdge): string {
-  const bps =
-    numProp(e.properties, 'share_bps') ??
-    numProp(e.properties, 'equity_bps') ??
-    numProp(e.properties, 'beneficial_bps')
-  if (bps && bps > 0) return formatBps(bps)
-  const fen =
-    numProp(e.properties, 'guarantee_amount_fen') ??
-    numProp(e.properties, 'amount_fen')
-  if (fen && fen > 0) return `${Math.round(fen / 1_000_000).toLocaleString('zh-CN')}万`
+function cleanBusinessText(text?: string): string {
+  if (!text) return ''
+  return text
+    .replace(/\s*[（(]\s*-?\d+\s*bps\s*[)）]/gi, '')
+    .replace(/\bfx\s+/gi, '')
+    .replace(/\s*[（(]分[)）]/g, '')
+    .replace(/\s*[（(]bps[)）]/gi, '')
+    .trim()
+}
+
+function cleanBusinessLabel(raw: string): string {
+  return cleanBusinessText(raw)
+    .replace(/_fen$/i, '金额')
+    .replace(/_bps$/i, '比例')
+}
+
+function severityLabel(severity?: string): string {
+  if (severity === 'HIGH_REDLINE') return '红线拦截'
+  if (severity === 'BLOCK_APPROVAL') return '阻断审批'
+  return '风险预警'
+}
+
+function formatCompactWan(fen: number): string {
+  const wan = Math.round(fen / 1_000_000)
+  return `${wan.toLocaleString('zh-CN')}万`
+}
+
+function conciseNodeFactMetric(n: GraphNode): string {
+  const p = n.properties
+  if (!p) return ''
+  if (n.entityType === 'CreditFacility') {
+    const exp =
+      numProp(p, 'exposure_amount_fen') ??
+      numProp(p, 'outstanding_fen') ??
+      numProp(p, 'principal_fen') ??
+      numProp(p, 'approved_amount_fen')
+    if (exp !== undefined && exp > 0) return `敞口 ${formatCompactWan(exp)}`
+  }
+  if (n.entityType === 'CollateralAsset') {
+    const app = numProp(p, 'appraised_value_fen')
+    if (app !== undefined && app > 0) return `评估 ${formatCompactWan(app)}`
+  }
+  if (n.entityType === 'Organization') {
+    const na = numProp(p, 'net_assets_fen')
+    if (na !== undefined && na > 0) return `净资产 ${formatCompactWan(na)}`
+    const rev = numProp(p, 'annual_revenue_fen')
+    if (rev !== undefined && rev > 0) return `营收 ${formatCompactWan(rev)}`
+  }
+  if (n.entityType === 'NaturalPerson') {
+    const nw = numProp(p, 'net_worth_fen')
+    if (nw !== undefined && nw > 0) return `净值 ${formatCompactWan(nw)}`
+  }
+  if (n.entityType === 'BusinessContract') {
+    const amt = numProp(p, 'amount_fen')
+    if (amt !== undefined && amt > 0) return `金额 ${formatCompactWan(amt)}`
+  }
   return ''
+}
+
+function conciseNodeSubtitle(n: GraphNode): string {
+  const typeName = shortTypeLabel(n.entityType)
+  const metric = conciseNodeFactMetric(n)
+  return metric ? `${typeName} · ${metric}` : `${typeName} · ${n.id}`
 }
 
 function relationPropertyMeta(relType: string, key: string): SkeletonPropertyMeta | undefined {
@@ -5068,11 +4926,21 @@ function onCanvasPointerUp(e: PointerEvent) {
   if (!canvasDragState || canvasDragState.pointerId !== e.pointerId) return
   const el = e.currentTarget as HTMLElement
   el.releasePointerCapture?.(e.pointerId)
+  const movedDist = Math.hypot(
+    e.clientX - canvasDragState.startClientX,
+    e.clientY - canvasDragState.startClientY
+  )
   if (canvasDragState.kind === 'node' && canvasDragState.moved) {
     suppressNextNodeClick = true
     setTimeout(() => {
       suppressNextNodeClick = false
     }, 0)
+  } else if (
+    canvasDragState.kind === 'pan' &&
+    movedDist < 4 &&
+    !(e.target as Element | null)?.closest?.('.gr-node-card')
+  ) {
+    clearNodeSelection()
   }
   isPanningCanvas.value = false
   draggingNodeId.value = null
@@ -5119,14 +4987,27 @@ function resetSplitterHeight() {
 }
 
 function selectNode(id: string) {
-  if (id !== selectedNodeId.value) aroundMenu.value?.hidePopover()
+  if (!id) {
+    clearNodeSelection()
+    return
+  }
+  if (id !== selectedNodeId.value) {
+    aroundMenu.value?.hidePopover()
+    inspectorRuleExpanded.value = false
+    inspectorNoteEditing.value = false
+    inspectorFactsCollapsedInSandbox.value = true
+  }
   selectedNodeId.value = id
   syncAnnotationDraft()
   void probeSelectedNodeNeighbors(id, true)
 }
 
 function switchMode(mode: GraphReasoningMode) {
+  if (mode !== 'simulate') {
+    clearSandboxState()
+  }
   activeMode.value = mode
+  resultsCollapsed.value = mode === 'expand'
   errorMsg.value = ''
   if (mode !== 'expand') {
     handoffDismissed.value = true
@@ -5135,16 +5016,16 @@ function switchMode(mode: GraphReasoningMode) {
 }
 
 function onModeTabKeydown(e: KeyboardEvent) {
-  const idx = modeTabs.findIndex(t => t.key === activeMode.value)
+  const idx = whatIsModeTabs.findIndex(t => t.key === activeMode.value)
   if (idx < 0) return
   let next = idx
-  if (e.key === 'ArrowRight') next = (idx + 1) % modeTabs.length
-  else if (e.key === 'ArrowLeft') next = (idx - 1 + modeTabs.length) % modeTabs.length
+  if (e.key === 'ArrowRight') next = (idx + 1) % whatIsModeTabs.length
+  else if (e.key === 'ArrowLeft') next = (idx - 1 + whatIsModeTabs.length) % whatIsModeTabs.length
   else if (e.key === 'Home') next = 0
-  else if (e.key === 'End') next = modeTabs.length - 1
+  else if (e.key === 'End') next = whatIsModeTabs.length - 1
   else return
   e.preventDefault()
-  const target = modeTabs[next]!
+  const target = whatIsModeTabs[next]!
   switchMode(target.key)
   document.getElementById(`gr-mode-tab-${target.key}`)?.focus()
 }
@@ -5239,11 +5120,6 @@ function hydrateDefaults(data: GraphOverview) {
     templateRootSpec.value = `iface:${data.skeleton.interfaces[0].name}`
   } else if (data.entityTypes?.[0]) {
     templateRootSpec.value = `type:${data.entityTypes[0].key}`
-  }
-  if (data.skeleton?.entityTypes?.[0]) {
-    selectedSkeletonTypeKey.value =
-      data.skeleton.entityTypes.find(e => e.key === 'Organization')?.key ||
-      data.skeleton.entityTypes[0].key
   }
 
   const nodes = data.initialGraph?.nodes?.length ? data.initialGraph.nodes : data.seedNodes ?? []
@@ -5412,9 +5288,16 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
         selectNode(req.seedIds[0])
       }
     }
+    if (req.mode !== 'expand') {
+      resultsCollapsed.value = false
+    }
     selectedPathIndex.value = 0
     selectedCycleIndex.value = 0
-    if (resp.graph?.nodes?.length && !resp.graph.nodes.some(n => n.id === selectedNodeId.value)) {
+    if (
+      selectedNodeId.value &&
+      resp.graph?.nodes?.length &&
+      !resp.graph.nodes.some(n => n.id === selectedNodeId.value)
+    ) {
       selectNode(resp.graph.nodes[0]!.id)
     }
   } catch (err) {
@@ -5508,6 +5391,8 @@ function clearSimulatedAction() {
 
 function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandidate) {
   activeMode.value = 'simulate'
+  resultsCollapsed.value = false
+  inspectorFactsCollapsedInSandbox.value = true
   stageView.value = 'canvas'
   leftTab.value = 'compute'
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
@@ -5806,23 +5691,27 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .gr-page {
-  --gr-bg: #f4f6fb;
+  --gr-bg: #f5f7fa;
   --gr-surface: #ffffff;
-  --gr-surface-low: #f1f4f9;
-  --gr-border: #e2e8f0;
-  --gr-border-strong: #cbd5e1;
-  --gr-ink: #181c20;
-  --gr-muted: #3f4856;
-  --gr-faint: #596273;
-  --gr-primary: #2563eb;
-  --gr-primary-deep: #004ac6;
-  --gr-primary-tint: #dbe1ff;
-  --gr-danger: #ba1a1a;
-  --gr-danger-tint: #ffdad6;
-  --gr-emerald: #006243;
-  --gr-emerald-tint: #d1fae5;
+  --gr-surface-low: #eef1f5;
+  --gr-border: #dfe4eb;
+  --gr-border-strong: #bbc5d2;
+  --gr-ink: #172235;
+  --gr-muted: #344156;
+  --gr-faint: #5b687b;
+  --gr-primary: #2156c2;
+  --gr-primary-deep: #18439c;
+  --gr-primary-tint: #e6eeff;
+  --gr-danger: #b52e37;
+  --gr-danger-tint: #fdebec;
+  --gr-amber: #d97706;
+  --gr-amber-ink: #945406;
+  --gr-amber-tint: #fffbeb;
+  --gr-emerald: #147154;
+  --gr-emerald-tint: #e7f6f0;
   --gr-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+  color-scheme: light;
   container-type: inline-size;
   height: var(--app-content-height, calc(100dvh - 54px));
   max-height: var(--app-content-height, calc(100dvh - 54px));
@@ -5834,6 +5723,22 @@ onBeforeUnmount(() => {
   color: var(--gr-ink);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
+
+  select {
+    color-scheme: light;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--gr-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%235b687b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    padding-right: 24px !important;
+    color: var(--gr-ink);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 /* 1. Integrated Subgraph Document & Mode Topbar */
@@ -5982,12 +5887,17 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   box-sizing: border-box;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
+  gap: 3px;
+  padding: 3px;
   border-radius: 8px;
   background: var(--gr-surface-low);
   border: 1px solid var(--gr-border);
   max-width: 100%;
+
+  &.two-by-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .gr-mode-btn {
@@ -6052,6 +5962,42 @@ onBeforeUnmount(() => {
     height: 27px;
     padding: 0 8px;
     font-size: 11.5px;
+  }
+
+  &.handoff {
+    background: var(--gr-primary-tint);
+    border-color: #b7ccf8;
+    color: var(--gr-primary-deep);
+    font-weight: 650;
+
+    &:hover:not(:disabled) {
+      background: #d8e5ff;
+    }
+  }
+
+  &.full-width {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.gr-sandbox-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1.5px dashed var(--gr-amber);
+  background: var(--gr-amber-tint);
+  color: var(--gr-amber-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: #fef3c7;
   }
 }
 
@@ -6281,7 +6227,7 @@ onBeforeUnmount(() => {
   min-height: 0;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 276px minmax(0, 1fr) 292px;
+  grid-template-columns: 276px minmax(0, 1fr) 312px;
   min-width: 0;
 }
 
@@ -6853,6 +6799,134 @@ onBeforeUnmount(() => {
     height: 29px;
     font-size: 12px;
   }
+
+  &.sandbox {
+    background: #b45309;
+
+    &:hover:not(:disabled) {
+      background: #92400e;
+    }
+  }
+}
+
+.gr-analysis-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gr-border);
+}
+
+.gr-whatif-entry-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--gr-border);
+}
+
+.gr-whatif-entry-card {
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 8px;
+  border: 1.5px dashed #d97706;
+  background: #fffbeb;
+  color: var(--gr-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: #fef3c7;
+    border-color: #b45309;
+  }
+
+  small {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #92400e;
+  }
+}
+
+.gr-whatif-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+
+  strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #92400e;
+  }
+
+  span {
+    font-weight: 700;
+    color: #b45309;
+  }
+}
+
+.gr-whatif-scen-count {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #fde68a;
+  color: #78350f;
+  font-family: var(--gr-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.gr-back-fact-btn {
+  align-self: flex-start;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-surface);
+  color: var(--gr-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--gr-surface-low);
+  }
+}
+
+.gr-sandbox-rail-box {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px dashed #d97706;
+  background: #fffdf5;
+}
+
+.gr-sandbox-tag {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px dashed #d97706;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gr-shock-preview-line {
+  width: 100%;
+  text-align: right;
+  font-weight: 650;
+  color: #92400e;
 }
 
 .gr-rail-caption {
@@ -6881,8 +6955,80 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   background-color: var(--gr-bg);
-  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-image: radial-gradient(#cfd7e3 1px, transparent 1px);
   background-size: 16px 16px;
+  box-sizing: border-box;
+
+  &.is-sandbox {
+    background-color: #fdfaf2;
+    outline: 2px dashed #d97706;
+    outline-offset: -3px;
+  }
+}
+
+.gr-sandbox-banner {
+  padding: 6px 12px;
+  background: #fffbeb;
+  border-bottom: 1px dashed #d97706;
+  color: #945406;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.gr-sandbox-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+
+  strong {
+    font-weight: 700;
+    color: #78350f;
+  }
+}
+
+.gr-sandbox-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d97706;
+  flex: none;
+}
+
+.gr-sandbox-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gr-sandbox-mini-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid #f59e0b;
+  background: #ffffff;
+  color: #92400e;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: #fef3c7;
+  }
+
+  &.exit {
+    border-color: #d97706;
+    background: #fef3c7;
+    color: #78350f;
+  }
 }
 
 .gr-canvas-toolbar {
@@ -7036,6 +7182,40 @@ onBeforeUnmount(() => {
   }
 }
 
+.gr-risk-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-surface);
+  color: var(--gr-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+  }
+
+  &.active {
+    border-color: #f5c2c7;
+    background: #fff8f8;
+    color: var(--gr-ink);
+
+    i {
+      background: var(--gr-danger);
+    }
+  }
+}
+
 .gr-zoom-pill {
   display: inline-flex;
   border-radius: 6px;
@@ -7135,33 +7315,22 @@ onBeforeUnmount(() => {
   fill: #ffffff;
 }
 
-.gr-node-id {
-  font-family: var(--gr-mono);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.gr-node-type {
-  font-size: 10.5px;
-  font-weight: 600;
-}
-
 .gr-node-title {
   font-size: 12.5px;
   font-weight: 650;
-  fill: #181c20;
+  fill: var(--gr-ink);
+}
+
+.gr-node-subtitle {
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--gr-faint);
 }
 
 .gr-node-status-text {
   font-family: var(--gr-mono);
   font-size: 10px;
   font-weight: 700;
-}
-
-.gr-node-note-text {
-  font-size: 10px;
-  font-weight: 600;
-  fill: #854d0e;
 }
 
 .gr-node-table-scroll {
@@ -7230,7 +7399,7 @@ onBeforeUnmount(() => {
 /* Draggable Horizontal Split Resizer */
 .gr-split-resizer {
   flex: none;
-  height: 18px;
+  height: 24px;
   padding: 0 12px;
   background: var(--gr-surface-low);
   border-top: 1px solid var(--gr-border);
@@ -7272,20 +7441,20 @@ onBeforeUnmount(() => {
 .gr-split-collapse-btn {
   position: absolute;
   right: 10px;
-  height: 16px;
-  padding: 0 6px;
+  height: 20px;
+  padding: 0 7px;
   border: 0;
   border-radius: 4px;
   background: transparent;
   color: var(--gr-muted);
   font: inherit;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
 
   &:hover {
     color: var(--gr-primary-deep);
-    background: rgba(37, 99, 235, 0.08);
+    background: rgba(33, 86, 194, 0.08);
   }
 }
 
@@ -7293,14 +7462,25 @@ onBeforeUnmount(() => {
 .gr-results {
   flex: none;
   height: var(--gr-results-h, 224px);
-  min-height: 38px;
+  min-height: 0;
   overflow: hidden;
   background: var(--gr-surface);
   display: flex;
   flex-direction: column;
 
-  &.collapsed .gr-results-body {
-    display: none;
+  &.collapsed {
+    height: 0;
+    border-top: 0;
+
+    .gr-results-body,
+    .gr-scenarios-strip,
+    .gr-cycle-alert {
+      display: none;
+    }
+  }
+
+  &.sandbox-results {
+    border-top: 1px dashed #d97706;
   }
 }
 
@@ -7834,6 +8014,58 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
 }
 
+.gr-inspector-id-group,
+.gr-inspector-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gr-inspector-code {
+  font-family: var(--gr-mono);
+  font-size: 11px;
+  color: var(--gr-faint);
+}
+
+.gr-evidence-btn {
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-surface);
+  color: var(--gr-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: var(--gr-surface-low);
+    color: var(--gr-ink);
+  }
+}
+
+.gr-close-rail-btn {
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gr-faint);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: var(--gr-surface-low);
+    color: var(--gr-ink);
+  }
+}
+
 .gr-semantic-badge {
   display: inline-flex;
   align-items: center;
@@ -7873,11 +8105,11 @@ onBeforeUnmount(() => {
 
 .gr-inspector-btns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 
-  &.two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  &.single {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -7922,6 +8154,197 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  &.sandbox-impact-box {
+    margin: 10px 12px 2px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1.5px dashed #d97706;
+    background: #fffbeb;
+  }
+}
+
+.gr-sandbox-handoff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #d97706;
+  background: #ffffff;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: #fef3c7;
+  }
+}
+
+.gr-accordion-head {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gr-ink);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+
+  span {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  code {
+    font-family: var(--gr-mono);
+    font-size: 11px;
+    color: var(--gr-faint);
+  }
+}
+
+.gr-rule-disclosure {
+  border-radius: 7px;
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-surface-low);
+  overflow: hidden;
+
+  &.tone-violation {
+    border-color: #f3b5ba;
+    background: #fff8f8;
+  }
+
+  &.tone-missing_evidence {
+    border-color: #fcd34d;
+    background: #fffdf4;
+  }
+}
+
+.gr-rule-summary-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--gr-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gr-rule-summary-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+
+  strong {
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+}
+
+.gr-rule-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gr-danger);
+  flex: none;
+
+  .tone-missing_evidence & {
+    background: #d97706;
+  }
+}
+
+.gr-rule-summary-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.gr-chevron {
+  font-size: 11px;
+  color: var(--gr-faint);
+}
+
+.gr-rule-collapsed-hint {
+  padding: 0 10px 8px 23px;
+  font-size: 11px;
+  color: var(--gr-faint);
+  cursor: pointer;
+}
+
+.gr-rule-expanded-body {
+  padding: 8px 10px 10px;
+  border-top: 1px solid rgba(181, 46, 55, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-rule-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 11.5px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--gr-muted);
+  }
+}
+
+.gr-rule-sim-tip {
+  padding-top: 2px;
+}
+
+.gr-handoff-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #b7ccf8;
+  background: var(--gr-primary-tint);
+  color: var(--gr-primary-deep);
+  font-size: 11.5px;
+  font-weight: 650;
+  text-decoration: none;
+
+  &:hover {
+    background: #d8e5ff;
+  }
+}
+
+.gr-note-summary-card {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #fde68a;
+  background: #fffdf4;
+  color: #78350f;
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+
+  &:hover {
+    background: #fef9c3;
+  }
 }
 
 .gr-block-head {
@@ -8238,151 +8661,6 @@ onBeforeUnmount(() => {
   padding: 14px 18px 24px;
 }
 
-/* V3 Ontology Dual-Layer T-Box Skeleton, Rule Verdicts, Interface Chips & Action Sandbox */
-.gr-skeleton-stage {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--gr-surface);
-}
-
-.gr-skeleton-summary {
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--gr-border);
-  background: var(--gr-surface-low);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-
-  .gr-sk-domain {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    strong {
-      font-size: 12.5px;
-    }
-
-    code {
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--gr-primary-tint);
-      color: var(--gr-primary-deep);
-      font-family: var(--gr-mono);
-      font-size: 11px;
-    }
-  }
-
-  .gr-sk-counts {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 11.5px;
-    color: var(--gr-muted);
-
-    b {
-      color: var(--gr-ink);
-      font-family: var(--gr-mono);
-    }
-  }
-}
-
-.gr-skeleton-body {
-  flex: 1 1 0;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.85fr);
-  overflow: hidden;
-}
-
-.gr-skeleton-svg {
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  background: radial-gradient(circle, #dbe3ef 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-.gr-skeleton-detail {
-  border-left: 1px solid var(--gr-border);
-  padding: 12px 14px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: var(--gr-surface);
-}
-
-.gr-sk-detail-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-
-  h4 {
-    margin: 2px 0 0;
-    font-size: 14px;
-  }
-}
-
-.gr-sk-chip-group {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.gr-sk-asset-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.gr-sk-asset-item {
-  padding: 7px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--gr-border);
-  background: var(--gr-surface-low);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  code {
-    font-family: var(--gr-mono);
-    font-size: 10.5px;
-    color: var(--gr-muted);
-    overflow-wrap: anywhere;
-  }
-
-  small {
-    font-size: 11px;
-    color: var(--gr-muted);
-    line-height: 1.45;
-  }
-}
-
-.gr-sk-asset-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-
-  strong {
-    font-size: 11.5px;
-  }
-}
-
-.gr-chip-wrap {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
 .gr-iface-pill {
   display: inline-flex;
   align-items: center;
@@ -8395,101 +8673,11 @@ onBeforeUnmount(() => {
   font-weight: 600;
   white-space: nowrap;
 
-  &.clickable {
-    cursor: pointer;
-
-    &:hover {
-      background: #dbeafe;
-    }
-  }
-
   &.mini {
     margin-left: 5px;
     padding: 1px 6px;
     font-size: 10px;
   }
-}
-
-.gr-prop-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--gr-surface-low);
-  border: 1px solid var(--gr-border);
-  color: var(--gr-ink);
-  font-size: 11px;
-
-  &.pk {
-    background: #fef3c7;
-    border-color: #fcd34d;
-    color: #92400e;
-    font-weight: 600;
-  }
-}
-
-.gr-inline-metric {
-  margin-left: 6px;
-  font-family: var(--gr-mono);
-  font-size: 11px;
-  color: var(--gr-muted);
-}
-
-.gr-onto-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.gr-onto-card {
-  padding: 8px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--gr-border);
-  background: var(--gr-surface-low);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-
-  &.state-violation {
-    border-color: #fca5a5;
-    background: #fef2f2;
-  }
-
-  &.state-missing_evidence {
-    border-color: #fcd34d;
-    background: #fffbeb;
-  }
-
-  &.action-ready {
-    border-color: #bfdbfe;
-    background: #f5f8ff;
-  }
-
-  small {
-    font-size: 11.5px;
-    color: var(--gr-muted);
-    line-height: 1.45;
-  }
-}
-
-.gr-onto-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-
-  strong {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-}
-
-.gr-onto-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 2px;
 }
 
 .crimson-dd {
@@ -8545,15 +8733,24 @@ onBeforeUnmount(() => {
   gap: 6px;
   flex-wrap: wrap;
 }
+</style>
 
-@container (max-width: 860px) {
-  .gr-skeleton-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
+<style lang="scss">
+html[data-theme='dark'] .cognitive-main .gr-page input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+  border-color: #bbc5d2 !important;
+  background: #ffffff !important;
+  color: #172235 !important;
+}
 
-  .gr-skeleton-detail {
-    border-left: 0;
-    border-top: 1px solid var(--gr-border);
-  }
+html[data-theme='dark'] .cognitive-main .gr-page select {
+  border-color: #bbc5d2 !important;
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%235b687b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 7px center !important;
+  color: #172235 !important;
+}
+
+html[data-theme='dark'] .cognitive-main .gr-page textarea.gr-note-textarea {
+  border-color: #fde047 !important;
+  background: #fefce8 !important;
+  color: #422006 !important;
 }
 </style>

@@ -77,24 +77,22 @@
           </label>
           <StructFieldSummary v-if="form.type === 'struct' && form.struct_ref"
             :definition="propertyStruct" :reference="form.struct_ref" :required="!!form.required" />
-          <div v-if="supportsValueTypeBinding(form.type)" class="vt-picker">
-            <label>绑定值类型（选填）
-              <select v-model="valueTypeChoice" aria-label="绑定值类型">
-                <option value="">不绑定（仅使用基础类型 {{ form.type }}）</option>
-                <option v-for="vt in compatibleValueTypes" :key="vt.id + '@' + vt.version" :value="vt.id + '@' + vt.version">
-                  {{ vt.name }} · {{ vt.id }}@{{ vt.version }}
-                </option>
-                <option v-if="valueTypeChoice && !selectedValueType" :value="valueTypeChoice">
-                  {{ valueTypeChoice }}（已绑定）
-                </option>
-              </select>
+          <div class="vt-picker">
+            <label>关联业务术语（选填 · 贯标与语义弱引用）
+              <input
+                v-model.trim="form.term_ref"
+                list="glossary-term-datalist"
+                aria-label="关联业务术语"
+                maxlength="192"
+                placeholder="输入或选择源域标准词（如：统一社会信用代码）"
+              />
             </label>
-            <p v-if="selectedValueType" class="vt-summary">
-              <strong>{{ selectedValueType.name }}</strong> · {{ formatValueTypeConstraints(selectedValueType) }}
-            </p>
-            <p v-else-if="valueTypesLoaded && !compatibleValueTypes.length" class="help">
-              当前工作区暂无兼容 {{ form.type }} 的自定义值类型，可在左侧「值类型」中创建正则、范围或枚举约束。
-            </p>
+            <datalist id="glossary-term-datalist">
+              <option v-for="gt in glossaryTerms" :key="gt.id || gt.term" :value="gt.term">
+                {{ gt.standard_code ? `${gt.term} · ${gt.standard_code}` : gt.term }}
+              </option>
+            </datalist>
+            <p class="help">仅关联业务释义、同义词与数据标准落标追溯，不覆盖属性类型自身的校验规则。</p>
           </div>
           <p v-if="typeProtection" class="help">{{ typeProtection }}</p>
         </template>
@@ -125,6 +123,7 @@
                 <option v-for="s in draft.structs" :key="s.key" :value="s.key" :disabled="s.key === form.key">{{ display(s) }}</option>
               </select>
             </label>
+            <input v-model.trim="f.term_ref" :aria-label="'字段关联术语 ' + (index + 1)" maxlength="192" placeholder="关联业务术语（选填，如 统一社会信用代码）" />
             <input v-model.trim="f.description" :aria-label="'字段说明 ' + (index + 1)" maxlength="8192" placeholder="字段说明（选填）" />
           </section>
         </template>
@@ -168,12 +167,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { groupScope, listValueTypes, type ValueType } from '../api/groups.api'
+import { getGlossaryTerms } from '../api/glossary.api'
+import { groupScope } from '../api/groups.api'
 import { DesignError, saveOntologyDraft, type Command, type Definition, type Kind, type OntologyDraft } from '../api/ontologyDesign.api'
 import { cardinalities, cardinalityLabel, directionSymbol } from '../composables/relationDesign'
-import { compatibleValueBaseType, formatValueTypeConstraints, supportsValueTypeBinding } from '../composables/typeCompatibility'
 import StructFieldSummary from './StructFieldSummary.vue'
 import OntologyPropertyType from './OntologyPropertyType.vue'
 import OntologyDraftConflict from './OntologyDraftConflict.vue'
@@ -191,8 +190,7 @@ const busy = ref(false)
 const error = ref('')
 const errorNotice = ref<HTMLElement>()
 const stale = ref(false)
-const valueTypes = ref<ValueType[]>([])
-const valueTypesLoaded = ref(false)
+const glossaryTerms = ref<Array<{ id?: string; term: string; standard_code?: string }>>([])
 const nouns: Record<Kind, string> = {
   entity: '对象',
   property: '属性',
@@ -214,7 +212,7 @@ const example: Record<Kind, { label: string; key: string }> = {
   journey: { label: '例如，授信审批旅程', key: 'credit_journey' },
 }
 const pattern = '[a-zA-Z_][a-zA-Z0-9_]*'
-const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
+const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'credit_code', 'id_card', 'phone', 'email', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']
 const propertyTypes = computed(() => props.draft.structs.length ? [...scalarTypes, 'struct', 'struct[]'] : scalarTypes)
 const isStruct = (type?: string) => type === 'struct' || type === 'struct[]'
 const owner = computed(() => {
@@ -227,43 +225,6 @@ const originalProperty = computed(() => {
   const c = props.command
   if (c.action !== 'update' || c.kind !== 'property') return undefined
   return owner.value?.properties.find(p => p.key === c.key)
-})
-const compatibleValueTypes = computed(() => {
-  const c = form.value
-  if (c.action === 'reset' || c.kind !== 'property' || !supportsValueTypeBinding(c.type)) return []
-  return valueTypes.value.filter(vt => compatibleValueBaseType(vt.base_type, c.type))
-})
-const valueTypeChoice = computed({
-  get() {
-    const c = form.value
-    if (c.action === 'reset' || c.kind !== 'property' || !c.value_type_ref) return ''
-    return `${c.value_type_ref}@${c.value_type_version || '1.0.0'}`
-  },
-  set(raw: string) {
-    const c = form.value
-    if (c.action === 'reset' || c.kind !== 'property') return
-    if (!raw) {
-      c.value_type_ref = ''
-      c.value_type_version = ''
-      return
-    }
-    const at = raw.lastIndexOf('@')
-    c.value_type_ref = at > 0 ? raw.slice(0, at) : raw
-    c.value_type_version = at > 0 ? raw.slice(at + 1) : '1.0.0'
-  },
-})
-const selectedValueType = computed(() => {
-  const c = form.value
-  if (c.action === 'reset' || c.kind !== 'property' || !c.value_type_ref) return undefined
-  return valueTypes.value.find(vt => vt.id === c.value_type_ref && vt.version === c.value_type_version)
-})
-watch(() => form.value.action !== 'reset' ? form.value.type : '', nextType => {
-  const c = form.value
-  if (c.action === 'reset' || c.kind !== 'property' || !c.value_type_ref) return
-  if (!supportsValueTypeBinding(nextType) || (selectedValueType.value && !compatibleValueBaseType(selectedValueType.value.base_type, nextType))) {
-    c.value_type_ref = ''
-    c.value_type_version = ''
-  }
 })
 const isKey = computed(() => {
   const c = props.command
@@ -355,17 +316,22 @@ async function submit() {
     if (submitted.action !== 'reset') {
       if (!isStruct(submitted.type)) delete submitted.struct_ref
       if (submitted.kind === 'property' && submitted.action !== 'delete') {
-        if (!supportsValueTypeBinding(submitted.type) || !submitted.value_type_ref) {
-          if (submitted.action === 'update' && originalProperty.value?.value_type_ref) {
-            submitted.value_type_ref = ''
-            submitted.value_type_version = ''
+        const nextTerm = (submitted.term_ref || '').trim()
+        if (!nextTerm) {
+          if (submitted.action === 'update' && originalProperty.value?.term_ref) {
+            submitted.term_ref = ''
           } else {
-            delete submitted.value_type_ref
-            delete submitted.value_type_version
+            delete submitted.term_ref
           }
+        } else {
+          submitted.term_ref = nextTerm
         }
       }
-      submitted.fields = submitted.fields?.map(f => ({ ...f, struct_ref: isStruct(f.type) ? f.struct_ref : undefined }))
+      submitted.fields = submitted.fields?.map(f => ({
+        ...f,
+        struct_ref: isStruct(f.type) ? f.struct_ref : undefined,
+        term_ref: f.term_ref?.trim() || undefined,
+      }))
     }
     const saved = await saveOntologyDraft(props.draft, submitted, groupScope(route.query))
     emit('saved', saved, submitted)
@@ -381,14 +347,12 @@ async function submit() {
 
 onMounted(async () => {
   dialog.value?.showModal()
-  if (props.command.action !== 'reset' && props.command.kind === 'property' && props.command.action !== 'delete') {
+  if (props.command.action !== 'reset' && (props.command.kind === 'property' || props.command.kind === 'struct') && props.command.action !== 'delete') {
     try {
-      const res = await listValueTypes(groupScope(route.query))
-      valueTypes.value = Array.isArray(res?.items) ? res.items : []
+      const res = await getGlossaryTerms() as { data?: { items?: Array<{ id?: string; term: string; standard_code?: string }> } | null }
+      glossaryTerms.value = Array.isArray(res?.data?.items) ? res.data!.items! : []
     } catch {
-      valueTypes.value = []
-    } finally {
-      valueTypesLoaded.value = true
+      glossaryTerms.value = []
     }
   }
 })

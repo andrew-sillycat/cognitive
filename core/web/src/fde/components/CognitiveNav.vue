@@ -74,10 +74,6 @@ const items = [
     related: ['CognitiveSceneViewPublished']
   },
   {
-    name: 'CognitiveGlossary', label: '术语词典', description: '查阅和维护术语、同义词及业务词典',
-    icon: 'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15'
-  },
-  {
     name: 'CognitiveResourceCatalog', label: '资源目录', description: '查找数据源、服务、工具和外部资产',
     icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     related: ['CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule',

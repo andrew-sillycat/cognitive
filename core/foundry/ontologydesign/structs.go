@@ -23,6 +23,7 @@ type StructField struct {
 	Key         string `json:"key"`
 	Type        string `json:"type"`
 	StructRef   string `json:"struct_ref,omitempty"`
+	TermRef     string `json:"term_ref,omitempty"`
 	Description string `json:"description"`
 	Required    bool   `json:"required"`
 }
@@ -90,7 +91,7 @@ func (d *draft) describeStructs(doc *Document) {
 				Fields: []StructField{}, References: append([]string{}, refs[key]...), Changed: !def.Builtin && (!exists || !sameDefinition(orig, def))}
 			doc.Dirty = doc.Dirty || item.Changed
 			for name, f := range def.Fields {
-				item.Fields = append(item.Fields, StructField{Key: name, Type: f.Type, StructRef: f.StructRef, Required: f.Required, Description: f.Description})
+				item.Fields = append(item.Fields, StructField{Key: name, Type: f.Type, StructRef: f.StructRef, TermRef: f.TermRef, Required: f.Required, Description: f.Description})
 			}
 			sort.Slice(item.Fields, func(i, j int) bool { return item.Fields[i].Key < item.Fields[j].Key })
 			doc.Structs = append(doc.Structs, item)
@@ -151,7 +152,14 @@ func changeStruct(m *schema.OntologyModel, c Change) error {
 		if len(users) > 0 && (had && (changed || prev.Required != f.Required) || !had && f.Required) {
 			return invalid("结构体仍被 %s 引用，只能补充可选字段或编辑说明", users[0])
 		}
-		fields[name] = schema.StructFieldDef{Type: f.Type, StructRef: f.StructRef, Description: strings.TrimSpace(f.Description), Required: f.Required, Validation: prev.Validation}
+		termRef, err := validateTermRef(f.TermRef)
+		if err != nil {
+			return err
+		}
+		if had && termRef == "" && f.TermRef == "" {
+			termRef = prev.TermRef
+		}
+		fields[name] = schema.StructFieldDef{Type: f.Type, StructRef: f.StructRef, TermRef: termRef, Description: strings.TrimSpace(f.Description), Required: f.Required, Validation: prev.Validation}
 	}
 	if len(users) > 0 {
 		for key := range current.Fields {

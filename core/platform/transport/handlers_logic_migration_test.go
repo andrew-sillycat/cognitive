@@ -28,7 +28,7 @@ func TestLegacyMigrationHTTPReadsAuthorizedSource(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fs, err := functions.NewService(ctx, db, nil, nil)
+	fs, err := functions.NewService(ctx, db, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -608,7 +608,7 @@ export function formatGraphValue(key: string, val: unknown, propType?: string): 
       return formatFenToWan(val)
     }
     if (propType === 'rate_bps' || propType === 'BasisPointRate' || key.endsWith('_bps') || key.endsWith('Bps')) {
-      return `${formatBps(val)} (${val} bps)`
+      return formatBps(val)
     }
     return val.toLocaleString('zh-CN')
   }

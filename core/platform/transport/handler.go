@@ -43,7 +43,6 @@ import (
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/modelcatalog"
 	"dintal.io/ontology/operational"
 )
@@ -56,7 +55,6 @@ type Deps struct {
 	LogicAssets        *logicassets.Store
 	Functions          *functions.Service
 	Groups             *groups.Service
-	ValueTypes         *valuetypes.Service
 	Skeleton           *businessmap.SkeletonService
 	Instance           *instances.InstanceService
 	Twin               *businessmap.TwinService
@@ -144,9 +142,6 @@ func NewHandler(deps Deps) http.Handler {
 	if deps.SceneViews != nil && (deps.Functions != nil || deps.LogicAssets != nil) {
 		deps.SceneViews = deps.SceneViews.WithAssets(deps.Functions, deps.LogicAssets)
 	}
-	if deps.OntologyDesign != nil && deps.ValueTypes != nil {
-		deps.OntologyDesign.WithValueTypes(deps.ValueTypes)
-	}
 	s := &server{deps: deps}
 	if s.deps.GraphReasoning != nil {
 		if s.deps.Functions != nil || s.deps.LogicAssets != nil {
@@ -201,15 +196,17 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/datasets/", s.handleDatasetDetail)
 	mux.HandleFunc("/api/cognitive/resources/summary", s.handleBusinessResourcesSummary)
 	mux.HandleFunc("/api/cognitive/resources", s.handleBusinessResources)
-	// 源域术语库 (Glossary, T-029)
+	// 源域术语库 (Glossary, T-029 / v2)
 	mux.HandleFunc("/api/source/glossary/stats", s.handleGlossaryStats)
 	mux.HandleFunc("/api/source/glossary/terms", s.handleGlossaryTerms)
 	mux.HandleFunc("/api/source/glossary/terms/", s.handleGlossaryTermDetail)
 	mux.HandleFunc("/api/source/glossary/synonyms", s.handleGlossarySynonyms)
+	mux.HandleFunc("/api/source/glossary/dictionaries/import", s.handleGlossaryDictionaryImport)
 	mux.HandleFunc("/api/source/glossary/dictionaries", s.handleGlossaryDictionaries)
 	mux.HandleFunc("/api/source/glossary/dictionaries/", s.handleGlossaryDictEntries)
 	mux.HandleFunc("/api/source/glossary/categories", s.handleGlossaryCategories)
 	mux.HandleFunc("/api/source/glossary/taxonomy", s.handleGlossaryTaxonomy)
+	mux.HandleFunc("/api/source/glossary/bindings", s.handleGlossaryBindings)
 	mux.HandleFunc("/api/cognitive/capability/route", s.handleCapabilityRoute)
 	mux.HandleFunc("/api/cognitive/capability/action", s.handleCapabilityAction)
 	mux.HandleFunc("/api/capabilities/", s.handleCapabilityRuntime)

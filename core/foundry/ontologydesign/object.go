@@ -40,22 +40,19 @@ func (s *Service) initializeProperties(ctx context.Context, m *schema.OntologyMo
 		if err := checkPropertyType(m, p.Type, p.StructRef); err != nil {
 			return err
 		}
-		vtRef, vtVer, vtErr := validateValueTypePair(p.Type, p.ValueTypeRef, p.ValueTypeVersion)
-		if vtErr != nil {
-			return vtErr
+		if err := rejectRetiredValueTypeFields(p.ValueTypeRef, p.ValueTypeVersion); err != nil {
+			return err
 		}
-		if vtRef != "" {
-			if err := s.verifyValueTypeInScope(ctx, p.Type, vtRef, vtVer, c.ValueNamespaces); err != nil {
-				return err
-			}
+		termRef, err := validateTermRef(p.TermRef)
+		if err != nil {
+			return err
 		}
 		prop := schema.PropertyDef{
-			Type:             p.Type,
-			StructRef:        p.StructRef,
-			ValueTypeRef:     vtRef,
-			ValueTypeVersion: vtVer,
-			Required:         p.Required,
-			Semantic:         &schema.SemanticDef{Alias: p.Label, Description: p.Description},
+			Type:      p.Type,
+			StructRef: p.StructRef,
+			TermRef:   termRef,
+			Required:  p.Required,
+			Semantic:  &schema.SemanticDef{Alias: p.Label, Description: p.Description},
 		}
 		if p.SourceColumn != "" {
 			column := strings.TrimSpace(p.SourceColumn)

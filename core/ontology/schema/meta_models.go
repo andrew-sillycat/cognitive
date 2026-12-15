@@ -1,5 +1,12 @@
 package schema
 
+import (
+	"encoding/json"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
 // RelationDef §6.3 关系元模型
 type RelationDef struct {
 	Type          string                `yaml:"type"`
@@ -424,11 +431,42 @@ type InterfaceDef struct {
 }
 
 type InterfacePropDef struct {
-	Name         string `yaml:"name"`
-	Type         string `yaml:"type"`
-	StructRef    string `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`
-	SemanticRole string `yaml:"semantic_role,omitempty"`
-	Required     bool   `yaml:"required"`
+	Name             string         `yaml:"name" json:"name"`
+	Type             string         `yaml:"type" json:"type"`
+	StructRef        string         `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`
+	TermRef          string         `yaml:"term_ref,omitempty" json:"term_ref,omitempty"`
+	Validation       *ValidationDef `yaml:"validation,omitempty" json:"validation,omitempty"`
+	ValueTypeRef     string         `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`         // Retired(A+)
+	ValueTypeVersion string         `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"` // Retired(A+)
+	retiredVTKey     bool           `yaml:"-" json:"-"`
+	SemanticRole     string         `yaml:"semantic_role,omitempty" json:"semantic_role,omitempty"`
+	Required         bool           `yaml:"required" json:"required,omitempty"`
+}
+
+func (p InterfacePropDef) HasRetiredValueType() bool {
+	return p.retiredVTKey || strings.TrimSpace(p.ValueTypeRef) != "" || strings.TrimSpace(p.ValueTypeVersion) != ""
+}
+
+func (p *InterfacePropDef) UnmarshalYAML(node *yaml.Node) error {
+	type rawInterfaceProp InterfacePropDef
+	var raw rawInterfaceProp
+	if err := node.Decode(&raw); err != nil {
+		return err
+	}
+	*p = InterfacePropDef(raw)
+	p.retiredVTKey = yamlNodeHasRetiredValueTypeKey(node)
+	return nil
+}
+
+func (p *InterfacePropDef) UnmarshalJSON(data []byte) error {
+	type rawInterfaceProp InterfacePropDef
+	var raw rawInterfaceProp
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	*p = InterfacePropDef(raw)
+	p.retiredVTKey = jsonBytesHasRetiredValueTypeKey(data)
+	return nil
 }
 
 type InterfaceImplDef struct {

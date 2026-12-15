@@ -21,7 +21,6 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/operational"
@@ -63,15 +62,13 @@ func TestOSDKCredit(t *testing.T) {
 	must(err)
 	defer db.Close()
 	sql := sqlutil.Wrap(db)
-	values, err := valuetypes.NewService(ctx, db)
-	must(err)
-	fn, err := functions.NewService(ctx, db, values, snap)
+	fn, err := functions.NewService(ctx, db, snap)
 	must(err)
 	rules, err := logicassets.NewStore(ctx, db)
 	must(err)
-	store, err := osdk.NewStore(ctx, db, snap, fn, rules, values)
+	store, err := osdk.NewStore(ctx, db, snap, fn, rules)
 	must(err)
-	logic := &logicruntime.Runtime{Store: rules, Values: values}
+	logic := &logicruntime.Runtime{Store: rules}
 	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
 	service := runtime.New(store, instances.NewScopedReader(db), logic, ops)
 	control := transport.NewHandler(transport.Deps{OSDK: service, OSDKDemoTenant: "synthetic-credit", LocalBrowserDemo: true})

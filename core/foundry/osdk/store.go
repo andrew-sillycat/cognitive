@@ -17,7 +17,6 @@ import (
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/store/sqlutil"
 )
 
@@ -80,11 +79,10 @@ type Store struct {
 	Model     snapshot.Provider
 	Functions *functions.Service
 	Rules     *logicassets.Store
-	Values    *valuetypes.Service
 }
 
-func NewStore(ctx context.Context, db *sql.DB, model snapshot.Provider, fn *functions.Service, rules *logicassets.Store, values *valuetypes.Service) (*Store, error) {
-	store := &Store{sqlutil.Wrap(db), model, fn, rules, values}
+func NewStore(ctx context.Context, db *sql.DB, model snapshot.Provider, fn *functions.Service, rules *logicassets.Store) (*Store, error) {
+	store := &Store{sqlutil.Wrap(db), model, fn, rules}
 	return store, store.EnsureSchema(ctx)
 }
 func (store *Store) EnsureSchema(ctx context.Context) error {

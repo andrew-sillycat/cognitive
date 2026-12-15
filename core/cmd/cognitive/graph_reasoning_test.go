@@ -16,7 +16,6 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
@@ -50,9 +49,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	store := sqlutil.Wrap(db)
 	sets, err := objectset.New(ctx, db, snap)
 	must(err)
-	vtSvc, err := valuetypes.NewService(ctx, db)
-	must(err)
-	fnSvc, err := functions.NewService(ctx, db, vtSvc, snap)
+	fnSvc, err := functions.NewService(ctx, db, snap)
 	must(err)
 	logicStore, err := logicassets.NewStore(ctx, db)
 	must(err)
@@ -65,7 +62,6 @@ func TestGraphReasoningCredit(t *testing.T) {
 		Functions:        fnSvc,
 		LogicAssets:      logicStore,
 		LogicRuntime:     logicRT,
-		ValueTypes:       vtSvc,
 		LocalBrowserDemo: true,
 		OSDKDemoTenant:   tenant,
 	})

@@ -1,10 +1,17 @@
 package glossary
 
-import "context"
+import (
+	"context"
+	"errors"
+)
 
-// 字典独立 store（2026-06-30）：原本只从 model_pack 只读派生，无写入无种子。
-// 现独立成可写 store + 种子（行政区划码/证件类型/状态码等），GET 优先 store 回退 model_pack。
-// 不回写 model_pack：改包字典走 ChangeProposal（另一回事），store 是运行时覆盖层。
+var (
+	ErrTermNotFound       = errors.New("source_glossary: term not found")
+	ErrDictionaryNotFound = errors.New("source_glossary: dictionary not found")
+	ErrDictEntryNotFound  = errors.New("source_glossary: dictionary entry not found")
+)
+
+// 字典独立 store：模型包内置字典（model_pack）权威只读，工作区扩展字典（workspace）落库可增删改。
 
 // DictionaryEntry 字典值（可写）。
 type DictionaryEntry struct {
@@ -27,5 +34,6 @@ type DictionaryStore interface {
 	Get(ctx context.Context, key string) (*Dictionary, error)
 	Save(ctx context.Context, d *Dictionary) error // upsert 字典
 	AddEntry(ctx context.Context, dictKey string, e DictionaryEntry) error
+	DeleteEntry(ctx context.Context, dictKey, code string) error
 	Delete(ctx context.Context, key string) error
 }

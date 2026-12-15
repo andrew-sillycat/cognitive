@@ -26,13 +26,17 @@ func NewPostgresSourceTermStore(ctx context.Context, db *sql.DB) (*PostgresSourc
 func (s *PostgresSourceTermStore) ensureSchema(ctx context.Context) error {
 	stmts := []string{
 		`CREATE TABLE IF NOT EXISTS source_term (
-			id         VARCHAR(64) PRIMARY KEY,
-			term       VARCHAR(256) NOT NULL,
-			definition TEXT,
-			note       TEXT,
-			category   VARCHAR(256),
-			updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+			id            VARCHAR(64) PRIMARY KEY,
+			term          VARCHAR(256) NOT NULL,
+			aliases_json  TEXT,
+			definition    TEXT,
+			note          TEXT,
+			standard_code VARCHAR(128),
+			category      VARCHAR(256),
+			updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 		)`,
+		`ALTER TABLE source_term ADD COLUMN IF NOT EXISTS standard_code VARCHAR(128)`,
+		`ALTER TABLE source_term ADD COLUMN IF NOT EXISTS aliases_json TEXT`,
 		`CREATE INDEX IF NOT EXISTS idx_source_term_category ON source_term (category)`,
 	}
 	for _, ddl := range stmts {
@@ -50,7 +54,7 @@ func (s *PostgresSourceTermStore) Count(ctx context.Context) (int, error) {
 }
 
 func (s *PostgresSourceTermStore) List(ctx context.Context, filter SourceTermFilter) ([]SourceTerm, error) {
-	q := `SELECT id, term, COALESCE(definition,''), COALESCE(note,''), COALESCE(category,''), updated_at FROM source_term`
+	q := `SELECT id, term, COALESCE(aliases_json,''), COALESCE(definition,''), COALESCE(note,''), COALESCE(standard_code,''), COALESCE(category,''), updated_at FROM source_term`
 	var conds []string
 	var args []any
 	if filter.Category != "" {
@@ -71,9 +75,11 @@ func (s *PostgresSourceTermStore) List(ctx context.Context, filter SourceTermFil
 	var out []SourceTerm
 	for rows.Next() {
 		var t SourceTerm
-		if err := rows.Scan(&t.ID, &t.Term, &t.Definition, &t.Note, &t.Category, &t.UpdatedAt); err != nil {
+		var aliasesRaw string
+		if err := rows.Scan(&t.ID, &t.Term, &aliasesRaw, &t.Definition, &t.Note, &t.StandardCode, &t.Category, &t.UpdatedAt); err != nil {
 			return nil, err
 		}
+		t.Aliases = decodeAliasesJSON(aliasesRaw)
 		if filter.Query != "" && !termMatches(t, filter.Query) {
 			continue
 		}
@@ -84,26 +90,28 @@ func (s *PostgresSourceTermStore) List(ctx context.Context, filter SourceTermFil
 
 func (s *PostgresSourceTermStore) GetByID(ctx context.Context, id string) (*SourceTerm, error) {
 	var t SourceTerm
+	var aliasesRaw string
 	err := sqlutil.QueryRowPostgres(ctx, s.db,
-		`SELECT id, term, COALESCE(definition,''), COALESCE(note,''), COALESCE(category,''), updated_at FROM source_term WHERE id = ?`, id,
-	).Scan(&t.ID, &t.Term, &t.Definition, &t.Note, &t.Category, &t.UpdatedAt)
+		`SELECT id, term, COALESCE(aliases_json,''), COALESCE(definition,''), COALESCE(note,''), COALESCE(standard_code,''), COALESCE(category,''), updated_at FROM source_term WHERE id = ?`, id,
+	).Scan(&t.ID, &t.Term, &aliasesRaw, &t.Definition, &t.Note, &t.StandardCode, &t.Category, &t.UpdatedAt)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
 	if err != nil {
 		return nil, fmt.Errorf("source_term_store: get %s: %w", id, err)
 	}
+	t.Aliases = decodeAliasesJSON(aliasesRaw)
 	return &t, nil
 }
 
 func (s *PostgresSourceTermStore) Create(ctx context.Context, t *SourceTerm) error {
 	if t.ID == "" {
-		t.ID = fmt.Sprintf("sterm-%d", time.Now().UnixMilli())
+		t.ID = nextSourceTermID()
 	}
 	t.UpdatedAt = time.Now()
 	_, err := sqlutil.ExecPostgres(ctx, s.db,
-		`INSERT INTO source_term (id, term, definition, note, category, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
-		t.ID, t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt,
+		`INSERT INTO source_term (id, term, aliases_json, definition, note, standard_code, category, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+		t.ID, t.Term, encodeAliasesJSON(t.Aliases), t.Definition, t.Note, t.StandardCode, t.Category, t.UpdatedAt,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: create: %w", err)
@@ -113,12 +121,30 @@ func (s *PostgresSourceTermStore) Create(ctx context.Context, t *SourceTerm) err
 
 func (s *PostgresSourceTermStore) Update(ctx context.Context, t *SourceTerm) error {
 	t.UpdatedAt = time.Now()
-	_, err := sqlutil.ExecPostgres(ctx, s.db,
-		`UPDATE source_term SET term=?, definition=?, note=?, category=?, updated_at=? WHERE id=?`,
-		t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt, t.ID,
+	res, err := sqlutil.ExecPostgres(ctx, s.db,
+		`UPDATE source_term SET term=?, aliases_json=?, definition=?, note=?, standard_code=?, category=?, updated_at=? WHERE id=?`,
+		t.Term, encodeAliasesJSON(t.Aliases), t.Definition, t.Note, t.StandardCode, t.Category, t.UpdatedAt, t.ID,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: update: %w", err)
+	}
+	if n, err := res.RowsAffected(); err == nil && n == 0 {
+		return ErrTermNotFound
+	}
+	return nil
+}
+
+func (s *PostgresSourceTermStore) Delete(ctx context.Context, id string) error {
+	res, err := sqlutil.ExecPostgres(ctx, s.db, `DELETE FROM source_term WHERE id = ?`, id)
+	if err != nil {
+		return fmt.Errorf("source_term_store: delete: %w", err)
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n == 0 {
+		return ErrTermNotFound
 	}
 	return nil
 }

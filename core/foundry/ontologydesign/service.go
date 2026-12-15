@@ -42,9 +42,9 @@ type Change struct {
 	Properties     []Property    `json:"properties,omitempty"`
 	Type           string        `json:"type,omitempty"`
 	StructRef      string        `json:"struct_ref,omitempty"`
-	ValueTypeRef     *string           `json:"value_type_ref,omitempty"`
-	ValueTypeVersion *string           `json:"value_type_version,omitempty"`
-	ValueNamespaces  []string          `json:"-"`
+	TermRef        *string       `json:"term_ref,omitempty"`
+	ValueTypeRef     *string           `json:"value_type_ref,omitempty"`     // Retired(A+): 仅用于显式拦截报错
+	ValueTypeVersion *string           `json:"value_type_version,omitempty"` // Retired(A+): 仅用于显式拦截报错
 	Fields           []StructField     `json:"fields,omitempty"`
 	SharedProperties  []SharedProperty        `json:"shared_properties,omitempty"`
 	PropertyBindings  map[string]string       `json:"property_bindings,omitempty"`
@@ -126,8 +126,9 @@ type Property struct {
 	Label            string `json:"label"`
 	Type             string `json:"type"`
 	StructRef        string `json:"struct_ref,omitempty"`
-	ValueTypeRef     string `json:"value_type_ref,omitempty"`
-	ValueTypeVersion string `json:"value_type_version,omitempty"`
+	TermRef          string `json:"term_ref,omitempty"`
+	ValueTypeRef     string `json:"value_type_ref,omitempty"`     // Retired(A+): 仅用于输入拦截
+	ValueTypeVersion string `json:"value_type_version,omitempty"` // Retired(A+): 仅用于输入拦截
 	Description      string `json:"description"`
 	Required         bool   `json:"required"`
 	SourceColumn     string `json:"source_column,omitempty"`
@@ -183,7 +184,6 @@ type RelationUsage struct {
 type Service struct {
 	catalog snapshot.RelationCatalog
 	views   ViewStore
-	values  ValueTypeStore
 	db      *sqlutil.DB
 	snap    snapshot.Provider
 }
@@ -391,15 +391,14 @@ func (d *draft) document() *Document {
 				desc = nonempty(p.Semantic.Description, desc)
 			}
 			item.Properties = append(item.Properties, Property{
-				Key:              name,
-				Label:            nonempty(label, name),
-				Type:             p.Type,
-				StructRef:        p.StructRef,
-				ValueTypeRef:     p.ValueTypeRef,
-				ValueTypeVersion: p.ValueTypeVersion,
-				Description:      desc,
-				Required:         p.Required,
-				SourceColumn:     columns[name],
+				Key:          name,
+				Label:        nonempty(label, name),
+				Type:         p.Type,
+				StructRef:    p.StructRef,
+				TermRef:      p.TermRef,
+				Description:  desc,
+				Required:     p.Required,
+				SourceColumn: columns[name],
 			})
 		}
 		sort.Slice(item.Properties, func(i, j int) bool { return item.Properties[i].Key < item.Properties[j].Key })

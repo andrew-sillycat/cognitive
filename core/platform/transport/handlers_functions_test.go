@@ -15,7 +15,6 @@ import (
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/ontology/schema"
 	_ "modernc.org/sqlite"
@@ -24,18 +23,14 @@ import (
 func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "functions.db")
-	open := func() (*sql.DB, *functions.Service, *valuetypes.Service, *groups.Service) {
+	open := func() (*sql.DB, *functions.Service, *groups.Service) {
 		t.Helper()
 		db, err := sql.Open("sqlite", path)
 		if err != nil {
 			t.Fatal(err)
 		}
 		db.SetMaxOpenConns(1)
-		v, err := valuetypes.NewService(ctx, db)
-		if err != nil {
-			t.Fatal(err)
-		}
-		f, err := functions.NewService(ctx, db, v, nil)
+		f, err := functions.NewService(ctx, db, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -43,11 +38,11 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		return db, f, v, g
+		return db, f, g
 	}
-	db, fs, vs, gs := open()
+	db, fs, gs := open()
 	defer func() { db.Close() }()
-	handler := func() http.Handler { return NewHandler(Deps{Functions: fs, ValueTypes: vs, Groups: gs}) }
+	handler := func() http.Handler { return NewHandler(Deps{Functions: fs, Groups: gs}) }
 	h := handler()
 	scope := "?scope=project&workspace_id=contract"
 	request := func(method, path string, body any, status int) *httptest.ResponseRecorder {
@@ -61,13 +56,23 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 		}
 		return w
 	}
-	for _, v := range []valuetypes.ValueType{{ID: "BusinessDate", Name: "业务日期", Version: "1.0.0", BaseType: "date"}, {ID: "DayCount", Name: "天数", Version: "1.0.0", BaseType: "integer", Constraints: map[string]any{"min": 0}}, {ID: "Amount", Name: "金额", Version: "1.0.0", BaseType: "decimal"}} {
-		request("POST", "/api/cognitive/value-types"+scope, v, 200)
+	// Retired /api/cognitive/value-types endpoint explicitly returns 410 Gone.
+	request("POST", "/api/cognitive/value-types"+scope, map[string]any{"id": "BusinessDate"}, 410)
+	minZero := float64(0)
+	definition := functions.Definition{
+		Spec: schema.FunctionSpec{
+			DefinitionEnvelope: schema.DefinitionEnvelope{ID: "overdue_days", Name: "逾期天数", Version: "0.1.0"},
+			Inputs: []schema.FunctionPort{
+				{Name: "due_date", Type: "date", TermRef: "到期日", Required: true},
+				{Name: "as_of", Type: "date", TermRef: "基准日", Required: true},
+			},
+			Outputs: []schema.FunctionPort{
+				{Name: "days", Type: "integer", Validation: &schema.ValidationDef{Min: &minZero}, Required: true},
+			},
+			Deterministic: true,
+		},
+		Implementation: functions.Implementation{Kind: "expression", Source: "max(0, date_diff(as_of, due_date))"},
 	}
-	port := func(name, ref string) schema.FunctionPort {
-		return schema.FunctionPort{Name: name, Required: true, ValueTypeRef: ref, ValueTypeVersion: "1.0.0"}
-	}
-	definition := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "overdue_days", Name: "逾期天数", Version: "0.1.0"}, Inputs: []schema.FunctionPort{port("due_date", "BusinessDate"), port("as_of", "BusinessDate")}, Outputs: []schema.FunctionPort{port("days", "DayCount")}, Deterministic: true}, Implementation: functions.Implementation{Kind: "expression", Source: "max(0, date_diff(as_of, due_date))"}}
 	decode := func(w *httptest.ResponseRecorder) functions.Definition {
 		t.Helper()
 		var d functions.Definition
@@ -157,7 +162,7 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 	if err := db.Close(); err != nil {
 		t.Fatal(err)
 	}
-	db, fs, vs, gs = open()
+	db, fs, gs = open()
 	h = handler()
 	persisted := decode(request("GET", "/api/cognitive/functions/overdue_days"+scope+"&version=0.1.0", nil, 200))
 	if persisted.Revision != 2 || persisted.Spec.Description != "修订" {
@@ -184,15 +189,7 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 	if w.Code != 404 {
 		t.Fatalf("organization partition %d: %s", w.Code, w.Body.String())
 	}
-	// Pure execution needs read permission only, with types resolved in the reader's organization.
-	namespaceRaw, _ := json.Marshal([]string{"t", "o", "project", "contract"})
-	namespaceSum := sha256.Sum256(namespaceRaw)
-	readerNamespace := hex.EncodeToString(namespaceSum[:])
-	for _, v := range []valuetypes.ValueType{{ID: "BusinessDate", Name: "业务日期", Version: "1.0.0", BaseType: "date"}, {ID: "DayCount", Name: "天数", Version: "1.0.0", BaseType: "integer"}} {
-		if _, err := vs.Create(ctx, readerNamespace, v); err != nil {
-			t.Fatal(err)
-		}
-	}
+	// Pure execution needs read permission only.
 	raw, _ = json.Marshal(map[string]any{"definition": definition, "inputs": inputs, "expected": map[string]any{"days": 7}})
 	r = httptest.NewRequest("POST", "/api/cognitive/functions/test"+scope, bytes.NewReader(raw))
 	r = r.WithContext(authn.WithPrincipal(r.Context(), p))
@@ -211,16 +208,12 @@ func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	values, err := valuetypes.NewService(ctx, db)
-	if err != nil {
-		t.Fatal(err)
-	}
 	model := &schema.OntologyModel{Version: "1.0.0", EntityTypes: map[string]schema.EntityTypeDef{"Project": {Alias: "项目", Properties: map[string]schema.PropertyDef{"name": {Type: "string"}}}, "Task": {Alias: "任务", Properties: map[string]schema.PropertyDef{"due_date": {Type: "date"}, "status": {Type: "string"}}}}, Relations: []schema.RelationDef{{Type: "contains", SourceEntity: "Project", TargetEntity: "Task"}}}
-	functionsService, err := functions.NewService(ctx, db, values, snapshot.Static{Model: model})
+	functionsService, err := functions.NewService(ctx, db, snapshot.Static{Model: model})
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := NewHandler(Deps{Functions: functionsService, ValueTypes: values})
+	h := NewHandler(Deps{Functions: functionsService})
 	scope := "?scope=project&workspace_id=contracts"
 	request := func(method, path string, body any, status int) *httptest.ResponseRecorder {
 		t.Helper()
@@ -233,7 +226,6 @@ func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 		}
 		return w
 	}
-	request("POST", "/api/cognitive/value-types", valuetypes.ValueType{ID: "DayCount", Name: "天数", Version: "1.0.0", BaseType: "integer"}, 200)
 	w := request("GET", "/api/cognitive/functions/catalog", nil, 200)
 	var catalog struct {
 		Version string
@@ -249,7 +241,7 @@ func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 	if catalog.Version != "1.0.0" || len(catalog.Objects) != 2 || catalog.Objects[0].ID != "Project" || catalog.Objects[0].Links[0] != "contains" || catalog.QueryRunner {
 		t.Fatal("incorrect catalog capabilities", w.Body.String())
 	}
-	d := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "summarize_project", Name: "项目汇总", Version: "0.1.0"}, Mode: "ontology_query", OntologyVersion: "1.0.0", AllowedReads: []schema.FunctionReadScope{{ObjectType: "Project", Properties: []string{"name"}, Links: []string{"contains"}}, {ObjectType: "Task", Properties: []string{"due_date", "status"}}}, Inputs: []schema.FunctionPort{{Name: "project", Kind: "object_ref", ObjectTypeRef: "Project", Required: true}}, Outputs: []schema.FunctionPort{{Name: "days", ValueTypeRef: "DayCount", ValueTypeVersion: "1.0.0", Required: true}}}, Implementation: functions.Implementation{Kind: "python", Body: "return 0", EntryPoint: "untrusted_entry"}}
+	d := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "summarize_project", Name: "项目汇总", Version: "0.1.0"}, Mode: "ontology_query", OntologyVersion: "1.0.0", AllowedReads: []schema.FunctionReadScope{{ObjectType: "Project", Properties: []string{"name"}, Links: []string{"contains"}}, {ObjectType: "Task", Properties: []string{"due_date", "status"}}}, Inputs: []schema.FunctionPort{{Name: "project", Kind: "object_ref", ObjectTypeRef: "Project", Required: true}}, Outputs: []schema.FunctionPort{{Name: "days", Type: "integer", Required: true}}}, Implementation: functions.Implementation{Kind: "python", Body: "return 0", EntryPoint: "untrusted_entry"}}
 	raw := request("POST", "/api/cognitive/functions", d, 200).Body.Bytes()
 	var saved functions.Definition
 	if err := json.Unmarshal(raw, &saved); err != nil {
@@ -339,7 +331,7 @@ func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 	published.Revision = 0
 	request("POST", "/api/cognitive/functions", published, 200)
 	// A catalog is not fabricated for hosts without ontology snapshots.
-	unbound, err := functions.NewService(ctx, db, values, nil)
+	unbound, err := functions.NewService(ctx, db, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

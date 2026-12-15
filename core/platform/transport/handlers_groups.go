@@ -13,8 +13,8 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/groups"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
+	"dintal.io/ontology/schema"
 )
 
 // Namespace uses verified identity, never a tenant/organization supplied in JSON
@@ -77,7 +77,7 @@ func groupError(w http.ResponseWriter, err error) {
 	status := http.StatusInternalServerError
 	message := "group operation failed"
 	switch {
-	case errors.Is(err, groups.ErrInvalid), errors.Is(err, valuetypes.ErrInvalid):
+	case errors.Is(err, groups.ErrInvalid):
 		status = 400
 		message = err.Error()
 	case errors.Is(err, groups.ErrForbidden):
@@ -86,7 +86,7 @@ func groupError(w http.ResponseWriter, err error) {
 	case errors.Is(err, groups.ErrNotFound), errors.Is(err, sql.ErrNoRows):
 		status = 404
 		message = "definition or group not found"
-	case errors.Is(err, groups.ErrConflict), errors.Is(err, valuetypes.ErrConflict):
+	case errors.Is(err, groups.ErrConflict):
 		status = 409
 		message = "name/version already exists or revision changed; reload before saving"
 	}
@@ -238,12 +238,6 @@ func (s *server) validateGroupMember(r *http.Request, ns string, ref groups.Asse
 				return nil
 			}
 		}
-	case "value_type":
-		if s.deps.ValueTypes != nil {
-			if _, err := s.deps.ValueTypes.Get(r.Context(), ns, ref.ID, ref.Version); err == nil {
-				return nil
-			}
-		}
 	default:
 		if s.deps.Snapshot != nil {
 			m := s.deps.Snapshot.CurrentModel()
@@ -300,59 +294,9 @@ func (s *server) filterGroupRefs(w http.ResponseWriter, r *http.Request) ([]grou
 	}
 	return list, strings.Split(selection, ","), true
 }
-func (s *server) handleValueTypes(w http.ResponseWriter, r *http.Request) {
-	if s.deps.ValueTypes == nil {
-		http.Error(w, "Value Types repository unavailable", 503)
-		return
-	}
-	permission := "factory:read"
-	if r.Method != http.MethodGet {
-		permission = "factory:write"
-	}
-	if !factoryPermissionOK(w, r, permission) {
-		return
-	}
-	ns, ok := groupNamespace(w, r)
-	if !ok {
-		return
-	}
-	switch r.Method {
-	case http.MethodGet:
-		list, err := s.deps.ValueTypes.List(r.Context(), ns)
-		if err != nil {
-			groupError(w, err)
-			return
-		}
-		gs, selected, ok := s.filterGroupRefs(w, r)
-		if !ok {
-			return
-		}
-		out := []valuetypes.ValueType{}
-		for _, v := range list {
-			if groups.Matches(gs, selected, groups.AssetRef{Kind: "value_type", ID: v.ID, Version: v.Version}) {
-				out = append(out, v)
-			}
-		}
-		writeJSON(w, map[string]any{"items": out, "total": len(out)})
-	case http.MethodPost:
-		var value valuetypes.ValueType
-		if err := groupJSON(r, &value); err != nil {
-			http.Error(w, "invalid Value Type JSON", 400)
-			return
-		}
-		if value.TermID != "" {
-			if err := s.validateGroupMember(r, ns, groups.AssetRef{Kind: "terminology", ID: value.TermID}); err != nil {
-				groupError(w, err)
-				return
-			}
-		}
-		v, err := s.deps.ValueTypes.Create(r.Context(), ns, value)
-		if err != nil {
-			groupError(w, err)
-			return
-		}
-		writeJSON(w, v)
-	default:
-		http.Error(w, "method not allowed", 405)
-	}
+func (s *server) handleValueTypes(w http.ResponseWriter, _ *http.Request) {
+	writeJSONStatus(w, http.StatusGone, map[string]string{
+		"errorCode": "VALUE_TYPE_RETIRED",
+		"message":   schema.ErrValueTypeRetired.Error(),
+	})
 }

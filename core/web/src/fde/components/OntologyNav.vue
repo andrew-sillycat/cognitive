@@ -27,7 +27,7 @@
                 <span class="term" lang="en">{{ item.term }}</span>
               </span>
               <small v-if="!collapsed && item.count !== undefined"
-                :title="item.id === 'groups' ? '当前工作区' : ['interfaces','shared'].includes(item.id) ? '生效模型' : '共享草稿'">{{ item.count }}</small>
+                :title="['glossary','groups'].includes(item.id) ? '当前工作区' : ['interfaces','shared'].includes(item.id) ? '生效模型' : '共享草稿'">{{ item.count }}</small>
             </a>
           </router-link>
         </template>
@@ -94,8 +94,6 @@ const items = computed<Item[]>(() => {
       icon: 'M9 3h6v6H9zM12 9v4M5 16v-3h14v3M8 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z' },
     { id: 'struct', label: '结构体', term: 'Structs', ...catalog('struct'), disabled: props.counts?.struct === 0,
       icon: 'M9 3H8a3 3 0 0 0-3 3v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a3 3 0 0 0 3 3h1M15 3h1a3 3 0 0 1 3 3v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a3 3 0 0 1-3 3h-1' },
-    { id: 'values', label: '值类型', term: 'Value types', route: 'CognitiveDataStandards', query: context, count: resources.values,
-      icon: 'M3 3h9l10 10-9 9L3 12ZM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z' },
     { id: 'logic', label: '规则逻辑', term: 'Rule logic', route: 'CognitiveBusinessMap', query: { ...context, page: 'logic' }, count: resources.logic, divider: true,
       icon: 'M12 3V6M8 2h8v4H8zM5 16v-5h14v5M12 6v5M2 16h6v5H2zM16 16h6v5h-6z' },
     { id: 'actions', label: '行动类型', term: 'Action types', route: 'CognitiveBusinessMap', query: { ...context, page: 'actions' }, count: resources.actions,
@@ -104,7 +102,9 @@ const items = computed<Item[]>(() => {
       icon: 'M14 4c-3-2-5 0-5.5 3L6 18c-.5 3-2 4-4 3M4 11h8M14 12l7 8M21 12l-7 8' },
     { id: 'journeys', label: '业务旅程', term: 'Journeys', route: 'CognitiveJourneyDefinitions', query: context, count: resources.journeys,
       icon: 'M6 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM18 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM8.5 4.5H16a3.75 3.75 0 0 1 0 7.5H8a3.75 3.75 0 0 0 0 7.5h7.5' },
-    { id: 'groups', label: '资产分组', term: 'Groups', route: 'CognitiveGroups', query: context, count: resources.groups, divider: true,
+    { id: 'glossary', label: '术语词典', term: 'Glossary', route: 'CognitiveGlossary', query: context, count: resources.glossary, divider: true,
+      icon: 'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15' },
+    { id: 'groups', label: '资产分组', term: 'Groups', route: 'CognitiveGroups', query: context, count: resources.groups,
       icon: 'M3 6h6l2 2h10v12H3zM3 12h18' }
   ]
 })

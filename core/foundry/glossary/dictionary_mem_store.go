@@ -103,7 +103,7 @@ func (s *MemDictionaryStore) AddEntry(_ context.Context, dictKey string, e Dicti
 	defer s.mu.Unlock()
 	d, ok := s.m[dictKey]
 	if !ok {
-		return fmt.Errorf("dictionary: %q not found", dictKey)
+		return ErrDictionaryNotFound
 	}
 	for i := range d.Entries {
 		if d.Entries[i].Code == e.Code {
@@ -115,9 +115,28 @@ func (s *MemDictionaryStore) AddEntry(_ context.Context, dictKey string, e Dicti
 	return nil
 }
 
+func (s *MemDictionaryStore) DeleteEntry(_ context.Context, dictKey, code string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	d, ok := s.m[dictKey]
+	if !ok {
+		return ErrDictionaryNotFound
+	}
+	for i := range d.Entries {
+		if d.Entries[i].Code == code {
+			d.Entries = append(d.Entries[:i], d.Entries[i+1:]...)
+			return nil
+		}
+	}
+	return ErrDictEntryNotFound
+}
+
 func (s *MemDictionaryStore) Delete(_ context.Context, key string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if _, ok := s.m[key]; !ok {
+		return ErrDictionaryNotFound
+	}
 	delete(s.m, key)
 	return nil
 }

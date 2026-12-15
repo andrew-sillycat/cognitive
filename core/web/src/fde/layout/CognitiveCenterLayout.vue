@@ -78,7 +78,7 @@ const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
 const identityBoundView = computed(() => [
-  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGroups', 'CognitiveObjectSets', 'CognitiveGraphReasoning', 'CognitiveSceneViews', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
+  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGlossary', 'CognitiveGroups', 'CognitiveObjectSets', 'CognitiveGraphReasoning', 'CognitiveSceneViews', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
 ].includes(String(route.name)))
 const identityKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
@@ -90,10 +90,10 @@ provide(resourceCountsKey, resourceCounts)
 const catalogFilters = reactive(emptyCatalogFilters())
 provide(catalogFiltersKey, catalogFilters)
 watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query))], () => {
-  resourceCounts.shared = resourceCounts.interfaces = resourceCounts.groups = resourceCounts.logic = resourceCounts.values = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
+  resourceCounts.shared = resourceCounts.interfaces = resourceCounts.glossary = resourceCounts.groups = resourceCounts.logic = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
   Object.assign(catalogFilters, emptyCatalogFilters())
 })
-const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveFunctions', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
+const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
 onMounted(() => {
   if (document.querySelector('link[data-modeling-styles]')) return
   const style = document.createElement('link')
@@ -281,7 +281,7 @@ function syncThemeAttribute(dark: boolean): void {
 .compact-ontology { --ontology-width: 58px; }
 .with-ontology-rail .cognitive-main { margin-left: var(--ontology-width); }
 .has-ontology .cognitive-main :deep(.business-map-page) { height: var(--app-content-height); }
-.has-ontology .cognitive-provider > :deep(:is(.functions-page, .value-types-page, .journey-catalog-page)) {
+.has-ontology .cognitive-provider > :deep(:is(.functions-page, .glossary-page, .journey-catalog-page)) {
   min-height: var(--app-content-height);
   box-sizing: border-box;
 }

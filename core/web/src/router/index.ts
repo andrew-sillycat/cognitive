@@ -115,7 +115,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'data-standards',
         name: 'CognitiveDataStandards',
-        component: () => import('@/fde/views/DataStandardsView.vue')
+        redirect: to => ({ name: 'CognitiveGlossary', query: { ...to.query, tab: 'compliance' } })
       },
       {
         path: 'business-map',

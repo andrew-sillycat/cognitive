@@ -1,8 +1,11 @@
 package schema
 
 import (
+	"encoding/json"
 	"fmt"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 )
 
 // OntologyModel 本体顶层容器 — 一个行业领域的完整知识定义
@@ -349,11 +352,13 @@ const (
 
 // PropertyDef 属性定义
 type PropertyDef struct {
-	Type             string          `yaml:"type"`
+	Type             string          `yaml:"type" json:"type"`
 	StructRef        string          `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"` // type=struct/struct[] 时引用的 StructTypeDef
-	ValueTypeRef     string          `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`
-	ValueTypeVersion string          `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"`
-	Required         bool            `yaml:"required"`
+	TermRef          string          `yaml:"term_ref,omitempty" json:"term_ref,omitempty"`     // 纯语义弱引用源域 SourceTerm（管释义/同义词/贯标追溯，不驱动校验）
+	ValueTypeRef     string          `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`         // Retired(A+): 仅作退役字段显式报错检测，禁止业务使用
+	ValueTypeVersion string          `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"` // Retired(A+): 仅作退役字段显式报错检测，禁止业务使用
+	retiredVTKey     bool            `yaml:"-" json:"-"`
+	Required         bool            `yaml:"required" json:"required,omitempty"`
 	Description  string          `yaml:"description"`        // Deprecated: 迁移到 Semantic.Description，保留兼容读取
 	DisplayLabel string          `yaml:"display_label"`      // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
 	Scope        string          `yaml:"scope,omitempty"`    // instance(默认)/type — 实例级值 vs 类型级知识
@@ -421,6 +426,33 @@ const (
 	ConsistencySnapshot = "snapshot"
 	ConsistencyEventual = "eventual"
 )
+
+// HasRetiredValueType 判断属性是否携带了已下线的 value_type_ref / value_type_version 字段（含空串或 null 键）。
+func (p PropertyDef) HasRetiredValueType() bool {
+	return p.retiredVTKey || strings.TrimSpace(p.ValueTypeRef) != "" || strings.TrimSpace(p.ValueTypeVersion) != ""
+}
+
+func (p *PropertyDef) UnmarshalYAML(node *yaml.Node) error {
+	type rawPropertyDef PropertyDef
+	var raw rawPropertyDef
+	if err := node.Decode(&raw); err != nil {
+		return err
+	}
+	*p = PropertyDef(raw)
+	p.retiredVTKey = yamlNodeHasRetiredValueTypeKey(node)
+	return nil
+}
+
+func (p *PropertyDef) UnmarshalJSON(data []byte) error {
+	type rawPropertyDef PropertyDef
+	var raw rawPropertyDef
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	*p = PropertyDef(raw)
+	p.retiredVTKey = jsonBytesHasRetiredValueTypeKey(data)
+	return nil
+}
 
 // TemporalityDef describes how a feature changes without prescribing its
 // physical store. Mode is static/current/valid_time/bitemporal/event_stream.
@@ -738,12 +770,13 @@ const (
 // SourceMappingDef 供给者元模型 — property.supply.descriptor.source_ref 指向它。
 // 把专家经验与 data API 统一成同一类对象。住在 EntityType.bound_mappings[] 里。
 type SourceMappingDef struct {
-	Key         string                   `yaml:"key" json:"key"`                   // [必填] 供给者标识
-	BindsEntity string                   `yaml:"binds_entity" json:"binds_entity"` // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
-	Descriptor  map[string]string        `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`
-	FieldMap    map[string]string        `yaml:"field_map,omitempty" json:"field_map,omitempty"`       // 源字段 → 本实体属性 key(不得跨实体)
-	FieldProofs map[string]FieldProofDef `yaml:"field_proofs,omitempty" json:"field_proofs,omitempty"` // 证面要素三级证明力映射(direct_proof/clue_only/artifact_metadata)
-	IdentityMap map[string]string        `yaml:"identity_map,omitempty" json:"identity_map,omitempty"` // 用哪些源字段认领本实体实例
+	Key            string                     `yaml:"key" json:"key"`                                             // [必填] 供给者标识
+	BindsEntity    string                     `yaml:"binds_entity" json:"binds_entity"`                           // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
+	Descriptor     map[string]string          `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`           // 数据源描述符
+	FieldMap       map[string]string          `yaml:"field_map,omitempty" json:"field_map,omitempty"`             // 兼容存量扁平映射：源字段 → 本实体顶层属性 key
+	TargetBindings map[string]FieldBindingDef `yaml:"target_bindings,omitempty" json:"target_bindings,omitempty"` // 目标属性树同构映射：目标属性 key → 单列或 Struct 子树绑定
+	FieldProofs    map[string]FieldProofDef   `yaml:"field_proofs,omitempty" json:"field_proofs,omitempty"`       // 证面要素三级证明力映射(direct_proof/clue_only/artifact_metadata)
+	IdentityMap    map[string]string          `yaml:"identity_map,omitempty" json:"identity_map,omitempty"`       // 用哪些源字段认领本实体实例
 }
 
 // ValidationDef 校验规则

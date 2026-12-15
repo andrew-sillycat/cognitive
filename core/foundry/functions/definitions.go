@@ -14,7 +14,6 @@ import (
 
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/schema"
 	"dintal.io/ontology/store/sqlutil"
 )
@@ -39,17 +38,16 @@ type Definition struct {
 	BindingStatus  string              `json:"binding_status"`
 }
 type Service struct {
-	db     *sqlutil.DB
-	values *valuetypes.Service
-	model  snapshot.Provider
+	db    *sqlutil.DB
+	model snapshot.Provider
 }
 
-func NewService(ctx context.Context, db *sql.DB, values *valuetypes.Service, model snapshot.Provider) (*Service, error) {
+func NewService(ctx context.Context, db *sql.DB, model snapshot.Provider) (*Service, error) {
 	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_function_revision(namespace VARCHAR(64) NOT NULL,id VARCHAR(192) NOT NULL,version VARCHAR(80) NOT NULL,revision BIGINT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(namespace,id,version,revision))`)
 	if err != nil {
 		return nil, err
 	}
-	return &Service{db: sqlutil.Wrap(db), values: values, model: model}, nil
+	return &Service{db: sqlutil.Wrap(db), model: model}, nil
 }
 func (s *Service) Get(ctx context.Context, ns, id, version string) (*Definition, error) {
 	return s.GetRevision(ctx, ns, id, version, 0)
@@ -168,6 +166,9 @@ func (s *Service) Validate(ctx context.Context, ns string, d *Definition) error 
 				return bad("参数/返回值名称无效或重复")
 			}
 			seen[p.Name] = true
+			if p.HasRetiredValueType() {
+				return bad(schema.ErrValueTypeRetired.Error())
+			}
 			if p.Kind == "" {
 				p.Kind = "value"
 			}
@@ -178,29 +179,24 @@ func (s *Service) Validate(ctx context.Context, ns string, d *Definition) error 
 				if f.Mode == "calculation" && p.Kind != "object_snapshot" {
 					return bad("Calculation 仅接受固定对象快照，不接受动态对象引用")
 				}
-				if p.ValueTypeRef != "" || p.ValueTypeVersion != "" || p.ObjectTypeRef == "" {
-					return bad("本体参数必须绑定 Object Type，不能同时绑定 Value Type")
+				if p.ObjectTypeRef == "" {
+					return bad("本体参数必须绑定 Object Type")
+				}
+				if t := strings.TrimSpace(p.Type); t != "" && t != p.Kind && schema.ValidFunctionPortScalarType(t) {
+					return bad("本体参数不能同时声明标量类型")
 				}
 				p.Type = p.Kind
 				continue
 			}
 			if p.ObjectTypeRef != "" {
-				return bad("Value Type 参数不能同时绑定 Object Type")
+				return bad("标量参数不能同时绑定 Object Type")
 			}
-			if s.values == nil || p.ValueTypeRef == "" || p.ValueTypeVersion == "" {
-				return bad("每个参数与返回值必须绑定 Value Type 及版本")
+			p.Type = strings.TrimSpace(p.Type)
+			if !schema.ValidFunctionPortScalarType(p.Type) {
+				return bad("每个标量参数与返回值必须指定合法标量类型（如 string、integer、decimal、money_fen、rate_bps、credit_code 等）")
 			}
-			v, err := s.values.Get(ctx, ns, p.ValueTypeRef, p.ValueTypeVersion)
-			if err != nil {
-				return bad("Value Type 无法在当前范围解析：" + p.ValueTypeRef + "@" + p.ValueTypeVersion)
-			}
-			p.Type = v.BaseType
-			for key := range v.Constraints {
-				switch key {
-				case "regex", "min", "max", "min_length", "max_length", "enum":
-				default:
-					return bad("此 Value Type 的约束尚不受函数测试器支持：" + key)
-				}
+			if err := schema.ValidateValidationDef(p.Validation); err != nil {
+				return bad("参数 " + p.Name + " 校验约束无效: " + err.Error())
 			}
 		}
 	}
@@ -359,11 +355,14 @@ func (s *Service) Save(ctx context.Context, ns string, actor groups.Actor, d Def
 	return &d, nil
 }
 
-// ValidateValues resolves pinned value contracts. It performs no object/data reads.
-func (s *Service) ValidateValues(ctx context.Context, ns string, ports []schema.FunctionPort, values map[string]any) error {
+// ValidateValues enforces built-in scalar types and inline ValidationDef contracts without external ValueType registries.
+func (s *Service) ValidateValues(_ context.Context, _ string, ports []schema.FunctionPort, values map[string]any) error {
 	known := map[string]bool{}
 	for _, p := range ports {
 		known[p.Name] = true
+		if p.HasRetiredValueType() {
+			return fmt.Errorf("%w: %s: %v", ErrInvalid, p.Name, schema.ErrValueTypeRetired)
+		}
 		value, present := values[p.Name]
 		if !present && !p.Required {
 			continue
@@ -371,11 +370,10 @@ func (s *Service) ValidateValues(ctx context.Context, ns string, ports []schema.
 		if !present || value == nil {
 			return fmt.Errorf("%w: 缺少参数 %s", ErrInvalid, p.Name)
 		}
-		v, err := s.values.Get(ctx, ns, p.ValueTypeRef, p.ValueTypeVersion)
-		if err != nil {
-			return err
+		if p.Kind != "" && p.Kind != "value" {
+			continue
 		}
-		if err = valuetypes.ValidateValue(*v, value); err != nil {
+		if err := schema.ValidateScalarValue(p.Type, value, p.Validation); err != nil {
 			return fmt.Errorf("%w: %s: %v", ErrInvalid, p.Name, err)
 		}
 	}

@@ -13,19 +13,18 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/schema"
 )
 
 type Runtime struct {
-	Store  *logicassets.Store
-	Code   *DockerCodeExecutor
-	Values *valuetypes.Service
+	Store *logicassets.Store
+	Code  *DockerCodeExecutor
 }
 type contract struct {
-	Inputs        []schema.LogicPortDef      `json:"inputs"`
-	Output        *schema.LogicPortDef       `json:"output"`
-	ValueBindings *logicassets.ValueBindings `json:"value_bindings,omitempty"`
+	Inputs              []schema.LogicPortDef               `json:"inputs"`
+	Output              *schema.LogicPortDef                `json:"output"`
+	PortValidations     *logicassets.PortValidationBindings `json:"port_validations,omitempty"`
+	LegacyValueBindings json.RawMessage                     `json:"value_bindings,omitempty"`
 }
 type rule struct {
 	Fact     string `json:"fact"`
@@ -337,9 +336,9 @@ func execute(ctx context.Context, p *plan, facts map[string]any) (any, error) {
 }
 func executeTrace(ctx context.Context, p *plan, facts map[string]any, trace *[]logicassets.RunStep) (result any, executionErr error) {
 	defer func() {
-		if executionErr == nil && p.Contract.ValueBindings != nil && p.Contract.ValueBindings.Output != nil {
-			if err := valuetypes.ValidateValue(p.Contract.ValueBindings.Output.Definition, result); err != nil {
-				executionErr = invalid("output Value Type: %v", err)
+		if executionErr == nil && p.Contract.PortValidations != nil && p.Contract.PortValidations.Output != nil && p.Contract.Output != nil {
+			if err := schema.ValidateScalarValue(p.Contract.Output.Type, result, p.Contract.PortValidations.Output); err != nil {
+				executionErr = invalid("output validation: %v", err)
 			}
 		}
 	}()
@@ -356,10 +355,11 @@ func executeTrace(ctx context.Context, p *plan, facts map[string]any, trace *[]l
 		if !exists || !matches(value, port.Type) {
 			return nil, invalid("missing or invalid input: %s", port.Name)
 		}
-		if p.Contract.ValueBindings != nil {
-			if binding, ok := p.Contract.ValueBindings.Inputs[port.Name]; ok {
-				if err := valuetypes.ValidateValue(binding.Definition, value); err != nil {
-					return nil, invalid("input %s Value Type: %v", port.Name, err)
+		if p.Contract.PortValidations != nil {
+			if valDef, ok := p.Contract.PortValidations.Inputs[port.Name]; ok {
+				v := valDef
+				if err := schema.ValidateScalarValue(port.Type, value, &v); err != nil {
+					return nil, invalid("input %s validation: %v", port.Name, err)
 				}
 			}
 		}

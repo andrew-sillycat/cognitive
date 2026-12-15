@@ -9,7 +9,6 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
-	"maps"
 	"slices"
 	"strings"
 
@@ -99,32 +98,6 @@ func (session *Session) Metadata() any {
 	}
 	if !session.Cred.Has("actions:execute") && !session.Cred.Has("actions:validate") {
 		catalog.Actions = []scope.Action{}
-	}
-	needed := map[string]bool{}
-	include := func(props []scope.Property) {
-		for _, prop := range props {
-			if prop.Value != "" {
-				needed[prop.Value+"@"+prop.Version] = true
-			}
-		}
-	}
-	for _, obj := range catalog.Objects {
-		include(obj.Properties)
-	}
-	for _, fn := range catalog.Functions {
-		include(fn.Inputs)
-		include(fn.Outputs)
-	}
-	for _, rule := range catalog.Rules {
-		for _, key := range rule.Values {
-			needed[key] = true
-		}
-	}
-	catalog.Values = maps.Clone(catalog.Values)
-	for key := range catalog.Values {
-		if !needed[key] {
-			delete(catalog.Values, key)
-		}
 	}
 	return struct {
 		scope.Catalog

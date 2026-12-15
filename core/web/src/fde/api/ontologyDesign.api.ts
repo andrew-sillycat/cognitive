@@ -11,17 +11,17 @@ export interface DesignProperty extends Definition {
   type: string
   source_column?: string
   struct_ref?: string
-  value_type_ref?: string
-  value_type_version?: string
+  term_ref?: string
   required: boolean
 }
 
-export type StructField = Omit<DesignProperty, 'label' | 'source_column' | 'value_type_ref' | 'value_type_version'>
+export type StructField = Omit<DesignProperty, 'label' | 'source_column'>
 
 export interface SharedProperty {
   key: string
   type: string
   struct_ref?: string
+  term_ref?: string
   required: boolean
 }
 
@@ -225,8 +225,7 @@ export type Edit = RelationOptions & {
   properties?: DesignProperty[]
   type?: string
   struct_ref?: string
-  value_type_ref?: string
-  value_type_version?: string
+  term_ref?: string
   fields?: StructField[]
   shared_properties?: SharedProperty[]
   property_bindings?: Record<string, string>

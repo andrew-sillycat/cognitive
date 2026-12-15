@@ -1,5 +1,12 @@
 package schema
 
+import (
+	"encoding/json"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
 // DefinitionEnvelope is the common lifecycle and provenance shell for
 // design-time solution assets. Domain-specific payloads stay in their own
 // types; this envelope is not a generic "capability" abstraction.
@@ -69,13 +76,43 @@ type FunctionReadScope struct {
 }
 
 type FunctionPort struct {
-	Kind             string `yaml:"kind,omitempty" json:"kind,omitempty"`
-	ObjectTypeRef    string `yaml:"object_type_ref,omitempty" json:"object_type_ref,omitempty"`
-	ValueTypeRef     string `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`
-	ValueTypeVersion string `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"`
-	Name             string `yaml:"name" json:"name"`
-	Type             string `yaml:"type" json:"type"`
-	Required         bool   `yaml:"required,omitempty" json:"required,omitempty"`
+	Kind             string         `yaml:"kind,omitempty" json:"kind,omitempty"`
+	ObjectTypeRef    string         `yaml:"object_type_ref,omitempty" json:"object_type_ref,omitempty"`
+	TermRef          string         `yaml:"term_ref,omitempty" json:"term_ref,omitempty"`
+	Validation       *ValidationDef `yaml:"validation,omitempty" json:"validation,omitempty"`
+	ValueTypeRef     string         `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`         // Retired(A+): 仅作历史迁移与退役字段报错检测
+	ValueTypeVersion string         `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"` // Retired(A+): 仅作历史迁移与退役字段报错检测
+	retiredVTKey     bool           `yaml:"-" json:"-"`
+	Name             string         `yaml:"name" json:"name"`
+	Type             string         `yaml:"type" json:"type"`
+	Required         bool           `yaml:"required,omitempty" json:"required,omitempty"`
+}
+
+// HasRetiredValueType 判断函数端口是否携带已下线的 value_type_ref / value_type_version。
+func (p FunctionPort) HasRetiredValueType() bool {
+	return p.retiredVTKey || strings.TrimSpace(p.ValueTypeRef) != "" || strings.TrimSpace(p.ValueTypeVersion) != ""
+}
+
+func (p *FunctionPort) UnmarshalYAML(node *yaml.Node) error {
+	type rawFunctionPort FunctionPort
+	var raw rawFunctionPort
+	if err := node.Decode(&raw); err != nil {
+		return err
+	}
+	*p = FunctionPort(raw)
+	p.retiredVTKey = yamlNodeHasRetiredValueTypeKey(node)
+	return nil
+}
+
+func (p *FunctionPort) UnmarshalJSON(data []byte) error {
+	type rawFunctionPort FunctionPort
+	var raw rawFunctionPort
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	*p = FunctionPort(raw)
+	p.retiredVTKey = jsonBytesHasRetiredValueTypeKey(data)
+	return nil
 }
 
 // EvidenceTypeSpec defines the acceptable evidence contract. Evidence itself

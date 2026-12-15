@@ -6,7 +6,7 @@ export type OntologyResourceKind =
   | 'property'
   | 'shared'
   | 'interface'
-  | 'value_type'
+  | 'terminology'
   | 'logic'
   | 'action'
   | 'function'
@@ -38,7 +38,7 @@ const resourceTones: Record<Exclude<OntologyResourceKind, 'object'>, string> = {
   property: '#475569',
   shared: '#0284c7',
   interface: '#7c3aed',
-  value_type: '#c56a00',
+  terminology: '#c56a00',
   logic: '#2563eb',
   action: '#d97706',
   function: '#7c3aed',
@@ -59,7 +59,7 @@ export const ontologyIconPaths: Record<string, string> = {
   property: 'M4 4h16v16H4zM4 9h16M10 9v11M4 14h16',
   shared: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2a16 16 0 0 0 0 20 16 16 0 0 0 0-20Z',
   interface: 'M9 3h6v6H9zM12 9v4M5 16v-3h14v3M8 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
-  value_type: 'M3 3h9l10 10-9 9L3 12ZM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z',
+  terminology: 'M3 3h9l10 10-9 9L3 12ZM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z',
   logic: 'M12 3v3M8 2h8v4H8zM5 16v-5h14v5M12 6v5M2 16h6v5H2zM16 16h6v5h-6z',
   action: 'M14 2 4 14h7l-1 8 10-12h-7Z',
   function: 'M14 4c-3-2-5 0-5.5 3L6 18c-.5 3-2 4-4 3M4 11h8M14 12l7 8M21 12l-7 8',

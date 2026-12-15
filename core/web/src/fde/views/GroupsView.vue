@@ -113,17 +113,14 @@ const tabs: Array<{ kind: AssetKind | 'all'; name: string }> = [
   { kind: 'all', name: '全部' },
   { kind: 'object_type', name: '对象类型' },
   { kind: 'link_type', name: '关系类型' },
-  { kind: 'value_type', name: '值类型' },
   { kind: 'logic', name: '规则逻辑' },
   { kind: 'action_type', name: '行动类型' },
   { kind: 'function', name: '函数' },
-  { kind: 'terminology', name: '术语' },
 ]
 function badgeResource(k: AssetKind): OntologyResourceKind {
   const map: Record<AssetKind, OntologyResourceKind> = {
     object_type: 'object',
     link_type: 'relation',
-    value_type: 'value_type',
     logic: 'logic',
     action_type: 'action',
     function: 'function',
@@ -138,7 +135,7 @@ const members = computed(() => selected.value?.members.filter(m => kind.value ==
 const memberPage = useLocalList(() => members.value, () => [selected.value?.id, kind.value])
 function kindName(k: string) { return tabs.find(t => t.kind === k)?.name || k }
 function memberRoute(m: AssetRef) {
-  const names: Record<string, string> = { terminology: 'CognitiveGlossary', value_type: 'CognitiveDataStandards', object_type: 'CognitiveOntologyDesign', logic: 'CognitiveBusinessMap', link_type: 'CognitiveOntologyDesign', action_type: 'CognitiveBusinessMap', function: 'CognitiveFunctions' }
+  const names: Record<AssetKind, string> = { terminology: 'CognitiveGlossary', object_type: 'CognitiveOntologyDesign', logic: 'CognitiveBusinessMap', link_type: 'CognitiveOntologyDesign', action_type: 'CognitiveBusinessMap', function: 'CognitiveFunctions' }
   const extra: Record<string, Record<string, string>> = {
     object_type: { category: 'entity', copilotEntity: m.id },
     link_type: { category: 'relation', copilotRelation: m.id },

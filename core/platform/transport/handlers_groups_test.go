@@ -14,7 +14,6 @@ import (
 	"dintal.io/harvest/foundry/businessmap"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/groups"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/ontology/schema"
 	_ "modernc.org/sqlite"
@@ -23,7 +22,7 @@ import (
 func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "groups.db")
-	open := func() (*sql.DB, *groups.Service, *valuetypes.Service) {
+	open := func() (*sql.DB, *groups.Service) {
 		t.Helper()
 		db, err := sql.Open("sqlite", path)
 		if err != nil {
@@ -34,18 +33,14 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		v, err := valuetypes.NewService(ctx, db)
-		if err != nil {
-			t.Fatal(err)
-		}
-		return db, g, v
+		return db, g
 	}
-	db, gs, vs := open()
+	db, gs := open()
 	defer func() { db.Close() }()
-	snap := &mockWorkbenchSnapshot{model: &schema.OntologyModel{Version: "1.0.0", EntityTypes: map[string]schema.EntityTypeDef{"Customer": {Alias: "客户"}, "Contact": {Alias: "联系人"}}}}
-	termService := glossary.NewSourceGlossaryService(nil, glossary.NewMemSourceTermStore(), nil, nil)
+	snap := &mockWorkbenchSnapshot{model: &schema.OntologyModel{Version: "1.0.0", EntityTypes: map[string]schema.EntityTypeDef{"Customer": {Alias: "客户", Properties: map[string]schema.PropertyDef{"phone": {Type: "phone", TermRef: "手机号"}}}, "Contact": {Alias: "联系人"}}}}
+	termService := glossary.NewSourceGlossaryService(snap, glossary.NewMemSourceTermStore(), nil, nil)
 	handler := func() http.Handler {
-		return NewHandler(Deps{Groups: gs, ValueTypes: vs, SourceGlossary: termService, Snapshot: snap, BusinessMap: businessmap.NewBusinessMapService(snap, nil, nil)})
+		return NewHandler(Deps{Groups: gs, SourceGlossary: termService, Snapshot: snap, BusinessMap: businessmap.NewBusinessMapService(snap, nil, nil)})
 	}
 	h := handler()
 	principal := authn.Principal{Subject: "owner", TenantID: "tenant-a", OrgID: "org-a", Permissions: []string{"ontology:read", "ontology:write"}}
@@ -81,21 +76,26 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	request("POST", base, map[string]any{"name": "客户管理"}, 409)
 	request("POST", base, map[string]any{"name": "nested", "parent_id": group.ID}, 400)
 	request("POST", "/api/cognitive/groups?scope=project", map[string]any{"name": "bad"}, 400)
-	request("POST", "/api/cognitive/value-types?scope=project&workspace_id=ws-a", map[string]any{"id": "CustomerCode", "version": "0.1.0", "name": "客户编号", "base_type": "string", "constraints": map[string]any{"regex": "^[A-Z]+$"}}, 200)
-	request("POST", "/api/cognitive/value-types?scope=project&workspace_id=ws-a", map[string]any{"id": "CustomerCode", "version": "0.1.0", "name": "客户编号", "base_type": "string"}, 409)
-	request("POST", "/api/cognitive/value-types?scope=project&workspace_id=ws-a", map[string]any{"id": "bad", "version": "0.1.0", "name": "bad", "base_type": "string", "constraints": map[string]any{"regex": "["}}, 400)
+	// Retired /api/cognitive/value-types endpoint responds with 410 Gone.
+	request("POST", "/api/cognitive/value-types?scope=project&workspace_id=ws-a", map[string]any{"id": "CustomerCode"}, 410)
+	request("GET", "/api/cognitive/value-types?scope=project&workspace_id=ws-a", nil, 410)
 	terms, err := termService.ListTerms(ctx, glossary.SourceTermFilter{})
 	if err != nil {
 		t.Fatal(err)
 	}
 	term := terms.Items[0]
-	members := []groups.AssetRef{{Kind: "terminology", ID: term.ID}, {Kind: "value_type", ID: "CustomerCode", Version: "0.1.0"}, {Kind: "object_type", ID: "Customer", Version: "1.0.0"}}
+	members := []groups.AssetRef{{Kind: "terminology", ID: term.ID}, {Kind: "object_type", ID: "Customer", Version: "1.0.0"}}
 	group = decodeGroup(request("PATCH", url, groups.Change{Revision: group.Revision, Members: &members}, 200))
-	if group.Counts["terminology"] != 1 || group.Counts["value_type"] != 1 || group.Counts["object_type"] != 1 {
+	if group.Counts["terminology"] != 1 || group.Counts["object_type"] != 1 {
 		t.Fatalf("cross-asset counts: %+v", group.Counts)
 	}
 	termBefore := term.Category
 	request("GET", "/api/source/glossary/terms?scope=project&workspace_id=ws-a&group="+group.ID, nil, 200)
+	bindingsResp := request("GET", "/api/source/glossary/bindings", nil, 200)
+	var bindingList glossary.TermBindingListResponse
+	if err = json.Unmarshal(bindingsResp.Body.Bytes(), &bindingList); err != nil || len(bindingList.Items) != 1 || bindingList.Items[0].FieldKey != "phone" {
+		t.Fatalf("expected term_ref compliance bindings, got %s", bindingsResp.Body.String())
+	}
 	filteredObjects := request("GET", "/api/cognitive/business-map/entities?scope=project&workspace_id=ws-a&group="+group.ID+"&offset=0&limit=1", nil, 200)
 	var objects struct {
 		Total int
@@ -107,16 +107,10 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	if objects.Total != 1 || len(objects.Items) != 1 || objects.Items[0].Name != "Customer" {
 		t.Fatalf("group filter must precede pagination: %s", filteredObjects.Body.String())
 	}
-	values := request("GET", "/api/cognitive/value-types?scope=project&workspace_id=ws-a&group="+group.ID, nil, 200)
-	var valueList struct{ Items []valuetypes.ValueType }
-	json.Unmarshal(values.Body.Bytes(), &valueList)
-	if len(valueList.Items) != 1 {
-		t.Fatal("Value Type not grouped")
-	}
 	newName := "客户全景"
 	oldRevision := group.Revision
 	group = decodeGroup(request("PATCH", url, groups.Change{Name: &newName, Revision: group.Revision}, 200))
-	if len(group.Members) != 3 {
+	if len(group.Members) != 2 {
 		t.Fatal("rename erased memberships")
 	}
 	request("PATCH", url, groups.Change{Name: &newName, Revision: oldRevision}, 409)
@@ -130,7 +124,7 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	// A stale second group must not partially remove the first membership.
 	request("POST", membershipURL, map[string]any{"asset": members[0], "changes": []groups.MembershipChange{{ID: group.ID, Revision: group.Revision, Selected: false}, {ID: second.ID, Revision: 0, Selected: true}}}, 409)
 	group = decodeGroup(request("GET", url, nil, 200))
-	if len(group.Members) != 3 {
+	if len(group.Members) != 2 {
 		t.Fatal("membership operation partially committed")
 	}
 	request("POST", membershipURL, map[string]any{"asset": members[0], "changes": []groups.MembershipChange{{ID: group.ID, Revision: group.Revision, Selected: true}, {ID: second.ID, Revision: second.Revision, Selected: true}}}, 204)
@@ -164,10 +158,10 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	request("POST", base, map[string]any{"name": "denied"}, 403)
 	principal.Permissions = []string{"ontology:read", "ontology:write"}
 	db.Close()
-	db, gs, vs = open()
+	db, gs = open()
 	h = handler()
 	group = decodeGroup(request("GET", url, nil, 200))
-	if group.Name != "客户全景" || len(group.Members) != 3 {
+	if group.Name != "客户全景" || len(group.Members) != 2 {
 		t.Fatal("groups were not persisted across restart")
 	}
 	request("DELETE", url+"&revision="+fmt.Sprint(group.Revision), nil, 204)
@@ -175,7 +169,6 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	if after.Category != termBefore {
 		t.Fatal("group edit rewrote legacy category")
 	}
-	request("GET", "/api/cognitive/value-types?scope=project&workspace_id=ws-a", nil, 200)
 	if _, ok := snap.model.EntityTypes["Customer"]; !ok {
 		t.Fatal("group removal deleted an Object Type")
 	}

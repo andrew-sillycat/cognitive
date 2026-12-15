@@ -1,11 +1,11 @@
-// End-to-end Playwright + API verification suite for Cognitive Graph Reasoning V2 (图谱推演 / Palantir Vertex):
-// 1. GET-only initial load, zero sample badge, auto-hydrated seeded subgraph instance (nodes + sticky annotations + saved scenarios)
-// 2. Vertex incremental canvas editing: Search Around unmerged neighbor merge, Histogram Filter out, Undo / Redo
-// 3. Node annotation persistence + Save Subgraph Branch to SQLite + full page reload persistence check
-// 4. Parameterized Graph Template instantiation (授信客户 3 跳担保与实控标准模板)
-// 5. Keyboard mode tablist (ArrowRight) + per-mode state preservation + all 5 deterministic modes (expand / paths / cycles / penetrate 7300 bps / simulate 75%->100% LTV & saved scenario pill & zero DB mutation)
-// 6. Cross-app OSS Object Set roundtrip (auto-selecting ?id= in ObjectSetsView -> GET-only handoff back to Graph)
-// 7. Slide-over SceneViewPanel drawer Escape close + 4-viewport real bounding-box overflow checks (1366, 1366+Copilot, 800, 390)
+// End-to-end Playwright + API + Blind-Spec (MoZi CE-1..CE-8) verification suite for Cognitive Graph Reasoning V2:
+// 1. GET-only initial load, Fact Mode visual purity (two-line minimal nodes, micro risk dot, zero text plasters/sticky boxes, zero sandbox bleed, collapsed vacant right rail)
+// 2. Progressive 3-section business inspector (clean Chinese banking terms, zero fx/Interface/bps/INT64/分/双签审批 leaks, state reset across nodes, blank-canvas click collapse)
+// 3. Vertex incremental canvas editing: right-click Search Around merge, Histogram Filter, Undo / Redo, draggable splitter, canvas pan & node drag
+// 4. Progressive research annotation editor + Save Subgraph Branch & v2 to SQLite + historical revision guard + GET-only reload persistence + polymorphic interface template (CreditSubject)
+// 5. Left-rail What-Is dichotomy (2x2 global verification modes: 画布探索 / 多跳寻径 / 股权穿透 / 互保闭环) + idempotent "+ 补入画布" + cross-app OSS Object Set roundtrip
+// 6. Explicit What-If Stress Sandbox boundary (amber dashed frame + watermark banner + before->after delta capsules + action remediation loop + undo stack isolation + 100% zero residual bleed on exit)
+// 7. Slide-over SceneViewPanel evidence drawer (inert + Escape focus return) + 4-viewport bounding-box & toolbar non-collision checks (1366, 1366+Copilot, 800, 390)
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -166,11 +166,12 @@ try {
     }
   })
 
+  // CE-1: Check zero horizontal overflow AND zero left/right canvas toolbar bounding-box collision
   const checkNoOverflow = async label => {
     const report = await page.evaluate(() => {
       const docOverflow = document.documentElement.scrollWidth > window.innerWidth
       const offenders = []
-      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-results', '.gr-skeleton-stage']) {
+      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-results', '.gr-right-rail']) {
         const el = document.querySelector(sel)
         if (!el) continue
         const rect = el.getBoundingClientRect()
@@ -178,51 +179,98 @@ try {
           offenders.push(`${sel}(left=${Math.round(rect.left)},right=${Math.round(rect.right)},vw=${window.innerWidth})`)
         }
       }
-      return { docOverflow, offenders }
+      const editGrp = document.querySelector('.gr-canvas-edit-group')?.getBoundingClientRect()
+      const viewGrp = document.querySelector('.gr-canvas-view-group')?.getBoundingClientRect()
+      let toolbarOverlap = false
+      if (editGrp && viewGrp && editGrp.width > 0 && viewGrp.width > 0) {
+        const horizOverlap = Math.min(editGrp.right, viewGrp.right) - Math.max(editGrp.left, viewGrp.left) > 1
+        const vertOverlap = Math.min(editGrp.bottom, viewGrp.bottom) - Math.max(editGrp.top, viewGrp.top) > 1
+        toolbarOverlap = horizOverlap && vertOverlap
+      }
+      return { docOverflow, offenders, toolbarOverlap }
     })
-    assert.ok(!report.docOverflow && report.offenders.length === 0, `Overflow at ${label}: ${JSON.stringify(report)}`)
+    assert.ok(
+      !report.docOverflow && report.offenders.length === 0 && !report.toolbarOverlap,
+      `Layout overflow or toolbar collision at ${label}: ${JSON.stringify(report)}`
+    )
   }
 
-  // 1. Initial GET-only load, zero sample badge, auto-hydrated seeded subgraph, live Ontology rule evaluation & nav highlight
+  // 1. Initial GET-only load & Fact Mode Visual Purity (CE-4, CE-6)
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.getByRole('heading', { name: '图谱推演', exact: true }).waitFor()
   await page.getByText('v1 · 已保存').waitFor()
-  await page.locator('.gr-stats-pill .breach-stat').waitFor()
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).waitFor()
-  await page.locator('.gr-svg .gr-node-status-text', { hasText: '阻断: LTV 75%' }).first().waitFor()
-  await page.locator('.gr-svg .gr-node-status-text', { hasText: '红线: 政信隐债' }).waitFor()
-  await page.locator('.gr-svg .gr-node-note-text', { hasText: '📌' }).first().waitFor()
-  await page.getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').waitFor()
+  await page.locator('.gr-svg .gr-node-risk-dot').first().waitFor()
+  await page.locator('.gr-svg .gr-node-note-icon').first().waitFor()
+
+  // CE-4 & Contract 1/3/4: Zero text plasters, zero yellow sticky boxes, zero TBox tab, zero Sandbox UI bleed in Fact Mode
+  assert.equal(await page.locator('.gr-svg .gr-node-delta-pill').count(), 0, 'Fact Mode must render zero text plaster capsules on nodes')
+  assert.equal(await page.locator('.gr-svg .gr-node-note-text').count(), 0, 'Fact Mode must render zero bulky sticky note boxes below nodes')
+  assert.equal(await page.getByRole('button', { name: '本体推理骨架' }).count(), 0, 'TBox skeleton tab must be removed from Graph Reasoning')
+  assert.equal(await page.locator('.gr-sandbox-banner').count(), 0, 'Sandbox banner must not exist in Fact Mode')
+  assert.equal(await page.locator('.gr-canvas-area.is-sandbox').count(), 0, 'Sandbox dashed border must not exist in Fact Mode')
+  assert.equal(await page.locator('.gr-scenarios-strip').count(), 0, 'Sandbox scenarios strip must be hidden in Fact Mode')
+  assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Right inspector must start collapsed when no node is selected')
   assert.equal(await page.getByText('隔离合成授信样例 · 非生产').count(), 0, 'Database-backed graph must never show sample/non-prod badge')
+
+  // Risk dot toggle works cleanly in Fact Mode
+  const riskToggle = page.getByRole('button', { name: '风险角标', exact: true })
+  assert.ok((await page.locator('.gr-svg .gr-node-risk-dot').count()) >= 2, 'Expected >=2 risk dot indicators in Fact Mode')
+  await riskToggle.click()
+  assert.equal(await page.locator('.gr-svg .gr-node-risk-dot').count(), 0, 'Toggling off 风险角标 must hide node risk dots')
+  await riskToggle.click()
+  assert.ok((await page.locator('.gr-svg .gr-node-risk-dot').count()) >= 2, 'Toggling on 风险角标 must restore node risk dots')
+
   const pageBodyText = await page.locator('section.gr-page').innerText()
-  for (const banned of ['数据库实时属性', '实时水合', '全库检索', 'paid_in_fen', 'asset_cert_no', 'joint_liability']) {
-    assert.ok(!pageBodyText.includes(banned), `De-database Ontology UI must not render raw DB token "${banned}"`)
+  for (const banned of ['数据库实时属性', '实时水合', '全库检索', 'paid_in_fen', 'asset_cert_no', 'joint_liability', 'INT64 BPS']) {
+    assert.ok(!pageBodyText.includes(banned), `Business UI must not render raw technical token "${banned}"`)
   }
   assert.deepEqual(guardedMutations, [], 'Initial load of /#/cognitive/graph must be strictly GET-only')
   guardGetOnly = false
 
-  // 1a. Dual-Layer T-Box Ontology Reasoning Skeleton View + Right-Hand Ontology Inspector Check
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'FIN-A' }).click()
-  const ruleBlock = page.locator('section[aria-label="本体规则实时判决"]')
-  await ruleBlock.waitFor()
-  assert.ok((await ruleBlock.innerText()).includes('押品评估净值敞口覆盖率 (LTV) 校验'), 'Expected RULE_FACILITY_COLLATERAL_LTV in inspector')
-  const actionBlock = page.locator('section[aria-label="可执行本体行动"]')
-  await actionBlock.waitFor()
-  assert.ok((await actionBlock.innerText()).includes('核定押品增信与保证金补足'), 'Expected confirm_collateral_ltv_margin in inspector')
+  // 1a. Progressive 3-Section Right Inspector + Business Language + State Reset & Blank-Canvas Collapse (CE-3, CE-4, CE-6)
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
+  const rightRail = page.locator('aside.gr-right-rail')
+  await rightRail.waitFor()
+  const factsBlock = rightRail.locator('section[aria-label="核心事实属性"]')
+  await factsBlock.waitFor()
+  const factsText = await factsBlock.innerText()
+  assert.ok(factsText.includes('4,500.00 万元') && factsText.includes('75.00%'), `Expected clean financial facts for FIN-A, got: ${factsText}`)
 
-  await page.getByRole('group', { name: '画布展示形式' }).getByRole('button', { name: '本体推理骨架', exact: true }).click()
-  const skStage = page.locator('.gr-skeleton-stage')
-  await skStage.waitFor()
-  // Instance -> Type sync: clicking FIN-A (CreditFacility) before opening skeleton auto-focuses CreditFacility!
-  const skText = await skStage.innerText()
-  assert.ok(skText.includes('CreditSubject') && skText.includes('GuaranteeProvider') && skText.includes('融资与债务项') && skText.includes('风险敞口/存续余额'), `Unexpected T-Box skeleton content: ${skText}`)
-  // Click Polymorphic Interface CreditSubject -> verify interface detail + interface->instance filter link!
-  await page.getByRole('button', { name: '检视多态本体接口 授信关联主体', exact: true }).click()
-  await page.locator('aside[aria-label="多态接口推理契约"]').waitFor()
-  await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-skeleton.png'), animations: 'disabled' })
-  await page.getByRole('button', { name: '检索此接口实例 →', exact: true }).click()
-  await page.locator('dialog[aria-label="添加到图谱"]').waitFor()
-  await page.keyboard.press('Escape')
+  const ruleBlock = rightRail.locator('section[aria-label="风险规则命中"]')
+  await ruleBlock.waitFor()
+  const ruleSummaryBtn = ruleBlock.locator('.gr-rule-summary-btn')
+  assert.equal(await ruleSummaryBtn.getAttribute('aria-expanded'), 'false', 'Risk rule section must default to 1-line collapsed summary')
+  await ruleSummaryBtn.click()
+  assert.equal(await ruleSummaryBtn.getAttribute('aria-expanded'), 'true', 'Clicking risk rule summary must expand clause basis')
+  assert.ok((await ruleBlock.innerText()).includes('押品评估净值敞口覆盖率 (LTV) 校验'), 'Expected LTV rule name in progressive inspector')
+
+  // CE-3 & CE-4: Zero raw fx / Interface / bps / 分 / 双签审批 in right inspector; handoff link carries viewId, revision & record
+  const railText = await rightRail.innerText()
+  for (const bannedToken of ['Interface', 'INT64', 'bps', '（分）', '(分)', '双签审批']) {
+    assert.ok(!railText.includes(bannedToken), `Right inspector must not leak technical/approval token "${bannedToken}", got:\n${railText}`)
+  }
+  assert.ok(!/\bfx\b/i.test(railText), `Right inspector must not leak raw "fx" token, got:\n${railText}`)
+  const handoffHref = await ruleBlock.getByRole('link', { name: /去办案台发起/ }).getAttribute('href')
+  assert.ok(
+    handoffHref?.includes('credit-facility-review') && handoffHref.includes('revision=') && handoffHref.includes('record=FIN-A'),
+    `Expected deep-link handoff with viewId, revision & record=FIN-A, got: ${handoffHref}`
+  )
+  await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-subgraph.png'), animations: 'disabled' })
+
+  // CE-6: Switching to another node resets rule disclosure state (no cross-node state bleed)
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-C"]').click()
+  assert.equal(
+    await rightRail.locator('section[aria-label="风险规则命中"] .gr-rule-summary-btn').getAttribute('aria-expanded'),
+    'false',
+    'Switching from FIN-A to ORG-C must reset rule disclosure back to collapsed'
+  )
+
+  // CE-6: Clicking blank SVG canvas background deselects node and collapses right rail
+  const initialSvgBox = await page.locator('.gr-svg-scroll').boundingBox()
+  assert.ok(initialSvgBox, 'Expected SVG scroll container')
+  await page.mouse.click(initialSvgBox.x + 14, initialSvgBox.y + 14)
+  assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Clicking blank canvas must collapse right inspector')
 
   await page.getByRole('button', { name: '切换应用', exact: true }).click()
   const nav = page.locator('nav.cognitive-nav')
@@ -231,9 +279,8 @@ try {
   await page.keyboard.press('Escape')
   await nav.waitFor({ state: 'hidden' })
   await checkNoOverflow('desktop-1366-initial')
-  await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-subgraph.png'), animations: 'disabled' })
 
-  // 1b. Viewport-Locked Height, Left CTA Visibility, Draggable Split Resizer, Canvas Pan, & Instant Expand Redraw
+  // 1b. Viewport-Locked Height, Left CTA Visibility, Draggable Split Resizer, Canvas Pan & Expand Redraw
   await page.getByRole('tab', { name: '分析', exact: true }).click()
   const expandBtn = page.getByRole('button', { name: '▷ 执行邻域构图', exact: true })
   await expandBtn.waitFor()
@@ -267,8 +314,9 @@ try {
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-expand-redraw.png'), animations: 'disabled' })
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 6, 'Undo should restore 6-node subgraph')
+  await page.getByRole('button', { name: '收起详情面板', exact: true }).click()
 
-  // Draggable horizontal splitter resize & SVG canvas drag-to-pan
+  // Draggable horizontal splitter resize & collapse back + SVG canvas drag-to-pan
   const beforeResultsH = await page.locator('#gr-results-panel').evaluate(el => Math.round(el.getBoundingClientRect().height))
   const splitterBox = await page.getByRole('separator', { name: '上下拖拽调整底部明细面板高度' }).boundingBox()
   assert.ok(splitterBox, 'Expected draggable horizontal split resizer')
@@ -277,8 +325,8 @@ try {
   await page.mouse.move(splitterBox.x + splitterBox.width / 2, splitterBox.y - 60, { steps: 5 })
   await page.mouse.up()
   const afterResultsH = await page.locator('#gr-results-panel').evaluate(el => Math.round(el.getBoundingClientRect().height))
-  assert.ok(afterResultsH >= beforeResultsH + 45, `Expected draggable splitter to increase bottom panel height (${beforeResultsH} -> ${afterResultsH})`)
-  await page.getByRole('separator', { name: '上下拖拽调整底部明细面板高度' }).dblclick()
+  assert.ok(afterResultsH >= beforeResultsH + 45, `Expected draggable splitter to expand bottom panel (${beforeResultsH} -> ${afterResultsH})`)
+  await page.getByRole('button', { name: '▼ 收起明细', exact: true }).click()
 
   const beforeViewBox = await page.locator('svg.gr-svg').getAttribute('viewBox')
   const svgBox = await page.locator('.gr-svg-scroll').boundingBox()
@@ -291,7 +339,7 @@ try {
   assert.notEqual(afterViewBox, beforeViewBox, 'Expected dragging SVG canvas background to pan viewBox')
 
   // Drag individual node card on SVG canvas + reset via ⊡ 复位
-  const orgNode = page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' })
+  const orgNode = page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]')
   const beforeTransform = await orgNode.getAttribute('transform')
   const nodeBox = await orgNode.boundingBox()
   assert.ok(nodeBox, 'Expected ORG-A node card bounding box')
@@ -306,7 +354,7 @@ try {
   assert.equal(await page.locator('svg.gr-svg').getAttribute('viewBox'), beforeViewBox)
   assert.equal(await orgNode.getAttribute('transform'), beforeTransform)
 
-  // New Blank Subgraph starts truly empty (0 nodes, 0 edges) and supports 1-node root start
+  // New Blank Subgraph starts truly empty (0 nodes, 0 edges) and supports batch picker + right-click Search Around
   await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
   await page.getByRole('heading', { name: '开始图谱探索', exact: true }).waitFor()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 0, 'New blank subgraph must start with 0 nodes')
@@ -325,11 +373,11 @@ try {
   await page.screenshot({ path: join(screenshotDir, 'graph-picker.png') })
   await picker.getByRole('button', { name: '添加到图谱（2）' }).click()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 2)
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click({ button: 'right' })
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click({ button: 'right' })
   await page.locator('.gr-around button span').first().waitFor()
   await page.screenshot({ path: join(screenshotDir, 'graph-around.png') })
   await page.locator('.gr-around button span').first().click()
-  assert.ok(await page.locator('.gr-svg .gr-edge-group').count() > 0)
+  assert.ok((await page.locator('.gr-svg .gr-edge-group').count()) > 0)
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.locator('.gr-seed-quick-chip').first().click()
@@ -347,12 +395,12 @@ try {
   acceptTempDiscard = false
   page.off('dialog', onTempDialog)
 
-  // 2. Vertex Incremental Canvas Operations: Search Around (+ merge unmerged relation), Histogram Filter out, Undo / Redo
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click()
-  const searchAroundSection = page.locator('section[aria-label="可增量展开的邻接关系"]')
-  await searchAroundSection.getByRole('button', { name: '＋ 并入' }).first().click()
+  // 2. Vertex Incremental Canvas Operations: Right-Click / Toolbar Search Around merge, Histogram Filter, Undo / Redo
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.getByRole('button', { name: '探索关联 ▾', exact: true }).click()
+  await page.locator('.gr-around button span').first().click()
   await page.getByText('v1 · 已修改').waitFor()
-  assert.ok(await page.locator('.gr-svg .gr-node-card').count() >= 7, 'Expected >=7 nodes after Search Around incremental merge')
+  assert.ok((await page.locator('.gr-svg .gr-node-card').count()) >= 7, 'Expected >=7 nodes after Search Around incremental merge')
 
   // Histogram Filter out + Undo / Redo
   await page.getByRole('tab', { name: '筛选', exact: true }).click()
@@ -365,25 +413,30 @@ try {
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
   await page.locator('.gr-hist-row', { hasText: '自然人' }).click()
   await page.getByRole('button', { name: '移出画布', exact: true }).click()
-  assert.equal(await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).count(), 0, 'PER-A should be filtered out')
+  assert.equal(await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').count(), 0, 'PER-A should be filtered out')
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
   await page.getByRole('button', { name: '↷ 重做', exact: true }).click()
-  assert.equal(await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).count(), 0)
+  assert.equal(await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').count(), 0)
   await page.getByRole('button', { name: '↶ 撤销', exact: true }).click()
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
 
-  // 3. UI Remote Node Search (by Polymorphic Ontology Interface + Keyword) + Node Annotation + Save Subgraph Copy & Version v2 + Historical Revision Guard + Reload
+  // 3. CE-8 Polymorphic Interface Search + Progressive Research Annotation + Save Subgraph Copy & v2 + Historical Revision Guard + Reload
   await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
   await page.getByLabel('按本体类型或接口筛选').selectOption('iface:CreditSubject')
   await page.getByLabel('检索本体实体').fill('青川')
   await page.locator('dialog label.existing', { hasText: 'ORG-A' }).waitFor()
   await page.keyboard.press('Escape')
 
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  const noteSection = page.locator('section[aria-label="研判批注"]')
+  await noteSection.waitFor()
+  assert.equal(await page.getByLabel('节点研判批注内容').count(), 0, 'Annotation textarea must be progressively collapsed until user clicks edit/add')
+  await noteSection.getByRole('button', { name: /编辑|＋ 添加批注/ }).click()
   await page.getByLabel('节点研判批注内容').fill('核心授信申请人，关注互保环传导')
   await page.getByRole('button', { name: '应用批注至子图', exact: true }).click()
-  await page.locator('.gr-svg .gr-node-note-text', { hasText: '核心授信申请人' }).waitFor()
+  await noteSection.locator('.gr-note-summary-card', { hasText: '核心授信申请人，关注互保环传导' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"] .gr-node-note-icon').waitFor()
 
   await page.getByRole('button', { name: '另存副本', exact: true }).click()
   await page.getByLabel('子图名称').fill('青川专案核查分支底稿')
@@ -391,6 +444,8 @@ try {
   await page.getByText(/已持久化保存子图实例「青川专案核查分支底稿 · v1」/).waitFor()
 
   // Modify & save v2, then switch to historical v1 and verify 保存版本 is hidden to prevent 409 trap
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await noteSection.getByRole('button', { name: '编辑', exact: true }).click()
   await page.getByLabel('节点研判批注内容').fill('核心授信申请人 v2 核查通过')
   await page.getByRole('button', { name: '应用批注至子图', exact: true }).click()
   await page.getByRole('button', { name: '保存版本', exact: true }).click()
@@ -411,9 +466,9 @@ try {
 
   await page.getByRole('tab', { name: /子图库/ }).click()
   await page.locator('.gr-lib-card', { hasText: '青川专案核查分支底稿' }).click()
-  await page.locator('.gr-svg .gr-node-note-text', { hasText: '核心授信申请人 v2' }).waitFor()
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-A' }).click()
-  assert.equal(await page.getByLabel('节点研判批注内容').inputValue(), '核心授信申请人 v2 核查通过')
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"] .gr-node-note-icon').waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await page.locator('section[aria-label="研判批注"] .gr-note-summary-card', { hasText: '核心授信申请人 v2 核查通过' }).waitFor()
 
   // Dirty guard & Archive confirmation dialog checks
   const observedDialogs = []
@@ -422,7 +477,7 @@ try {
     await dlg.accept()
   })
 
-  // 4. Parameterized Polymorphic Ontology Interface Template Instantiation (CreditSubject) + Restore Seeded Subgraph
+  // 4. CE-8 Parameterized Polymorphic Interface Template Instantiation (CreditSubject) + Restore Seeded Subgraph
   const tplCard = page.locator('.gr-tpl-card', { hasText: '授信主体 3 跳担保与实控标准模板' })
   await tplCard.getByRole('combobox').selectOption('ORG-B')
   await tplCard.getByRole('button', { name: '套用', exact: true }).click()
@@ -433,15 +488,14 @@ try {
   await page.getByText('v1 · 已保存').waitFor()
   assert.ok(observedDialogs.some(m => m.includes('未保存')), `Expected unsaved changes confirmation dialog, got ${JSON.stringify(observedDialogs)}`)
 
-  // 5. Keyboard Mode Switcher (ArrowRight) + All Deterministic Modes + Per-Mode Response Preservation
+  // 5. Left-Rail What-Is 2x2 Switcher (ArrowRight) + Deterministic Modes + Per-Mode Response Preservation
   await page.getByRole('tab', { name: '分析', exact: true }).click()
   const exploreTab = page.getByRole('tab', { name: '画布探索', exact: true })
   await exploreTab.focus()
   await page.keyboard.press('ArrowRight')
   const pathsTab = page.getByRole('tab', { name: '多跳寻径', exact: true })
-  assert.equal(await pathsTab.getAttribute('aria-selected'), 'true', 'ArrowRight on mode tablist must activate 多跳寻径')
+  assert.equal(await pathsTab.getAttribute('aria-selected'), 'true', 'ArrowRight on What-Is tablist must activate 多跳寻径')
 
-  await page.getByRole('tab', { name: '分析', exact: true }).click()
   await page.locator('#gr-path-source').selectOption('PER-A')
   await page.locator('#gr-path-target').selectOption('FIN-A')
   await page.getByRole('button', { name: /查找多跳路径/ }).click()
@@ -458,7 +512,7 @@ try {
   assert.ok(ringText.includes('7,000.00 万元'), `Expected 7,000.00 万元 cumulative guarantee: ${ringText}`)
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-cycles.png'), animations: 'disabled' })
 
-  // Switching back to 多跳寻径 preserves its executed result (GLM P2-1 regression check)
+  // Switching back to 多跳寻径 preserves its executed result
   await pathsTab.click()
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
   await page.getByRole('tab', { name: '互保闭环', exact: true }).click()
@@ -467,7 +521,7 @@ try {
   await page.getByRole('button', { name: '确认保存对象集', exact: true }).click()
   await page.getByText(/已保存固定成员对象集「互保闭环风险主体集 · v1」/).waitFor()
 
-  // 6. Cross-App Object Set Handoff (ObjectSetsView auto-opens ?id=...!)
+  // 6. Cross-App Object Set Handoff + CE-5 Global Query "+ 补入画布" Deduplication Check
   await page.getByRole('link', { name: /前往对象集工作台查看/ }).click()
   await page.getByRole('heading', { name: '对象集', exact: true }).waitFor()
   await page.getByText('查询结果 · 3 条').waitFor()
@@ -480,31 +534,78 @@ try {
   guardGetOnly = false
 
   await page.getByRole('button', { name: '载入对象集构图', exact: true }).click()
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'ORG-C' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-C"]').waitFor()
 
-  // Re-open seeded 6-node subgraph for exact Penetration & Saved Scenario What-If
-  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
-  await page.locator('.gr-svg .gr-node-card', { hasText: 'PER-A' }).waitFor()
+  // Start from 1-node canvas (ORG-A only) to verify CE-5: Global Penetration discovers unmerged upstream shareholders and "+ 补入画布" merges idempotently!
+  await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
+  await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+  await picker.getByLabel('检索本体实体').fill('ORG-A')
+  await picker.getByRole('checkbox', { name: /ORG-A/ }).check()
+  await picker.getByRole('button', { name: '添加到图谱（1）' }).click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 1)
 
-  // Penetration: 73.00% (7300 bps) cross-verified against explicit_human_only actual_control
   await page.getByRole('tab', { name: '分析', exact: true }).click()
   await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
   await page.locator('#gr-pen-target').selectOption('ORG-A')
-  await page.getByRole('button', { name: /计算精确 bps 穿透/ }).click()
+  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
   const perRow = page.locator('.gr-results tbody tr', { hasText: 'PER-A' })
   await perRow.waitFor()
   const perText = await perRow.textContent()
-  assert.ok(perText.includes('73.00%') && perText.includes('7300 bps') && perText.includes('穿透达阈值 · 与人工实控一致'), `Unexpected penetration row: ${perText}`)
-  await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-penetrate.png'), animations: 'disabled' })
+  assert.ok(
+    perText.includes('73.00%') && !perText.includes('bps') && perText.includes('穿透达阈值 · 与人工实控一致'),
+    `Expected clean 73.00% penetration row without raw bps leak: ${perText}`
+  )
+  const mergeBtn = page.getByRole('button', { name: /＋ 补入画布/ })
+  await mergeBtn.waitFor()
+  await mergeBtn.click()
+  assert.equal(await mergeBtn.count(), 0, 'After merging global query nodes into canvas, + 补入画布 button must disappear')
+  await page.getByRole('button', { name: '返回画布', exact: true }).click()
+  const mergedIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  assert.equal(new Set(mergedIds).size, mergedIds.length, `Merged canvas node IDs must be strictly deduplicated: ${JSON.stringify(mergedIds)}`)
+  assert.ok(mergedIds.includes('ORG-A') && mergedIds.includes('PER-A'), 'Merged canvas must contain both ORG-A and discovered PER-A')
 
-  // Simulation via Saved Subgraph Scenario Pill + Snapshot Badge Consistency + 1-Click Ontology Action Remediation Loop
-  await page.getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).click()
+  // Re-open seeded 6-node subgraph for Penetration screenshot & Explicit What-If Stress Sandbox verification
+  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').waitFor()
+
+  await page.getByRole('tab', { name: '分析', exact: true }).click()
+  await page.getByRole('tab', { name: '股权穿透', exact: true }).click()
+  await page.locator('#gr-pen-target').selectOption('ORG-A')
+  await page.getByRole('button', { name: '▷ 计算穿透持股比例', exact: true }).click()
+  await perRow.waitFor()
+  await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-penetrate.png'), animations: 'disabled' })
+  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+
+  // 7. Explicit What-If Stress Sandbox Boundary + Undo Isolation + Zero Residual Bleed (CE-2, CE-7)
+  assert.equal(await page.getByRole('button', { name: '↶ 撤销', exact: true }).count(), 0, 'Clean saved subgraph should have empty undo stack before sandbox')
+  await page.getByRole('button', { name: /开启冲击沙箱推演/ }).click()
+
+  // Amber dashed sandbox boundary + watermark banner + bottom scenarios strip appear immediately
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor()
+  await page.locator('.gr-sandbox-banner', { hasText: '沙箱模拟中' }).waitFor()
+  await page.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).waitFor()
   const finImpactRow = page.locator('table[aria-label="授信设施抵质押率重算表"] tbody tr', { hasText: 'FIN-A' })
   await finImpactRow.waitFor()
   const finImpactText = await finImpactRow.textContent()
   assert.ok(finImpactText.includes('75.00%') && finImpactText.includes('100.00%') && finImpactText.includes('突破红线'), `Unexpected LTV row: ${finImpactText}`)
 
-  // Changing slider without executing must NOT falsify the executed shock badge on canvas (GLM P2-2 regression check)
+  // Before -> After delta capsules render on impacted nodes in Sandbox Mode
+  await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -25%' }).waitFor()
+  await page.locator('.gr-svg .gr-node-status-text', { hasText: 'LTV 75.00% → 100.00%' }).waitFor()
+
+  // Right inspector in Sandbox Mode pins "本情景推演影响" at top and collapses baseline facts by default
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
+  const sandboxImpactBox = page.locator('section[aria-label="本情景推演影响"]')
+  await sandboxImpactBox.waitFor()
+  assert.ok((await sandboxImpactBox.innerText()).includes('75.00% → 100.00%'), 'Expected 75.00% -> 100.00% delta in right inspector sandbox impact box')
+  assert.equal(
+    await page.locator('section[aria-label="核心事实属性"] .gr-accordion-head').getAttribute('aria-expanded'),
+    'false',
+    'Baseline fact attributes should default to collapsed while viewing Sandbox impact'
+  )
+
+  // Changing slider without executing must NOT falsify the executed shock badge on canvas
   await page.locator('#gr-sim-delta').fill('-50')
   assert.equal(await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -50%' }).count(), 0, 'Un-executed slider change must not alter canvas shock badge')
   await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -25%' }).waitFor()
@@ -524,6 +625,10 @@ try {
   await ltvActionCard.getByRole('button', { name: '⚡ 模拟执行行动验证修复', exact: true }).waitFor()
   assert.ok((await finImpactRow.textContent()).includes('100.00%'), 'Expected reverting simulated action to restore 100.00% LTV breach')
 
+  // CE-7: Read-only sandbox shock & action simulation must NEVER pollute canvas dirty state or undoStack
+  await page.getByText('v1 · 已保存').waitFor()
+  assert.equal(await page.getByRole('button', { name: '↶ 撤销', exact: true }).count(), 0, 'Sandbox simulation must never push temporary shocks onto undoStack')
+
   // Verify database was NOT mutated by read-only simulation or simulated action
   const afterSimRes = await fetch(`${uiOrigin}/api/cognitive/graph-reasoning/overview`)
   const afterSimOv = await afterSimRes.json()
@@ -532,9 +637,16 @@ try {
   assert.equal(assetAfter?.properties?.appraised_value_fen, 6000000000, 'Read-only simulation must never mutate stored ASSET-A appraised_value_fen')
   assert.equal(finAfter?.properties?.exposure_amount_fen, 4500000000, 'Simulated action must never mutate stored FIN-A exposure_amount_fen')
 
-  // 7. Slide-over SceneViewPanel Drawer + inert background + Escape Key Close + Focus Return
-  await finImpactRow.click()
-  const drawerTrigger = page.getByRole('button', { name: '场景摘要抽屉', exact: true })
+  // CE-2: Exiting Sandbox clears 100% of temporary sandbox borders, banners, delta capsules, scenario strip, and inspector impact box
+  await page.getByRole('button', { name: '× 退出沙箱', exact: true }).click()
+  assert.equal(await page.locator('.gr-canvas-area.is-sandbox').count(), 0, 'Exiting sandbox must remove amber dashed border')
+  assert.equal(await page.locator('.gr-sandbox-banner').count(), 0, 'Exiting sandbox must remove sandbox watermark banner')
+  assert.equal(await page.locator('.gr-scenarios-strip').count(), 0, 'Exiting sandbox must hide scenarios strip')
+  assert.equal(await page.locator('.gr-svg .gr-node-delta-pill').count(), 0, 'Exiting sandbox must clear all node delta capsules')
+  assert.equal(await page.locator('section[aria-label="本情景推演影响"]').count(), 0, 'Exiting sandbox must remove sandbox impact box from right inspector')
+
+  // 8. Slide-over SceneViewPanel Evidence Drawer + inert background + Escape Key Close + Focus Return
+  const drawerTrigger = page.getByRole('button', { name: '查看原件证据', exact: true })
   await drawerTrigger.click()
   const dialog = page.getByRole('dialog')
   await dialog.waitFor()
@@ -545,7 +657,7 @@ try {
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
   const restoredFocusText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '')
-  assert.equal(restoredFocusText, '场景摘要抽屉', 'Expected focus to return to drawer trigger button after Escape')
+  assert.equal(restoredFocusText, '查看原件证据', 'Expected focus to return to 查看原件证据 button after Escape')
 
   // Archive user-created subgraph branch with confirmation dialog
   await page.getByRole('tab', { name: /子图库/ }).click()
@@ -554,7 +666,7 @@ try {
   await page.getByText(/已归档子图「青川专案核查分支底稿」/).waitFor()
   assert.ok(observedDialogs.some(m => m.includes('确定归档子图')), `Expected archive confirmation dialog, got ${JSON.stringify(observedDialogs)}`)
 
-  // 8. 4-Viewport Responsive Bounding-Box Checks (1366+Copilot, 800, 390)
+  // 9. CE-1 4-Viewport Responsive Bounding-Box & Toolbar Non-Collision Checks (1366+Copilot, 800, 390)
   await page.getByRole('button', { name: '全局助手', exact: true }).click()
   await page.locator('#global-copilot').waitFor()
   await checkNoOverflow('1366-copilot-docked')
@@ -579,7 +691,7 @@ try {
   await picker.getByRole('button', { name: '加入对象集及关联' }).click()
   await page.getByText(/已加入「互保闭环风险主体集」及其直接关联/).waitFor()
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
-  console.log('Graph Reasoning V2 (图谱推演 · 子图实例管理工作台) E2E passed across stateful subgraphs, templates, histogram, Search Around, 5 modes, OSS Object Sets, and 4 viewports.')
+  console.log('Graph Reasoning V2 (渐进减负 + 现状查证/压力沙箱三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
   console.log('Screenshots saved to:', screenshotDir)
 } finally {
   await browser?.close().catch(() => {})

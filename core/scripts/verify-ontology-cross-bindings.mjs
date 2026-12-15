@@ -1,8 +1,8 @@
-// End-to-end Playwright verification for P0 Cross-Resource Type Bindings:
-// 1. Create reusable Value Type in DataStandardsView (/api/cognitive/value-types)
-// 2. Bind Object Type property to Value Type in OntologyDesignEditor + verify in Property Catalog
+// End-to-end Playwright verification for A+ Orthogonalized Type System & Cross-Resource Bindings:
+// 1. Verify /cognitive/data-standards smoothly redirects to /cognitive/glossary?tab=compliance & glossary compliance view
+// 2. Bind Object Type property to built-in domain scalar (credit_code) + weak glossary term_ref in OntologyDesignEditor
 // 3. Create Interface Contract + bind Object Type shared properties in EntityInterfaceModal
-// 4. Verify Precheck diff report, Atomic Publish, Interfaces/Shared Properties live views, and 1440px/390px responsiveness.
+// 4. Verify Precheck diff report, Atomic Publish, Interfaces/Shared Properties, Glossary compliance traceability, and Schema Graph term_refs.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -79,33 +79,27 @@ try {
     if (shots) await page.screenshot({ path: join(shots, name + '.png'), animations: 'disabled' })
   }
 
-  // 1. Create UnifiedCreditCode Value Type in 值类型
+  // 1. Verify retired /cognitive/data-standards redirects smoothly to Glossary Compliance tab, and /api/cognitive/value-types returns 410 Gone
+  const retiredRes = await fetch(apiOrigin + '/api/cognitive/value-types')
+  assert.equal(retiredRes.status, 410)
   await page.goto(viteOrigin + '/#/cognitive/data-standards')
-  await page.getByRole('heading', { level: 1, name: '值类型', exact: true }).waitFor()
-  await page.getByRole('button', { name: '＋ 新建值类型', exact: true }).click()
-  await page.getByPlaceholder('如 UnifiedCreditCode').fill('UnifiedCreditCode')
-  await page.getByPlaceholder('如 统一社会信用代码').fill('统一社会信用代码')
-  await page.getByPlaceholder('{"regex":"^[0-9A-Z]{18}$"}').fill('{"regex":"^[0-9A-HJ-NPQRTUWXY]{18}$","min_length":18,"max_length":18}')
-  await page.getByRole('button', { name: '保存草稿', exact: true }).click()
-  await page.locator('table').getByText('统一社会信用代码').waitFor()
-  await page.locator('table').getByText('UnifiedCreditCode').waitFor()
-  await shot('01-value-type-created')
+  await page.getByRole('heading', { level: 2, name: '贯标追溯（业务术语弱关联）', exact: true }).waitFor()
+  await shot('01-glossary-compliance-redirect')
 
-  // 2. Bind new Organization property to UnifiedCreditCode@0.1.0
+  // 2. Bind new Organization property to built-in credit_code + term_ref '统一社会信用代码'
   await page.goto(viteOrigin + '/#/cognitive/ontology/design?category=entity&copilotEntity=Organization')
   await page.getByRole('heading', { level: 2, name: '企业/机构主体', exact: true }).waitFor()
   await page.getByRole('button', { name: '＋ 新增属性', exact: true }).click()
   const propDialog = page.getByRole('dialog')
-  await propDialog.getByLabel('属性名称').fill('统一社会信用代码')
-  await propDialog.getByLabel('唯一标识').fill('unified_credit_code')
-  const vtSelect = propDialog.getByLabel('绑定值类型')
-  await vtSelect.waitFor()
-  await vtSelect.selectOption('UnifiedCreditCode@0.1.0')
-  await propDialog.getByText(/正则 \^\[0-9A-HJ-NPQRTUWXY\]\{18\}\$/).waitFor()
+  await propDialog.getByLabel('属性名称').fill('工商登记信用码')
+  await propDialog.getByLabel('唯一标识').fill('biz_reg_credit_code')
+  await propDialog.getByLabel('属性类型').click()
+  await propDialog.getByRole('option', { name: /credit_code/ }).click()
+  await propDialog.getByLabel('关联业务术语').fill('统一社会信用代码')
   await propDialog.getByRole('button', { name: '保存草稿', exact: true }).click()
   await propDialog.waitFor({ state: 'hidden' })
-  await page.locator('.vt-chip', { hasText: 'UnifiedCreditCode' }).waitFor()
-  await shot('02-property-bound-value-type')
+  await page.locator('.vt-chip', { hasText: '统一社会信用代码' }).waitFor()
+  await shot('02-property-bound-term-ref')
 
   // 3. Create Interface Contract LegalSubject & bind Organization properties
   await page.getByRole('button', { name: '＋ 绑定实现接口', exact: true }).click()
@@ -122,7 +116,7 @@ try {
   await ifaceDialog.getByRole('button', { name: '创建接口契约', exact: true }).click()
 
   // Auto-returned to bind view for Organization with LegalSubject selected
-  await ifaceDialog.getByLabel('映射共享属性 registration_no').selectOption('unified_credit_code')
+  await ifaceDialog.getByLabel('映射共享属性 registration_no').selectOption('biz_reg_credit_code')
   // legal_name is auto-matched to Organization.legal_name (text <-> string compatible)!
   assert.equal(await ifaceDialog.getByLabel('映射共享属性 legal_name').inputValue(), 'legal_name')
   await shot('03-interface-shared-property-mapping')
@@ -130,7 +124,7 @@ try {
   await ifaceDialog.waitFor({ state: 'hidden' })
 
   await page.locator('.iface-card', { hasText: '商事登记主体' }).waitFor()
-  await page.locator('.binding-pill', { hasText: /registration_no.*unified_credit_code/ }).waitFor()
+  await page.locator('.binding-pill', { hasText: /registration_no.*biz_reg_credit_code/ }).waitFor()
   await page.getByRole('region', { name: '下游引用与能力挂载' }).getByText('商事登记主体').waitFor()
   await shot('04-entity-detail-with-interface')
 
@@ -139,21 +133,20 @@ try {
   await shot('05-entity-detail-mobile-390')
   await page.setViewportSize({ width: 1440, height: 940 })
 
-  // 4. Verify Property Catalog projects and searches Value Type bindings
+  // 4. Verify Property Catalog projects and searches term_ref bindings
   await page.goto(viteOrigin + '/#/cognitive/ontology/properties')
   const propSearch = page.getByRole('searchbox', { name: '搜索属性名称、标识、对象或类型' })
   await propSearch.waitFor()
-  await propSearch.fill('UnifiedCreditCode')
-  await page.locator('.vt-tag', { hasText: 'UnifiedCreditCode' }).waitFor()
-  await shot('06-property-catalog-value-type')
+  await propSearch.fill('统一社会信用代码')
+  await page.locator('.vt-tag', { hasText: '统一社会信用代码' }).waitFor()
+  await shot('06-property-catalog-term-ref')
 
-  // 5. Run Precheck & Atomic Publish, then verify live Interfaces & Shared Properties views
+  // 5. Run Precheck & Atomic Publish, then verify live Interfaces, Glossary Compliance & Schema Graph
   await page.goto(viteOrigin + '/#/cognitive/ontology/design?category=entity&copilotEntity=Organization')
   await page.getByRole('button', { name: '预检并发布', exact: true }).click()
   const pubModal = page.getByRole('dialog', { name: '本体草稿发布预检' })
   await pubModal.waitFor()
   await pubModal.getByText('全部门禁通过').waitFor()
-  await pubModal.getByText(/UnifiedCreditCode@0\.1\.0/).waitFor()
   await pubModal.getByText('商事登记主体').waitFor()
   await shot('07-precheck-cross-resource-diffs')
 
@@ -171,16 +164,16 @@ try {
   await page.locator('section.contracts article', { hasText: 'registration_no' }).waitFor()
   await page.locator('section.contracts article', { hasText: 'legal_name' }).waitFor()
 
-  // Verify Schema Graph JSON projection includes value_types & interfaces on Organization
+  // Verify Schema Graph JSON projection includes term_refs & interfaces on Organization
   const graphRes = await fetch(apiOrigin + '/api/cognitive/ontology/schema-graph')
   assert.equal(graphRes.status, 200)
   const graphJson = await graphRes.json()
   const orgNode = graphJson.nodes.find(n => n.id === 'Organization')
-  assert.ok(orgNode?.value_types?.includes('UnifiedCreditCode@0.1.0'), 'schema-graph missing UnifiedCreditCode@0.1.0')
+  assert.ok(orgNode?.term_refs?.includes('统一社会信用代码'), 'schema-graph missing term_ref 统一社会信用代码')
   assert.ok(orgNode?.interfaces?.includes('LegalSubject'), 'schema-graph missing LegalSubject')
 
   assert.deepEqual(errors, [])
-  console.log('PASS P0 Cross-Resource Bindings E2E: Value Type -> Property -> Interface -> Shared Property -> Precheck -> Publish -> Schema Graph verified at 1440px & 390px.')
+  console.log('PASS A+ Cross-Resource Bindings E2E: TermRef + Built-in Domain Scalar -> Property -> Interface -> Shared Property -> Precheck -> Publish -> Schema Graph verified at 1440px & 390px.')
 } finally {
   await browser?.close()
   if (server.exitCode == null) {

@@ -27,5 +27,9 @@ async function save(){saving.value=true;error.value='';try{
 
 </script>
 <style scoped>
-.asset-groups{padding:3px 7px;border:1px solid #dce3ec;border-radius:5px;background:#fff;color:#547bb5;font-size:11px;cursor:pointer}.hint{font-size:12px;color:#8192aa;line-height:1.7}.option{display:flex;justify-content:space-between;padding:10px 0}.option>span{font-size:11px;color:#94a3b8}.actions{display:flex;gap:8px;align-items:center}.actions a{margin-right:auto;color:#2563eb;font-size:12px}.error{color:#b45309;font-size:12px}
+.asset-groups{padding:4px 9px;border:1px solid #dfe5ef;border-radius:7px;background:#fff;color:#547bb5;font:600 12px/1.3 inherit;cursor:pointer}
+.asset-groups:hover{border-color:#225bda;color:#225bda}
+html[data-theme='dark'] .asset-groups{background:#151d2a;border-color:#313e52;color:#9fb0c6}
+html[data-theme='dark'] .asset-groups:hover{border-color:#7daeff;color:#7daeff}
+.hint{font-size:12px;color:#8192aa;line-height:1.7}.option{display:flex;justify-content:space-between;padding:10px 0}.option>span{font-size:11px;color:#94a3b8}.actions{display:flex;gap:8px;align-items:center}.actions a{margin-right:auto;color:#2563eb;font-size:12px}.error{color:#b45309;font-size:12px}
 </style>

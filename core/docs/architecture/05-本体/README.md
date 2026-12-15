@@ -45,6 +45,8 @@
 | [02-对象建模](02-对象建模.md) | ObjectDef 结构、对象类型、属性定义 | Draft |
 | [03-关系建模](03-关系建模.md) | RelationDef 结构、方向性、基数 | Draft |
 | [04-trait机制](04-trait机制.md) | 后绑定标注、四层正交、消费者注册表 | Active |
+| [11-Struct复合值修改方案](11-Struct复合值修改方案-评审稿.md) | Struct 整值替换、证据与核验规则 | Draft |
+| [12-类型系统正交化与术语弱关联规格](12-类型系统正交化与术语弱关联规格.md) | A⁺ 无独立 ValueType 定稿：封闭 `TypeRef`、内置国标标量、`term_ref` 贯标直连与目标同构 `TargetBindings` | Active |
 | [对象工作台规格](对象工作台规格.md) | 工作台 UX 与数据绑定 | Draft |
 | [专家知识](专家知识.md) | 专家经验形态与准入 | Draft |
 | [业务版图规格](业务版图规格.md) | 版图六维度检索与入口 | Draft |

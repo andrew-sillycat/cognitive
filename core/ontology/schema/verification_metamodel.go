@@ -1,10 +1,13 @@
 package schema
 
 import (
+	"encoding/json"
 	"fmt"
 	"regexp"
 	"strconv"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 )
 
 // RiskTier 常量 — 模型包合规风险分级（对齐 02-architecture semantic_releases.risk_tier）。
@@ -82,11 +85,42 @@ type StructTypeDef struct {
 
 // StructFieldDef 复合值结构体的子字段契约。
 type StructFieldDef struct {
-	Type        string         `yaml:"type" json:"type"`
-	StructRef   string         `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`
-	Required    bool           `yaml:"required,omitempty" json:"required,omitempty"`
-	Description string         `yaml:"description,omitempty" json:"description,omitempty"`
-	Validation  *ValidationDef `yaml:"validation,omitempty" json:"validation,omitempty"`
+	Type             string         `yaml:"type" json:"type"`
+	StructRef        string         `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`
+	TermRef          string         `yaml:"term_ref,omitempty" json:"term_ref,omitempty"`
+	ValueTypeRef     string         `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`         // Retired(A+): 仅作退役字段报错检测
+	ValueTypeVersion string         `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"` // Retired(A+): 仅作退役字段报错检测
+	retiredVTKey     bool           `yaml:"-" json:"-"`
+	Required         bool           `yaml:"required,omitempty" json:"required,omitempty"`
+	Description      string         `yaml:"description,omitempty" json:"description,omitempty"`
+	Validation       *ValidationDef `yaml:"validation,omitempty" json:"validation,omitempty"`
+}
+
+// HasRetiredValueType 判断结构体子字段是否携带了已下线的 value_type_ref / value_type_version。
+func (f StructFieldDef) HasRetiredValueType() bool {
+	return f.retiredVTKey || strings.TrimSpace(f.ValueTypeRef) != "" || strings.TrimSpace(f.ValueTypeVersion) != ""
+}
+
+func (f *StructFieldDef) UnmarshalYAML(node *yaml.Node) error {
+	type rawStructField StructFieldDef
+	var raw rawStructField
+	if err := node.Decode(&raw); err != nil {
+		return err
+	}
+	*f = StructFieldDef(raw)
+	f.retiredVTKey = yamlNodeHasRetiredValueTypeKey(node)
+	return nil
+}
+
+func (f *StructFieldDef) UnmarshalJSON(data []byte) error {
+	type rawStructField StructFieldDef
+	var raw rawStructField
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+	*f = StructFieldDef(raw)
+	f.retiredVTKey = jsonBytesHasRetiredValueTypeKey(data)
+	return nil
 }
 
 // IsStructTypeRef 判断逻辑类型是否为复合结构体或结构体数组。
@@ -110,6 +144,7 @@ func ValidPropertyType(typeName string) bool {
 		"integer", "int", "int64", "int64[]", "long",
 		"float", "float[]", "double", "number", "number[]",
 		ValueTypeDecimal, ValueTypeMoneyFen, ValueTypeRateBps,
+		ValueTypeCreditCode, ValueTypeIDCard, ValueTypePhone, ValueTypeEmail,
 		"boolean", "bool",
 		"date", "date[]", "datetime", "datetime[]", "timestamp",
 		"enum",
@@ -118,46 +153,6 @@ func ValidPropertyType(typeName string) bool {
 		"file", "asset_set",
 		"geo_point", "geo_polygon", "geo_linestring", "spatiotemporal_trajectory_ref":
 		return true
-	default:
-		return false
-	}
-}
-
-// SupportsValueTypeBinding 判断属性类型是否支持绑定标量自定义值类型（Value Type）。
-func SupportsValueTypeBinding(propertyType string) bool {
-	switch propertyType {
-	case "string", "text", "enum",
-		"integer", "int", "int64", "long",
-		"float", "double", "number",
-		ValueTypeDecimal, ValueTypeMoneyFen, ValueTypeRateBps,
-		"boolean", "bool",
-		"date", "datetime", "timestamp":
-		return true
-	default:
-		return false
-	}
-}
-
-// CompatibleValueBaseType 判断自定义值类型 base_type 与本体属性逻辑类型是否兼容。
-func CompatibleValueBaseType(baseType, propertyType string) bool {
-	switch baseType {
-	case "string":
-		return propertyType == "string" || propertyType == "text" || propertyType == "enum"
-	case "integer":
-		return propertyType == "int" || propertyType == "integer" || propertyType == "int64" || propertyType == "long"
-	case "long":
-		return propertyType == "int64" || propertyType == "long" || propertyType == "int" || propertyType == "integer"
-	case "double":
-		return propertyType == "float" || propertyType == "double" || propertyType == "number" || propertyType == ValueTypeDecimal
-	case "decimal":
-		return propertyType == ValueTypeDecimal || propertyType == ValueTypeMoneyFen || propertyType == ValueTypeRateBps ||
-			propertyType == "float" || propertyType == "double" || propertyType == "number"
-	case "boolean":
-		return propertyType == "bool" || propertyType == "boolean"
-	case "date":
-		return propertyType == "date"
-	case "timestamp":
-		return propertyType == "timestamp" || propertyType == "datetime"
 	default:
 		return false
 	}

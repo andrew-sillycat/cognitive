@@ -22,7 +22,7 @@ func TestObjectSetApplicationScope(t *testing.T) {
 		t.Fatal(err)
 	}
 	model := &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"A": {Properties: map[string]schema.PropertyDef{"label": {}, "secret": {}}}, "B": {}}}
-	store, err := scope.NewStore(ctx, db, snapshot.Static{Model: model}, nil, nil, nil)
+	store, err := scope.NewStore(ctx, db, snapshot.Static{Model: model}, nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

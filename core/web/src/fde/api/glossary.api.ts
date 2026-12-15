@@ -2,139 +2,85 @@ import type { ServiceResult } from '../types'
 import { ServiceStateEnum } from '../types'
 import { cognitiveFetch } from './cognitiveFetch'
 
-// T-029 源域术语库。契约前缀：/api/source/glossary/*。
-// 术语库是源域规范底座，不写本体（本体术语在智域沉淀）。
-
 const BASE = '/api/source/glossary'
 
-// 后端对未实现路径会回退 SPA index.html（200 + text/html）。
-// 标准 requestJson 会因 .json() 抛错落到 Error，掩盖"未实现"真相。
-// 这里显式检测非 JSON 响应并映射为 Gap，如实呈现后端缺口，不 mock。
-async function requestGlossaryJson<T>(path: string): Promise<ServiceResult<T>> {
-  try {
-    const response = await cognitiveFetch(path, { headers: { Accept: 'application/json' } })
-
-    if (response.status === 204) return { state: ServiceStateEnum.Empty, data: null, message: 'empty response', status: response.status }
-    if (response.status === 403) return { state: ServiceStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
-    if (response.status === 404 || response.status === 501) return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    if (!response.ok) return { state: ServiceStateEnum.Error, data: null, message: `${path} failed with ${response.status}`, status: response.status }
-
-    const contentType = response.headers.get('content-type') ?? ''
-    if (!contentType.includes('application/json')) {
-      return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    }
-
-    const data = (await response.json()) as T
-    return { state: ServiceStateEnum.Ready, data, message: '', status: response.status }
-  } catch (error) {
-    return { state: ServiceStateEnum.Error, data: null, message: error instanceof Error ? error.message : 'network error' }
-  }
+export interface GlossaryStatsData {
+  terms: number
+  defined: number
+  standard_terms: number
+  bound_fields: number
+  dictionaries: number
+  categories: number
 }
 
-export function getGlossaryStats(): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/stats`)
+export interface SourceTermItem {
+  id: string
+  term: string
+  aliases?: string[]
+  definition?: string
+  note?: string
+  standard_code?: string
+  category?: string
+  updated_at?: string
 }
 
-export function getGlossaryTerms(params: Record<string,string> = {}): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/terms?${new URLSearchParams(params)}`)
+export interface DictionarySummaryItem {
+  key: string
+  alias?: string
+  entry_count: number
+  source: 'model_pack' | 'workspace'
+  read_only: boolean
 }
 
-export function getGlossaryTerm(termId: string): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/terms/${encodeURIComponent(termId)}`)
+export interface DictEntryItem {
+  code: string
+  label: string
+  meaning?: string
+  state?: string
 }
 
-export function getGlossarySynonyms(): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/synonyms`)
+export interface DictionaryDetailData {
+  key: string
+  alias?: string
+  source: 'model_pack' | 'workspace'
+  read_only: boolean
+  entries: DictEntryItem[]
 }
 
-export function getGlossaryDictionaries(): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/dictionaries`)
-}
-
-export function getGlossaryDictionaryEntries(dictId: string): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/dictionaries/${encodeURIComponent(dictId)}/entries`)
-}
-
-export function getGlossaryCategories(): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/categories`)
-}
-
-export function getGlossaryDomains(): Promise<ServiceResult<unknown>> {
-  return requestGlossaryJson<unknown>(`${BASE}/domains`)
-}
-
-export interface CreateDomainPayload {
-  name: string
-  owner?: string
-}
-
-export function createGlossaryDomain(payload: CreateDomainPayload): Promise<ServiceResult<unknown>> {
-  return postGlossaryJson<unknown>(`${BASE}/domains`, payload)
+export interface TermBindingItem {
+  term_ref: string
+  term_id?: string
+  term: string
+  standard_code?: string
+  owner_kind: string
+  owner_key: string
+  owner_label: string
+  field_key: string
+  field_label: string
+  field_type: string
 }
 
 export interface CreateTermPayload {
   term: string
+  aliases?: string[]
   definition?: string
   note?: string
-  aliases?: string[]
+  standard_code?: string
   category?: string
 }
 
-export interface ImportDictionaryPayload {
-  file: File
-  dict_key?: string
+export interface UpdateTermPayload {
+  term: string
+  aliases: string[]
+  definition: string
+  note: string
+  standard_code?: string
 }
 
-async function postGlossaryJson<T>(path: string, body: unknown): Promise<ServiceResult<T>> {
-  try {
-    const response = await cognitiveFetch(path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(body)
-    })
-
-    if (response.status === 403) return { state: ServiceStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
-    if (response.status === 404 || response.status === 501) return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    if (!response.ok) return { state: ServiceStateEnum.Error, data: null, message: `${path} failed with ${response.status}`, status: response.status }
-
-    const contentType = response.headers.get('content-type') ?? ''
-    if (!contentType.includes('application/json')) {
-      return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    }
-
-    const data = (await response.json()) as T
-    return { state: ServiceStateEnum.Ready, data, message: '', status: response.status }
-  } catch (error) {
-    return { state: ServiceStateEnum.Error, data: null, message: error instanceof Error ? error.message : 'network error' }
-  }
-}
-
-async function postGlossaryFormData<T>(path: string, formData: FormData): Promise<ServiceResult<T>> {
-  try {
-    const response = await cognitiveFetch(path, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: formData
-    })
-
-    if (response.status === 403) return { state: ServiceStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
-    if (response.status === 404 || response.status === 501) return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    if (!response.ok) return { state: ServiceStateEnum.Error, data: null, message: `${path} failed with ${response.status}`, status: response.status }
-
-    const contentType = response.headers.get('content-type') ?? ''
-    if (!contentType.includes('application/json')) {
-      return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    }
-
-    const data = (await response.json()) as T
-    return { state: ServiceStateEnum.Ready, data, message: '', status: response.status }
-  } catch (error) {
-    return { state: ServiceStateEnum.Error, data: null, message: error instanceof Error ? error.message : 'network error' }
-  }
-}
-
-export function createGlossaryTerm(payload: CreateTermPayload): Promise<ServiceResult<unknown>> {
-  return postGlossaryJson<unknown>(`${BASE}/terms`, payload)
+export interface CreateDictionaryPayload {
+  key: string
+  alias: string
+  entries?: DictEntryItem[]
 }
 
 export interface CreateDictEntryPayload {
@@ -143,17 +89,155 @@ export interface CreateDictEntryPayload {
   meaning?: string
 }
 
-export function createGlossaryDictEntry(dictId: string, payload: CreateDictEntryPayload): Promise<ServiceResult<unknown>> {
-  return postGlossaryJson<unknown>(`${BASE}/dictionaries/${encodeURIComponent(dictId)}/entries`, payload)
+async function parseErrorMessage(response: Response, fallback: string): Promise<string> {
+  try {
+    const raw = await response.text()
+    if (!raw) return fallback
+    try {
+      const parsed = JSON.parse(raw) as { message?: string; Message?: string }
+      return parsed.message || parsed.Message || raw
+    } catch {
+      return raw
+    }
+  } catch {
+    return fallback
+  }
 }
 
-export function importGlossaryDictionary(file: File, dictKey?: string): Promise<ServiceResult<unknown>> {
+async function requestGlossaryJson<T>(path: string, init?: RequestInit): Promise<ServiceResult<T>> {
+  try {
+    const response = await cognitiveFetch(path, {
+      ...init,
+      headers: {
+        Accept: 'application/json',
+        ...(init?.headers || {})
+      }
+    })
+
+    if (response.status === 403) {
+      return { state: ServiceStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
+    }
+    if (response.status === 501) {
+      return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
+    }
+    if (!response.ok) {
+      const msg = await parseErrorMessage(response, `${path} failed with ${response.status}`)
+      return { state: ServiceStateEnum.Error, data: null, message: msg, status: response.status }
+    }
+
+    if (response.status === 204) {
+      return { state: ServiceStateEnum.Ready, data: null, message: '', status: response.status }
+    }
+
+    const contentType = response.headers.get('content-type') ?? ''
+    if (!contentType.includes('application/json')) {
+      return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
+    }
+
+    const data = (await response.json()) as T
+    return { state: ServiceStateEnum.Ready, data, message: '', status: response.status }
+  } catch (error) {
+    return {
+      state: ServiceStateEnum.Error,
+      data: null,
+      message: error instanceof Error ? error.message : 'network error'
+    }
+  }
+}
+
+export interface GetTermsParams {
+  category?: string
+  q?: string
+  group?: string
+  scope?: string
+  workspace_id?: string
+}
+
+export function getGlossaryStats(): Promise<ServiceResult<GlossaryStatsData>> {
+  return requestGlossaryJson<GlossaryStatsData>(`${BASE}/stats`)
+}
+
+export function getGlossaryTerms(params: GetTermsParams = {}): Promise<ServiceResult<{ items: SourceTermItem[] }>> {
+  const qs = new URLSearchParams()
+  if (params.category) qs.set('category', params.category)
+  if (params.q) qs.set('q', params.q)
+  if (params.group) qs.set('group', params.group)
+  if (params.scope) qs.set('scope', params.scope)
+  if (params.workspace_id) qs.set('workspace_id', params.workspace_id)
+  const suffix = qs.toString() ? `?${qs.toString()}` : ''
+  return requestGlossaryJson<{ items: SourceTermItem[] }>(`${BASE}/terms${suffix}`)
+}
+
+export function createGlossaryTerm(payload: CreateTermPayload): Promise<ServiceResult<SourceTermItem>> {
+  return requestGlossaryJson<SourceTermItem>(`${BASE}/terms`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+}
+
+export function updateGlossaryTerm(id: string, payload: UpdateTermPayload): Promise<ServiceResult<SourceTermItem>> {
+  return requestGlossaryJson<SourceTermItem>(`${BASE}/terms/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+}
+
+export function deleteGlossaryTerm(id: string): Promise<ServiceResult<{ deleted: string }>> {
+  return requestGlossaryJson<{ deleted: string }>(`${BASE}/terms/${encodeURIComponent(id)}`, {
+    method: 'DELETE'
+  })
+}
+
+export function getGlossaryDictionaries(): Promise<ServiceResult<{ items: DictionarySummaryItem[] }>> {
+  return requestGlossaryJson<{ items: DictionarySummaryItem[] }>(`${BASE}/dictionaries`)
+}
+
+export function getGlossaryDictionaryEntries(key: string): Promise<ServiceResult<DictionaryDetailData>> {
+  return requestGlossaryJson<DictionaryDetailData>(`${BASE}/dictionaries/${encodeURIComponent(key)}/entries`)
+}
+
+export function createGlossaryDictionary(payload: CreateDictionaryPayload): Promise<ServiceResult<DictionarySummaryItem>> {
+  return requestGlossaryJson<DictionarySummaryItem>(`${BASE}/dictionaries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+}
+
+export function deleteGlossaryDictionary(key: string): Promise<ServiceResult<{ deleted: string }>> {
+  return requestGlossaryJson<{ deleted: string }>(`${BASE}/dictionaries/${encodeURIComponent(key)}`, {
+    method: 'DELETE'
+  })
+}
+
+export function createGlossaryDictEntry(dictKey: string, payload: CreateDictEntryPayload): Promise<ServiceResult<DictEntryItem>> {
+  return requestGlossaryJson<DictEntryItem>(`${BASE}/dictionaries/${encodeURIComponent(dictKey)}/entries`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+}
+
+export function deleteGlossaryDictEntry(dictKey: string, code: string): Promise<ServiceResult<{ deleted: string }>> {
+  return requestGlossaryJson<{ deleted: string }>(
+    `${BASE}/dictionaries/${encodeURIComponent(dictKey)}/entries/${encodeURIComponent(code)}`,
+    { method: 'DELETE' }
+  )
+}
+
+export function importGlossaryDictionary(file: File, dictKey?: string, alias?: string): Promise<ServiceResult<{ items: DictionarySummaryItem[] }>> {
   const formData = new FormData()
   formData.append('file', file)
   if (dictKey) formData.append('dict_key', dictKey)
-  return postGlossaryFormData<unknown>(`${BASE}/dictionaries/import`, formData)
+  if (alias) formData.append('alias', alias)
+  return requestGlossaryJson<{ items: DictionarySummaryItem[] }>(`${BASE}/dictionaries/import`, {
+    method: 'POST',
+    body: formData
+  })
 }
 
-export async function updateGlossaryTerm(id: string, payload: {term:string; definition:string; note:string}): Promise<ServiceResult<unknown>> {
- try { const response=await cognitiveFetch(`${BASE}/terms/${encodeURIComponent(id)}`,{method:'PATCH',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});if(!response.ok)return {state:ServiceStateEnum.Error,data:null,message:await response.text()};return {state:ServiceStateEnum.Ready,data:await response.json(),message:''} }catch(error){return {state:ServiceStateEnum.Error,data:null,message:String(error)}}
+export function getGlossaryBindings(): Promise<ServiceResult<{ items: TermBindingItem[] }>> {
+  return requestGlossaryJson<{ items: TermBindingItem[] }>(`${BASE}/bindings`)
 }

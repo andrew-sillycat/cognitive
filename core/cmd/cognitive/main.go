@@ -69,7 +69,6 @@ import (
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/platform/authn"
 	platformcapability "dintal.io/harvest/platform/capability"
@@ -90,7 +89,7 @@ import (
 
 const (
 	defaultDSN                  = "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable"
-	defaultModelPack            = "model_packs/futian-oa-drafting-v0.2"
+	defaultModelPack            = "ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml"
 	defaultListenAddr           = ":9902"
 	defaultLLMConfig            = "config.yaml"
 	defaultSQLiteDSN            = "file:dintal-ontology.sqlite?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
@@ -493,11 +492,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("Groups repository: %v", err)
 	}
-	valueTypeService, err := valuetypes.NewService(ctx, db)
-	if err != nil {
-		log.Fatalf("Value Types repository: %v", err)
-	}
-	functionService, err := functions.NewService(ctx, db, valueTypeService, snap)
+	functionService, err := functions.NewService(ctx, db, snap)
 	if err != nil {
 		log.Fatalf("Functions repository: %v", err)
 	}
@@ -505,14 +500,21 @@ func main() {
 	if err != nil {
 		log.Fatalf("Logic asset repository: %v", err)
 	}
-	logicRuntime := &logicruntime.Runtime{Store: logicAssetStore, Values: valueTypeService}
+	logicRuntime := &logicruntime.Runtime{Store: logicAssetStore}
 	if *logicCodeImage != "" {
 		logicRuntime.Code, err = logicruntime.NewDockerCodeExecutor(*logicCodeImage)
 		if err != nil {
 			log.Fatalf("Logic code executor: %v", err)
 		}
 	}
-	sourceGlossaryService := glossary.NewSourceGlossaryService(snap, sourceTermStore, glossary.NewMemSynonymStore(), glossary.NewMemDictionaryStore())
+	var dictStore glossary.DictionaryStore
+	if ds, err := glossary.NewSQLDictionaryStore(ctx, db); err != nil {
+		log.Printf("warning: source_dictionary sql store, fallback to mem: %v", err)
+		dictStore = glossary.NewMemDictionaryStore()
+	} else {
+		dictStore = ds
+	}
+	sourceGlossaryService := glossary.NewSourceGlossaryService(snap, sourceTermStore, nil, dictStore)
 
 	assetStore := foundryassets.NewMemAssetStore()
 	assetService := foundryassets.NewAssetService(snap, assetStore)
@@ -706,7 +708,6 @@ func main() {
 		log.Fatalf("cognitive-server: initialize scene views: %v", err)
 	}
 	ontologyDesign.WithViewStore(designViewStore{views: sceneViews})
-	ontologyDesign.WithValueTypes(valueTypeService)
 	// 卡片底座产卡编排层：S4 探索诊断卡片流（诊断/缺口/统计/溯源/追踪），只读。
 	cardService := businessmap.NewCardService(businessMap, lineageView)
 
@@ -780,7 +781,7 @@ func main() {
 		log.Printf("cognitive-server: Factory releases commit to Gitea %s/%s", *giteaOwner, *giteaRepo)
 	}
 
-	osdkStore, err := osdk.NewStore(ctx, db, snap, functionService, logicAssetStore, valueTypeService)
+	osdkStore, err := osdk.NewStore(ctx, db, snap, functionService, logicAssetStore)
 	if err != nil {
 		log.Fatalf("OSDK repository: %v", err)
 	}
@@ -836,7 +837,6 @@ func main() {
 		BusinessResource:   businessResourceService,
 		SourceGlossary:     sourceGlossaryService,
 		Groups:             groupService,
-		ValueTypes:         valueTypeService,
 		Functions:          functionService,
 		LogicAssets:        logicAssetStore,
 		LogicRuntime:       logicRuntime,

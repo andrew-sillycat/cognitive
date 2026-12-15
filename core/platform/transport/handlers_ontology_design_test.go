@@ -9,7 +9,6 @@ import (
 
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/ontology/schema"
 	_ "modernc.org/sqlite"
@@ -228,11 +227,7 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	values, err := valuetypes.NewService(t.Context(), db)
-	if err != nil {
-		t.Fatal(err)
-	}
-	h := NewHandler(Deps{OntologyDesign: design, ValueTypes: values, Snapshot: live})
+	h := NewHandler(Deps{OntologyDesign: design, Snapshot: live})
 	principal := authn.Principal{
 		TenantID:    "T1",
 		OrgID:       "O1",
@@ -255,26 +250,26 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 		return w.Body.Bytes()
 	}
 
-	// Create Value Type in workspace ws-credit.
+	// Retired /api/cognitive/value-types endpoint responds with 410 Gone.
 	req("POST", "/api/cognitive/value-types?scope=project&workspace_id=ws-credit",
-		`{"id":"CreditCode","version":"1.0.0","name":"统一社会信用代码","base_type":"string","constraints":{"min_length":18,"max_length":18}}`, 200)
+		`{"id":"CreditCode","version":"1.0.0","name":"统一社会信用代码","base_type":"string"}`, 410)
 
 	var draft designResponse
 	if err := json.Unmarshal(req("GET", designRoot, "", 200), &draft); err != nil {
 		t.Fatal(err)
 	}
 
-	// Wrong workspace ws-other cannot resolve ws-credit Value Type.
-	req("POST", designRoot+"/entities/Company/properties?scope=project&workspace_id=ws-other",
+	// Retired value_type_ref on property creation is explicitly rejected with 422.
+	req("POST", designRoot+"/entities/Company/properties?scope=project&workspace_id=ws-credit",
 		`{"base":"`+draft.Base+`","revision":0,"key":"credit_code","label":"信用代码","type":"string","required":true,"value_type_ref":"CreditCode","value_type_version":"1.0.0"}`, 422)
 
-	// Matching workspace ws-credit resolves and binds CreditCode@1.0.0.
+	// Built-in credit_code scalar + term_ref weak binding succeeds cleanly.
 	req("POST", designRoot+"/entities/Company/properties?scope=project&workspace_id=ws-credit",
-		`{"base":"`+draft.Base+`","revision":0,"key":"credit_code","label":"信用代码","type":"string","required":true,"value_type_ref":"CreditCode","value_type_version":"1.0.0"}`, 201)
+		`{"base":"`+draft.Base+`","revision":0,"key":"credit_code","label":"信用代码","type":"credit_code","required":true,"term_ref":"统一社会信用代码"}`, 201)
 
 	// Create Interface & bind Company to Interface.
 	req("POST", designRoot+"/interfaces",
-		`{"base":"`+draft.Base+`","revision":1,"key":"LegalSubject","label":"商事主体","description":"具备统一社会信用代码的法人主体","shared_properties":[{"key":"legal_name","type":"string","required":true},{"key":"registration_no","type":"string","required":true}]}`, 201)
+		`{"base":"`+draft.Base+`","revision":1,"key":"LegalSubject","label":"商事主体","description":"具备统一社会信用代码的法人主体","shared_properties":[{"key":"legal_name","type":"string","required":true},{"key":"registration_no","type":"credit_code","term_ref":"统一社会信用代码","required":true}]}`, 201)
 	req("POST", designRoot+"/entities/Company/interfaces",
 		`{"base":"`+draft.Base+`","revision":2,"key":"LegalSubject","property_bindings":{"legal_name":"name","registration_no":"credit_code"}}`, 201)
 
@@ -284,13 +279,13 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	req("POST", designRoot+"/journeys",
 		`{"base":"`+draft.Base+`","revision":4,"key":"company_onboarding","label":"企业准入核验旅程","tracked_object_type":"Company","objective":"核验企业商事主体资格并落库信用代码","reads":["Company.name","Company.credit_code"],"requires_approval":true,"success_field":"credit_code","stages":[{"id":"check","name":"资格核验","action_refs":["verify_registration"]}]}`, 201)
 
-	// Publish to active runtime snapshot and verify schema-graph projects both value_types and interfaces.
+	// Publish to active runtime snapshot and verify schema-graph projects both term_refs and interfaces.
 	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":5,"version":"1.1.0"}`, 200)
 	if len(live.CurrentModel().Actions) != 1 || len(live.CurrentModel().Journeys) != 1 {
 		t.Fatalf("expected published actions and journeys on live model: %+v", live.CurrentModel())
 	}
 	graphRaw := string(req("GET", "/api/cognitive/ontology/schema-graph", "", 200))
-	if !strings.Contains(graphRaw, `"CreditCode@1.0.0"`) || !strings.Contains(graphRaw, `"LegalSubject"`) {
-		t.Fatalf("schema-graph did not project bound value_types and interfaces: %s", graphRaw)
+	if !strings.Contains(graphRaw, `"统一社会信用代码"`) || !strings.Contains(graphRaw, `"LegalSubject"`) {
+		t.Fatalf("schema-graph did not project bound term_refs and interfaces: %s", graphRaw)
 	}
 }

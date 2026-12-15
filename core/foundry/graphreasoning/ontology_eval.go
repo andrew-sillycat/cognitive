@@ -444,7 +444,7 @@ func (svc *Service) loadOntologyAssets(ctx context.Context, scope Scope, model *
 			outName, outType := "", ""
 			if len(def.Spec.Outputs) > 0 {
 				outName = def.Spec.Outputs[0].Name
-				outType = cmp.Or(def.Spec.Outputs[0].ValueTypeRef, def.Spec.Outputs[0].Type)
+				outType = def.Spec.Outputs[0].Type
 			}
 			formula := strings.TrimSpace(def.Implementation.Source)
 			if formula == "" {
@@ -1037,7 +1037,7 @@ func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *s
 			inputNames = append(inputNames, p.Name)
 		}
 		outPort := fn.Spec.Outputs[0]
-		outType := cmp.Or(outPort.ValueTypeRef, outPort.Type)
+		outType := outPort.Type
 		formula := strings.TrimSpace(fn.Implementation.Source)
 		inputs, complete := resolveNodeInputs(model, fullGraph, nodeSteps, node, inputNames, nil)
 		metric := NodeFunctionMetric{

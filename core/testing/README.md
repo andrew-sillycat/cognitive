@@ -9,7 +9,7 @@
 | L3 数据接入 | `make test-integration` | 模型映射、CSV 解析、候选行和试运行回执 |
 | L3 服务端端到端 | `make test-e2e` | 真实 HTTP 路由返回的模型概览。进程内启动临时服务，无需浏览器 |
 | L4 行业验收 | `make test-industry` | 带 industry 标签运行使用兄弟工程 solutions 的 Go 包，保留方案加载和业务断言 |
-| 本地安装包验收 | `make test-localpack` | 须有 core/model_packs/futian-oa-drafting-v0.2，缺包会失败 |
+| 本地安装包验收 | `make test-localpack` | 需有效的 core/model_packs 模型包 fixture；当前无已校验 fixture，仅空跑 localpack 标签 |
 
 `make test` 执行 L1 至 L3。方案发布前另行执行仓库根的 `make solutions-check` 和 `make test-industry`。前者验证清单和转换工具，后者通过产品运行时加载方案。两者都应通过。行业验收失败不会改变平台检查结果。
 

@@ -3,6 +3,7 @@ package glossary
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -46,16 +47,20 @@ func (s *SQLiteSourceTermStore) seedIfEmpty(ctx context.Context) error {
 
 func (s *SQLiteSourceTermStore) ensureSchema(ctx context.Context) error {
 	_, err := s.db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS source_term (
-		id           TEXT PRIMARY KEY,
-		term         TEXT NOT NULL,
-		definition   TEXT,
-		note         TEXT,
-		category     TEXT,
-		updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+		id            TEXT PRIMARY KEY,
+		term          TEXT NOT NULL,
+		aliases_json  TEXT,
+		definition    TEXT,
+		note          TEXT,
+		standard_code TEXT,
+		category      TEXT,
+		updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
 	)`)
 	if err != nil {
 		return fmt.Errorf("source_term_store: ensure schema: %w", err)
 	}
+	_, _ = s.db.ExecContext(ctx, `ALTER TABLE source_term ADD COLUMN standard_code TEXT`)
+	_, _ = s.db.ExecContext(ctx, `ALTER TABLE source_term ADD COLUMN aliases_json TEXT`)
 	return nil
 }
 
@@ -66,7 +71,7 @@ func (s *SQLiteSourceTermStore) Count(ctx context.Context) (int, error) {
 }
 
 func (s *SQLiteSourceTermStore) List(ctx context.Context, filter SourceTermFilter) ([]SourceTerm, error) {
-	q := `SELECT id, term, definition, note, category, updated_at FROM source_term`
+	q := `SELECT id, term, aliases_json, definition, note, standard_code, category, updated_at FROM source_term`
 	var conds []string
 	var args []any
 	if filter.Category != "" {
@@ -100,7 +105,7 @@ func (s *SQLiteSourceTermStore) List(ctx context.Context, filter SourceTermFilte
 }
 
 func (s *SQLiteSourceTermStore) GetByID(ctx context.Context, id string) (*SourceTerm, error) {
-	row := s.db.QueryRowContext(ctx, `SELECT id, term, definition, note, category, updated_at FROM source_term WHERE id = ?`, id)
+	row := s.db.QueryRowContext(ctx, `SELECT id, term, aliases_json, definition, note, standard_code, category, updated_at FROM source_term WHERE id = ?`, id)
 	t, err := scanSourceTermRow(row)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -113,12 +118,12 @@ func (s *SQLiteSourceTermStore) GetByID(ctx context.Context, id string) (*Source
 
 func (s *SQLiteSourceTermStore) Create(ctx context.Context, t *SourceTerm) error {
 	if t.ID == "" {
-		t.ID = fmt.Sprintf("sterm-%d", time.Now().UnixMilli())
+		t.ID = nextSourceTermID()
 	}
 	t.UpdatedAt = time.Now()
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO source_term (id, term, definition, note, category, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
-		t.ID, t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt,
+		`INSERT INTO source_term (id, term, aliases_json, definition, note, standard_code, category, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+		t.ID, t.Term, encodeAliasesJSON(t.Aliases), t.Definition, t.Note, t.StandardCode, t.Category, t.UpdatedAt,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: create: %w", err)
@@ -128,43 +133,86 @@ func (s *SQLiteSourceTermStore) Create(ctx context.Context, t *SourceTerm) error
 
 func (s *SQLiteSourceTermStore) Update(ctx context.Context, t *SourceTerm) error {
 	t.UpdatedAt = time.Now()
-	_, err := s.db.ExecContext(ctx,
-		`UPDATE source_term SET term=?, definition=?, note=?, category=?, updated_at=? WHERE id=?`,
-		t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt, t.ID,
+	res, err := s.db.ExecContext(ctx,
+		`UPDATE source_term SET term=?, aliases_json=?, definition=?, note=?, standard_code=?, category=?, updated_at=? WHERE id=?`,
+		t.Term, encodeAliasesJSON(t.Aliases), t.Definition, t.Note, t.StandardCode, t.Category, t.UpdatedAt, t.ID,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: update: %w", err)
+	}
+	if n, err := res.RowsAffected(); err == nil && n == 0 {
+		return ErrTermNotFound
+	}
+	return nil
+}
+
+func (s *SQLiteSourceTermStore) Delete(ctx context.Context, id string) error {
+	res, err := s.db.ExecContext(ctx, `DELETE FROM source_term WHERE id = ?`, id)
+	if err != nil {
+		return fmt.Errorf("source_term_store: delete: %w", err)
+	}
+	n, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n == 0 {
+		return ErrTermNotFound
 	}
 	return nil
 }
 
 // --- scan helpers ---
 
+func encodeAliasesJSON(aliases []string) string {
+	if len(aliases) == 0 {
+		return ""
+	}
+	b, err := json.Marshal(aliases)
+	if err != nil {
+		return ""
+	}
+	return string(b)
+}
+
+func decodeAliasesJSON(raw string) []string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil
+	}
+	var out []string
+	if err := json.Unmarshal([]byte(raw), &out); err != nil || len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
 func scanSourceTerm(rows *sql.Rows) (SourceTerm, error) {
 	var t SourceTerm
-	var def, note, category sql.NullString
+	var aliasesJSON, def, note, stdCode, category sql.NullString
 	var updatedAt sql.NullString
-	if err := rows.Scan(&t.ID, &t.Term, &def, &note, &category, &updatedAt); err != nil {
+	if err := rows.Scan(&t.ID, &t.Term, &aliasesJSON, &def, &note, &stdCode, &category, &updatedAt); err != nil {
 		return t, err
 	}
-	fillSourceTerm(&t, def, note, category, updatedAt)
+	fillSourceTerm(&t, aliasesJSON, def, note, stdCode, category, updatedAt)
 	return t, nil
 }
 
 func scanSourceTermRow(row *sql.Row) (SourceTerm, error) {
 	var t SourceTerm
-	var def, note, category sql.NullString
+	var aliasesJSON, def, note, stdCode, category sql.NullString
 	var updatedAt sql.NullString
-	if err := row.Scan(&t.ID, &t.Term, &def, &note, &category, &updatedAt); err != nil {
+	if err := row.Scan(&t.ID, &t.Term, &aliasesJSON, &def, &note, &stdCode, &category, &updatedAt); err != nil {
 		return t, err
 	}
-	fillSourceTerm(&t, def, note, category, updatedAt)
+	fillSourceTerm(&t, aliasesJSON, def, note, stdCode, category, updatedAt)
 	return t, nil
 }
 
-func fillSourceTerm(t *SourceTerm, def, note, category, updatedAt sql.NullString) {
+func fillSourceTerm(t *SourceTerm, aliasesJSON, def, note, stdCode, category, updatedAt sql.NullString) {
+	t.Aliases = decodeAliasesJSON(aliasesJSON.String)
 	t.Definition = def.String
 	t.Note = note.String
+	t.StandardCode = stdCode.String
 	t.Category = category.String
 	if updatedAt.Valid {
 		if ts, err := time.Parse("2006-01-02 15:04:05", updatedAt.String); err == nil {

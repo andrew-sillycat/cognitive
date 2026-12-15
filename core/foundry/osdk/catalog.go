@@ -13,7 +13,6 @@ import (
 
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/query"
 	"dintal.io/ontology/schema"
@@ -25,8 +24,7 @@ type Property struct {
 	Type     string `json:"type"`
 	Required bool   `json:"required"`
 	Struct   string `json:"structRef,omitempty"`
-	Value    string `json:"valueTypeRef,omitempty"`
-	Version  string `json:"valueTypeVersion,omitempty"`
+	TermRef  string `json:"termRef,omitempty"`
 }
 type Object struct {
 	Key        string     `json:"key"`
@@ -96,7 +94,6 @@ type Rule struct {
 	Inputs   []schema.LogicPortDef `json:"inputs"`
 	Joined   []string              `json:"-"`
 	Digest   string                `json:"-"`
-	Values   []string              `json:"-"`
 }
 type Catalog struct {
 	Domain     string                          `json:"ontologyDomain"`
@@ -108,7 +105,6 @@ type Catalog struct {
 	Functions  []Function                      `json:"functions"`
 	Rules      []Rule                          `json:"rules"`
 	Structs    map[string]schema.StructTypeDef `json:"structTypes,omitempty"`
-	Values     map[string]valuetypes.ValueType `json:"valueTypes,omitempty"`
 }
 type Tool struct {
 	Name        string `json:"name"`
@@ -137,8 +133,7 @@ func ruleInfo(version *logicassets.Version) (Rule, error) {
 		} `json:"ruleLogic"`
 	}
 	var contract struct {
-		Inputs   []schema.LogicPortDef      `json:"inputs"`
-		Bindings *logicassets.ValueBindings `json:"value_bindings"`
+		Inputs []schema.LogicPortDef `json:"inputs"`
 	}
 	if err := json.Unmarshal(version.Implementation.Config, &config); err != nil {
 		return Rule{}, err
@@ -147,14 +142,6 @@ func ruleInfo(version *logicassets.Version) (Rule, error) {
 		return Rule{}, err
 	}
 	rule := Rule{ID: version.ID, Version: version.Version, Name: version.Name, Host: config.Meta.Host, Category: config.Meta.Category, Inputs: contract.Inputs, Joined: config.Meta.Joined, Digest: Digest(encoded(version.Definition))}
-	if bindings := contract.Bindings; bindings != nil {
-		for _, input := range bindings.Inputs {
-			rule.Values = append(rule.Values, input.Definition.ID+"@"+input.Definition.Version)
-		}
-		if output := bindings.Output; output != nil {
-			rule.Values = append(rule.Values, output.Definition.ID+"@"+output.Definition.Version)
-		}
-	}
 	return rule, nil
 }
 func (store *Store) Catalog(ctx context.Context, ns string) (Catalog, error) {
@@ -170,22 +157,13 @@ func (store *Store) Resolve(ctx context.Context, ns string, app Application) (*R
 
 func (store *Store) resolve(ctx context.Context, ns string, app Application, all bool) (*ResolvedApplication, error) {
 	model := store.Model.CurrentModel()
-	catalog := Catalog{Domain: model.Domain, Version: model.Version, Objects: []Object{}, Links: []Link{}, Interfaces: []Interface{}, Actions: []Action{}, Functions: []Function{}, Rules: []Rule{}, Structs: map[string]schema.StructTypeDef{}, Values: map[string]valuetypes.ValueType{}}
+	catalog := Catalog{Domain: model.Domain, Version: model.Version, Objects: []Object{}, Links: []Link{}, Interfaces: []Interface{}, Actions: []Action{}, Functions: []Function{}, Rules: []Rule{}, Structs: map[string]schema.StructTypeDef{}}
 	app.Warnings = nil
 	app.ToolNames = []string{}
 	app.Functions = slices.Clone(app.Functions)
 	missing := []string{}
 	if !all && app.Domain != model.Domain {
 		missing = append(missing, "ontology:"+app.Domain)
-	}
-	values, err := store.Values.List(ctx, ns)
-	if err != nil {
-		return nil, err
-	}
-	valueIndex := map[string]valuetypes.ValueType{}
-	for _, value := range values {
-		value.UpdatedAt = ""
-		valueIndex[value.ID+"@"+value.Version] = value
 	}
 	var includeStruct func(string)
 	includeStruct = func(id string) {
@@ -205,17 +183,7 @@ func (store *Store) resolve(ctx context.Context, ns string, app Application, all
 			includeStruct(field.StructRef)
 		}
 	}
-	includeValue := func(prop Property) Property {
-		if prop.Value != "" {
-			key := prop.Value + "@" + prop.Version
-			value, ok := valueIndex[key]
-			if !ok {
-				missing = append(missing, "valueType:"+key)
-			} else {
-				catalog.Values[key] = value
-				prop.Type = value.BaseType
-			}
-		}
+	includeProp := func(prop Property) Property {
 		includeStruct(prop.Struct)
 		return prop
 	}
@@ -231,7 +199,7 @@ func (store *Store) resolve(ctx context.Context, ns string, app Application, all
 		}
 		for _, name := range slices.Sorted(maps.Keys(entity.Properties)) {
 			prop := entity.Properties[name]
-			obj.Properties = append(obj.Properties, includeValue(Property{name, cmp.Or(prop.DisplayLabel, name), prop.Type, prop.Required, prop.StructRef, prop.ValueTypeRef, prop.ValueTypeVersion}))
+			obj.Properties = append(obj.Properties, includeProp(Property{Key: name, Name: cmp.Or(prop.DisplayLabel, name), Type: prop.Type, Required: prop.Required, Struct: prop.StructRef, TermRef: prop.TermRef}))
 		}
 		catalog.Objects = append(catalog.Objects, obj)
 	}
@@ -326,7 +294,7 @@ func (store *Store) resolve(ctx context.Context, ns string, app Application, all
 		ports := func(items []schema.FunctionPort) []Property {
 			out := []Property{}
 			for _, port := range items {
-				out = append(out, includeValue(Property{Name: port.Name, Type: port.Type, Required: port.Required, Value: port.ValueTypeRef, Version: port.ValueTypeVersion}))
+				out = append(out, includeProp(Property{Name: port.Name, Type: port.Type, Required: port.Required, TermRef: port.TermRef}))
 			}
 			return out
 		}
@@ -380,13 +348,6 @@ func (store *Store) resolve(ctx context.Context, ns string, app Application, all
 		item, err := ruleInfo(version)
 		if err != nil {
 			return nil, err
-		}
-		for _, key := range item.Values {
-			if value, ok := valueIndex[key]; ok {
-				catalog.Values[key] = value
-			} else {
-				missing = append(missing, "valueType:"+key)
-			}
 		}
 		rules[item.ID] = item
 		catalog.Rules = append(catalog.Rules, item)

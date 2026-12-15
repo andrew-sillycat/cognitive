@@ -54,7 +54,7 @@ try {
   }
   const copilot = page.locator('#global-copilot')
   const context = 'scope=project&workspace_id=nav-check&group=example&ux_mode=change'
-  const apps = ['本体管理', '对象浏览', '图谱推演', '场景视图', '术语词典', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
+  const apps = ['本体管理', '对象浏览', '图谱推演', '场景视图', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
   const shot = async name => {
     if (name.endsWith('-copilot')) await copilot.locator('.availability').waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow')
@@ -309,7 +309,7 @@ try {
   }
   await feature('本体总览').click()
   await expectFeature('本体总览')
-  await checkTarget('值类型', /data-standards/, features)
+  await checkTarget('术语词典', /glossary/, features)
   await checkTarget('已发布对象', /page=entities/)
   await checkTarget('已发布关系', /page=relations/)
   await checkTarget('管理分组', /settings\/groups/)
@@ -336,9 +336,7 @@ try {
   await checkTarget('资产市场', /market/)
   await page.getByRole('link', { name: '资产市场', exact: true }).click()
   await checkTarget('模型包', /model-pack-loading/)
-  await switchApp('资源目录', '术语词典')
-  await page.getByRole('heading', { name: '术语词典', exact: true }).waitFor()
-  await switchApp('术语词典', '开发者控制台')
+  await switchApp('资源目录', '开发者控制台')
   await page.getByRole('heading', { name: '开发者控制台', exact: true }).waitFor()
   await switchApp('开发者控制台', '系统设置')
   await page.getByRole('heading', { name: '模型与 AI 基础' }).waitFor()

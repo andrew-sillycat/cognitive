@@ -13,7 +13,6 @@ import (
 	"dintal.io/harvest/foundry/businessmap"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/ontology/schema"
 )
@@ -26,10 +25,6 @@ func TestObjectCapabilitiesDeclaredReferencesAndScope(t *testing.T) {
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	values, err := valuetypes.NewService(ctx, db)
-	if err != nil {
-		t.Fatal(err)
-	}
 	model := &schema.OntologyModel{Version: "1.0.0", EntityTypes: map[string]schema.EntityTypeDef{"Task": {Alias: "任务", Properties: map[string]schema.PropertyDef{"status": {Type: "string"}}}, "TaskArchive": {}, "Project": {}}, Relations: []schema.RelationDef{{Type: "contains", SourceEntity: "Project", TargetEntity: "Task"}}, Actions: []schema.ActionDef{
 		{ID: "close", Name: "关闭", TargetEntity: "Task", AppliedLogics: []schema.AppliedLogicRef{{LogicID: "closure_guard"}}, StateTransitions: []schema.ActionStateTransitionDef{{ObjectType: "Task", Property: "status", From: "open", To: "closed"}}},
 		{ID: "write", TargetEntity: "Project", SkillRef: schema.SkillRefDef{Writes: []string{"Task.status"}}},
@@ -37,11 +32,11 @@ func TestObjectCapabilitiesDeclaredReferencesAndScope(t *testing.T) {
 		{ID: "archive", TargetEntity: "TaskArchive", Effects: []schema.ActionEffectDef{{Target: "TaskArchive.status"}}},
 	}, Logic: []schema.LogicDef{{ID: "direct", AppliesTo: "Task"}, {ID: "reads", Reads: []string{"Task.status"}}, {ID: "prefix", AppliesTo: "TaskArchive"}, {ID: "governs", Governs: []string{"close"}}, {ID: "closure_guard"}}}
 	snap := snapshot.Static{Model: model}
-	fs, err := functions.NewService(ctx, db, values, snap)
+	fs, err := functions.NewService(ctx, db, snap)
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := NewHandler(Deps{Snapshot: snap, Functions: fs, ValueTypes: values, BusinessMap: businessmap.NewBusinessMapService(snap, nil, nil)})
+	h := NewHandler(Deps{Snapshot: snap, Functions: fs, BusinessMap: businessmap.NewBusinessMapService(snap, nil, nil)})
 	request := func(method, path string, body any, want int) *httptest.ResponseRecorder {
 		t.Helper()
 		raw, _ := json.Marshal(body)
@@ -53,8 +48,7 @@ func TestObjectCapabilitiesDeclaredReferencesAndScope(t *testing.T) {
 		return w
 	}
 	scope := "?scope=project&workspace_id=a"
-	request("POST", "/api/cognitive/value-types"+scope, valuetypes.ValueType{ID: "Count", Name: "数量", Version: "1.0.0", BaseType: "integer"}, 200)
-	f := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "task_query", Name: "任务查询", Version: "0.1.0"}, Mode: "ontology_query", OntologyVersion: model.Version, AllowedReads: []schema.FunctionReadScope{{ObjectType: "Task", Properties: []string{"status"}, Links: []string{"contains"}}}, Outputs: []schema.FunctionPort{{Name: "count", Type: "integer", Required: true, ValueTypeRef: "Count", ValueTypeVersion: "1.0.0"}}}, Implementation: functions.Implementation{Kind: "python"}}
+	f := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "task_query", Name: "任务查询", Version: "0.1.0"}, Mode: "ontology_query", OntologyVersion: model.Version, AllowedReads: []schema.FunctionReadScope{{ObjectType: "Task", Properties: []string{"status"}, Links: []string{"contains"}}}, Outputs: []schema.FunctionPort{{Name: "count", Type: "integer", Required: true}}}, Implementation: functions.Implementation{Kind: "python"}}
 	request("POST", "/api/cognitive/functions"+scope, f, 200)
 	// Object-valued snapshot ports are calculation inputs, never proof of a query.
 	model.Functions = []schema.FunctionSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "snapshot_calc"}, Mode: "calculation", Inputs: []schema.FunctionPort{{Kind: "object_snapshot", ObjectTypeRef: "Task"}}}}

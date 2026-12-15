@@ -173,8 +173,8 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 							t += "[]"
 						}
 					}
-					if cp.ValueTypeRef != "" {
-						t += fmt.Sprintf(" · 值类型 %s@%s", cp.ValueTypeRef, cp.ValueTypeVersion)
+					if cp.TermRef != "" {
+						t += fmt.Sprintf(" · 术语 %s", cp.TermRef)
 					}
 					details = append(details, fmt.Sprintf("新增属性 %s（%s）", pk, t))
 				case ohad && !chas:
@@ -182,14 +182,14 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 				case ohad && chas && !sameDefinition(op, cp):
 					if op.Type != cp.Type || op.StructRef != cp.StructRef {
 						details = append(details, fmt.Sprintf("属性 %s 类型变更：%s → %s", pk, op.Type, cp.Type))
-					} else if op.ValueTypeRef != cp.ValueTypeRef || op.ValueTypeVersion != cp.ValueTypeVersion {
+					} else if op.TermRef != cp.TermRef {
 						switch {
-						case op.ValueTypeRef == "":
-							details = append(details, fmt.Sprintf("属性 %s 绑定值类型：%s@%s", pk, cp.ValueTypeRef, cp.ValueTypeVersion))
-						case cp.ValueTypeRef == "":
-							details = append(details, fmt.Sprintf("属性 %s 解除值类型：%s@%s", pk, op.ValueTypeRef, op.ValueTypeVersion))
+						case op.TermRef == "":
+							details = append(details, fmt.Sprintf("属性 %s 关联术语：%s", pk, cp.TermRef))
+						case cp.TermRef == "":
+							details = append(details, fmt.Sprintf("属性 %s 解除术语：%s", pk, op.TermRef))
 						default:
-							details = append(details, fmt.Sprintf("属性 %s 值类型变更：%s@%s → %s@%s", pk, op.ValueTypeRef, op.ValueTypeVersion, cp.ValueTypeRef, cp.ValueTypeVersion))
+							details = append(details, fmt.Sprintf("属性 %s 术语变更：%s → %s", pk, op.TermRef, cp.TermRef))
 						}
 					} else if op.Required != cp.Required {
 						if cp.Required {

@@ -19,7 +19,6 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/harvest/foundry/valuetypes"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
@@ -51,9 +50,7 @@ func TestSceneViewM1(t *testing.T) {
 	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
 	must(err)
 	defer db.Close()
-	values, err := valuetypes.NewService(ctx, db)
-	must(err)
-	fn, err := functions.NewService(ctx, db, values, snap)
+	fn, err := functions.NewService(ctx, db, snap)
 	must(err)
 	rules, err := logicassets.NewStore(ctx, db)
 	must(err)
@@ -62,7 +59,7 @@ func TestSceneViewM1(t *testing.T) {
 	assistant, err := copilot.New(ctx, db, snap, nil)
 	must(err)
 	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
-	handler := transport.NewHandler(transport.Deps{SceneViews: views, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules, Values: values}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
+	handler := transport.NewHandler(transport.Deps{SceneViews: views, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
 	const root = "/api/cognitive/scene-views"
 	const facility = "/credit-facility-review"
 	const asset = "/collateral-instance-review"
@@ -163,7 +160,7 @@ func TestSceneViewM1(t *testing.T) {
 	// Multi-replica / restart check: a second Service sharing the same DB must validate pageToken signed by the first replica.
 	viewsReplica, err := sceneview.New(ctx, db, "sqlite", snap)
 	must(err)
-	replicaHandler := transport.NewHandler(transport.Deps{SceneViews: viewsReplica, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules, Values: values}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
+	replicaHandler := transport.NewHandler(transport.Deps{SceneViews: viewsReplica, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
 	replicaReq := httptest.NewRequest("GET", root+next, nil)
 	replicaReq = replicaReq.WithContext(authn.WithPrincipal(ctx, user))
 	replicaRec := httptest.NewRecorder()

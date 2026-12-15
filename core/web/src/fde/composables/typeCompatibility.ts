@@ -1,54 +1,21 @@
-import type { ValueType } from '../api/groups.api'
 import type { DesignProperty, SharedProperty } from '../api/ontologyDesign.api'
 
-export const scalarValueTypes = new Set([
-  'string', 'text', 'enum',
-  'integer', 'int', 'int64', 'long',
-  'float', 'double', 'number',
-  'decimal', 'money_fen', 'rate_bps',
-  'boolean', 'bool',
-  'date', 'datetime', 'timestamp',
-])
-
-export function supportsValueTypeBinding(propertyType = ''): boolean {
-  return scalarValueTypes.has(propertyType)
-}
-
-export function compatibleValueBaseType(baseType = '', propertyType = ''): boolean {
-  switch (baseType) {
-    case 'string':
-      return propertyType === 'string' || propertyType === 'text' || propertyType === 'enum'
-    case 'integer':
-    case 'long':
-      return propertyType === 'int' || propertyType === 'integer' || propertyType === 'int64' || propertyType === 'long'
-    case 'double':
-      return propertyType === 'float' || propertyType === 'double' || propertyType === 'number' || propertyType === 'decimal'
-    case 'decimal':
-      return propertyType === 'decimal' || propertyType === 'money_fen' || propertyType === 'rate_bps' ||
-        propertyType === 'float' || propertyType === 'double' || propertyType === 'number'
-    case 'boolean':
-      return propertyType === 'bool' || propertyType === 'boolean'
-    case 'date':
-      return propertyType === 'date'
-    case 'timestamp':
-      return propertyType === 'timestamp' || propertyType === 'datetime'
-    default:
-      return false
-  }
-}
-
-export function defaultPropertyTypeForBaseType(baseType = ''): string {
-  switch (baseType) {
-    case 'integer': return 'int'
-    case 'long': return 'int64'
-    case 'double': return 'float'
-    case 'decimal': return 'decimal'
-    case 'boolean': return 'bool'
-    case 'date': return 'date'
-    case 'timestamp': return 'timestamp'
-    default: return 'string'
-  }
-}
+export const builtinFunctionScalarTypes: Array<{ value: string; label: string }> = [
+  { value: 'money_fen', label: 'money_fen · 金额整数分(int64)' },
+  { value: 'rate_bps', label: 'rate_bps · 万分比基点(bps)' },
+  { value: 'credit_code', label: 'credit_code · 18位统一社会信用代码' },
+  { value: 'id_card', label: 'id_card · 18位身份证号' },
+  { value: 'phone', label: 'phone · 手机号/E.164' },
+  { value: 'email', label: 'email · 电子邮箱' },
+  { value: 'integer', label: 'integer · 整数' },
+  { value: 'long', label: 'long · 64位长整数' },
+  { value: 'double', label: 'double · 浮点数' },
+  { value: 'decimal', label: 'decimal · 定点高精度十进制' },
+  { value: 'string', label: 'string · 字符串' },
+  { value: 'boolean', label: 'boolean · 布尔值' },
+  { value: 'date', label: 'date · 日期(YYYY-MM-DD)' },
+  { value: 'timestamp', label: 'timestamp · 时间戳(RFC3339)' },
+]
 
 function canonicalType(t = ''): string {
   switch (t) {
@@ -70,21 +37,4 @@ export function compatibleInterfaceProperty(shared: SharedProperty, prop: Design
   }
   if (shared.struct_ref || prop.struct_ref) return false
   return canonicalType(shared.type) === canonicalType(prop.type)
-}
-
-export function formatValueTypeConstraints(vt?: ValueType): string {
-  if (!vt) return ''
-  const c = vt.constraints || {}
-  const parts: string[] = [`基础类型 ${vt.base_type}`]
-  if (typeof c.regex === 'string' && c.regex) parts.push(`正则 ${c.regex}`)
-  if (typeof c.min_length === 'number' || typeof c.max_length === 'number') {
-    parts.push(`长度 ${c.min_length ?? 0} ~ ${c.max_length ?? '∞'}`)
-  }
-  if (typeof c.min === 'number' || typeof c.max === 'number') {
-    parts.push(`范围 ${c.min ?? '-∞'} ~ ${c.max ?? '∞'}`)
-  }
-  if (Array.isArray(c.enum) && c.enum.length) {
-    parts.push(`枚举 ${c.enum.slice(0, 5).join(' / ')}${c.enum.length > 5 ? '…' : ''}`)
-  }
-  return parts.join(' · ')
 }

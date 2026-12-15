@@ -13,7 +13,7 @@
         </div>
         <div class="bar-tools">
           <GroupFilter kind="function" />
-          <router-link class="ghost-link" :to="{ name: 'CognitiveDataStandards', query: context }">值类型 ↗</router-link>
+          <router-link class="ghost-link" :to="{ name: 'CognitiveGlossary', query: { ...context, tab: 'compliance' } }">术语贯标 ↗</router-link>
           <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">规则逻辑 ↗</router-link>
           <button type="button" class="btn" :disabled="loading" @click="loadAll">刷新</button>
           <button type="button" class="btn primary" @click="openCreateModal">＋ 新建函数</button>
@@ -39,7 +39,7 @@
             v-model="keyword"
             type="search"
             aria-label="搜索函数"
-            placeholder="搜索函数名称、API 标识、值类型或对象引用…"
+            placeholder="搜索函数名称、API 标识、标量类型或对象引用…"
           />
         </label>
       </div>
@@ -55,7 +55,7 @@
         <div v-else-if="!filteredItems.length" class="empty-card">
           <OntologyBadge resource="function" :size="32" />
           <strong>{{ items.length ? '没有匹配筛选条件的函数' : '当前工作区尚未定义函数契约' }}</strong>
-          <p>支持绑定 Value Type 的无副作用确定性表达式计算，以及显式声明对象读取上限的 Ontology Query 契约。</p>
+          <p>支持内置领域标量（如 money_fen / rate_bps / credit_code）的无副作用确定性表达式计算，以及显式声明对象读取上限的 Ontology Query 契约。</p>
           <button type="button" class="btn primary" @click="openCreateModal">＋ 新建第一个函数</button>
         </div>
 
@@ -144,8 +144,8 @@
                   ObjectRef&lt;{{ inp.object_type_ref }}&gt;
                 </span>
                 <span v-else class="vt-port">
-                  {{ inp.value_type_ref }}@{{ inp.value_type_version }}
-                  <small>({{ inp.type || 'scalar' }})</small>
+                  {{ inp.type || 'scalar' }}
+                  <small v-if="inp.term_ref">· {{ inp.term_ref }}</small>
                 </span>
               </div>
             </div>
@@ -157,8 +157,8 @@
               <div v-for="(out, idx) in current.spec.outputs" :key="'out:' + idx" class="port-card output">
                 <code>{{ out.name }}</code>
                 <span class="vt-port">
-                  {{ out.value_type_ref }}@{{ out.value_type_version }}
-                  <small>({{ out.type || 'scalar' }})</small>
+                  {{ out.type || 'scalar' }}
+                  <small v-if="out.term_ref">· {{ out.term_ref }}</small>
                 </span>
               </div>
             </div>
@@ -213,7 +213,7 @@
         <section class="stage-section" aria-label="Live Test Console 服务端求值测试">
           <div class="stage-head">
             <span class="stage-num">3</span>
-            <strong>Live Test Console · 服务端确定性求值与值类型校验</strong>
+            <strong>Live Test Console · 服务端确定性求值与标量契约校验</strong>
             <button
               type="button"
               class="btn small primary push-right"
@@ -231,7 +231,7 @@
           <template v-else>
             <div class="test-inputs-grid">
               <label v-for="inp in current.spec.inputs" :key="inp.name" class="sim-field">
-                <span>输入 <code>{{ inp.name }}</code> ({{ inp.value_type_ref }})</span>
+                <span>输入 <code>{{ inp.name }}</code> ({{ inp.type }})</span>
                 <input v-model="testInputs[inp.name]" type="text" :aria-label="'测试输入 ' + inp.name" />
               </label>
             </div>
@@ -252,7 +252,7 @@
     <dialog v-if="showCreateModal" open class="modal-backdrop" aria-label="新建函数契约" @click.self="showCreateModal = false">
       <form class="modal-card" @submit.prevent="confirmCreateFunction">
         <h3>新建函数契约 (Function)</h3>
-        <p class="muted">定义绑定值类型（Value Types）的纯计算表达式函数，可被规则逻辑与指标分析直接复用。</p>
+        <p class="muted">定义基于内置领域标量与内联校验的无副作用纯计算表达式函数，可被规则逻辑与指标分析直接复用。</p>
 
         <label class="modal-field">
           <span>函数名称</span>
@@ -261,23 +261,23 @@
 
         <div class="modal-two">
           <label class="modal-field">
-            <span>入参 1 名称与值类型</span>
+            <span>入参 1 名称与标量类型</span>
             <div class="inline-pair">
               <input v-model="createForm.in1Name" type="text" required aria-label="新函数入参1" placeholder="amount_a" />
-              <select v-model="createForm.in1Vt" aria-label="新函数入参1值类型">
-                <option v-for="vt in valueTypes" :key="vt.id + '@' + vt.version" :value="vt.id + '@' + vt.version">
-                  {{ vt.name }} ({{ vt.id }})
+              <select v-model="createForm.in1Type" aria-label="新函数入参1标量类型">
+                <option v-for="st in scalarTypeOptions" :key="st.value" :value="st.value">
+                  {{ st.label }}
                 </option>
               </select>
             </div>
           </label>
           <label class="modal-field">
-            <span>返回值名称与值类型</span>
+            <span>返回值名称与标量类型</span>
             <div class="inline-pair">
               <input v-model="createForm.outName" type="text" required aria-label="新函数返回值" placeholder="result_val" />
-              <select v-model="createForm.outVt" aria-label="新函数返回值类型">
-                <option v-for="vt in valueTypes" :key="vt.id + '@' + vt.version" :value="vt.id + '@' + vt.version">
-                  {{ vt.name }} ({{ vt.id }})
+              <select v-model="createForm.outType" aria-label="新函数返回值类型">
+                <option v-for="st in scalarTypeOptions" :key="st.value" :value="st.value">
+                  {{ st.label }}
                 </option>
               </select>
             </div>
@@ -296,7 +296,7 @@
 
         <footer class="modal-foot">
           <button type="button" class="btn" @click="showCreateModal = false">取消</button>
-          <button type="submit" class="btn primary" :disabled="!valueTypes.length">创建并打开测试台</button>
+          <button type="submit" class="btn primary">创建并打开测试台</button>
         </footer>
       </form>
     </dialog>
@@ -310,16 +310,16 @@ import AssetGroups from '../components/AssetGroups.vue'
 import GroupFilter from '../components/GroupFilter.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import { cognitiveFetch } from '../api/cognitiveFetch'
-import { groupScope, listValueTypes, type ValueType } from '../api/groups.api'
+import { groupScope } from '../api/groups.api'
 import { objectTone } from '../composables/objectTone'
 import { resourceCountsKey } from '../composables/ontologyNavigation'
+import { builtinFunctionScalarTypes } from '../composables/typeCompatibility'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
 interface FunctionPort {
   kind?: string
   object_type_ref?: string
-  value_type_ref?: string
-  value_type_version?: string
+  term_ref?: string
   name: string
   type: string
   required?: boolean
@@ -365,7 +365,7 @@ const resourceCounts = inject(resourceCountsKey, {})
 
 const items = ref<FunctionDefinition[]>([])
 const current = ref<FunctionDefinition | null>(null)
-const valueTypes = ref<ValueType[]>([])
+const scalarTypeOptions = builtinFunctionScalarTypes
 const catalogObjects = ref<Array<{ id: string; name: string }>>([])
 const catalogVersion = ref('2.1.0')
 
@@ -386,9 +386,9 @@ const showCreateModal = ref(false)
 const createForm = reactive({
   name: '',
   in1Name: 'exposure_fen',
-  in1Vt: '',
+  in1Type: 'money_fen',
   outName: 'ratio_bps',
-  outVt: '',
+  outType: 'rate_bps',
   expr: 'round(exposure_fen / 1000000, 0)',
 })
 
@@ -423,8 +423,8 @@ const filteredItems = computed(() => {
       fn.spec.name,
       fn.spec.id,
       fn.spec.description || '',
-      ...fn.spec.inputs.map(p => `${p.name} ${p.value_type_ref || ''} ${p.object_type_ref || ''}`),
-      ...fn.spec.outputs.map(p => `${p.name} ${p.value_type_ref || ''}`),
+      ...fn.spec.inputs.map(p => `${p.name} ${p.type || ''} ${p.term_ref || ''} ${p.object_type_ref || ''}`),
+      ...fn.spec.outputs.map(p => `${p.name} ${p.type || ''} ${p.term_ref || ''}`),
     ].join(' ').toLowerCase()
     return hay.includes(q)
   })
@@ -519,21 +519,11 @@ async function loadAll() {
   errorMsg.value = ''
   try {
     const qs = scopeQueryString()
-    const [fnRes, vtRes, catRes] = await Promise.allSettled([
+    const [fnRes, catRes] = await Promise.allSettled([
       fetchJson(`/api/cognitive/functions${qs}`),
-      listValueTypes(scope.value, ''),
       fetchJson(`/api/cognitive/functions/catalog${qs}`),
     ])
 
-    if (vtRes.status === 'fulfilled') {
-      valueTypes.value = vtRes.value.items
-      const firstVt = vtRes.value.items[0]
-      if (firstVt) {
-        const ref = `${firstVt.id}@${firstVt.version}`
-        if (!createForm.in1Vt) createForm.in1Vt = ref
-        if (!createForm.outVt) createForm.outVt = ref
-      }
-    }
     if (catRes.status === 'fulfilled') {
       catalogVersion.value = String(catRes.value?.version || '2.1.0')
       catalogObjects.value = Array.isArray(catRes.value?.objects) ? catRes.value.objects : []
@@ -606,14 +596,14 @@ async function runServerTest() {
     })
     testOutput.value = {
       ok: true,
-      badge: '服务端求值通过 · Value Type 校验一致',
+      badge: '服务端求值通过 · 标量契约校验一致',
       meta: `${res.duration_ms ?? 0} ms · digest ${String(res.digest || '').slice(0, 12)}`,
       detail: JSON.stringify(res.outputs, null, 2),
     }
   } catch (e) {
     testOutput.value = {
       ok: false,
-      badge: '求值或值类型约束未通过',
+      badge: '求值或标量约束未通过',
       meta: '',
       detail: e instanceof Error ? e.message : '未知错误',
     }
@@ -627,16 +617,8 @@ function openCreateModal() {
   showCreateModal.value = true
 }
 
-function parseVtPair(pair: string): { id: string; version: string; baseType: string } {
-  const [id = '', version = '1.0.0'] = pair.split('@')
-  const found = valueTypes.value.find(v => v.id === id && v.version === version)
-  return { id, version, baseType: found?.base_type || 'long' }
-}
-
 function confirmCreateFunction() {
-  if (!createForm.name.trim() || !createForm.in1Vt || !createForm.outVt) return
-  const inVt = parseVtPair(createForm.in1Vt)
-  const outVt = parseVtPair(createForm.outVt)
+  if (!createForm.name.trim() || !createForm.in1Type || !createForm.outType) return
   const id = previewGeneratedFnId.value
   const created: FunctionDefinition = {
     spec: {
@@ -644,16 +626,14 @@ function confirmCreateFunction() {
       name: createForm.name.trim(),
       version: '1.0.0',
       status: 'draft',
-      description: '围绕授信标量值类型执行的无副作用确定性计算契约。',
+      description: '围绕内置领域标量执行的无副作用确定性计算契约。',
       mode: 'calculation',
       deterministic: true,
       inputs: [
         {
           kind: 'value',
           name: createForm.in1Name.trim(),
-          value_type_ref: inVt.id,
-          value_type_version: inVt.version,
-          type: inVt.baseType,
+          type: createForm.in1Type,
           required: true,
         },
       ],
@@ -661,9 +641,7 @@ function confirmCreateFunction() {
         {
           kind: 'value',
           name: createForm.outName.trim(),
-          value_type_ref: outVt.id,
-          value_type_version: outVt.version,
-          type: outVt.baseType,
+          type: createForm.outType,
           required: true,
         },
       ],

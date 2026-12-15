@@ -271,12 +271,9 @@ export interface ServiceResult<T> {
 // --- T-029: Source Glossary (源域术语库) ---
 
 export const GlossaryTabEnum = {
-  Overview: 'overview',
   Term: 'term',
-  Synonym: 'synonym',
   Dictionary: 'dictionary',
-  Domain: 'domain',
-  Category: 'category'
+  Compliance: 'compliance'
 } as const
 
 export type GlossaryTab = (typeof GlossaryTabEnum)[keyof typeof GlossaryTabEnum]

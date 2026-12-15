@@ -11,7 +11,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { cognitiveFetch } from '../api/cognitiveFetch'
 import { groupQuery, groupScope } from '../api/groups.api'
 import { workspaceQuery } from '../composables/workspaceQuery'
-interface SchemaNode { id:string;label:string;description:string;property_count:number;property_types:string[];group_ids:string[];edit_url?:string;instances_url?:string }
+interface SchemaNode { id:string;label:string;description:string;property_count:number;property_types:string[];term_refs?:string[];group_ids:string[];edit_url?:string;instances_url?:string }
 interface SchemaEdge { id:string;source:string;target:string;label:string;cardinality:string;edit_url?:string }
 interface GraphData { version:string;nodes:SchemaNode[];edges:SchemaEdge[];groups:Array<{id:string;name:string}>;unresolved_links:number;context_key?:string }
 const route=useRoute(),router=useRouter(),scope=computed(()=>groupScope(route.query)),host=ref<HTMLElement>(),loading=ref(false),error=ref('')
