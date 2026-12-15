@@ -12,14 +12,29 @@ cases={
 '14':('aip/capability','UndeclaredAction_.*|DeclaredAction_.*|RuntimeActionGating'),
 '15':('aip/copilot','SceneModelUsesOnePublishedProjectionByExplicitRequest|PublishedOntologyAndHistory'),
 '16':('aip/copilot','ConcurrentTurnAndCancelledReply|BoundedRecentTurns'),
-'17':('foundry/snapshot','Compat_.*|T025_.*')}
+'17':('foundry/snapshot','Compat_.*|T025_.*'),
+'21':('cmd/cognitive','ResearchMetric')}
+probes={'09':('research_id_test.go','身份探针.go.txt'),
+        '21':('research_metric_test.go','指标探针.go.txt')}
 for n in sys.argv[1:] or cases:
     pkg,pattern=cases[n]
     with tempfile.TemporaryDirectory() as tmp:
         overlay=Path(tmp)/'overlay.json'
-        overlay.write_text(json.dumps({'Replace':{str(core/pkg/'research_id_test.go'):str(root/'data/身份探针.go.txt')} if n=='09' else {}}))
+        replace={}
+        if n in probes:
+            filename,probe=probes[n]
+            source=core/pkg/filename
+            if source.exists():
+                raise SystemExit(f'拒绝覆盖已有测试 {source}')
+            replace[str(source)]=str(root/'data'/probe)
+        overlay.write_text(json.dumps({'Replace':replace}))
         p=subprocess.run(['go','test','-overlay',str(overlay),'-count=1','-v','.','-run','^Test('+pattern+')$'],cwd=core/pkg,stdout=subprocess.PIPE,text=True)
-        lines=[l.strip().split(' (')[0] for l in p.stdout.splitlines() if l.startswith('--- PASS: Test') or 'ID ' in l and 'equal=' in l or 'CLUSTER ' in l]
-        if p.returncode or not lines:raise SystemExit(p.stdout)
+        lines=[]
+        for line in p.stdout.splitlines():
+            if n=='21' and ': LTV ' in line:
+                lines.append(line.split(': ',1)[1])
+            elif line.startswith('--- PASS: Test') or ('ID ' in line and 'equal=' in line) or 'CLUSTER ' in line:
+                lines.append(line.strip().split(' (')[0])
+        if p.returncode or not any(l.startswith('--- PASS: Test') for l in lines):raise SystemExit(p.stdout)
         (root/'data'/f'研读{n}.txt').write_text(pkg+'\n'+'\n'.join(lines)+'\n')
         print(n,len(lines))

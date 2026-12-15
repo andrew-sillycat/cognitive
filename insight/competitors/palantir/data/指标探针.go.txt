@@ -1,0 +1,165 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"net/http/httptest"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"dintal.io/harvest/aip/logicruntime"
+	"dintal.io/harvest/foundry/functions"
+	"dintal.io/harvest/foundry/graphreasoning"
+	"dintal.io/harvest/foundry/logicassets"
+	"dintal.io/harvest/foundry/objectset"
+	"dintal.io/harvest/foundry/sceneview"
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/platform/authn"
+	"dintal.io/harvest/platform/transport"
+	"dintal.io/ontology/loader"
+	"dintal.io/ontology/operational"
+	"dintal.io/ontology/registry"
+	"dintal.io/ontology/store/sqlite"
+)
+
+// 用合成数据记录各模块返回值。这里验证查询能运行，不把当前分歧当成正确的业务规则。
+func TestResearchMetric(t *testing.T) {
+	ctx := t.Context()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
+	cmd.Dir = "../.."
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir())
+	cmd.Stderr = os.Stderr
+	raw, err := cmd.Output()
+	must(err)
+	dir := strings.TrimSpace(string(raw))
+	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
+	must(err)
+	snap := snapshot.NewLive(model)
+	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	must(err)
+	defer db.Close()
+	fn, err := functions.NewService(ctx, db, snap)
+	must(err)
+	rules, err := logicassets.NewStore(ctx, db)
+	must(err)
+	views, err := sceneview.New(ctx, db, "sqlite", snap)
+	must(err)
+	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
+	sets, err := objectset.New(ctx, db, snap)
+	must(err)
+	graphService := graphreasoning.New(db, snap, sets)
+	handler := transport.NewHandler(transport.Deps{
+		GraphReasoning: graphService, ObjectSets: sets, SceneViews: views,
+		Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules},
+		Operational: ops,
+	})
+	const root = "/api/cognitive/scene-views"
+	const facility = "/credit-facility-review"
+
+	const record = facility + "/records/FIN-A"
+	const action = record + "/actions/confirm_collateral_ltv_margin/"
+
+	user := authn.Principal{TenantID: "synthetic-credit", OrgID: "demo", Subject: "alice", Permissions: []string{"factory:read", "factory:write", "scene:execute"}}
+	send := func(path string, body any, target any) {
+		t.Helper()
+		method := "GET"
+		var data bytes.Buffer
+		if body != nil {
+			method = "POST"
+			must(json.NewEncoder(&data).Encode(body))
+		}
+		if !strings.HasPrefix(path, "/api/") {
+			path = root + path
+		}
+		req := httptest.NewRequest(method, path, &data)
+		req.Header.Set("Content-Type", "application/json")
+		req = req.WithContext(authn.WithPrincipal(ctx, user))
+		writer := httptest.NewRecorder()
+		handler.ServeHTTP(writer, req)
+		if writer.Code != 200 {
+			t.Fatalf("%s %s: %d: %.1400s", method, path, writer.Code, writer.Body.String())
+		}
+		must(json.Unmarshal(writer.Body.Bytes(), target))
+	}
+	var catalog sceneview.Catalog
+	send("", nil, &catalog)
+	pin := "?base=" + catalog.Base + "&revision=1"
+
+	store := sqlite.NewRegistryStore(db)
+	input := sceneview.ActionInput{Parameters: map[string]any{
+		"supplement_margin_bps": 3000, "adjusted_exposure_fen": 4000000000,
+	}}
+	const fnID = "calc_collateral_ltv_bps"
+	const ruleID = "RULE_FACILITY_COLLATERAL_LTV"
+	compare := func(tag string, count int) {
+		t.Helper()
+		var graph graphreasoning.QueryResponse
+		send("/api/cognitive/graph-reasoning/query", map[string]any{
+			"mode": "expand", "seedIds": []string{"FIN-A"}, "maxHops": 1,
+		}, &graph)
+		var metric graphreasoning.NodeFunctionMetric
+		var rule graphreasoning.NodeRuleVerdict
+		for _, node := range graph.Graph.Nodes {
+			if node.ID != "FIN-A" {
+				continue
+			}
+			for _, f := range node.FunctionMetrics {
+				if f.FunctionID == fnID {
+					metric = f
+				}
+			}
+			for _, r := range node.RuleVerdicts {
+				if r.RuleID == ruleID {
+					rule = r
+				}
+			}
+		}
+		if metric.FunctionID == "" || rule.RuleID == "" {
+			t.Fatal("缺少关联分析结果", tag)
+		}
+		var detail sceneview.Detail
+		send(record+pin, nil, &detail)
+		if detail.Linked["collateral"].Count != count {
+			t.Fatal("关联押品数量不符", tag)
+		}
+		states := make(map[string]string)
+		for _, check := range detail.CheckResults {
+			states[check.Ref] = check.State
+			t.Logf("LTV %s scene %s %s %v %s", tag, check.Ref, check.State, check.InputsSnapshot, check.Summary)
+		}
+		if states[fnID] == "" || states[ruleID] == "" {
+			t.Fatal("缺少复核台检查结果", tag)
+		}
+		var validation sceneview.ActionResult
+		send(action+"validate"+pin, input, &validation)
+		t.Logf("LTV %s graph %s %v %s rule %s %s %v", tag, metric.Display, metric.Inputs, ruleID, rule.Version, rule.State, rule.Inputs)
+		t.Logf("LTV %s preflight %v %v", tag, validation.Valid, validation.Violations)
+	}
+	setExposure := func(amount int64) {
+		target, err := store.Get(ctx, "FIN-A")
+		must(err)
+		target.InlineValues["exposure_amount_fen"] = registry.FeatureValue{Value: amount}
+		must(store.Put(ctx, target))
+	}
+	compare("A", 1)
+	setExposure(4200000000)
+	compare("exact", 1)
+	setExposure(4200240000)
+	compare("near", 1)
+	setExposure(4500000000)
+	must(store.PutRelation(ctx, &registry.RelationInstance{
+		ID: "extra", TenantID: user.TenantID, RelationType: "facility_mitigation",
+		FromEntityID: "ASSET-B", ToEntityID: "FIN-A", RunID: "extra",
+		ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive,
+	}))
+	compare("A+B", 2)
+}

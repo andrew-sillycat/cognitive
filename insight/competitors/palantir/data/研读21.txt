@@ -1,0 +1,18 @@
+cmd/cognitive
+LTV A scene calc_collateral_ltv_bps warn map[appraised_value_fen:6e+09 exposure_amount_fen:4.5e+09] 抵质押率 7500 bps / 75.00%。敞口抵质押率提示风险，请复核。
+LTV A scene RULE_FACILITY_COLLATERAL_LTV warn map[appraised_value_fen:6e+09 exposure_amount_fen:4.5e+09 lien_rank:1] 抵质押率 7500 bps / 75.00%。押品覆盖率门禁提示风险，请复核。
+LTV A graph 75.00% (7500 bps) map[appraised_value_fen:6e+09 exposure_amount_fen:4.5e+09] RULE_FACILITY_COLLATERAL_LTV rule 1.0.0 violation map[appraised_value_fen:6e+09 exposure_amount_fen:4.5e+09 lien_rank:1]
+LTV A preflight true []
+LTV exact scene calc_collateral_ltv_bps pass map[appraised_value_fen:6e+09 exposure_amount_fen:4.2e+09] 抵质押率 7000 bps / 70.00%。敞口抵质押率通过。
+LTV exact scene RULE_FACILITY_COLLATERAL_LTV pass map[appraised_value_fen:6e+09 exposure_amount_fen:4.2e+09 lien_rank:1] 抵质押率 7000 bps / 70.00%。押品覆盖率门禁通过。
+LTV exact graph 70.00% (7000 bps) map[appraised_value_fen:6e+09 exposure_amount_fen:4.2e+09] RULE_FACILITY_COLLATERAL_LTV rule 1.0.0 pass map[appraised_value_fen:6e+09 exposure_amount_fen:4.2e+09 lien_rank:1]
+LTV exact preflight false [规则条件未通过: RULE_FACILITY_COLLATERAL_LTV]
+LTV near scene calc_collateral_ltv_bps pass map[appraised_value_fen:6e+09 exposure_amount_fen:4.20024e+09] 抵质押率 7000 bps / 70.00%。敞口抵质押率通过。
+LTV near scene RULE_FACILITY_COLLATERAL_LTV warn map[appraised_value_fen:6e+09 exposure_amount_fen:4.20024e+09 lien_rank:1] 抵质押率 7000 bps / 70.00%。押品覆盖率门禁提示风险，请复核。
+LTV near graph 70.00% (7000 bps) map[appraised_value_fen:6e+09 exposure_amount_fen:4.20024e+09] RULE_FACILITY_COLLATERAL_LTV rule 1.0.0 violation map[appraised_value_fen:6e+09 exposure_amount_fen:4.20024e+09 lien_rank:1]
+LTV near preflight true []
+LTV A+B scene calc_collateral_ltv_bps blocked_missing_evidence map[appraised_value_fen:<nil> exposure_amount_fen:4.5e+09] 缺证停算：请核对输入材料和唯一关联记录。
+LTV A+B scene RULE_FACILITY_COLLATERAL_LTV blocked_missing_evidence map[appraised_value_fen:<nil> exposure_amount_fen:4.5e+09 lien_rank:<nil>] 缺证停算：请核对输入材料和唯一关联记录。
+LTV A+B graph 53.57% (5357 bps) map[appraised_value_fen:8.4e+09 exposure_amount_fen:4.5e+09] RULE_FACILITY_COLLATERAL_LTV rule 1.0.0 pass map[appraised_value_fen:8.4e+09 exposure_amount_fen:4.5e+09 lien_rank:2]
+LTV A+B preflight false [缺少唯一可信事实: RULE_FACILITY_COLLATERAL_LTV]
+--- PASS: TestResearchMetric
