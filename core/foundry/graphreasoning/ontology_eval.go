@@ -941,11 +941,16 @@ func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle
 	return totalLimit
 }
 
-func buildActionSuggestedParams(ctx context.Context, eval Evaluator, bundle *ontologyAssetBundle, fullGraph *graph, allSteps []step, act schema.ActionDef, node Node) map[string]any {
+func buildActionSuggestedParams(ctx context.Context, eval Evaluator, model *schema.OntologyModel, bundle *ontologyAssetBundle, fullGraph *graph, allSteps []step, act schema.ActionDef, node Node) map[string]any {
 	params := map[string]any{}
 	switch act.ID {
 	case "confirm_collateral_ltv_margin":
-		effectiveLimit := computeEffectiveMitigationLimit(ctx, eval, bundle, fullGraph, allSteps, node, legacyCreditFinance())
+		finance := offeredSimulateFinance(model)
+		if finance == nil {
+			break
+		}
+		finance.WarnBps, finance.BreachBps, finance.DefaultCapBps = cmp.Or(finance.WarnBps, defaultWarnBps), cmp.Or(finance.BreachBps, defaultBreachBps), cmp.Or(finance.DefaultCapBps, defaultWarnBps)
+		effectiveLimit := computeEffectiveMitigationLimit(ctx, eval, bundle, fullGraph, allSteps, node, finance)
 		nominal, _ := toInt64(node.Properties["nominal_amount_fen"])
 		currentMargin, _ := toInt64(node.Properties["margin_ratio_bps"])
 		adjusted := effectiveLimit
@@ -1151,7 +1156,7 @@ func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *s
 		if !allReady {
 			continue
 		}
-		suggested := buildActionSuggestedParams(ctx, svc.eval, bundle, fullGraph, nodeSteps, act, node)
+		suggested := buildActionSuggestedParams(ctx, svc.eval, model, bundle, fullGraph, nodeSteps, act, node)
 		reason := cmp.Or(act.Description, "满足本体行动前置条件，可发起模拟验证或转办案台审批")
 		if triggerRule != "" {
 			if v, ok := verdictMap[triggerRule]; ok && v.Summary != "" {

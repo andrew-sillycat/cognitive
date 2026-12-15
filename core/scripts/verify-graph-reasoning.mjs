@@ -602,6 +602,27 @@ try {
   assert.ok(ringText.includes('7,000.00 万元'), `Expected 7,000.00 万元 cumulative guarantee: ${ringText}`)
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-cycles.png'), animations: 'disabled' })
 
+  const untouchedCycleBody = queryRequestBodies.filter(b => b?.mode === 'cycles').at(-1)
+  assert.ok(untouchedCycleBody, 'Expected at least one cycles query request body')
+  assert.ok(
+    untouchedCycleBody.relations === undefined,
+    `未改动关系时互保闭环请求不得携带 relations: ${JSON.stringify(untouchedCycleBody)}`
+  )
+  const cycleParamBar = page.locator('.gr-param-bar')
+  const firstRelChip = cycleParamBar.locator('.gr-pb-relations .gr-pb-rel input[type="checkbox"]').first()
+  await firstRelChip.waitFor()
+  await firstRelChip.click()
+  await cycleParamBar.getByRole('button', { name: '重新计算', exact: true }).click()
+  await delay(500)
+  const touchedCycleBody = queryRequestBodies.filter(b => b?.mode === 'cycles').at(-1)
+  assert.ok(
+    Array.isArray(touchedCycleBody?.relations),
+    `用户改动关系后互保闭环请求必须携带 relations 列表: ${JSON.stringify(touchedCycleBody)}`
+  )
+  await firstRelChip.click()
+  await cycleParamBar.getByRole('button', { name: '重新计算', exact: true }).click()
+  await page.locator('.gr-result-card', { hasText: '闭环 #1 ·' }).waitFor()
+
   // Re-clicking toolbar 查找路径 preserves its executed result without issuing a new query
   const queryCountBeforeRepath = queryRequestCount
   await page.locator('.gr-verify-group').getByRole('button', { name: '查找路径', exact: true }).click()

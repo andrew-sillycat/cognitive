@@ -428,6 +428,10 @@ graph_reasoning:
         source_label: 违约风险源主体
         set_source_label: 或按对象集批量作为风险源
         hops_label: 传导跳数上限
+        facility_label: 授信设施
+        collateral_label: 押品估值
+        ratio_label: 抵质押率
+        no_facility_label: 无受波及授信设施
 interfaces:
   - alias: 授信关联主体
     implementations:

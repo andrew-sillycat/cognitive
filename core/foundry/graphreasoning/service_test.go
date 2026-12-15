@@ -261,8 +261,6 @@ func TestLegacyCompatForOldRelationNames(t *testing.T) {
 	if !ok {
 		t.Fatalf("legacy pack must still offer a cycles preset: %+v", offered)
 	}
-	// Default scan must not collapse to external_guarantee (absent here); it falls
-	// back to every declared relation, as before the declaration refactor.
 	spec := newSearchSpec(cycles)
 	wantAll := allRelationTypes(model)
 	if !slices.Equal(spec.Relations, wantAll) {
@@ -276,7 +274,6 @@ func TestLegacyCompatForOldRelationNames(t *testing.T) {
 			t.Fatalf("legacy cycle variant %s references an undeclared relation: %+v", variant.ID, variant)
 		}
 	}
-	// A provides_guarantee ring must surface under the default (all-relation) scan.
 	data := testGraph(
 		Edge{ID: "ab", From: "A", To: "B", RelationType: "provides_guarantee", Properties: map[string]any{"amount_fen": int64(30)}},
 		Edge{ID: "bc", From: "B", To: "C", RelationType: "provides_guarantee", Properties: map[string]any{"amount_fen": int64(18)}},
@@ -286,6 +283,88 @@ func TestLegacyCompatForOldRelationNames(t *testing.T) {
 	data.search(t.Context(), QueryRequest{Mode: "cycles", MaxHops: 3, Spec: spec}, result)
 	if len(result.Cycles) != 1 || !slices.Equal(result.Cycles[0].NodeIDs, []string{"A", "B", "C", "A"}) || result.Cycles[0].MinAmountFen != 18 || result.Cycles[0].TotalAmountFen != 70 {
 		t.Fatalf("legacy guarantee ring must be detected under the default scan: %+v", result.Cycles)
+	}
+	simulate, ok := byAlgorithm[schema.GraphReasoningAlgorithmSimulate]
+	if !ok {
+		t.Fatalf("legacy pack must also keep scenario simulation available: %+v", offered)
+	}
+	if simulate.Finance != nil {
+		t.Fatalf("a pack without the mitigation relation/entity must drop the credit facility calc: %+v", simulate.Finance)
+	}
+	for _, rel := range simulate.Relations {
+		if !relationDeclared(model, rel) {
+			t.Fatalf("contagion relations must only reference declared relations: %q", rel)
+		}
+	}
+	if slices.Contains(simulate.Relations, "external_guarantee") || !slices.Contains(simulate.Relations, "provides_guarantee") {
+		t.Fatalf("contagion relations must adopt the legacy provides_guarantee name: %+v", simulate.Relations)
+	}
+	if simulate.CycleRelation != "provides_guarantee" {
+		t.Fatalf("cycle amplification relation must adopt the legacy guarantee name: %q", simulate.CycleRelation)
+	}
+}
+
+func TestBuiltinPresetsOfferPerCapability(t *testing.T) {
+	guaranteeOnly := &schema.OntologyModel{
+		Relations: []schema.RelationDef{
+			{Type: "equity_holding", Properties: []schema.RelationPropDef{{Name: "holding_ratio", Type: "rate_bps"}}},
+			{Type: "provides_guarantee", Properties: []schema.RelationPropDef{{Name: "amount_fen", Type: "money_fen"}}},
+		},
+	}
+	byAlgo := func(model *schema.OntologyModel) map[string]schema.GraphReasoningPreset {
+		out := map[string]schema.GraphReasoningPreset{}
+		for _, preset := range offeredPresets(model) {
+			out[preset.Algorithm] = preset
+		}
+		return out
+	}
+	offered := byAlgo(guaranteeOnly)
+	if _, ok := offered[schema.GraphReasoningAlgorithmPenetrate]; !ok {
+		t.Fatalf("a pack with equity holding must still offer penetration: %+v", offered)
+	}
+	if _, ok := offered[schema.GraphReasoningAlgorithmCycles]; !ok {
+		t.Fatalf("a pack with guarantee relations must offer guarantee cycles: %+v", offered)
+	}
+	if _, ok := offered[schema.GraphReasoningAlgorithmSimulate]; !ok {
+		t.Fatalf("a pack with credit relations must offer scenario simulation: %+v", offered)
+	}
+
+	guaranteeless := &schema.OntologyModel{
+		Relations: []schema.RelationDef{
+			{Type: "equity_ownership", Properties: []schema.RelationPropDef{{Name: "share_bps", Type: "rate_bps"}}},
+		},
+	}
+	offered = byAlgo(guaranteeless)
+	if _, ok := offered[schema.GraphReasoningAlgorithmPenetrate]; !ok {
+		t.Fatalf("a pack with equity ownership must offer penetration: %+v", offered)
+	}
+	if _, ok := offered[schema.GraphReasoningAlgorithmCycles]; ok {
+		t.Fatalf("a pack without guarantee relations must not offer guarantee cycles: %+v", offered)
+	}
+	if _, ok := offered[schema.GraphReasoningAlgorithmSimulate]; !ok {
+		t.Fatalf("a pack with equity/control must still offer scenario simulation: %+v", offered)
+	}
+}
+
+func TestDeclaredPackIsNotAugmentedWithBuiltins(t *testing.T) {
+	model := &schema.OntologyModel{
+		Relations: []schema.RelationDef{
+			{Type: "equity_ownership", Properties: []schema.RelationPropDef{{Name: "share_bps", Type: "rate_bps"}}},
+			{Type: "external_guarantee", Properties: []schema.RelationPropDef{{Name: "amount_fen", Type: "money_fen"}}},
+			{Type: "actual_control"},
+		},
+		GraphReasoning: &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{
+			{ID: "only_equity", Label: "仅股权穿透", Algorithm: schema.GraphReasoningAlgorithmPenetrate, Relations: []string{"equity_ownership"}, WeightFields: []string{"share_bps"}},
+		}},
+	}
+	offered := offeredPresets(model)
+	if len(offered) != 1 || offered[0].ID != "only_equity" {
+		t.Fatalf("a pack that declares any preset must get exactly its declared presets, no builtins: %+v", offered)
+	}
+	for _, algo := range []string{schema.GraphReasoningAlgorithmCycles, schema.GraphReasoningAlgorithmSimulate} {
+		if err := resolveSearchSpec(model, &QueryRequest{Mode: algo}); err == nil {
+			t.Fatalf("builtin %s must not be injected into a declared pack", algo)
+		}
 	}
 }
 
@@ -301,8 +380,6 @@ func TestMultipleCyclePresetsResolveByID(t *testing.T) {
 	if len(offered) != 2 || offered[0].ID != "guarantee_loops" || offered[1].ID != "reasoning_loops" {
 		t.Fatalf("both same-algorithm presets must each keep their own button entry: %+v", offered)
 	}
-	// Each preset id must resolve to its own declared relation set and hop budget,
-	// so switching buttons does not reuse the other preset's execution range.
 	first := QueryRequest{Mode: "cycles", Preset: "guarantee_loops"}
 	if err := resolveSearchSpec(model, &first); err != nil || !slices.Equal(first.Spec.Relations, []string{"guaranteed_by"}) || first.Spec.MaxHops != 3 {
 		t.Fatalf("guarantee_loops resolved wrong: %v %+v", err, first.Spec)
@@ -311,8 +388,6 @@ func TestMultipleCyclePresetsResolveByID(t *testing.T) {
 	if err := resolveSearchSpec(model, &second); err != nil || !slices.Equal(second.Spec.Relations, []string{"derived_from"}) || second.Spec.MaxHops != 5 {
 		t.Fatalf("reasoning_loops resolved wrong: %v %+v", err, second.Spec)
 	}
-	// Omitting the preset id binds the first declared cycles preset; the two never
-	// collapse into one.
 	ambiguous := QueryRequest{Mode: "cycles"}
 	if err := resolveSearchSpec(model, &ambiguous); err != nil || !slices.Equal(ambiguous.Spec.Relations, []string{"guaranteed_by"}) {
 		t.Fatalf("a preset-less cycles request must bind the first declared cycles preset: %v %+v", err, ambiguous.Spec)
@@ -382,5 +457,78 @@ func TestSimulationOverrideAndLTV(t *testing.T) {
 	err := data.simulate([]string{"A"}, QueryRequest{Mode: "simulate", MaxHops: 1, Shock: &ShockSpec{EntityID: "A", Property: "appraised_value_fen", OverrideValue: &value}, Spec: legacySpec(t, "credit_sandbox")}, out)
 	if err != nil || len(out.Simulation.FacilityImpacts) != 1 || out.Simulation.FacilityImpacts[0].AfterLtvBps != 10000 || data.nodes["A"].Properties["appraised_value_fen"] != int64(3000000000) {
 		t.Fatalf("%+v %v", out.Simulation, err)
+	}
+}
+
+func legacyFacilityModel() *schema.OntologyModel {
+	return &schema.OntologyModel{
+		Relations: []schema.RelationDef{
+			{Type: "equity_holding", Properties: []schema.RelationPropDef{{Name: "holding_ratio", Type: "rate_bps"}}},
+			{Type: "provides_guarantee", Properties: []schema.RelationPropDef{{Name: "amount_fen", Type: "money_fen"}}},
+			{Type: "facility_mitigation"},
+		},
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"CreditFacility":  {Properties: map[string]schema.PropertyDef{"exposure_amount_fen": {Type: "money_fen"}, "nominal_amount_fen": {Type: "money_fen"}, "margin_ratio_bps": {Type: "rate_bps"}}},
+			"CollateralAsset": {Properties: map[string]schema.PropertyDef{"appraised_value_fen": {Type: "money_fen"}, "discount_cap_bps": {Type: "rate_bps"}}},
+		},
+	}
+}
+
+func TestLegacySimulateFinanceKeptOnlyWhenModelSupportsIt(t *testing.T) {
+	model := legacyFacilityModel()
+	offered := map[string]schema.GraphReasoningPreset{}
+	for _, preset := range offeredPresets(model) {
+		offered[preset.Algorithm] = preset
+	}
+	simulate, ok := offered[schema.GraphReasoningAlgorithmSimulate]
+	if !ok {
+		t.Fatalf("legacy pack with facility relations must keep scenario simulation: %+v", offered)
+	}
+	finance := simulate.Finance
+	if finance == nil || finance.ExposureEntity != "CreditFacility" || finance.MitigationRelation != "facility_mitigation" || finance.MitigantEntity != "CollateralAsset" {
+		t.Fatalf("legacy pack with facility entities must keep the built-in facility calc declaration: %+v", finance)
+	}
+	if !slices.Contains(simulate.Relations, "provides_guarantee") || !slices.Contains(simulate.Relations, "facility_mitigation") {
+		t.Fatalf("contagion relations must use the legacy names and keep the existing facility_mitigation: %+v", simulate.Relations)
+	}
+	delete(model.EntityTypes, "CollateralAsset")
+	finance = nil
+	for _, preset := range offeredPresets(model) {
+		if preset.Algorithm == schema.GraphReasoningAlgorithmSimulate {
+			finance = preset.Finance
+		}
+	}
+	if finance != nil {
+		t.Fatalf("missing mitigant entity must drop the facility calc: %+v", finance)
+	}
+}
+
+func TestActionSuggestedParamsUseDeclaredFinance(t *testing.T) {
+	model := legacyFacilityModel()
+	model.GraphReasoning = &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{{
+		ID: "custom_sandbox", Label: "自定义推演", Algorithm: schema.GraphReasoningAlgorithmSimulate,
+		Relations: []string{"facility_mitigation"},
+		Finance: &schema.GraphReasoningFinance{
+			ExposureEntity: "CreditFacility", ExposureProperty: "exposure_amount_fen",
+			MitigationRelation: "facility_mitigation", MitigantEntity: "CollateralAsset",
+			MitigantValueProperty: "appraised_value_fen", MitigantCapProperty: "discount_cap_bps",
+			DefaultCapBps: 5000, WarnBps: 6000, BreachBps: 9000,
+		},
+	}}}
+	assets := &ontologyAssetBundle{}
+	facility := Node{ID: "F", EntityType: "CreditFacility", Properties: map[string]any{
+		"exposure_amount_fen": int64(9000000000), "nominal_amount_fen": int64(10000000000), "margin_ratio_bps": int64(1000),
+	}}
+	data := &graph{nodes: map[string]Node{
+		"F": facility,
+		"A": {ID: "A", EntityType: "CollateralAsset", Properties: map[string]any{"appraised_value_fen": int64(12000000000), "discount_cap_bps": int64(5000)}},
+	}, edges: []Edge{{ID: "mit", From: "A", To: "F", RelationType: "facility_mitigation"}}}
+	steps := data.adjacency([]string{"facility_mitigation"}, "both")["F"]
+	params := buildActionSuggestedParams(t.Context(), nil, model, assets, data, steps, schema.ActionDef{ID: "confirm_collateral_ltv_margin"}, facility)
+	if params["adjusted_exposure_fen"] != int64(6000000000) {
+		t.Fatalf("adjusted exposure must use the declared cap (50%% of 120亿), got %+v", params)
+	}
+	if params["supplement_margin_bps"] != int64(4000) {
+		t.Fatalf("margin must cover the shortfall to nominal, got %+v", params)
 	}
 }

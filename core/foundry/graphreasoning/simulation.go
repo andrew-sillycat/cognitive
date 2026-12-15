@@ -66,12 +66,35 @@ func addSaturated(base, delta int64) (int64, bool) {
 	return base + delta, false
 }
 
+func hasFormatDirective(template string) bool {
+	for i := 0; i < len(template); i++ {
+		if template[i] != '%' {
+			continue
+		}
+		i++
+		for i < len(template) && strings.ContainsRune("+-#0 0123456789.*", rune(template[i])) {
+			i++
+		}
+		if i < len(template) && template[i] != '%' {
+			return true
+		}
+	}
+	return false
+}
+
+func formatCountSummary(template string, count int) string {
+	if !hasFormatDirective(template) {
+		return template
+	}
+	return fmt.Sprintf(template, count)
+}
+
 func applyShockToGraph(model *schema.OntologyModel, scenario *graph, seeds []string, spec *ShockSpec, sourceSummary string) (string, error) {
 	if spec == nil || spec.Property == "default_shock" || strings.TrimSpace(spec.Property) == "" {
 		if spec != nil && (spec.OverrideValue != nil || spec.DeltaPctBps != 0) {
 			return "", query.ErrInvalid
 		}
-		return fmt.Sprintf(cmp.Or(sourceSummary, "%d 个源头对象受到假设冲击，沿关联关系传播"), len(seeds)), nil
+		return formatCountSummary(cmp.Or(sourceSummary, "%d 个源头对象受到假设冲击，沿关联关系传播"), len(seeds)), nil
 	}
 	propKey := strings.TrimSpace(spec.Property)
 	if spec.DeltaPctBps < -10000 || spec.DeltaPctBps > maxSafe ||

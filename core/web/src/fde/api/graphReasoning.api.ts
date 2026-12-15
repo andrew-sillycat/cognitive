@@ -301,6 +301,10 @@ export interface GraphReasoningLabels {
   sourceLabel?: string
   setSourceLabel?: string
   hopsLabel?: string
+  facilityLabel?: string
+  collateralLabel?: string
+  ratioLabel?: string
+  noFacilityLabel?: string
 }
 
 export interface GraphReasoningPreset {

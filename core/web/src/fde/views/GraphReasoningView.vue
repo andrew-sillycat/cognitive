@@ -755,6 +755,15 @@
 
               <div class="gr-control-group">
                 <span class="gr-label">快速情景预设</span>
+                <select
+                  v-if="simulatePresets.length > 1"
+                  class="gr-scenario-preset-select"
+                  aria-label="情景推演方案"
+                  :value="simulatePreset?.id ?? ''"
+                  @change="selectSimulatePreset(($event.target as HTMLSelectElement).value)"
+                >
+                  <option v-for="preset in simulatePresets" :key="preset.id" :value="preset.id">{{ preset.label }}</option>
+                </select>
                 <div class="gr-scenario-stack">
                   <button
                     v-for="scenario in simulatePreset?.scenarios ?? []"
@@ -2130,13 +2139,13 @@
               </div>
 
               <div v-if="simulationFacilities.length" class="gr-table-box">
-                <table class="gr-table" aria-label="授信设施抵质押率重算表">
+                <table class="gr-table" :aria-label="`${simFacilityLabel}${simRatioLabel}重算表`">
                   <thead>
                     <tr>
-                      <th>授信设施</th>
+                      <th>{{ simFacilityLabel }}</th>
                       <th class="num">风险敞口 (基线 → 推演后)</th>
-                      <th class="num">押品估值 (推演前 → 后)</th>
-                      <th class="num">LTV (推演前 → 后)</th>
+                      <th class="num">{{ simCollateralLabel }} (推演前 → 后)</th>
+                      <th class="num">{{ simRatioLabel }} (推演前 → 后)</th>
                       <th class="num">本体规则判决</th>
                     </tr>
                   </thead>
@@ -2976,13 +2985,42 @@ function applyReasoningPreset(mode: VerifyMode, presetId: string) {
     if (cycleVariants.value[0]) activeCyclePreset.value = cycleVariants.value[0].id
     if (cycleDefaultRelations.value.length) cycleRelations.value = cycleDefaultRelations.value.slice()
     cycleRelationsTouched.value = false
+    if (preset.maxHops) cycleMaxLen.value = preset.maxHops
   }
-  if (preset?.algorithm === 'penetrate' && preset.thresholdBps) {
-    penetrateThresholdPct.value = preset.thresholdBps / 100
+  if (preset?.algorithm === 'penetrate') {
+    if (preset.thresholdBps) penetrateThresholdPct.value = preset.thresholdBps / 100
+    if (preset.maxHops) penetrateMaxHops.value = preset.maxHops
   }
   return true
 }
+function applySimulatePreset(presetId: string) {
+  const preset = simulatePresets.value.find(item => item.id === presetId)
+  if (!preset) return false
+  activeSimulatePresetId.value = preset.id
+  const cached = presetResultCache[preset.id]
+  if (cached) {
+    modeResponses.simulate = cached.response
+    lastRequestKeys.simulate = cached.requestKey
+  } else {
+    delete modeResponses.simulate
+    delete lastRequestKeys.simulate
+  }
+  activeShockPreset.value = ''
+  simulatedActionSpec.value = null
+  lastExecutedSimSnapshot.value = null
+  executedShockBadgeSuffix.value = ''
+  activeSavedScenarioId.value = ''
+  if (preset.maxHops) shockMaxHops.value = preset.maxHops
+  return true
+}
+function selectSimulatePreset(presetId: string) {
+  if (!presetId || presetId === simulatePreset.value?.id) return
+  if (applySimulatePreset(presetId) && !modeResponses.simulate) {
+    primeDefaultScenarioHighlight()
+  }
+}
 function reasoningLabel(mode: string, key: keyof GraphReasoningLabels, fallback: string) {
+  if (mode === 'simulate') return simulatePreset.value?.labels?.[key] || fallback
   return reasoningPresetFor(mode)?.labels?.[key] || fallback
 }
 const cycleDefaultRelations = computed(
@@ -3359,7 +3397,17 @@ const activeScopeCandidateNodes = computed<GraphNode[]>(() =>
     : selectableNodes.value
 )
 
-const simulatePreset = computed(() => reasoningPresetFor('simulate'))
+const simulatePresets = computed(() => reasoningPresets.value.filter(preset => preset.algorithm === 'simulate'))
+const activeSimulatePresetId = ref('')
+const simulatePreset = computed(
+  () =>
+    simulatePresets.value.find(preset => preset.id === activeSimulatePresetId.value) ??
+    simulatePresets.value[0]
+)
+const simFacilityLabel = computed(() => reasoningLabel('simulate', 'facilityLabel', '关联设施'))
+const simCollateralLabel = computed(() => reasoningLabel('simulate', 'collateralLabel', '缓释价值'))
+const simRatioLabel = computed(() => reasoningLabel('simulate', 'ratioLabel', '覆盖比'))
+const simNoFacilityLabel = computed(() => reasoningLabel('simulate', 'noFacilityLabel', `无受波及${simFacilityLabel.value}`))
 function defaultShockProperty() {
   return simulatePreset.value?.scenarios?.find(scenario => scenario.shock?.property)?.shock?.property ?? ''
 }
@@ -3626,14 +3674,14 @@ const simulationThreeStages = computed<ThreeStageCardVM[]>(() => {
     const badgeText = !hasFac
       ? stg.ruleViolationCount > 0
         ? `规则阻断 ${stg.ruleViolationCount} 项`
-        : '无受波及授信设施'
+        : simNoFacilityLabel.value
       : stg.facilityBreachCount > 0
         ? `红线阻断 ${stg.facilityBreachCount} 笔`
         : stg.stage === 'remediated'
           ? '✓ 恢复合规'
           : '规则通过'
 
-    const primaryMetric = hasFac ? `LTV ${formatBps(stg.aggregateLtvBps)}` : '—（无受波及授信设施）'
+    const primaryMetric = hasFac ? `LTV ${formatBps(stg.aggregateLtvBps)}` : `—（${simNoFacilityLabel.value}）`
     let deltaText: string | undefined
     let deltaTone: string | undefined
     if (hasFac && prev && prev.applicableFacilityCount > 0) {
@@ -3652,7 +3700,7 @@ const simulationThreeStages = computed<ThreeStageCardVM[]>(() => {
     const secondaryParts: string[] = []
     if (hasFac) {
       secondaryParts.push(`敞口 ${formatFenToWan(stg.atRiskExposureFen)}`)
-      secondaryParts.push(`押品 ${formatFenToWan(stg.totalCollateralFen)}`)
+      secondaryParts.push(`${simCollateralLabel.value} ${formatFenToWan(stg.totalCollateralFen)}`)
       if (stg.totalShortfallFen > 0) {
         secondaryParts.push(`缺口 ${formatFenToWan(stg.totalShortfallFen)}`)
       } else if (stg.stage === 'remediated' && (prev?.totalShortfallFen ?? 0) > 0) {
@@ -4704,10 +4752,12 @@ function replaceCanvas(
 function clearSandboxState() {
   delete modeResponses.simulate
   delete lastRequestKeys.simulate
+  for (const preset of simulatePresets.value) delete presetResultCache[preset.id]
   simulatedActionSpec.value = null
   lastExecutedSimSnapshot.value = null
   executedShockBadgeSuffix.value = ''
   activeSavedScenarioId.value = ''
+  activeShockPreset.value = ''
 }
 
 function enterSandboxMode() {
@@ -4719,9 +4769,40 @@ function enterSandboxMode() {
   resultsPanelHeight.value = Math.max(resultsPanelHeight.value, 312)
   inspectorFactsCollapsedInSandbox.value = true
   errorMsg.value = ''
+  if (!activeSimulatePresetId.value && simulatePresets.value[0]) {
+    activeSimulatePresetId.value = simulatePresets.value[0].id
+  }
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
     shockEntityId.value = mitigantNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
+  }
+  if (!activeShockPreset.value && !modeResponses.simulate) {
+    primeDefaultScenarioHighlight()
+  }
+}
+
+function primeDefaultScenarioHighlight() {
+  const scenario = simulatePreset.value?.scenarios?.[0]
+  if (!scenario) return
+  activeShockPreset.value = scenario.id
+  const hops = simulatePreset.value?.maxHops || 3
+  shockMaxHops.value = hops
+  if (scenario.shock?.property) {
+    shockKind.value = 'collateral'
+    const asset = mitigantNodes.value[0] || numericShockCandidateNodes.value[0]
+    if (asset) {
+      shockEntityId.value = asset.id
+      shockPropertyKey.value = scenario.shock.property
+      syncShockPropertyForEntity()
+    }
+    shockDeltaPct.value = (scenario.shock.deltaPctBps ?? 0) / 100
+  } else {
+    shockKind.value = 'contagion'
+    const source = shockSourceNodes.value[1] || shockSourceNodes.value[0] || activeScopeCandidateNodes.value[0]
+    if (source) {
+      shockSetKey.value = ''
+      shockContagionEntityId.value = source.id
+    }
   }
 }
 
@@ -4795,6 +4876,7 @@ function clearModeResponses() {
   previewPositions.value = {}
   for (const key of Object.keys(presetResultCache)) delete presetResultCache[key]
   activePresetId.value = ''
+  activeSimulatePresetId.value = ''
   delete modeResponses.expand
   delete modeResponses.paths
   delete modeResponses.cycles
@@ -6432,7 +6514,7 @@ function applyScenario(id: string) {
       shockEntityId.value = asset.id
       shockPropertyKey.value = scenario.shock.property
       syncShockPropertyForEntity()
-      if (scenario.shock.deltaPctBps) shockDeltaPct.value = scenario.shock.deltaPctBps / 100
+      shockDeltaPct.value = (scenario.shock.deltaPctBps ?? 0) / 100
       shockMaxHops.value = hops
       void executeSimulate()
     }
@@ -6603,7 +6685,11 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
       }
     }
     if (req.preset) {
-      activePresetId.value = req.preset
+      if (req.mode === 'simulate') {
+        activeSimulatePresetId.value = req.preset
+      } else {
+        activePresetId.value = req.preset
+      }
       presetResultCache[req.preset] = {
         response: resp,
         requestKey: lastRequestKeys[req.mode]!,

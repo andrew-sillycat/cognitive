@@ -154,9 +154,6 @@ func TestServiceCyclesDefaultToDeclaredRelations(t *testing.T) {
 	ctx := t.Context()
 	scope := objectset.Scope{Tenant: "synthetic-industrial", Org: "demo", User: "analyst", DataTenant: "synthetic-industrial"}
 	svc := seedIndustrialModel(t, industrialModel(true))
-	// The only directed ring runs over derived_from, which the cycles preset declares.
-	// A request that omits relations (as the UI does when the user has not touched the
-	// relation chips) must fall back to the preset's declared relations and detect it.
 	declaredDefault, err := svc.Query(ctx, scope, QueryRequest{Mode: schema.GraphReasoningAlgorithmCycles, Preset: "derived_loops"})
 	if err != nil {
 		t.Fatal(err)
@@ -164,8 +161,6 @@ func TestServiceCyclesDefaultToDeclaredRelations(t *testing.T) {
 	if len(declaredDefault.Cycles) != 1 || len(declaredDefault.Cycles[0].NodeIDs) != 4 {
 		t.Fatalf("omitted relations must use the preset's declared default: %+v", declaredDefault.Cycles)
 	}
-	// A request that carries an explicit, user-chosen relation set must win over the
-	// declaration: contributes_to forms no ring, so no cycle is returned.
 	userOverride, err := svc.Query(ctx, scope, QueryRequest{Mode: schema.GraphReasoningAlgorithmCycles, Preset: "derived_loops", Relations: []string{"contributes_to"}})
 	if err != nil {
 		t.Fatal(err)

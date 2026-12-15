@@ -119,4 +119,8 @@ type GraphReasoningLabels struct {
 	SourceLabel        string `yaml:"source_label,omitempty" json:"sourceLabel,omitempty"`
 	SetSourceLabel     string `yaml:"set_source_label,omitempty" json:"setSourceLabel,omitempty"`
 	HopsLabel          string `yaml:"hops_label,omitempty" json:"hopsLabel,omitempty"`
+	FacilityLabel      string `yaml:"facility_label,omitempty" json:"facilityLabel,omitempty"`
+	CollateralLabel    string `yaml:"collateral_label,omitempty" json:"collateralLabel,omitempty"`
+	RatioLabel         string `yaml:"ratio_label,omitempty" json:"ratioLabel,omitempty"`
+	NoFacilityLabel    string `yaml:"no_facility_label,omitempty" json:"noFacilityLabel,omitempty"`
 }

@@ -105,6 +105,7 @@ func legacyPresets() []schema.GraphReasoningPreset {
 				IdleBanner:    "押品估值折价 / 违约传染假设推演",
 				PropertyShock: "受冲击本体实体", PropertyLabel: "假设调整的本体属性", DeltaLabel: "属性假设变动幅度 (%)",
 				SourceLabel: "违约风险源主体", SetSourceLabel: "或按对象集批量作为风险源", HopsLabel: "传导跳数上限",
+				FacilityLabel: "授信设施", CollateralLabel: "押品估值", RatioLabel: "抵质押率", NoFacilityLabel: "无受波及授信设施",
 			},
 		},
 	}
@@ -137,36 +138,73 @@ func allRelationTypes(model *schema.OntologyModel) []string {
 	return slices.Compact(out)
 }
 
-// isLegacyCreditModel recognises credit-diligence packs that predate the
-// graph_reasoning declaration, across both the canonical relation names and the
-// older ones (equity_holding, provides_guarantee). Only these packs receive the
-// built-in credit presets as a compatibility default.
-func isLegacyCreditModel(model *schema.OntologyModel) bool {
-	hasEquity := len(declaredAmong(model, "equity_ownership", "equity_holding")) > 0
-	hasGuarantee := len(declaredAmong(model, "external_guarantee", "provides_guarantee")) > 0
-	return hasEquity && hasGuarantee && relationDeclared(model, "actual_control")
+func creditCapabilities(model *schema.OntologyModel) (equityOrControl, guarantee bool) {
+	equityOrControl = len(declaredAmong(model, "equity_ownership", "equity_holding", "actual_control")) > 0
+	guarantee = len(declaredAmong(model, "external_guarantee", "provides_guarantee")) > 0
+	return equityOrControl, guarantee
 }
 
-// adaptLegacyPreset rewrites the built-in credit presets so they keep working on
-// older credit packs that predate graph_reasoning and use the earlier relation
-// names (equity_holding/holding_ratio, provides_guarantee, implicit_affiliation).
-// When a pack declares none of the canonical guarantee relations, the cycle scan
-// falls back to every declared relation, matching the pre-declaration behaviour,
-// instead of collapsing to a relation set the pack does not contain.
+func builtinPresetApplies(algorithm string, equityOrControl, guarantee bool) bool {
+	switch algorithm {
+	case schema.GraphReasoningAlgorithmPenetrate:
+		return equityOrControl
+	case schema.GraphReasoningAlgorithmCycles:
+		return guarantee
+	case schema.GraphReasoningAlgorithmSimulate:
+		return equityOrControl || guarantee
+	default:
+		return false
+	}
+}
+
+func adaptContagionRelations(model *schema.OntologyModel, relations []string) []string {
+	out, seen := []string{}, map[string]bool{}
+	add := func(keys ...string) {
+		for _, key := range keys {
+			if !seen[key] {
+				seen[key] = true
+				out = append(out, key)
+			}
+		}
+	}
+	for _, rel := range relations {
+		switch rel {
+		case "external_guarantee":
+			add(declaredAmong(model, "external_guarantee", "provides_guarantee")...)
+		case "equity_ownership":
+			add(declaredAmong(model, "equity_ownership", "equity_holding")...)
+		default:
+			if relationDeclared(model, rel) {
+				add(rel)
+			}
+		}
+	}
+	return out
+}
+
+func financeApplicable(model *schema.OntologyModel, finance *schema.GraphReasoningFinance) bool {
+	if finance == nil {
+		return false
+	}
+	if !relationDeclared(model, finance.MitigationRelation) {
+		return false
+	}
+	if _, ok := entityOwnsProperty(model, finance.ExposureEntity, finance.ExposureProperty); !ok {
+		return false
+	}
+	if _, ok := entityOwnsProperty(model, finance.MitigantEntity, finance.MitigantValueProperty); !ok {
+		return false
+	}
+	return true
+}
+
 func adaptLegacyPreset(model *schema.OntologyModel, preset schema.GraphReasoningPreset) schema.GraphReasoningPreset {
-	equity := declaredAmong(model, "equity_ownership", "equity_holding")
 	guarantee := declaredAmong(model, "external_guarantee", "provides_guarantee")
 	control := declaredAmong(model, "equity_ownership", "equity_holding", "actual_control")
 	switch preset.Algorithm {
 	case schema.GraphReasoningAlgorithmPenetrate:
-		if len(equity) > 0 {
-			rewritten := slices.Clone(equity)
-			for _, key := range preset.Relations {
-				if key != "equity_ownership" && key != "equity_holding" {
-					rewritten = append(rewritten, key)
-				}
-			}
-			preset.Relations = rewritten
+		if len(control) > 0 {
+			preset.Relations = control
 		}
 		if relationDeclared(model, "equity_holding") {
 			fields := slices.Clone(preset.WeightFields)
@@ -190,6 +228,18 @@ func adaptLegacyPreset(model *schema.OntologyModel, preset schema.GraphReasoning
 			variants = append(variants, variant)
 		}
 		preset.Variants = variants
+	case schema.GraphReasoningAlgorithmSimulate:
+		preset.Relations = adaptContagionRelations(model, preset.Relations)
+		if !relationDeclared(model, preset.CycleRelation) {
+			if len(guarantee) > 0 {
+				preset.CycleRelation = guarantee[0]
+			} else {
+				preset.CycleRelation = ""
+			}
+		}
+		if !financeApplicable(model, preset.Finance) {
+			preset.Finance = nil
+		}
 	}
 	return preset
 }
@@ -213,7 +263,7 @@ func offeredVariants(model *schema.OntologyModel, variants []schema.GraphReasoni
 }
 
 func offeredPresets(model *schema.OntologyModel) []schema.GraphReasoningPreset {
-	out, declared, seen := []schema.GraphReasoningPreset{}, map[string]bool{}, map[string]bool{}
+	out, seen := []schema.GraphReasoningPreset{}, map[string]bool{}
 	offer := func(preset schema.GraphReasoningPreset) bool {
 		preset.ID, preset.Label, preset.Algorithm = strings.TrimSpace(preset.ID), strings.TrimSpace(preset.Label), strings.TrimSpace(preset.Algorithm)
 		preset.Variants = offeredVariants(model, preset.Variants)
@@ -228,21 +278,31 @@ func offeredPresets(model *schema.OntologyModel) []schema.GraphReasoningPreset {
 		out = append(out, preset)
 		return true
 	}
+	declared := model.GraphReasoning != nil && len(model.GraphReasoning.Presets) > 0
 	if model.GraphReasoning != nil {
 		for _, preset := range model.GraphReasoning.Presets {
-			if offer(preset) {
-				declared[preset.Algorithm] = true
-			}
+			offer(preset)
 		}
 	}
-	if isLegacyCreditModel(model) {
+	if !declared {
+		equityOrControl, guarantee := creditCapabilities(model)
 		for _, preset := range legacyPresets() {
-			if !declared[preset.Algorithm] {
+			if builtinPresetApplies(preset.Algorithm, equityOrControl, guarantee) {
 				offer(adaptLegacyPreset(model, preset))
 			}
 		}
 	}
 	return out
+}
+
+func offeredSimulateFinance(model *schema.OntologyModel) *schema.GraphReasoningFinance {
+	for _, preset := range offeredPresets(model) {
+		if preset.Algorithm == schema.GraphReasoningAlgorithmSimulate && preset.Finance != nil {
+			finance := *preset.Finance
+			return &finance
+		}
+	}
+	return nil
 }
 
 func newSearchSpec(preset schema.GraphReasoningPreset) *searchSpec {
@@ -351,13 +411,4 @@ func invalidFinance(finance *schema.GraphReasoningFinance) bool {
 		}
 	}
 	return finance.WarnBps < 0 || finance.BreachBps <= finance.WarnBps || finance.BreachBps > defaultWeightBasisBps || finance.DefaultCapBps < 0 || finance.DefaultCapBps > defaultWeightBasisBps
-}
-
-func legacyCreditFinance() *schema.GraphReasoningFinance {
-	for _, preset := range legacyPresets() {
-		if preset.Algorithm == schema.GraphReasoningAlgorithmSimulate {
-			return newSearchSpec(preset).Finance
-		}
-	}
-	return nil
 }
