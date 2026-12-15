@@ -32,11 +32,11 @@ func writeGraphResult(w http.ResponseWriter, r *http.Request, out any, err error
 	case errors.Is(err, graphreasoning.ErrConflict):
 		fail(409, err.Error())
 	case errors.Is(err, query.ErrInvalid), errors.Is(err, query.ErrGroups):
-		fail(400, "图谱推演参数无效")
+		fail(400, "关联分析参数无效")
 	case errors.Is(err, context.DeadlineExceeded) || (r != nil && errors.Is(r.Context().Err(), context.DeadlineExceeded)):
-		fail(504, "推演超时，请缩小范围")
+		fail(504, "关联分析超时，请缩小范围")
 	default:
-		fail(500, "图谱推演失败")
+		fail(500, "关联分析失败")
 	}
 }
 
@@ -48,7 +48,7 @@ func decodeStrictJSON(w http.ResponseWriter, r *http.Request, target any) bool {
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128<<10))
 	decoder.DisallowUnknownFields()
 	if decoder.Decode(target) != nil || decoder.Decode(new(any)) != io.EOF {
-		writeJSONStatus(w, 400, map[string]string{"message": "无效的图谱推演请求"})
+		writeJSONStatus(w, 400, map[string]string{"message": "无效的关联分析请求"})
 		return false
 	}
 	return true
@@ -62,7 +62,7 @@ func (s *server) handleGraphReasoning(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.deps.GraphReasoning
 	if svc == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "图谱推演服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
 		return
 	}
 	scope := objectScope(reader)
@@ -87,7 +87,7 @@ func (s *server) handleGraphInstances(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.deps.GraphReasoning
 	if svc == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "图谱推演服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
 		return
 	}
 	scope := objectScope(reader)
@@ -145,7 +145,7 @@ func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.deps.GraphReasoning
 	if svc == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "图谱推演服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
 		return
 	}
 	scope := objectScope(reader)

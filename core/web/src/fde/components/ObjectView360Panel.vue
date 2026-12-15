@@ -74,7 +74,7 @@
         </div>
 
         <div class="ov-actions-bar">
-          <button type="button" class="ov-btn" @click="emit('openGraph')">在图谱推演中打开 ↗</button>
+          <button type="button" class="ov-btn" @click="emit('openGraph')">在关联分析中打开 ↗</button>
           <button type="button" class="ov-btn" @click="emit('openScene')">场景办案台 ↗</button>
           <div ref="actionMenuWrap" class="ov-action-dropdown">
             <button
@@ -87,7 +87,7 @@
             </button>
             <div v-if="actionsOpen" class="ov-dropdown-menu" role="menu">
               <button type="button" role="menuitem" @click="runMenuAction('graph')">
-                <span>在图谱推演中展开多跳拓扑</span>
+                <span>在关联分析中展开多跳拓扑</span>
                 <small>送入画布执行穿透或互保检测</small>
               </button>
               <button type="button" role="menuitem" @click="runMenuAction('saveSet')">

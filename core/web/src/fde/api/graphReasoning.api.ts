@@ -483,7 +483,7 @@ export async function graphOverview(signal?: AbortSignal): Promise<GraphOverview
     method: 'GET',
     signal
   })
-  return parseGraphJson<GraphOverview>(res, '无法加载图谱推演总览')
+  return parseGraphJson<GraphOverview>(res, '无法加载关联分析总览')
 }
 
 export async function graphQuery(body: GraphQueryRequest, signal?: AbortSignal): Promise<GraphQueryResponse> {
@@ -493,7 +493,7 @@ export async function graphQuery(body: GraphQueryRequest, signal?: AbortSignal):
     body: JSON.stringify(body),
     signal
   })
-  return parseGraphJson<GraphQueryResponse>(res, '图谱推演执行失败')
+  return parseGraphJson<GraphQueryResponse>(res, '关联分析执行失败')
 }
 
 export async function graphHydrate(

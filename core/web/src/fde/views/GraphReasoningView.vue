@@ -1,5 +1,5 @@
 <template>
-  <section class="gr-page" :inert="Boolean(drawerState)" aria-label="图谱推演工作台">
+  <section class="gr-page" :inert="Boolean(drawerState)" aria-label="关联分析工作台">
     <!-- 1. Integrated Subgraph Document & Mode Topbar (Stitch V2 Palantir Vertex Design) -->
     <header class="gr-topbar">
       <div class="gr-doc-cluster">
@@ -12,7 +12,7 @@
             <path d="M8.5 6h7M6 8.5v7M18 8.5v7M8.5 18h7" />
           </svg>
         </div>
-        <h1>图谱推演</h1>
+        <h1>关联分析</h1>
         <span class="gr-divider" aria-hidden="true" />
 
         <!-- Active Subgraph Instance Selector & Document Status -->
@@ -318,8 +318,8 @@
     </div>
 
     <div v-else-if="overviewLoadFailed && !overview" class="gr-state-box error" role="alert">
-      <h2>无法加载图谱推演工作台</h2>
-      <p>{{ errorMsg || '图谱推演后端服务暂时不可用，请检查服务连接后重试。' }}</p>
+      <h2>无法加载关联分析工作台</h2>
+      <p>{{ errorMsg || '关联分析后端服务暂时不可用，请检查服务连接后重试。' }}</p>
       <button type="button" class="gr-primary-btn compact" @click="loadOverview">重新加载</button>
     </div>
 
@@ -533,7 +533,7 @@
               <div
                 class="gr-mode-switcher two-by-two"
                 role="tablist"
-                aria-label="图谱推演模式"
+                aria-label="关联分析模式"
                 @keydown="onModeTabKeydown"
               >
                 <button
@@ -1507,7 +1507,7 @@
           :class="{ collapsed: resultsCollapsed, 'sandbox-results': isSandboxMode }"
           :style="{ '--gr-results-h': resultsCollapsed ? '0px' : `${resultsPanelHeight}px` }"
           role="tabpanel"
-          :aria-label="currentModeTitle + '推演结果'"
+          :aria-label="resultPanelTitle"
         >
           <!-- Saved Subgraph Scenarios Pill Bar (STRICTLY ONLY in Sandbox What-If Mode) -->
           <div v-if="isSandboxMode" class="gr-scenarios-strip" aria-label="子图挂载的压力测试情景">
@@ -2122,7 +2122,7 @@
             class="gr-sandbox-handoff-btn"
             :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
           >
-            携带此推演底稿转办案台处置 →
+            转办案台处置 →
           </router-link>
         </section>
 
@@ -2401,11 +2401,6 @@ const whatIsModeTabs: { key: GraphReasoningMode; shortLabel: string; label: stri
   { key: 'paths', shortLabel: '多跳寻径', label: '受约束多跳寻径' },
   { key: 'penetrate', shortLabel: '股权穿透', label: '股权与控制穿透' },
   { key: 'cycles', shortLabel: '互保闭环', label: '互保与闭环检测' }
-]
-
-const modeTabs: { key: GraphReasoningMode; shortLabel: string; label: string }[] = [
-  ...whatIsModeTabs,
-  { key: 'simulate', shortLabel: '冲击沙箱', label: '风险传染与冲击推演' }
 ]
 
 const entityPalette: Record<string, string> = {
@@ -2857,9 +2852,22 @@ const linkedRouteSet = computed(() => {
   )
 })
 
-const currentModeTitle = computed(
-  () => modeTabs.find(m => m.key === activeMode.value)?.label ?? '图谱推演'
-)
+const resultPanelTitle = computed(() => {
+  switch (activeMode.value) {
+    case 'paths':
+      return '路径清单'
+    case 'cycles':
+      return '闭环清单'
+    case 'penetrate':
+      return '穿透结果'
+    case 'simulate':
+      return '冲击对比'
+    case 'expand':
+      return '关系明细'
+    default:
+      return '关联分析'
+  }
+})
 
 const pathResults = computed<GraphPathResult[]>(() => modeResponses.paths?.paths ?? [])
 const cycleResults = computed<GraphCycleResult[]>(() => modeResponses.cycles?.cycles ?? [])
@@ -2893,15 +2901,8 @@ const selectedNode = computed<GraphNode | undefined>(() =>
 )
 
 const primaryHandoffLink = computed(() => {
-  if (selectedNode.value) {
-    const direct = sceneLinkForEntity(selectedNode.value.entityType, selectedNode.value.id)
-    if (direct) return direct
-  }
-  for (const n of displayGraph.value.nodes) {
-    const hit = sceneLinkForEntity(n.entityType, n.id)
-    if (hit) return hit
-  }
-  return undefined
+  if (!selectedNode.value) return undefined
+  return sceneLinkForEntity(selectedNode.value.entityType, selectedNode.value.id)
 })
 
 const activeSandboxBannerText = computed(() => {
@@ -3797,19 +3798,9 @@ function enterSandboxMode() {
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   errorMsg.value = ''
-  if (canvasScenarios.value.length > 0) {
-    runSavedScenario(canvasScenarios.value[0]!)
-    return
-  }
   if (shockKind.value === 'collateral' && !shockEntityId.value) {
     shockEntityId.value = collateralNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
     syncShockPropertyForEntity()
-  }
-  if (
-    (shockKind.value === 'collateral' && shockEntityId.value && shockPropertyKey.value) ||
-    (shockKind.value === 'contagion' && (shockContagionEntityId.value || shockSetAsset.value))
-  ) {
-    executeSimulate()
   }
 }
 
@@ -5146,10 +5137,12 @@ function hydrateDefaults(data: GraphOverview) {
 
 function applyRouteQuerySelection() {
   const seed = typeof route.query.seed === 'string' ? route.query.seed.trim() : ''
-  if (seed && selectableNodes.value.some(n => n.id === seed)) {
-    primarySeedId.value = seed
-    expandSeedIds.value = [seed]
-    selectedNodeId.value = seed
+  const focus = typeof route.query.focus === 'string' ? route.query.focus.trim() : ''
+  const targetId = seed || focus
+  if (targetId && selectableNodes.value.some(n => n.id === targetId)) {
+    primarySeedId.value = targetId
+    expandSeedIds.value = [targetId]
+    selectedNodeId.value = targetId
   }
   if (linkedRouteSet.value) {
     expandSourceKind.value = 'set'
@@ -5181,9 +5174,13 @@ async function loadOverview() {
 
     // Auto-open the first saved subgraph instance via GET-only hydration!
     const requestedGraphId = typeof route.query.graphId === 'string' ? route.query.graphId.trim() : ''
-    const firstInstance =
-      (requestedGraphId && ov.graphs?.find(g => g.id === requestedGraphId)) ||
-      ov.graphs?.find(g => g.kind !== 'template')
+    const routeSeed = typeof route.query.seed === 'string' ? route.query.seed.trim() : ''
+    const routeFocus = typeof route.query.focus === 'string' ? route.query.focus.trim() : ''
+    const firstInstance = requestedGraphId
+      ? ov.graphs?.find(g => g.id === requestedGraphId)
+      : routeSeed || routeFocus
+        ? undefined
+        : ov.graphs?.find(g => g.kind !== 'template')
 
     if (firstInstance && !linkedRouteSet.value) {
       const hydrated = await graphHydrate(firstInstance.id, undefined, overviewAbort.signal)
@@ -5212,7 +5209,7 @@ async function loadOverview() {
   } catch (err) {
     if (overviewAbort.signal.aborted || seq !== overviewSeq) return
     overviewLoadFailed.value = true
-    reportError('加载图谱推演总览失败', err)
+    reportError('加载关联分析总览失败', err)
   } finally {
     if (seq === overviewSeq) loadingOverview.value = false
   }
@@ -5467,7 +5464,7 @@ function openExportBar(scope: 'subgraph' | 'cycle' | 'penetration' | 'simulation
   } else if (scope === 'penetration') {
     exportSetName.value = `${penetrateTargetId.value}穿透关联股东集`
   } else {
-    exportSetName.value = `图谱推演${entityTypeLabel(exportEntityType.value)}子集`
+    exportSetName.value = `关联分析${entityTypeLabel(exportEntityType.value)}子集`
   }
 }
 
@@ -5664,7 +5661,7 @@ onBeforeRouteLeave(() => {
 })
 
 watch(
-  [() => route.query.setId, () => route.query.setRevision, () => route.query.seed],
+  [() => route.query.setId, () => route.query.setRevision, () => route.query.seed, () => route.query.focus],
   () => {
     handoffDismissed.value = false
     if (overview.value) applyRouteQuerySelection()

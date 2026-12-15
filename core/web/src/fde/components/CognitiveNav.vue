@@ -65,7 +65,7 @@ const items = [
     related: ['CognitiveObjectSets', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveExperienceCenter']
   },
   {
-    name: 'CognitiveGraphReasoning', label: '图谱推演', description: '多跳寻径、互保闭环检测、股权穿透与风险冲击沙箱',
+    name: 'CognitiveGraphReasoning', label: '关联分析', description: '邻域展开、多跳寻径、互保闭环、股权穿透与情景推演',
     icon: 'M6 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8 7h8M6 9v6m12-6v6M8 17h8'
   },
   {

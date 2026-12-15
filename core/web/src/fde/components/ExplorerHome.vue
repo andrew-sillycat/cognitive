@@ -126,7 +126,7 @@
             </label>
           </div>
           <div class="token-right">
-            <button type="button" class="btn" @click="goToGraphReasoning(previewNode)">在图谱推演中打开 ↗</button>
+            <button type="button" class="btn" @click="goToGraphReasoning(previewNode)">在关联分析中打开 ↗</button>
             <button v-if="previewNode" type="button" class="btn primary" @click="openProfile(previewNode)">
               360° 档案 ↗
             </button>
@@ -196,7 +196,7 @@
           <div class="hub-utilities">
             <span v-if="sample" class="sample-pill">{{ sample }}</span>
             <router-link class="quiet-link" :to="{ name: 'CognitiveObjectSets', query: context }">对象集工作台 ↗</router-link>
-            <router-link class="quiet-link" :to="{ name: 'CognitiveGraphReasoning', query: context }">图谱推演 ↗</router-link>
+            <router-link class="quiet-link" :to="{ name: 'CognitiveGraphReasoning', query: context }">关联分析 ↗</router-link>
             <button type="button" class="btn" aria-label="刷新对象数据" @click="emit('refresh')">刷新</button>
           </div>
         </div>

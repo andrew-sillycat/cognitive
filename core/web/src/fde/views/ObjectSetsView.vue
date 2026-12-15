@@ -497,7 +497,7 @@ onBeforeUnmount(() => {
         <section v-if="current && !changed">
           <div class="row">
             <strong>使用 v{{ current.revision }}</strong
-            ><router-link :to="{ name: 'CognitiveGraphReasoning', query: pinned }">在图谱推演分析</router-link
+            ><router-link :to="{ name: 'CognitiveGraphReasoning', query: pinned }">在关联分析中打开</router-link
             ><router-link :to="{ name: 'CognitiveBusinessMap', query: pinned }">在业务版图查看</router-link
             ><router-link
               v-for="v in scenes?.views.filter(
