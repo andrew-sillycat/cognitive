@@ -158,9 +158,11 @@ try {
 
   const pageErrors = []
   const guardedMutations = []
+  let queryRequestCount = 0
   let guardGetOnly = true
   page.on('pageerror', err => pageErrors.push(err.message))
   page.on('request', req => {
+    if (req.method() === 'POST' && req.url().includes('/graph-reasoning/query')) queryRequestCount++
     if (guardGetOnly && req.url().includes('/api/') && req.method() !== 'GET') {
       guardedMutations.push(`${req.method()} ${req.url()}`)
     }
@@ -171,7 +173,7 @@ try {
     const report = await page.evaluate(() => {
       const docOverflow = document.documentElement.scrollWidth > window.innerWidth
       const offenders = []
-      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-results', '.gr-right-rail']) {
+      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-param-bar', '.gr-results', '.gr-right-rail']) {
         const el = document.querySelector(sel)
         if (!el) continue
         const rect = el.getBoundingClientRect()
@@ -358,6 +360,12 @@ try {
   await page.getByRole('button', { name: '＋ 新建子图', exact: true }).click()
   await page.getByRole('heading', { name: '开始图谱探索', exact: true }).waitFor()
   assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 0, 'New blank subgraph must start with 0 nodes')
+  for (const verifyName of ['查找路径', '股权穿透', '互保闭环']) {
+    assert.ok(
+      await page.locator('.gr-verify-group').getByRole('button', { name: verifyName, exact: true }).isDisabled(),
+      `Verify button ${verifyName} must be disabled on an empty canvas`
+    )
+  }
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-empty-new.png'), animations: 'disabled' })
   const picker = page.getByRole('dialog', { name: '添加到图谱' })
   await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
@@ -555,7 +563,7 @@ try {
     perText.includes('73.00%') && !perText.includes('bps') && perText.includes('穿透达阈值 · 与人工实控一致'),
     `Expected clean 73.00% penetration row without raw bps leak: ${perText}`
   )
-  const mergeBtn = page.getByRole('button', { name: /＋ 补入画布/ })
+  const mergeBtn = page.locator('.gr-param-bar').getByRole('button', { name: /＋ 补入画布/ })
   await mergeBtn.waitFor()
   await mergeBtn.click()
   assert.equal(await mergeBtn.count(), 0, 'After merging global query nodes into canvas, + 补入画布 button must disappear')
@@ -577,8 +585,71 @@ try {
   await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-penetrate.png'), animations: 'disabled' })
   await page.getByRole('tab', { name: '画布探索', exact: true }).click()
 
+  // 6b. Relationship verification toolbar buttons + parameter bar + picking flows (S2b step 3)
+  const verifyGroup = page.locator('.gr-verify-group')
+  const verifyPathsBtn = verifyGroup.getByRole('button', { name: '查找路径', exact: true })
+  const verifyCycleBtn = verifyGroup.getByRole('button', { name: '互保闭环', exact: true })
+
+  // No selection: 查找路径 → click PER-A → click FIN-A → path result
+  assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Picking flow must start with no selected node / collapsed inspector')
+  await verifyPathsBtn.click()
+  await page.locator('.gr-pb-picking', { hasText: '作为起点' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
+  assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Picking a node must not jump the right inspector')
+  await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
+  await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
+  assert.equal(await page.locator('.gr-param-bar').count(), 1, 'Paths parameter bar must stay visible in the active mode')
+
+  // Esc cancels picking, hides the hint, and never issues a query request
+  const queryCountBeforeEsc = queryRequestCount
+  await verifyPathsBtn.click()
+  await page.locator('.gr-pb-picking', { hasText: '作为起点' }).waitFor()
+  await page.keyboard.press('Escape')
+  await page.locator('.gr-pb-picking').waitFor({ state: 'hidden' })
+  await delay(300)
+  assert.equal(queryRequestCount, queryCountBeforeEsc, 'Pressing Esc in picking mode must not trigger a query request')
+
+  // 选点中点「返回画布」必须取消选点，随后单击节点是正常选中（右栏出现），而不是继续选点
+  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await verifyPathsBtn.click()
+  await page.locator('.gr-pb-picking', { hasText: '作为终点' }).waitFor()
+  assert.equal(await page.locator('.gr-svg-scroll.is-picking').count(), 1, '查找路径 must put canvas into picking state')
+  await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
+  assert.equal(await page.locator('.gr-svg-scroll.is-picking').count(), 0, '返回画布 during picking must clear picking state')
+  assert.equal(await page.locator('.gr-svg .gr-node-pick-origin').count(), 0, '返回画布 during picking must remove the path origin badge')
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
+  await rightRail.waitFor()
+  assert.ok((await rightRail.innerText()).includes('PER-A'), 'Clicking a node after cancelling picking must select it normally instead of continuing picking')
+
+  // Select PER-A → 查找路径 → type FIN in the 终点 combobox → pick FIN-A → result
+  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
+  await verifyPathsBtn.click()
+  await page.locator('.gr-pb-picking', { hasText: '作为终点' }).waitFor()
+  await page.locator('#gr-pb-path-target').fill('FIN')
+  await page.locator('.gr-pb-listbox').getByRole('option', { name: /FIN-A/ }).first().click()
+  await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
+
+  // Cycles anchor scope + fallback when anchor no longer matches
+  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
+  await verifyCycleBtn.click()
+  const anchorScopeBtn = page.locator('.gr-param-bar').getByRole('button', { name: '仅看选中主体相关', exact: true })
+  await anchorScopeBtn.waitFor()
+  assert.equal(await anchorScopeBtn.getAttribute('aria-pressed'), 'true', 'Anchor scope must be pressed after 互保闭环 with ORG-A selected')
+  const anchoredCycleCard = page.locator('.gr-result-card', { hasText: '闭环 #1 ·' })
+  await anchoredCycleCard.waitFor()
+  assert.ok((await anchoredCycleCard.innerText()).includes('ORG-A'), 'Anchored cycle card must include ORG-A')
+
+  await page.getByRole('tab', { name: '画布探索', exact: true }).click()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
+  await verifyCycleBtn.click()
+  await page.locator('#gr-verify-hint', { hasText: '未发现包含' }).waitFor()
+
   // 7. Explicit What-If Stress Sandbox Boundary + Undo Isolation + Zero Residual Bleed (CE-2, CE-7)
   assert.ok(await page.getByRole('button', { name: '撤销', exact: true }).isDisabled(), 'Clean saved subgraph should have empty undo stack before sandbox')
+  assert.ok(await page.getByRole('button', { name: '重做', exact: true }).isDisabled(), 'Clean saved subgraph should have empty redo stack before sandbox')
   await page.getByRole('button', { name: /开启冲击沙箱推演/ }).click()
 
   // Amber dashed sandbox boundary + watermark banner + bottom scenarios strip appear immediately; entering sandbox must NOT auto-run the simulation, user must click a scenario explicitly
@@ -631,6 +702,7 @@ try {
   // CE-7: Read-only sandbox shock & action simulation must NEVER pollute canvas dirty state or undoStack
   await page.getByText('v1 · 已保存').waitFor()
   assert.ok(await page.getByRole('button', { name: '撤销', exact: true }).isDisabled(), 'Sandbox simulation must never push temporary shocks onto undoStack')
+  assert.ok(await page.getByRole('button', { name: '重做', exact: true }).isDisabled(), 'Sandbox simulation must never push temporary shocks onto redoStack')
 
   // Verify database was NOT mutated by read-only simulation or simulated action
   const afterSimRes = await fetch(`${uiOrigin}/api/cognitive/graph-reasoning/overview`)
@@ -692,7 +764,9 @@ try {
         ok: true,
         buttons: tops.length,
         spread: Math.round(spread * 10) / 10,
-        height: Math.round(tbRect.height * 10) / 10
+        height: Math.round(tbRect.height * 10) / 10,
+        scrollWidth: toolbar.scrollWidth,
+        clientWidth: toolbar.clientWidth
       }
     })
     assert.ok(
@@ -701,6 +775,10 @@ try {
     )
     assert.ok(report.spread <= 2, `Toolbar button top edges must align within 2px at ${label}: ${JSON.stringify(report)}`)
     assert.ok(report.height <= 40, `Toolbar height must not exceed 40px at ${label}: ${JSON.stringify(report)}`)
+    assert.ok(
+      report.scrollWidth <= report.clientWidth + 1,
+      `Toolbar must not scroll horizontally at ${label}: ${JSON.stringify(report)}`
+    )
   }
 
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
@@ -710,12 +788,17 @@ try {
     (await page.locator('aside.gr-left-rail:not(.is-collapsed)').count()) >= 1,
     'Left rail must be expanded for toolbar layout check'
   )
+  await page.getByRole('button', { name: '探索关联 ▾', exact: true }).waitFor()
   for (const vp of [
     { width: 1366, height: 768 },
     { width: 1440, height: 900 }
   ]) {
     await page.setViewportSize(vp)
     await delay(150)
+    assert.ok(
+      await page.getByRole('button', { name: '探索关联 ▾', exact: true }).isVisible(),
+      `Toolbar layout check must run with a node selected at ${vp.width}x${vp.height}`
+    )
     await assertToolbarSingleRow(`${vp.width}x${vp.height}`)
   }
 

@@ -1307,7 +1307,9 @@
               </button>
               <button v-if="selectedNode" type="button" class="gr-tool-pill" :disabled="runningQuery"
                 @click="showAround($event, selectedNode.id)">探索关联 ▾</button>
-              <button v-if="activeMode !== 'expand'" type="button" class="gr-tool-pill" @click="exitToFactCanvas">返回画布</button>
+              <span v-if="stageView === 'table'" class="gr-toolbar-count" aria-label="明细计数">
+                {{ displayGraph.nodes.length }} 主体 · {{ displayGraph.edges.length }} 关系<em v-if="isGraphTruncated">已截断</em>
+              </span>
               <div class="gr-undo-group" role="group" aria-label="撤销与重做">
                 <button type="button" :disabled="!undoStack.length" title="撤销上一步画布变更" aria-label="撤销" @click="undoCanvas">
                   ↶
@@ -1316,13 +1318,22 @@
                   ↷
                 </button>
               </div>
+            </div>
+
+            <div class="gr-verify-group" role="group" aria-label="关系查证">
               <button
-                v-if="hasUnmergedQueryNodes && !isSandboxMode"
+                v-for="btn in verifyButtons"
+                :key="btn.mode"
                 type="button"
-                class="gr-tool-pill merge"
-                @click="mergeQueryGraphIntoCanvas"
+                class="gr-tool-pill verify"
+                :class="{ active: activeMode === btn.mode }"
+                :aria-pressed="activeMode === btn.mode"
+                :aria-disabled="verifyUnavailableReason ? 'true' : undefined"
+                :aria-describedby="verifyHint ? 'gr-verify-hint' : undefined"
+                :disabled="runningQuery"
+                @click="onVerifyClick(btn.mode)"
               >
-                ＋ 补入画布 ({{ unmergedQueryNodeCount }})
+                {{ btn.label }}
               </button>
             </div>
 
@@ -1359,6 +1370,207 @@
             </div>
           </div>
 
+          <p v-if="verifyHint" id="gr-verify-hint" class="gr-verify-hint" role="status">{{ verifyHint }}</p>
+
+          <div
+            v-if="!isSandboxMode && verifyParamMode"
+            class="gr-param-bar"
+            role="region"
+            :aria-label="`${verifyModeLabel}参数`"
+          >
+            <div v-if="verifyParamMode === 'paths'" class="gr-pb-row">
+              <label class="gr-pb-field">
+                <span class="gr-pb-label">起点</span>
+                <span class="gr-pb-combo">
+                  <input
+                    id="gr-pb-path-source"
+                    :value="searchFields.pathSource.query"
+                    type="text"
+                    role="combobox"
+                    aria-label="起点"
+                    aria-autocomplete="list"
+                    :aria-expanded="searchFields.pathSource.open && searchFields.pathSource.results.length > 0"
+                    @input="onComboInput('pathSource', ($event.target as HTMLInputElement).value)"
+                    @focus="onComboFocus('pathSource')"
+                    @keydown="onComboKeydown('pathSource', $event)"
+                    @blur="onComboBlur('pathSource')"
+                  />
+                  <ul v-if="searchFields.pathSource.open && searchFields.pathSource.results.length" class="gr-pb-listbox" role="listbox">
+                    <li
+                      v-for="(n, i) in searchFields.pathSource.results"
+                      :key="n.id"
+                      role="option"
+                      :aria-selected="i === searchFields.pathSource.activeIndex"
+                      :class="{ active: i === searchFields.pathSource.activeIndex }"
+                      @click.prevent="selectComboNode('pathSource', n)"
+                    >
+                      {{ n.id }} · {{ n.label }}
+                    </li>
+                  </ul>
+                </span>
+              </label>
+              <button type="button" class="gr-pb-icon" aria-label="交换起终点" title="交换起终点" @click="swapPathEndpoints">⇅</button>
+              <label class="gr-pb-field">
+                <span class="gr-pb-label">终点</span>
+                <span class="gr-pb-combo">
+                  <input
+                    id="gr-pb-path-target"
+                    :value="searchFields.pathTarget.query"
+                    type="text"
+                    role="combobox"
+                    aria-label="终点"
+                    aria-autocomplete="list"
+                    :aria-expanded="searchFields.pathTarget.open && searchFields.pathTarget.results.length > 0"
+                    @input="onComboInput('pathTarget', ($event.target as HTMLInputElement).value)"
+                    @focus="onComboFocus('pathTarget')"
+                    @keydown="onComboKeydown('pathTarget', $event)"
+                    @blur="onComboBlur('pathTarget')"
+                  />
+                  <ul v-if="searchFields.pathTarget.open && searchFields.pathTarget.results.length" class="gr-pb-listbox" role="listbox">
+                    <li
+                      v-for="(n, i) in searchFields.pathTarget.results"
+                      :key="n.id"
+                      role="option"
+                      :aria-selected="i === searchFields.pathTarget.activeIndex"
+                      :class="{ active: i === searchFields.pathTarget.activeIndex }"
+                      @click.prevent="selectComboNode('pathTarget', n)"
+                    >
+                      {{ n.id }} · {{ n.label }}
+                    </li>
+                  </ul>
+                </span>
+              </label>
+              <span class="gr-pb-group" role="group" aria-label="跳数">
+                <span class="gr-pb-label">跳数</span>
+                <button v-for="h in [2, 3, 4, 5]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="pathMaxHops === h" :class="{ active: pathMaxHops === h }" @click="pathMaxHops = h">{{ h }}</button>
+              </span>
+              <span class="gr-pb-group" role="group" aria-label="方向">
+                <span class="gr-pb-label">方向</span>
+                <button type="button" class="gr-pb-chip" :aria-pressed="pathDirection === 'both'" :class="{ active: pathDirection === 'both' }" @click="pathDirection = 'both'">双向</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="pathDirection === 'outbound'" :class="{ active: pathDirection === 'outbound' }" @click="pathDirection = 'outbound'">正向</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="pathDirection === 'inbound'" :class="{ active: pathDirection === 'inbound' }" @click="pathDirection = 'inbound'">反向</button>
+              </span>
+              <span class="gr-pb-group gr-pb-relations" role="group" aria-label="关系">
+                <span class="gr-pb-label">关系</span>
+                <label v-for="rel in relationCatalog" :key="rel.key" class="gr-pb-rel">
+                  <input v-model="pathRelations" type="checkbox" :value="rel.key" />
+                  <span>{{ rel.label || rel.key }}</span>
+                </label>
+              </span>
+            </div>
+
+            <div v-else-if="verifyParamMode === 'penetrate'" class="gr-pb-row">
+              <label class="gr-pb-field">
+                <span class="gr-pb-label">目标企业</span>
+                <span class="gr-pb-combo">
+                  <input
+                    id="gr-pb-pen-target"
+                    :value="searchFields.penTarget.query"
+                    type="text"
+                    role="combobox"
+                    aria-label="目标企业"
+                    aria-autocomplete="list"
+                    :aria-expanded="searchFields.penTarget.open && searchFields.penTarget.results.length > 0"
+                    @input="onComboInput('penTarget', ($event.target as HTMLInputElement).value)"
+                    @focus="onComboFocus('penTarget')"
+                    @keydown="onComboKeydown('penTarget', $event)"
+                    @blur="onComboBlur('penTarget')"
+                  />
+                  <ul v-if="searchFields.penTarget.open && searchFields.penTarget.results.length" class="gr-pb-listbox" role="listbox">
+                    <li
+                      v-for="(n, i) in searchFields.penTarget.results"
+                      :key="n.id"
+                      role="option"
+                      :aria-selected="i === searchFields.penTarget.activeIndex"
+                      :class="{ active: i === searchFields.penTarget.activeIndex }"
+                      @click.prevent="selectComboNode('penTarget', n)"
+                    >
+                      {{ n.id }} · {{ n.label }}
+                    </li>
+                  </ul>
+                </span>
+              </label>
+              <label class="gr-pb-field narrow">
+                <span class="gr-pb-label">认定阈值 (%)</span>
+                <input
+                  id="gr-pb-pen-threshold"
+                  v-model.number="penetrateThresholdPct"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="0.5"
+                  class="gr-pb-number"
+                />
+              </label>
+              <span class="gr-pb-group" role="group" aria-label="最大层级">
+                <span class="gr-pb-label">层级</span>
+                <button v-for="h in [2, 3, 4, 5]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="penetrateMaxHops === h" :class="{ active: penetrateMaxHops === h }" @click="penetrateMaxHops = h">{{ h }}</button>
+              </span>
+            </div>
+
+            <div v-else class="gr-pb-row">
+              <label class="gr-pb-field narrow">
+                <span class="gr-pb-label">预设</span>
+                <select id="gr-pb-cycle-preset" :value="activeCyclePreset" @change="selectCyclePreset(($event.target as HTMLSelectElement).value as 'guarantee' | 'control')">
+                  <option value="guarantee">担保互保环</option>
+                  <option value="control">股权与实控循环</option>
+                </select>
+              </label>
+              <span class="gr-pb-group" role="group" aria-label="最大节点数">
+                <span class="gr-pb-label">节点数</span>
+                <button v-for="h in [3, 4, 5, 6]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="cycleMaxLen === h" :class="{ active: cycleMaxLen === h }" @click="cycleMaxLen = h">{{ h }}</button>
+              </span>
+              <span class="gr-pb-group gr-pb-relations" role="group" aria-label="关系">
+                <span class="gr-pb-label">关系</span>
+                <label v-for="rel in relationCatalog" :key="rel.key" class="gr-pb-rel">
+                  <input v-model="cycleRelations" type="checkbox" :value="rel.key" />
+                  <span>{{ rel.label || rel.key }}</span>
+                </label>
+              </span>
+              <span class="gr-pb-group" role="group" aria-label="闭环范围">
+                <span class="gr-pb-label">范围</span>
+                <button type="button" class="gr-pb-chip" :disabled="!cycleAnchorId" :aria-pressed="cycleScope === 'anchor'" :class="{ active: cycleScope === 'anchor' }" @click="cycleScope = 'anchor'; selectedCycleIndex = 0">仅看选中主体相关</button>
+                <button type="button" class="gr-pb-chip" :aria-pressed="cycleScope === 'all'" :class="{ active: cycleScope === 'all' }" @click="cycleScope = 'all'; selectedCycleIndex = 0">全部闭环</button>
+              </span>
+            </div>
+
+            <div class="gr-pb-picking" :class="{ 'is-idle': !picking }">
+              <span role="status">{{ pickingHintText }}</span>
+              <button v-if="picking" type="button" class="gr-pb-btn" @click="cancelPicking">取消选点</button>
+            </div>
+
+            <div class="gr-pb-actions">
+              <span v-if="currentVerifyHasResult && currentVerifyParamsDirty" class="gr-pb-dirty">● 参数已修改，未生效</span>
+              <span v-if="verifyParamMode === 'cycles' && modeResponses.cycles?.truncated" class="gr-pb-trunc" role="status">闭环结果已截断</span>
+              <button
+                v-if="verifyParamMode === 'paths'"
+                type="button"
+                class="gr-pb-btn"
+                :disabled="runningQuery"
+                @click="reselectPathEndpoints"
+              >
+                重新选点
+              </button>
+              <button
+                type="button"
+                class="gr-pb-btn"
+                :disabled="recomputeDisabled"
+                @click="recomputeCurrent"
+              >
+                重新计算
+              </button>
+              <button
+                v-if="hasUnmergedQueryNodes"
+                type="button"
+                class="gr-pb-btn primary"
+                @click="mergeQueryGraphIntoCanvas"
+              >
+                ＋ 补入画布 ({{ unmergedQueryNodeCount }})
+              </button>
+              <button type="button" class="gr-pb-btn" @click="exitToFactCanvas">返回画布</button>
+            </div>
+          </div>
+
           <div v-if="activeWarnings.length" class="gr-canvas-warnings" role="status">
             <span v-for="(w, idx) in activeWarnings" :key="idx">⚠ {{ w }}</span>
           </div>
@@ -1367,7 +1579,7 @@
           <div
             v-if="stageView === 'canvas'"
             class="gr-svg-scroll"
-            :class="{ panning: isPanningCanvas, 'node-dragging': Boolean(draggingNodeId) }"
+            :class="{ panning: isPanningCanvas, 'node-dragging': Boolean(draggingNodeId), 'is-picking': Boolean(picking) }"
             aria-label="有向关系推演图谱"
             @pointerdown="onCanvasPointerDown"
             @pointermove="onCanvasPointerMove"
@@ -1478,8 +1690,8 @@
                   @pointerdown.stop="onNodePointerDown($event, node)"
                   @click.stop="onNodeClick(node.id)"
                   @contextmenu.prevent.stop="showAround($event, node.id)"
-                  @keydown.enter.prevent="selectNode(node.id)"
-                  @keydown.space.prevent="selectNode(node.id)"
+                  @keydown.enter.prevent="onNodeKeyActivate(node.id)"
+                  @keydown.space.prevent="onNodeKeyActivate(node.id)"
                 >
                   <title>{{ node.id }} · {{ node.label }}</title>
                   <rect
@@ -1558,6 +1770,16 @@
                     >
                       {{ node.badge }}
                     </text>
+                  </g>
+
+                  <g
+                    v-if="picking?.mode === 'paths' && pathSourceId === node.id"
+                    class="gr-node-pick-origin"
+                    :transform="`translate(${NODE_W - 16}, ${NODE_H - 15})`"
+                  >
+                    <title>路径起点</title>
+                    <circle r="9" fill="#2156c2" />
+                    <text text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="10" font-weight="700">起</text>
                   </g>
                 </g>
               </g>
@@ -1800,8 +2022,8 @@
                   <small>自动按环内最小单笔担保额计算风险锁定下界，消除重复旋转环</small>
                 </div>
                 <div class="gr-head-actions">
-                  <span class="gr-meta-pill" :class="{ warn: cycleResults.length > 0 }">
-                    {{ cycleResults.length }} 个闭环
+                  <span class="gr-meta-pill" :class="{ warn: visibleCycleResults.length > 0 }">
+                    {{ visibleCycleResults.length }} 个闭环
                   </span>
                   <button
                     v-if="overview.canWriteSets && activeCycle"
@@ -1814,12 +2036,12 @@
                 </div>
               </header>
 
-              <p v-if="!cycleResults.length" class="gr-empty-note">
+              <p v-if="!visibleCycleResults.length" class="gr-empty-note">
                 {{ currentModeResponse ? '所选关系类型下未检出有向闭环。' : '点击左栏「扫描闭环与互保环」识别连环互保或循环持股结构。' }}
               </p>
               <div v-else class="gr-card-list">
                 <article
-                  v-for="(c, idx) in cycleResults"
+                  v-for="(c, idx) in visibleCycleResults"
                   :key="idx"
                   class="gr-result-card clickable warn-border"
                   :class="{ active: selectedCycleIndex === idx }"
@@ -2552,6 +2774,7 @@ import {
   graphOverview,
   graphQuery,
   graphSave,
+  graphSearchNodes,
   type GraphActionProposal,
   type GraphActionSimulationInput,
   type GraphAnnotation,
@@ -2804,6 +3027,42 @@ const penetrateTargetId = ref('')
 const penetrateThresholdPct = ref(50)
 const penetrateMaxHops = ref(4)
 
+type VerifyMode = 'paths' | 'cycles' | 'penetrate'
+type PickStep = 'source' | 'target' | 'company'
+type ComboKey = 'pathSource' | 'pathTarget' | 'penTarget'
+interface ComboState {
+  query: string
+  open: boolean
+  results: GraphNode[]
+  activeIndex: number
+  focused: boolean
+  loading: boolean
+}
+function freshCombo(): ComboState {
+  return { query: '', open: false, results: [], activeIndex: -1, focused: false, loading: false }
+}
+const searchFields = reactive<Record<ComboKey, ComboState>>({
+  pathSource: freshCombo(),
+  pathTarget: freshCombo(),
+  penTarget: freshCombo()
+})
+const comboAbort: Partial<Record<ComboKey, AbortController>> = {}
+const comboTimers: Partial<Record<ComboKey, ReturnType<typeof setTimeout>>> = {}
+const picking = ref<{ mode: VerifyMode; step: PickStep; notice?: string } | null>(null)
+let pickingEndpointBackup: {
+  pathSource: string
+  pathTarget: string
+  penetrateTarget: string
+} | null = null
+const verifyHint = ref('')
+let verifyHintTimer: ReturnType<typeof setTimeout> | null = null
+const cycleScope = ref<'anchor' | 'all'>('all')
+const verifyButtons: { mode: VerifyMode; label: string }[] = [
+  { mode: 'paths', label: '查找路径' },
+  { mode: 'penetrate', label: '股权穿透' },
+  { mode: 'cycles', label: '互保闭环' }
+]
+
 // Simulation controls
 const activeShockPreset = ref<'collateral_haircut' | 'guarantor_distress'>('collateral_haircut')
 const shockKind = ref<'collateral' | 'contagion'>('collateral')
@@ -2886,6 +3145,75 @@ const skeletonInterfaces = computed<SkeletonInterfaceMeta[]>(() => overview.valu
 const skeletonRelations = computed<SkeletonRelationType[]>(() => overview.value?.skeleton?.relations ?? [])
 const isSandboxMode = computed(() => activeMode.value === 'simulate')
 
+const verifyParamMode = computed<VerifyMode | ''>(() => {
+  const mode = activeMode.value
+  return mode === 'paths' || mode === 'cycles' || mode === 'penetrate' ? mode : ''
+})
+const verifyModeLabel = computed(() =>
+  verifyParamMode.value === 'paths'
+    ? '查找路径'
+    : verifyParamMode.value === 'cycles'
+      ? '互保闭环'
+      : verifyParamMode.value === 'penetrate'
+        ? '股权穿透'
+        : ''
+)
+const currentVerifyMode = computed<VerifyMode | ''>(() => verifyParamMode.value)
+const currentVerifyHasResult = computed(() => {
+  const mode = currentVerifyMode.value
+  return Boolean(mode && modeResponses[mode])
+})
+const currentVerifyRequestValid = computed(() => {
+  const mode = currentVerifyMode.value
+  if (mode === 'paths') {
+    return Boolean(pathSourceId.value && pathTargetId.value && pathSourceId.value !== pathTargetId.value)
+  }
+  if (mode === 'penetrate') {
+    return Boolean(penetrateTargetId.value) && isPenetrateThresholdValid.value
+  }
+  if (mode === 'cycles') {
+    return cycleRelations.value.length > 0
+  }
+  return false
+})
+const currentVerifyParamsDirty = computed(() => {
+  const mode = currentVerifyMode.value
+  if (!mode) return false
+  if (!modeResponses[mode]) return true
+  return !cachedRequestMatches(mode)
+})
+const recomputeDisabled = computed(
+  () =>
+    runningQuery.value ||
+    Boolean(picking.value) ||
+    !currentVerifyRequestValid.value ||
+    !currentVerifyParamsDirty.value
+)
+const verifyUnavailableReason = computed(() => {
+  if (isSandboxMode.value) return '情景推演中不可查证，请先退出'
+  if (!canvasGraph.value.nodes.length) return '画布为空，请先添加对象'
+  return ''
+})
+const pickingHintText = computed(() => {
+  const flow = picking.value
+  if (!flow) return ''
+  if (flow.mode === 'paths') {
+    return flow.step === 'source'
+      ? '单击画布中的对象作为起点 · 也可在上方搜索 · Esc 取消'
+      : '单击画布中的对象作为终点 · 也可在上方搜索 · Esc 取消'
+  }
+  return flow.notice || '单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消'
+})
+
+function flashVerifyHint(message: string) {
+  verifyHint.value = message
+  if (verifyHintTimer) clearTimeout(verifyHintTimer)
+  verifyHintTimer = setTimeout(() => {
+    verifyHint.value = ''
+    verifyHintTimer = null
+  }, 3000)
+}
+
 const templateRootDisplayLabel = computed(() => {
   if (templateRootSpec.value.startsWith('iface:')) {
     const iname = templateRootSpec.value.slice(6)
@@ -2941,6 +3269,7 @@ const currentModeResponse = computed<GraphQueryResponse | undefined>(
 // In canvas exploration mode ('expand'), always display the stateful subgraph canvas.
 // In analytical modes ('paths'/'cycles'/'penetrate'/'simulate'), overlay simulated/enriched node verdicts when within subgraph so canvas & inspector stay 100% consistent!
 const displayGraph = computed<GraphData>(() => {
+  if (picking.value) return canvasGraph.value
   if (activeMode.value !== 'expand' && currentModeResponse.value?.graph?.nodes?.length) {
     if (queryWithinSubgraph.value) {
       const updatedMap = new Map(currentModeResponse.value.graph.nodes.map(n => [n.id, n]))
@@ -3095,8 +3424,14 @@ const resultPanelTitle = computed(() => {
 
 const pathResults = computed<GraphPathResult[]>(() => modeResponses.paths?.paths ?? [])
 const cycleResults = computed<GraphCycleResult[]>(() => modeResponses.cycles?.cycles ?? [])
+const visibleCycleResults = computed<GraphCycleResult[]>(() => {
+  if (cycleScope.value === 'anchor' && cycleAnchorId.value) {
+    return cycleResults.value.filter(c => c.nodeIds.includes(cycleAnchorId.value))
+  }
+  return cycleResults.value
+})
 const activeCycle = computed<GraphCycleResult | undefined>(
-  () => cycleResults.value[selectedCycleIndex.value] ?? cycleResults.value[0]
+  () => visibleCycleResults.value[selectedCycleIndex.value] ?? visibleCycleResults.value[0]
 )
 const penetrationReport = computed(() => modeResponses.penetrate?.penetration)
 const penetrationHolders = computed<GraphPenetrationHolder[]>(
@@ -4009,6 +4344,7 @@ function replaceCanvas(
 
 function clearSandboxState() {
   delete modeResponses.simulate
+  delete lastRequestKeys.simulate
   simulatedActionSpec.value = null
   lastExecutedSimSnapshot.value = null
   executedShockBadgeSuffix.value = ''
@@ -4080,6 +4416,7 @@ function confirmDiscardDirty(actionLabel: string): boolean {
 }
 
 function clearModeResponses() {
+  cancelPicking()
   delete modeResponses.expand
   delete modeResponses.paths
   delete modeResponses.cycles
@@ -4247,6 +4584,7 @@ function closeAroundOnBlur(event: FocusEvent) {
 }
 
 function showAround(event: MouseEvent, id: string) {
+  if (picking.value) return
   if (id !== selectedNodeId.value) selectNode(id)
   else if (neighborFailed.value || overview.value?.initialGraph?.truncated) void probeSelectedNodeNeighbors(id)
   const menu = aroundMenu.value
@@ -5099,7 +5437,7 @@ function onCanvasPointerDown(e: PointerEvent) {
 }
 
 function onNodePointerDown(e: PointerEvent, node: PositionedNode) {
-  if (e.button !== 0 || activeMode.value !== 'expand') return
+  if (e.button !== 0 || (activeMode.value !== 'expand' && !picking.value)) return
   canvasDragState = {
     kind: 'node',
     pointerId: e.pointerId,
@@ -5158,6 +5496,7 @@ function onCanvasPointerUp(e: PointerEvent) {
   } else if (
     canvasDragState.kind === 'pan' &&
     movedDist < 4 &&
+    !picking.value &&
     !(e.target as Element | null)?.closest?.('.gr-node-card')
   ) {
     clearNodeSelection()
@@ -5170,6 +5509,18 @@ function onCanvasPointerUp(e: PointerEvent) {
 function onNodeClick(id: string) {
   if (suppressNextNodeClick) {
     suppressNextNodeClick = false
+    return
+  }
+  if (picking.value) {
+    handlePickNode(id)
+    return
+  }
+  selectNode(id)
+}
+
+function onNodeKeyActivate(id: string) {
+  if (picking.value) {
+    handlePickNode(id)
     return
   }
   selectNode(id)
@@ -5464,16 +5815,14 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
   queryAbort = new AbortController()
   runningQuery.value = true
   errorMsg.value = ''
+  let succeeded = false
 
   try {
-    const payload = { ...req }
-    if (req.mode !== 'expand' && queryWithinSubgraph.value && canvasGraph.value.nodes.length) {
-      payload.scopeNodeIds = canvasGraph.value.nodes.map(n => n.id)
-    }
+    const payload = buildPayload(req)
     const resp = await graphQuery(payload, queryAbort.signal)
-    if (seq !== querySeq) return
+    if (seq !== querySeq) return false
     modeResponses[req.mode] = resp
-    lastRequestKeys[req.mode] = JSON.stringify(req)
+    lastRequestKeys[req.mode] = requestSignature(payload)
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
       simulatedActionSpec.value = payload.actionSimulation ?? null
@@ -5531,12 +5880,14 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     ) {
       selectNode(resp.graph.nodes[0]!.id)
     }
+    succeeded = true
   } catch (err) {
-    if (queryAbort.signal.aborted || seq !== querySeq) return
+    if (queryAbort.signal.aborted || seq !== querySeq) return false
     reportError('推演执行未完成', err)
   } finally {
     if (seq === querySeq) runningQuery.value = false
   }
+  return succeeded
 }
 
 function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0] | null {
@@ -5617,21 +5968,390 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
   return null
 }
 
+function buildPayload(req: Parameters<typeof graphQuery>[0]): Parameters<typeof graphQuery>[0] {
+  const payload = { ...req }
+  if (req.mode !== 'expand' && queryWithinSubgraph.value && canvasGraph.value.nodes.length) {
+    payload.scopeNodeIds = canvasGraph.value.nodes.map(n => n.id)
+  }
+  return payload
+}
+
+function requestSignature(req: Parameters<typeof graphQuery>[0]): string {
+  const norm: Parameters<typeof graphQuery>[0] = { ...req }
+  if (Array.isArray(norm.relations)) norm.relations = [...norm.relations].sort()
+  if (Array.isArray(norm.scopeNodeIds)) norm.scopeNodeIds = [...norm.scopeNodeIds].sort()
+  return JSON.stringify(norm)
+}
+
+function cachedRequestMatches(mode: GraphReasoningMode): boolean {
+  const req = buildRequest(mode)
+  if (!req || !modeResponses[mode]) return false
+  return lastRequestKeys[mode] === requestSignature(buildPayload(req))
+}
+
 function runVerification(mode: GraphReasoningMode) {
   const req = buildRequest(mode)
   if (!req) return
-  void req
+  void runQuery(req)
+}
+
+function snapshotPickingEndpoints() {
+  if (picking.value) return
+  pickingEndpointBackup = {
+    pathSource: pathSourceId.value,
+    pathTarget: pathTargetId.value,
+    penetrateTarget: penetrateTargetId.value
+  }
+}
+
+function resetPickingState() {
+  if (!picking.value) return
+  picking.value = null
+  if (pickingEndpointBackup) {
+    pathSourceId.value = pickingEndpointBackup.pathSource
+    pathTargetId.value = pickingEndpointBackup.pathTarget
+    penetrateTargetId.value = pickingEndpointBackup.penetrateTarget
+    pickingEndpointBackup = null
+  }
+}
+
+function beginPicking(mode: VerifyMode, step: PickStep, notice?: string) {
+  picking.value = { mode, step, notice }
+  stageView.value = 'canvas'
+  resultsCollapsed.value = true
+  errorMsg.value = ''
+}
+
+function cancelPicking() {
+  if (!picking.value) return
+  resetPickingState()
+  if (modeResponses[activeMode.value]) {
+    resultsCollapsed.value = false
+  } else {
+    activeMode.value = 'expand'
+    resultsCollapsed.value = true
+  }
+}
+
+function nodeDisplayLabel(id: string): string {
+  if (!id) return ''
+  const hit =
+    canvasGraph.value.nodes.find(n => n.id === id) ||
+    selectableNodes.value.find(n => n.id === id)
+  return hit ? `${hit.id} · ${hit.label}` : id
+}
+
+function resolveNode(id: string): GraphNode | undefined {
+  return (
+    canvasGraph.value.nodes.find(n => n.id === id) ||
+    displayGraph.value.nodes.find(n => n.id === id) ||
+    selectableNodes.value.find(n => n.id === id)
+  )
 }
 
 function startPathFlow(ids: string[]) {
-  if (ids.length < 2) return
-  pathSourceId.value = ids[0]!
-  pathTargetId.value = ids[1]!
+  snapshotPickingEndpoints()
+  activeMode.value = 'paths'
+  errorMsg.value = ''
+  if (ids.length >= 2) {
+    pathSourceId.value = ids[0]!
+    pathTargetId.value = ids[1]!
+    picking.value = null
+    executePathRequest()
+    return
+  }
+  if (ids.length === 1) {
+    pathSourceId.value = ids[0]!
+    pathTargetId.value = ''
+    beginPicking('paths', 'target')
+    return
+  }
+  pathSourceId.value = ''
+  pathTargetId.value = ''
+  beginPicking('paths', 'source')
 }
 
-void runVerification
-void startPathFlow
-void cycleAnchorId
+function handlePickNode(id: string) {
+  const flow = picking.value
+  if (!flow) {
+    selectNode(id)
+    return
+  }
+  if (flow.mode === 'paths') {
+    if (flow.step === 'source') {
+      pathSourceId.value = id
+      pathTargetId.value = ''
+      flow.step = 'target'
+      return
+    }
+    if (id === pathSourceId.value) {
+      flashVerifyHint('起点和终点不能相同')
+      return
+    }
+    pathTargetId.value = id
+    picking.value = null
+    executePathRequest()
+    return
+  }
+  const node = resolveNode(id)
+  if (!node || node.entityType !== 'Organization') {
+    flashVerifyHint('请选择一家企业作为穿透目标')
+    return
+  }
+  penetrateTargetId.value = id
+  picking.value = null
+  executePenetrateRequest()
+}
+
+function executePathRequest() {
+  if (!pathSourceId.value || !pathTargetId.value || pathSourceId.value === pathTargetId.value) return
+  activeMode.value = 'paths'
+  if (cachedRequestMatches('paths')) {
+    resultsCollapsed.value = false
+    return
+  }
+  const req = buildRequest('paths')
+  if (!req) return
+  void runQuery(req)
+}
+
+function executePenetrateRequest() {
+  if (!penetrateTargetId.value || !isPenetrateThresholdValid.value) return
+  activeMode.value = 'penetrate'
+  if (cachedRequestMatches('penetrate')) {
+    resultsCollapsed.value = false
+    return
+  }
+  const req = buildRequest('penetrate')
+  if (!req) return
+  void runQuery(req)
+}
+
+function applyCycleAnchorView() {
+  if (activeMode.value !== 'cycles' || !modeResponses.cycles) return
+  if (cycleScope.value === 'anchor' && cycleAnchorId.value) {
+    if (cycleResults.value.some(c => c.nodeIds.includes(cycleAnchorId.value))) {
+      selectedCycleIndex.value = 0
+      return
+    }
+    cycleScope.value = 'all'
+    selectedCycleIndex.value = 0
+    const label = nodeDisplayLabel(cycleAnchorId.value) || cycleAnchorId.value
+    flashVerifyHint(`未发现包含「${label}」的闭环，已显示全部 ${cycleResults.value.length} 个`)
+    return
+  }
+  if (selectedCycleIndex.value >= visibleCycleResults.value.length) {
+    selectedCycleIndex.value = 0
+  }
+}
+
+async function executeCyclesRequest() {
+  activeMode.value = 'cycles'
+  if (cachedRequestMatches('cycles')) {
+    resultsCollapsed.value = false
+    applyCycleAnchorView()
+    return
+  }
+  const req = buildRequest('cycles')
+  if (!req) return
+  const ok = await runQuery(req)
+  if (ok) applyCycleAnchorView()
+}
+
+function handlePathsClick() {
+  startPathFlow(selectedNodeId.value ? [selectedNodeId.value] : [])
+}
+
+function handlePenetrateClick() {
+  const selected = selectedNode.value
+  if (selected && selected.entityType === 'Organization') {
+    penetrateTargetId.value = selected.id
+    executePenetrateRequest()
+    return
+  }
+  snapshotPickingEndpoints()
+  activeMode.value = 'penetrate'
+  if (selected) {
+    beginPicking(
+      'penetrate',
+      'company',
+      `当前选中的是${entityTypeLabel(selected.entityType)}，请单击一家企业作为穿透目标`
+    )
+    return
+  }
+  if (modeResponses.penetrate) {
+    resultsCollapsed.value = false
+    return
+  }
+  beginPicking('penetrate', 'company')
+}
+
+async function handleCyclesClick() {
+  cycleAnchorId.value = selectedNodeId.value || ''
+  cycleScope.value = cycleAnchorId.value ? 'anchor' : 'all'
+  await executeCyclesRequest()
+}
+
+function onVerifyClick(mode: VerifyMode) {
+  const reason = verifyUnavailableReason.value
+  if (reason) {
+    flashVerifyHint(reason)
+    return
+  }
+  if (picking.value) {
+    if (picking.value.mode === mode) {
+      cancelPicking()
+      return
+    }
+    cancelPicking()
+  }
+  if (mode === 'paths') handlePathsClick()
+  else if (mode === 'penetrate') handlePenetrateClick()
+  else void handleCyclesClick()
+}
+
+function reselectPathEndpoints() {
+  snapshotPickingEndpoints()
+  pathSourceId.value = ''
+  pathTargetId.value = ''
+  activeMode.value = 'paths'
+  beginPicking('paths', 'source')
+}
+
+function recomputeCurrent() {
+  const mode = currentVerifyMode.value
+  if (!mode || picking.value) return
+  if (mode === 'paths') executePathRequest()
+  else if (mode === 'penetrate') executePenetrateRequest()
+  else void executeCyclesRequest()
+}
+
+function selectCyclePreset(kind: 'guarantee' | 'control') {
+  activeCyclePreset.value = kind
+  const available = new Set(relationCatalog.value.map(r => r.key))
+  if (kind === 'guarantee') {
+    cycleRelations.value = available.has('external_guarantee')
+      ? ['external_guarantee']
+      : Array.from(available)
+  } else {
+    const picks = ['equity_ownership', 'equity_holding', 'actual_control'].filter(k => available.has(k))
+    cycleRelations.value = picks.length ? picks : Array.from(available)
+  }
+}
+
+function scheduleComboSearch(key: ComboKey) {
+  if (comboTimers[key]) clearTimeout(comboTimers[key])
+  comboTimers[key] = setTimeout(() => {
+    void runComboSearch(key)
+  }, 250)
+}
+
+async function runComboSearch(key: ComboKey) {
+  const state = searchFields[key]
+  const query = state.query.trim()
+  const entityType = key === 'penTarget' ? 'Organization' : ''
+  comboAbort[key]?.abort()
+  const controller = new AbortController()
+  comboAbort[key] = controller
+  state.loading = true
+  try {
+    const res = await graphSearchNodes(query, entityType, '', controller.signal)
+    if (controller.signal.aborted) return
+    state.results = (res.nodes ?? []).slice(0, 8)
+    state.activeIndex = state.results.length ? 0 : -1
+    state.open = true
+  } catch {
+    if (!controller.signal.aborted) {
+      state.results = []
+      state.activeIndex = -1
+    }
+  } finally {
+    if (!controller.signal.aborted) state.loading = false
+  }
+}
+
+function onComboInput(key: ComboKey, value: string) {
+  searchFields[key].query = value
+  searchFields[key].open = true
+  scheduleComboSearch(key)
+}
+
+function onComboFocus(key: ComboKey) {
+  searchFields[key].focused = true
+  if (searchFields[key].results.length) searchFields[key].open = true
+}
+
+function onComboBlur(key: ComboKey) {
+  searchFields[key].focused = false
+  setTimeout(() => {
+    if (!searchFields[key].focused) searchFields[key].open = false
+  }, 220)
+}
+
+function onComboKeydown(key: ComboKey, event: KeyboardEvent) {
+  const state = searchFields[key]
+  if (event.key === 'ArrowDown') {
+    event.preventDefault()
+    if (state.results.length) {
+      state.activeIndex = (state.activeIndex + 1) % state.results.length
+      state.open = true
+    }
+    return
+  }
+  if (event.key === 'ArrowUp') {
+    event.preventDefault()
+    if (state.results.length) {
+      state.activeIndex = (state.activeIndex - 1 + state.results.length) % state.results.length
+      state.open = true
+    }
+    return
+  }
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    const node = state.results[state.activeIndex]
+    if (node) selectComboNode(key, node)
+    return
+  }
+  if (event.key === 'Escape') {
+    if (state.open) {
+      event.preventDefault()
+      event.stopPropagation()
+      state.open = false
+    }
+  }
+}
+
+function selectComboNode(key: ComboKey, node: GraphNode) {
+  const state = searchFields[key]
+  state.open = false
+  state.results = []
+  state.activeIndex = -1
+  state.query = `${node.id} · ${node.label}`
+  if (key === 'pathSource') {
+    pathSourceId.value = node.id
+    if (picking.value?.mode === 'paths' && picking.value.step === 'source') {
+      picking.value.step = 'target'
+    }
+    return
+  }
+  if (key === 'pathTarget') {
+    if (node.id === pathSourceId.value) {
+      flashVerifyHint('起点和终点不能相同')
+      return
+    }
+    pathTargetId.value = node.id
+    if (picking.value?.mode === 'paths') picking.value = null
+    if (pathSourceId.value) executePathRequest()
+    return
+  }
+  if (node.entityType !== 'Organization') {
+    flashVerifyHint('请选择一家企业作为穿透目标')
+    return
+  }
+  penetrateTargetId.value = node.id
+  if (picking.value?.mode === 'penetrate') picking.value = null
+  executePenetrateRequest()
+}
 
 function executeExpand() {
   if (expandSourceKind.value === 'set' && selectedSetAsset.value) {
@@ -5674,32 +6394,15 @@ function searchAroundNode(nodeId: string) {
 }
 
 function executePaths() {
-  void runQuery({
-    mode: 'paths',
-    sourceId: pathSourceId.value,
-    targetId: pathTargetId.value,
-    relations: pathRelations.value,
-    direction: pathDirection.value,
-    maxHops: pathMaxHops.value
-  })
+  runVerification('paths')
 }
 
 function executeCycles() {
-  void runQuery({
-    mode: 'cycles',
-    relations: cycleRelations.value,
-    maxHops: cycleMaxLen.value
-  })
+  void handleCyclesClick()
 }
 
 function executePenetrate() {
-  if (!isPenetrateThresholdValid.value) return
-  void runQuery({
-    mode: 'penetrate',
-    targetId: penetrateTargetId.value,
-    thresholdBps: validPenetrateThresholdBps.value,
-    maxHops: penetrateMaxHops.value
-  })
+  runVerification('penetrate')
 }
 
 function simulateOntologyAction(prop: GraphActionProposal) {
@@ -5946,6 +6649,8 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
     if (drawerState.value) {
       e.stopPropagation()
       closeDrawer()
+    } else if (picking.value) {
+      cancelPicking()
     } else if (graphSaveBarOpen.value || exportBarOpen.value) {
       graphSaveBarOpen.value = false
       exportBarOpen.value = false
@@ -5984,8 +6689,27 @@ watch(
   }
 )
 
+watch(activeMode, mode => {
+  if (picking.value && mode !== picking.value.mode) {
+    resetPickingState()
+  }
+})
+
 onBeforeRouteLeave(() => {
   return confirmDiscardDirty('离开当前页面')
+})
+
+watch(pathSourceId, value => {
+  if (searchFields.pathSource.focused) return
+  searchFields.pathSource.query = nodeDisplayLabel(value)
+})
+watch(pathTargetId, value => {
+  if (searchFields.pathTarget.focused) return
+  searchFields.pathTarget.query = nodeDisplayLabel(value)
+})
+watch(penetrateTargetId, value => {
+  if (searchFields.penTarget.focused) return
+  searchFields.penTarget.query = nodeDisplayLabel(value)
 })
 
 watch(
@@ -7466,6 +8190,284 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
 }
 
+.gr-verify-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.gr-tool-pill.verify {
+  padding: 0 9px;
+
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.active {
+    background: var(--gr-primary-tint);
+    border-color: #93c5fd;
+    color: var(--gr-primary-deep);
+    font-weight: 700;
+  }
+}
+
+.gr-toolbar-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--gr-border);
+  color: var(--gr-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+
+  em {
+    font-style: normal;
+    color: var(--gr-amber-ink);
+    font-weight: 700;
+  }
+}
+
+.gr-verify-hint {
+  margin: 0 12px 2px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--gr-amber-tint);
+  border: 1px solid #fcd34d;
+  color: var(--gr-amber-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.gr-param-bar {
+  margin: 0 12px 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--gr-border);
+  background: rgba(255, 255, 255, 0.94);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gr-pb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.gr-pb-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--gr-muted);
+
+  &.narrow input,
+  &.narrow select {
+    width: 92px;
+  }
+
+  select,
+  input {
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 5px;
+    border: 1px solid var(--gr-border-strong);
+    background: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    color: var(--gr-ink);
+  }
+}
+
+.gr-pb-label {
+  color: var(--gr-faint);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.gr-pb-combo {
+  position: relative;
+  display: inline-flex;
+
+  input {
+    width: 168px;
+  }
+}
+
+.gr-pb-number {
+  width: 68px;
+}
+
+.gr-pb-listbox {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 3px);
+  left: 0;
+  min-width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 7px;
+  border: 1px solid var(--gr-border-strong);
+  background: #ffffff;
+  box-shadow: 0 12px 34px rgba(18, 32, 62, 0.18);
+
+  li {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--gr-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.active,
+    &:hover {
+      background: var(--gr-primary-tint);
+    }
+  }
+}
+
+.gr-pb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.gr-pb-chip {
+  height: 24px;
+  min-width: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  border: 1px solid var(--gr-border-strong);
+  background: #ffffff;
+  color: var(--gr-ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &.active {
+    background: var(--gr-primary-tint);
+    border-color: #93c5fd;
+    color: var(--gr-primary-deep);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.gr-pb-relations {
+  max-width: 100%;
+}
+
+.gr-pb-rel {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--gr-muted);
+  cursor: pointer;
+
+  input {
+    accent-color: var(--gr-primary);
+  }
+}
+
+.gr-pb-picking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: var(--gr-primary-tint);
+  color: var(--gr-primary-deep);
+  font-size: 12px;
+
+  &.is-idle {
+    padding: 0;
+    gap: 0;
+    background: transparent;
+  }
+}
+
+.gr-pb-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gr-pb-dirty {
+  font-size: 11.5px;
+  color: var(--gr-amber-ink);
+  font-weight: 600;
+}
+
+.gr-pb-trunc {
+  font-size: 11.5px;
+  color: var(--gr-amber-ink);
+  font-weight: 600;
+}
+
+.gr-pb-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--gr-border-strong);
+  background: #ffffff;
+  color: var(--gr-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #93c5fd;
+  }
+
+  &:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  &.primary {
+    background: var(--gr-emerald-tint);
+    border-color: rgba(0, 98, 67, 0.3);
+    color: var(--gr-emerald);
+  }
+}
+
+.gr-pb-icon {
+  height: 26px;
+  width: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--gr-border-strong);
+  background: #ffffff;
+  color: var(--gr-ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
 .gr-tool-pill {
   height: 28px;
   padding: 0 10px;
@@ -7709,6 +8711,10 @@ onBeforeUnmount(() => {
 
   &.node-dragging {
     cursor: move;
+  }
+
+  &.is-picking {
+    cursor: crosshair;
   }
 }
 
