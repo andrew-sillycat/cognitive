@@ -11,7 +11,7 @@ func describe(path []string, links []*Edge) PathResult {
 	for index, edge := range links {
 		result.EdgeIDs = append(result.EdgeIDs, edge.ID)
 		if edge.From == path[index] {
-			result.Summary += " —[" + edge.Label + "→ " + path[index+1]
+			result.Summary += " —[" + edge.Label + "]→ " + path[index+1]
 		} else {
 			result.Summary += " ←[" + edge.Label + "]— " + path[index+1]
 		}

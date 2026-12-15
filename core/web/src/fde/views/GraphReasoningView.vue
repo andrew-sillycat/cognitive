@@ -1251,7 +1251,12 @@
               <span class="gr-pb-group gr-pb-relations" role="group" aria-label="关系">
                 <span class="gr-pb-label">关系</span>
                 <label v-for="rel in relationCatalog" :key="rel.key" class="gr-pb-rel">
-                  <input v-model="cycleRelations" type="checkbox" :value="rel.key" />
+                  <input
+                    type="checkbox"
+                    :value="rel.key"
+                    :checked="cycleRelations.includes(rel.key)"
+                    @change="toggleCycleRelation(rel.key, ($event.target as HTMLInputElement).checked)"
+                  />
                   <span>{{ rel.label || rel.key }}</span>
                 </label>
               </span>
@@ -2890,6 +2895,7 @@ const selectedPathIndex = ref(0)
 // Cycle controls
 const activeCyclePreset = ref('')
 const cycleRelations = ref<string[]>([])
+const cycleRelationsTouched = ref(false)
 const cycleMaxLen = ref(5)
 const selectedCycleIndex = ref(0)
 const cycleAnchorId = ref('')
@@ -2969,6 +2975,7 @@ function applyReasoningPreset(mode: VerifyMode, presetId: string) {
   if (preset?.algorithm === 'cycles') {
     if (cycleVariants.value[0]) activeCyclePreset.value = cycleVariants.value[0].id
     if (cycleDefaultRelations.value.length) cycleRelations.value = cycleDefaultRelations.value.slice()
+    cycleRelationsTouched.value = false
   }
   if (preset?.algorithm === 'penetrate' && preset.thresholdBps) {
     penetrateThresholdPct.value = preset.thresholdBps / 100
@@ -2979,7 +2986,10 @@ function reasoningLabel(mode: string, key: keyof GraphReasoningLabels, fallback:
   return reasoningPresetFor(mode)?.labels?.[key] || fallback
 }
 const cycleDefaultRelations = computed(
-  () => cycleVariants.value[0]?.relations ?? reasoningPresetFor('cycles')?.relations ?? []
+  () => {
+    const declared = reasoningPresetFor('cycles')?.relations ?? []
+    return declared.length ? declared : cycleVariants.value[0]?.relations ?? []
+  }
 )
 const cycleVariants = computed(() =>
   (reasoningPresetFor('cycles')?.variants ?? []).map(variant => ({
@@ -6449,6 +6459,7 @@ function hydrateDefaults(data: GraphOverview) {
   const firstCycleVariant = cycleVariants.value[0]
   activeCyclePreset.value = firstCycleVariant?.id ?? ''
   cycleRelations.value = cycleDefaultRelations.value.length ? cycleDefaultRelations.value.slice() : allRels.slice()
+  cycleRelationsTouched.value = false
   if (data.skeleton?.interfaces?.[0]) {
     templateRootSpec.value = `iface:${data.skeleton.interfaces[0].name}`
   } else if (data.entityTypes?.[0]) {
@@ -6718,12 +6729,15 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
     }
   }
   if (mode === 'cycles') {
-    return {
+    const req: Parameters<typeof graphQuery>[0] = {
       mode: 'cycles',
       preset: reasoningPresetFor('cycles')?.id,
-      relations: cycleRelations.value,
       maxHops: cycleMaxLen.value
     }
+    if (cycleRelationsTouched.value) {
+      req.relations = cycleRelations.value
+    }
+    return req
   }
   if (mode === 'penetrate') {
     if (!isPenetrateThresholdValid.value) return null
@@ -7136,6 +7150,14 @@ function selectCyclePreset(id: string) {
   if (!variant) return
   activeCyclePreset.value = variant.id
   cycleRelations.value = variant.relations.slice()
+  cycleRelationsTouched.value = true
+}
+
+function toggleCycleRelation(key: string, checked: boolean) {
+  const next = cycleRelations.value.filter(item => item !== key)
+  if (checked) next.push(key)
+  cycleRelations.value = next
+  cycleRelationsTouched.value = true
 }
 
 function scheduleComboSearch(key: ComboKey) {

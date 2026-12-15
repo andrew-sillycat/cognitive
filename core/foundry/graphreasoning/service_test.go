@@ -6,6 +6,7 @@ import (
 	"maps"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 
 	"dintal.io/ontology/loader"
@@ -42,9 +43,22 @@ func TestDescribeSummaryBrackets(t *testing.T) {
 	if forward.Summary != "A —[持股]→ B" {
 		t.Fatalf("forward summary must keep the closing bracket: %q", forward.Summary)
 	}
+	if !strings.Contains(forward.Summary, "]→ ") {
+		t.Fatalf("forward summary must close the label bracket before the arrow: %q", forward.Summary)
+	}
 	reverse := describe([]string{"A", "B"}, []*Edge{{ID: "ba", From: "B", To: "A", Label: "持股"}})
 	if reverse.Summary != "A ←[持股]— B" {
 		t.Fatalf("reverse summary drifted: %q", reverse.Summary)
+	}
+	if !strings.Contains(reverse.Summary, "←[") {
+		t.Fatalf("reverse summary must open the label bracket after the arrow: %q", reverse.Summary)
+	}
+	mixed := describe([]string{"A", "B", "C"}, []*Edge{
+		{ID: "ab", From: "A", To: "B", Label: "担保"},
+		{ID: "cb", From: "C", To: "B", Label: "持股"},
+	})
+	if mixed.Summary != "A —[担保]→ B ←[持股]— C" {
+		t.Fatalf("mixed-direction summary drifted: %q", mixed.Summary)
 	}
 }
 
@@ -223,6 +237,128 @@ func TestDeclaredCreditPresetsMatchLegacy(t *testing.T) {
 	withoutDeclaration.GraphReasoning = nil
 	if !reflect.DeepEqual(offeredPresets(&withoutDeclaration), legacyPresets()) {
 		t.Fatal("legacy presets must serve credit packs that predate the declaration")
+	}
+}
+
+func TestLegacyCompatForOldRelationNames(t *testing.T) {
+	model, err := loader.LoadYAML("../../ontology/testdata/model_packs/corporate_credit_dd/ontology.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if model.GraphReasoning != nil {
+		t.Fatalf("the legacy credit pack must predate the graph_reasoning declaration: %+v", model.GraphReasoning)
+	}
+	offered := offeredPresets(model)
+	byAlgorithm := map[string]schema.GraphReasoningPreset{}
+	for _, preset := range offered {
+		byAlgorithm[preset.Algorithm] = preset
+	}
+	penetrate, ok := byAlgorithm[schema.GraphReasoningAlgorithmPenetrate]
+	if !ok || !slices.Contains(penetrate.Relations, "equity_holding") || slices.Contains(penetrate.Relations, "equity_ownership") || !slices.Contains(penetrate.WeightFields, "holding_ratio") {
+		t.Fatalf("penetrate preset must adopt the legacy equity_holding relation and holding_ratio weight: %+v", penetrate)
+	}
+	cycles, ok := byAlgorithm[schema.GraphReasoningAlgorithmCycles]
+	if !ok {
+		t.Fatalf("legacy pack must still offer a cycles preset: %+v", offered)
+	}
+	// Default scan must not collapse to external_guarantee (absent here); it falls
+	// back to every declared relation, as before the declaration refactor.
+	spec := newSearchSpec(cycles)
+	wantAll := allRelationTypes(model)
+	if !slices.Equal(spec.Relations, wantAll) {
+		t.Fatalf("default cycle scan must fall back to all declared relations %v, got %v", wantAll, spec.Relations)
+	}
+	for _, variant := range cycles.Variants {
+		if len(variant.Relations) == 0 {
+			t.Fatalf("legacy cycle variant %s must map onto declared relations: %+v", variant.ID, variant)
+		}
+		if slices.ContainsFunc(variant.Relations, func(key string) bool { return !relationDeclared(model, key) }) {
+			t.Fatalf("legacy cycle variant %s references an undeclared relation: %+v", variant.ID, variant)
+		}
+	}
+	// A provides_guarantee ring must surface under the default (all-relation) scan.
+	data := testGraph(
+		Edge{ID: "ab", From: "A", To: "B", RelationType: "provides_guarantee", Properties: map[string]any{"amount_fen": int64(30)}},
+		Edge{ID: "bc", From: "B", To: "C", RelationType: "provides_guarantee", Properties: map[string]any{"amount_fen": int64(18)}},
+		Edge{ID: "ca", From: "C", To: "A", RelationType: "provides_guarantee", Properties: map[string]any{"amount_fen": int64(22)}},
+		Edge{ID: "noise", From: "A", To: "D", RelationType: "implicit_affiliation"})
+	result := &QueryResponse{}
+	data.search(t.Context(), QueryRequest{Mode: "cycles", MaxHops: 3, Spec: spec}, result)
+	if len(result.Cycles) != 1 || !slices.Equal(result.Cycles[0].NodeIDs, []string{"A", "B", "C", "A"}) || result.Cycles[0].MinAmountFen != 18 || result.Cycles[0].TotalAmountFen != 70 {
+		t.Fatalf("legacy guarantee ring must be detected under the default scan: %+v", result.Cycles)
+	}
+}
+
+func TestMultipleCyclePresetsResolveByID(t *testing.T) {
+	model := &schema.OntologyModel{
+		Relations: []schema.RelationDef{{Type: "guaranteed_by"}, {Type: "derived_from"}},
+		GraphReasoning: &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{
+			{ID: "guarantee_loops", Label: "担保闭环", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"guaranteed_by"}, MaxHops: 3},
+			{ID: "reasoning_loops", Label: "论证闭环", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"derived_from"}, MaxHops: 5},
+		}},
+	}
+	offered := offeredPresets(model)
+	if len(offered) != 2 || offered[0].ID != "guarantee_loops" || offered[1].ID != "reasoning_loops" {
+		t.Fatalf("both same-algorithm presets must each keep their own button entry: %+v", offered)
+	}
+	// Each preset id must resolve to its own declared relation set and hop budget,
+	// so switching buttons does not reuse the other preset's execution range.
+	first := QueryRequest{Mode: "cycles", Preset: "guarantee_loops"}
+	if err := resolveSearchSpec(model, &first); err != nil || !slices.Equal(first.Spec.Relations, []string{"guaranteed_by"}) || first.Spec.MaxHops != 3 {
+		t.Fatalf("guarantee_loops resolved wrong: %v %+v", err, first.Spec)
+	}
+	second := QueryRequest{Mode: "cycles", Preset: "reasoning_loops"}
+	if err := resolveSearchSpec(model, &second); err != nil || !slices.Equal(second.Spec.Relations, []string{"derived_from"}) || second.Spec.MaxHops != 5 {
+		t.Fatalf("reasoning_loops resolved wrong: %v %+v", err, second.Spec)
+	}
+	// Omitting the preset id binds the first declared cycles preset; the two never
+	// collapse into one.
+	ambiguous := QueryRequest{Mode: "cycles"}
+	if err := resolveSearchSpec(model, &ambiguous); err != nil || !slices.Equal(ambiguous.Spec.Relations, []string{"guaranteed_by"}) {
+		t.Fatalf("a preset-less cycles request must bind the first declared cycles preset: %v %+v", err, ambiguous.Spec)
+	}
+}
+
+func TestOfferedPresetsDedupAndDropInvalidFields(t *testing.T) {
+	model := &schema.OntologyModel{
+		Relations: []schema.RelationDef{{Type: "contributes_to"}, {Type: "derived_from"}},
+		GraphReasoning: &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{
+			{ID: "dup", Label: "首个方案", Algorithm: schema.GraphReasoningAlgorithmPenetrate, Relations: []string{"contributes_to"}},
+			{ID: "dup", Label: "重复标识方案", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"derived_from"}},
+			{ID: "bad_direction", Label: "方向非法", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"derived_from"}, Direction: "sideways"},
+			{ID: "bad_threshold", Label: "阈值非法", Algorithm: schema.GraphReasoningAlgorithmPenetrate, Relations: []string{"contributes_to"}, ThresholdBps: 20000},
+			{ID: "ok", Label: "合法方案", Algorithm: schema.GraphReasoningAlgorithmCycles, Relations: []string{"derived_from"}},
+		}},
+	}
+	offered := offeredPresets(model)
+	ids := []string{}
+	for _, preset := range offered {
+		ids = append(ids, preset.ID)
+	}
+	if !slices.Equal(ids, []string{"dup", "ok"}) {
+		t.Fatalf("offered presets must dedup by id and drop invalid direction/threshold: %v", ids)
+	}
+	if err := resolveSearchSpec(model, &QueryRequest{Mode: "cycles", Preset: "bad_direction"}); err == nil {
+		t.Fatal("an invalid declared preset must not be executable through its stale id")
+	}
+}
+
+func TestMissingWeightWithoutLabelEmitsNoEmptyWarning(t *testing.T) {
+	model := &schema.OntologyModel{
+		Relations: []schema.RelationDef{{Type: "contributes_to"}},
+		GraphReasoning: &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{
+			{ID: "load_trace", Label: "负荷溯源", Algorithm: schema.GraphReasoningAlgorithmPenetrate, Relations: []string{"contributes_to"}, WeightFields: []string{"load_share_bps"}},
+		}},
+	}
+	req := QueryRequest{Mode: "penetrate", TargetID: "Z", MaxHops: 3}
+	if err := resolveSearchSpec(model, &req); err != nil {
+		t.Fatal(err)
+	}
+	data := testGraph(Edge{ID: "yz", From: "Y", To: "Z", RelationType: "contributes_to"})
+	result := &QueryResponse{}
+	data.search(t.Context(), req, result)
+	if len(result.Warnings) != 0 {
+		t.Fatalf("a preset without a missing-weight label must not emit an empty warning: %q", result.Warnings)
 	}
 }
 

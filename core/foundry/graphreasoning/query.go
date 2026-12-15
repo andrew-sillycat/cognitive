@@ -364,7 +364,7 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 			}
 			if spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate {
 				if _, ok := spec.edgeWeight(link.edge, req.WeightField); !ok {
-					if len(out.Warnings) == 0 {
+					if len(out.Warnings) == 0 && spec.Labels.MissingWeight != "" {
 						out.Warnings = append(out.Warnings, spec.Labels.MissingWeight)
 					}
 					continue
@@ -385,7 +385,7 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 				}
 				if closing {
 					c, missingAmt := cycle(next, route, spec.AmountFields)
-					if missingAmt && !warnedMissingCycleAmount {
+					if missingAmt && !warnedMissingCycleAmount && spec.Labels.MissingAmount != "" {
 						warnedMissingCycleAmount = true
 						out.Warnings = append(out.Warnings, spec.Labels.MissingAmount)
 					}
