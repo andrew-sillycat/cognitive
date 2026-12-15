@@ -1275,6 +1275,123 @@ try {
   assert.ok(box && box.x >= 0 && box.x + box.width <= 390 && Math.abs(box.x + box.width / 2 - 195) < 2)
   await picker.getByRole('button', { name: '加入对象集及关联' }).click()
   await page.getByText(/已加入「互保闭环风险主体集」及其直接关联/).waitFor()
+
+  // 10. S2c-1 Canvas multi-select: Shift 加选/减选、浮动操作条、双对象直查路径、三对象拦截、批量移出撤销、工具条单行
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await page.goto(`${uiOrigin}/#/cognitive/graph`)
+  await page.reload()
+  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').waitFor()
+  const grNode = id => page.locator(`.gr-svg .gr-node-card[data-node-id="${id}"]`)
+  const grBlankBox = await page.locator('.gr-svg-scroll').boundingBox()
+  assert.ok(grBlankBox, 'Expected SVG canvas for multi-select tests')
+  await page.mouse.click(grBlankBox.x + 14, grBlankBox.y + 14)
+  assert.equal(await page.locator('aside.gr-right-rail').count(), 0, '多选用例必须从无选中开始')
+
+  // 10.1 单击 PER-A + Shift 单击 FIN-A → 两节点选中、主选中为 FIN-A、浮动操作条出现；普通单击 ORG-A → 单选且操作条消失
+  const nodeIsPrimary = id => grNode(id).evaluate(el => el.classList.contains('primary'))
+  const nodeIsSelected = id => grNode(id).evaluate(el => el.classList.contains('selected'))
+  await grNode('PER-A').click()
+  await grNode('FIN-A').click({ modifiers: ['Shift'] })
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 2, 'Shift 加选后 PER-A 与 FIN-A 都必须带选中样式')
+  assert.ok(await nodeIsSelected('PER-A'), 'PER-A 必须处于选中状态')
+  assert.ok(await nodeIsSelected('FIN-A'), 'FIN-A 必须处于选中状态')
+  assert.ok(await nodeIsPrimary('FIN-A'), '后加入的 FIN-A 必须是主选中对象')
+  assert.equal(await nodeIsPrimary('PER-A'), false, '先选中的 PER-A 不得是主选中对象')
+  await page.locator('.gr-bulk-bar', { hasText: '已选 2 个对象' }).waitFor()
+  await grNode('ORG-A').click()
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 1, '普通单击必须回到单选')
+  assert.ok(await nodeIsPrimary('ORG-A'), '普通单击的 ORG-A 必须是主选中对象')
+  await page.locator('.gr-bulk-bar').waitFor({ state: 'hidden' })
+
+  // 10.2 选中 PER-A + FIN-A 后点击查找路径 → 直接出结果，不进入选点状态
+  await grNode('PER-A').click()
+  await grNode('FIN-A').click({ modifiers: ['Shift'] })
+  const queryCountBeforeMultiPath = queryRequestCount
+  await verifyPathsBtn.click()
+  await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
+  assert.equal(await page.locator('.gr-svg-scroll.is-picking').count(), 0, '双对象查找路径不得进入选点状态')
+  assert.equal(await page.locator('.gr-pb-picking.is-idle').count(), 1, '双对象查找路径必须处于空闲（非选点）状态')
+  assert.equal(await page.locator('.gr-pb-picking', { hasText: '作为起点' }).count(), 0, '双对象查找路径不得显示起点选点提示')
+  assert.equal(await page.locator('.gr-param-bar').count(), 1, '双对象查找路径必须显示参数条')
+  assert.ok(queryRequestCount > queryCountBeforeMultiPath, '双对象查找路径必须直接发起查询')
+
+  // 10.3 选中 3 个对象时查找路径不可用，强制点击只提示、不发查询
+  await grNode('PER-A').click()
+  await grNode('FIN-A').click({ modifiers: ['Shift'] })
+  await grNode('ORG-A').click({ modifiers: ['Shift'] })
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 3, 'Shift 连选必须累计 3 个选中对象')
+  assert.equal(await verifyPathsBtn.getAttribute('aria-disabled'), 'true', '选中 3 个对象时查找路径必须标记为不可用')
+  const queryCountBeforeBlockedPath = queryRequestCount
+  await verifyPathsBtn.click({ force: true })
+  await page.locator('#gr-verify-hint', { hasText: '查找路径只需 2 个对象，当前选中 3 个' }).waitFor()
+  await delay(200)
+  assert.equal(queryRequestCount, queryCountBeforeBlockedPath, '三对象查找路径不得发出查询请求')
+
+  // 10.4 选中 2 个对象后批量移出子图 → 两节点消失，撤销一次两个都恢复
+  if (await page.locator('.gr-param-bar').count()) {
+    await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
+  }
+  await grNode('PER-A').click()
+  await grNode('FIN-A').click({ modifiers: ['Shift'] })
+  await page.locator('.gr-bulk-bar').getByRole('button', { name: '移出子图', exact: true }).click()
+  assert.equal(await grNode('PER-A').count(), 0, '批量移出后 PER-A 必须从画布消失')
+  assert.equal(await grNode('FIN-A').count(), 0, '批量移出后 FIN-A 必须从画布消失')
+  await page.getByRole('button', { name: '撤销', exact: true }).click()
+  await grNode('PER-A').waitFor()
+  await grNode('FIN-A').waitFor()
+
+  // 10.5 浮动操作条显示时，1366×768 与 1440×900 下工具条仍保持单行且无横向滚动
+  await grNode('PER-A').click()
+  await grNode('FIN-A').click({ modifiers: ['Shift'] })
+  await page.locator('.gr-bulk-bar', { hasText: '已选 2 个对象' }).waitFor()
+  for (const vp of [
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 }
+  ]) {
+    await page.setViewportSize(vp)
+    await delay(150)
+    await assertToolbarSingleRow(`${vp.width}x${vp.height}-multi-select`)
+  }
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await delay(120)
+
+  // 10.6 情景推演中浮动操作条不得显示「移出子图」，退出后多选仍保留时该按钮必须恢复
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor()
+  await page.locator('.gr-bulk-bar', { hasText: '已选 2 个对象' }).waitFor()
+  assert.equal(
+    await page.locator('.gr-bulk-bar').getByRole('button', { name: '移出子图', exact: true }).count(),
+    0,
+    '情景推演中浮动操作条不得显示「移出子图」'
+  )
+  assert.equal(
+    await page.locator('.gr-bulk-bar').getByRole('button', { name: '取消选择', exact: true }).count(),
+    1,
+    '情景推演中浮动操作条必须保留「取消选择」'
+  )
+  await page.getByRole('button', { name: '× 退出情景推演', exact: true }).click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor({ state: 'hidden' })
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 2, '退出情景推演后多选必须保留')
+  await page.locator('.gr-bulk-bar', { hasText: '已选 2 个对象' }).waitFor()
+  assert.equal(
+    await page.locator('.gr-bulk-bar').getByRole('button', { name: '移出子图', exact: true }).count(),
+    1,
+    '退出情景推演后仍多选时「移出子图」必须恢复显示'
+  )
+
+  // 10.7 暗色主题下多选浮动操作条截图，供人工核对文字与背景对比度
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+  await delay(120)
+  await page.locator('.gr-bulk-bar', { hasText: '已选 2 个对象' }).waitFor()
+  await page.screenshot({ path: join(screenshotDir, 'graph-s2c1-1366-multi-select-dark.png'), animations: 'disabled' })
+  const darkBulkBarBg = await page.locator('.gr-bulk-bar').evaluate(el => getComputedStyle(el).backgroundColor)
+  assert.notEqual(darkBulkBarBg, 'rgb(255, 255, 255)', `暗色主题下浮动操作条背景不得保持白色，实际为 ${darkBulkBarBg}`)
+  await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
+  await delay(80)
+
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
   console.log('Graph Reasoning V2 (渐进减负 + 现状查证/情景推演三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
   console.log('Screenshots saved to:', screenshotDir)

@@ -983,7 +983,7 @@
                 class="gr-tool-pill verify"
                 :class="{ active: activeMode === btn.mode }"
                 :aria-pressed="activeMode === btn.mode"
-                :aria-disabled="verifyUnavailableReason ? 'true' : undefined"
+                :aria-disabled="verifyUnavailableReason || (btn.mode === 'paths' && pathSelectionBlocked) ? 'true' : undefined"
                 :aria-describedby="verifyHint ? 'gr-verify-hint' : undefined"
                 :disabled="runningQuery"
                 @click="onVerifyClick(btn.mode)"
@@ -1310,6 +1310,14 @@
             </div>
           </div>
 
+          <div v-if="showBulkSelectionBar" class="gr-bulk-bar" role="region" aria-label="多选操作">
+            <span class="gr-bulk-count">已选 {{ selectionIds.length }} 个对象</span>
+            <button v-if="!isSandboxMode" type="button" class="gr-bulk-btn" @click="removeSelectionFromSubgraph">移出子图</button>
+            <button v-if="overview?.canWriteSets" type="button" class="gr-bulk-btn" @click="saveSelectionAsObjectSet">另存为对象集</button>
+            <button type="button" class="gr-bulk-btn" @click="clearNodeSelection">取消选择</button>
+            <button type="button" class="gr-bulk-close" aria-label="关闭多选操作条" @click="dismissBulkBar">×</button>
+          </div>
+
           <div v-if="activeWarnings.length" class="gr-canvas-warnings" role="status">
             <span v-for="(w, idx) in activeWarnings" :key="idx">⚠ {{ w }}</span>
           </div>
@@ -1418,7 +1426,8 @@
                   :data-node-id="node.id"
                   class="gr-node-card"
                   :class="{
-                    selected: selectedNodeId === node.id,
+                    selected: selectionIdSet.has(node.id),
+                    primary: selectedNodeId === node.id,
                     dimmed: node.dimmed,
                     dragging: draggingNodeId === node.id,
                     'is-preview': node.isPreview
@@ -1428,22 +1437,22 @@
                   role="button"
                   :aria-label="`选择或拖拽节点 ${node.id} ${node.label}`"
                   @pointerdown.stop="onNodePointerDown($event, node)"
-                  @click.stop="onNodeClick(node.id)"
+                  @click.stop="onNodeClick(node.id, $event)"
                   @contextmenu.prevent.stop="showAround($event, node.id)"
-                  @keydown.enter.prevent="onNodeKeyActivate(node.id)"
-                  @keydown.space.prevent="onNodeKeyActivate(node.id)"
+                  @keydown.enter.prevent="onNodeKeyActivate(node.id, $event)"
+                  @keydown.space.prevent="onNodeKeyActivate(node.id, $event)"
                 >
                   <title>{{ node.id }} · {{ node.label }}{{ node.isPreview ? '（待并入预览）' : '' }}</title>
                   <rect
-                    v-if="selectedNodeId === node.id"
+                    v-if="selectionIdSet.has(node.id)"
                     x="-2.5"
                     y="-2.5"
                     :width="NODE_W + 5"
                     :height="NODE_H + 5"
                     rx="7"
                     fill="none"
-                    stroke="rgba(33, 86, 194, 0.18)"
-                    stroke-width="3"
+                    :stroke="selectedNodeId === node.id ? 'rgba(33, 86, 194, 0.18)' : 'rgba(33, 86, 194, 0.12)'"
+                    :stroke-width="selectedNodeId === node.id ? 3 : 2.5"
                   />
                   <rect
                     :width="NODE_W"
@@ -1451,7 +1460,7 @@
                     rx="5"
                     class="gr-node-rect"
                     :stroke="nodeBorderColor(node)"
-                    :stroke-width="selectedNodeId === node.id ? 1.8 : node.highlighted || node.isPreview ? 1.5 : 1"
+                    :stroke-width="selectedNodeId === node.id ? 1.8 : selectionIdSet.has(node.id) ? 1.4 : node.highlighted || node.isPreview ? 1.5 : 1"
                     :stroke-dasharray="node.isPreview ? '5,3' : isSandboxMode && node.highlighted ? '4,2' : undefined"
                   />
                   <rect
@@ -2948,7 +2957,13 @@ const lastExecutedSimSnapshot = shallowRef<{
 } | null>(null)
 
 // Node Selection, Annotation Editor, & Search Around Neighbor Probe
-const selectedNodeId = ref('')
+const selectionIds = ref<string[]>([])
+const selectedNodeId = computed(() => selectionIds.value.at(-1) ?? '')
+const selectionIdSet = computed(() => new Set(selectionIds.value))
+const bulkBarDismissed = ref(false)
+const showBulkSelectionBar = computed(
+  () => selectionIds.value.length >= 2 && !bulkBarDismissed.value
+)
 const annotationDraftText = ref('')
 const loadingNeighbors = ref(false)
 const probedNeighborGraph = shallowRef<GraphData | null>(null)
@@ -2956,6 +2971,7 @@ const probedNeighborGraph = shallowRef<GraphData | null>(null)
 // Export to OSS Object Set
 const exportBarOpen = ref(false)
 const exportScope = ref<'subgraph' | 'cycle' | 'penetration' | 'simulation'>('subgraph')
+const exportSelectionOverride = shallowRef<GraphNode[] | null>(null)
 const exportEntityType = ref('')
 const exportSetName = ref('')
 const exportShared = ref(false)
@@ -3060,6 +3076,7 @@ const verifyUnavailableReason = computed(() => {
   if (!canvasGraph.value.nodes.length) return '画布为空，请先添加对象'
   return ''
 })
+const pathSelectionBlocked = computed(() => selectionIds.value.length >= 3)
 function expandBlockReason(id?: string) {
   if (isSandboxMode.value) return '情景推演中不可展开关联，请先退出情景推演'
   if (!canvasGraph.value.nodes.length) return '画布为空，请先添加对象'
@@ -3927,6 +3944,7 @@ const relatedSceneEntities = computed<Record<string, SceneEntityMeta>>(() => {
 
 // Export candidate computation
 const exportCandidatesByScope = computed<GraphNode[]>(() => {
+  if (exportSelectionOverride.value) return exportSelectionOverride.value
   const nodeMap = new Map(displayGraph.value.nodes.map(n => [n.id, n]))
   for (const n of selectableNodes.value) {
     if (!nodeMap.has(n.id)) nodeMap.set(n.id, n)
@@ -4408,12 +4426,16 @@ function redoCanvas() {
 
 function restoreSelection() {
   selectedHistogramBuckets.value = []
-  if (!selectedNodeId.value) return
-  if (canvasGraph.value.nodes.some(n => n.id === selectedNodeId.value)) {
-    syncAnnotationDraft()
-  } else {
+  if (!selectionIds.value.length) return
+  const surviving = selectionIds.value.filter(id =>
+    canvasGraph.value.nodes.some(n => n.id === id)
+  )
+  if (!surviving.length) {
     clearNodeSelection()
+    return
   }
+  selectionIds.value = surviving
+  syncAnnotationDraft()
 }
 
 function mergeIntoCanvas(incoming: GraphData): { addedNodes: number; addedEdges: number } {
@@ -4503,13 +4525,15 @@ function replaceCanvas(
       canvasPositions.value
     )
   }
-  if (!graph.nodes.length) {
+  const survivingSelection = selectionIds.value.filter(id =>
+    graph.nodes.some(n => n.id === id)
+  )
+  if (!graph.nodes.length || !survivingSelection.length) {
     clearNodeSelection()
     probedNeighborGraph.value = null
-  } else if (selectedNodeId.value && !graph.nodes.some(n => n.id === selectedNodeId.value)) {
-    clearNodeSelection()
-    probedNeighborGraph.value = null
-  } else if (selectedNodeId.value) {
+  } else {
+    selectionIds.value = survivingSelection
+    bulkBarDismissed.value = false
     probedNeighborGraph.value = deriveLocalNeighborGraph(selectedNodeId.value)
   }
   syncAnnotationDraft()
@@ -4566,7 +4590,8 @@ function exitToFactCanvas() {
 
 function clearNodeSelection() {
   aroundMenu.value?.hidePopover()
-  selectedNodeId.value = ''
+  selectionIds.value = []
+  bulkBarDismissed.value = false
   inspectorRuleExpanded.value = false
   inspectorNoteEditing.value = false
 }
@@ -5247,6 +5272,31 @@ function removeSelectedNodeFromSubgraph() {
     truncated: canvasGraph.value.truncated
   }
   restoreSelection()
+}
+
+function removeSelectionFromSubgraph() {
+  const removeSet = new Set(selectionIds.value)
+  if (!removeSet.size || canvasGraph.value.nodes.length <= 1) return
+  const remainingNodes = canvasGraph.value.nodes.filter(n => !removeSet.has(n.id))
+  if (!remainingNodes.length) return
+  recordUndoPoint()
+  const remainingEdges = canvasGraph.value.edges.filter(
+    e => !removeSet.has(e.from) && !removeSet.has(e.to)
+  )
+  canvasGraph.value = {
+    nodes: remainingNodes,
+    edges: remainingEdges,
+    truncated: canvasGraph.value.truncated
+  }
+  restoreSelection()
+}
+
+function saveSelectionAsObjectSet() {
+  const nodes = selectionIds.value
+    .map(id => resolveNode(id))
+    .filter((n): n is GraphNode => Boolean(n))
+  if (!nodes.length) return
+  openExportBar('subgraph', nodes)
 }
 
 function cycleMergeGraph(): GraphData | undefined {
@@ -6031,7 +6081,7 @@ function onCanvasPointerUp(e: PointerEvent) {
   canvasDragState = null
 }
 
-function onNodeClick(id: string) {
+function onNodeClick(id: string, event?: MouseEvent) {
   if (suppressNextNodeClick) {
     suppressNextNodeClick = false
     return
@@ -6040,12 +6090,20 @@ function onNodeClick(id: string) {
     handlePickNode(id)
     return
   }
+  if (event && (event.shiftKey || event.metaKey)) {
+    toggleNodeSelection(id)
+    return
+  }
   selectNode(id)
 }
 
-function onNodeKeyActivate(id: string) {
+function onNodeKeyActivate(id: string, event?: KeyboardEvent) {
   if (picking.value) {
     handlePickNode(id)
+    return
+  }
+  if (event && event.shiftKey) {
+    toggleNodeSelection(id)
     return
   }
   selectNode(id)
@@ -6082,20 +6140,44 @@ function resetSplitterHeight() {
   resultsPanelHeight.value = DEFAULT_RESULTS_HEIGHT
 }
 
-function selectNode(id: string) {
-  if (!id) {
-    clearNodeSelection()
-    return
-  }
-  if (id !== selectedNodeId.value) {
+function applyNodeSelection(nextIds: string[]) {
+  const prevPrimary = selectedNodeId.value
+  selectionIds.value = nextIds
+  const primary = nextIds.at(-1) ?? ''
+  if (primary !== prevPrimary) {
     aroundMenu.value?.hidePopover()
     inspectorRuleExpanded.value = false
     inspectorNoteEditing.value = false
     inspectorFactsCollapsedInSandbox.value = true
   }
-  selectedNodeId.value = id
+  bulkBarDismissed.value = false
   syncAnnotationDraft()
-  void probeSelectedNodeNeighbors(id, true)
+  if (primary) void probeSelectedNodeNeighbors(primary, true)
+}
+
+function selectNode(id: string) {
+  if (!id) {
+    clearNodeSelection()
+    return
+  }
+  applyNodeSelection([id])
+}
+
+function toggleNodeSelection(id: string) {
+  if (!id) return
+  const current = selectionIds.value
+  const next = current.includes(id)
+    ? current.filter(x => x !== id)
+    : [...current, id]
+  if (!next.length) {
+    clearNodeSelection()
+    return
+  }
+  applyNodeSelection(next)
+}
+
+function dismissBulkBar() {
+  bulkBarDismissed.value = true
 }
 
 function swapPathEndpoints() {
@@ -6179,7 +6261,7 @@ function applyRouteQuerySelection() {
   if (targetId && selectableNodes.value.some(n => n.id === targetId)) {
     primarySeedId.value = targetId
     expandSeedIds.value = [targetId]
-    selectedNodeId.value = targetId
+    selectNode(targetId)
   }
   if (linkedRouteSet.value) {
     expandSourceKind.value = 'set'
@@ -6650,6 +6732,14 @@ async function executeCyclesRequest() {
 }
 
 function handlePathsClick() {
+  if (selectionIds.value.length >= 3) {
+    flashVerifyHint(`查找路径只需 2 个对象，当前选中 ${selectionIds.value.length} 个`)
+    return
+  }
+  if (selectionIds.value.length === 2) {
+    startPathFlow(selectionIds.value.slice())
+    return
+  }
   const selected = selectedNodeId.value
   if (selected && selected === pathSourceId.value && pathTargetId.value && pathResults.value.length) {
     activeMode.value = 'paths'
@@ -7044,7 +7134,11 @@ function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
 }
 
 // Export result entities to OSS Object Set Service
-function openExportBar(scope: 'subgraph' | 'cycle' | 'penetration' | 'simulation') {
+function openExportBar(
+  scope: 'subgraph' | 'cycle' | 'penetration' | 'simulation',
+  selectionNodes?: GraphNode[]
+) {
+  exportSelectionOverride.value = selectionNodes ?? null
   saveConfirmOpen.value = false
   exportScope.value = scope
   exportBarOpen.value = true
@@ -7082,6 +7176,7 @@ async function confirmSaveObjectSet() {
     lastSavedSet.value = saved
     statusNotice.value = `已保存固定成员对象集「${saved.name} · v${saved.revision}」（共 ${currentExportIds.value.length} 个实例）`
     exportBarOpen.value = false
+    exportSelectionOverride.value = null
     await refreshGraphsList()
   } catch (err) {
     reportError('保存对象集失败', err)
@@ -9267,6 +9362,69 @@ onBeforeUnmount(() => {
     &:last-child {
       border-right: 0;
     }
+  }
+}
+
+.gr-bulk-bar {
+  align-self: center;
+  margin: 6px auto 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
+  padding: 5px 8px 5px 12px;
+  border-radius: 8px;
+  background: var(--gr-surface);
+  border: 1px solid var(--gr-border);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+  font-size: 12px;
+  color: var(--gr-ink);
+  white-space: nowrap;
+}
+
+.gr-bulk-count {
+  font-weight: 650;
+  color: var(--gr-primary-deep);
+}
+
+.gr-bulk-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid var(--gr-border-strong);
+  background: var(--gr-surface-low);
+  color: var(--gr-ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--gr-primary-tint);
+    border-color: var(--gr-primary);
+    color: var(--gr-primary-deep);
+  }
+}
+
+.gr-bulk-close {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--gr-muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--gr-surface-low);
+    color: var(--gr-ink);
   }
 }
 
