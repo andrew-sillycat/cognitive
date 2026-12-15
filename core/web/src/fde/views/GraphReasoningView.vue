@@ -1102,7 +1102,7 @@
                 <button type="button" class="gr-pb-chip" :aria-pressed="!expandMergeIntoCanvas" :class="{ active: !expandMergeIntoCanvas }" @click="expandMergeIntoCanvas = false">按条件重绘</button>
               </span>
               <span class="gr-pb-actions gr-pb-expand-actions">
-                <button type="button" class="gr-pb-btn primary" :disabled="runningQuery || !selectedRelations.length || (expandSourceKind === 'set' && !selectedSetAsset)" @click="executeExpand">▷ 展开</button>
+                <button type="button" class="gr-pb-btn primary" :disabled="runningQuery || !selectedRelations.length || (expandSourceKind === 'set' ? !selectedSetAsset : !expandRequestSeedIds.length)" @click="executeExpand">▷ 展开</button>
                 <button type="button" class="gr-pb-btn" aria-label="关闭探索参数" @click="expandParamOpen = false">×</button>
               </span>
             </div>
@@ -5447,12 +5447,40 @@ async function refreshGraphsList() {
 }
 
 // Incremental Canvas Operations (Add / Search Around / Prune / Histogram Filter)
-async function appendObjectSetToCanvas(asset: ObjectSetAsset) {
+async function resolveObjectSetMemberIds(
+  asset: ObjectSetAsset,
+  signal: AbortSignal
+): Promise<{ ids: Set<string>; total: number }> {
+  const fixed = asset.definition?.ids
+  if (Array.isArray(fixed) && fixed.length) return { ids: new Set(fixed), total: fixed.length }
+  const pageSize = 100
+  const memberLimit = 300
+  const ids = new Set<string>()
+  let total = 0
+  for (let offset = 0; offset < memberLimit; offset += pageSize) {
+    const page = await setsRequest<{ total?: number; entities?: { primaryKey: string }[] }>(
+      { action: 'execute', asset: { id: asset.id, revision: asset.revision }, limit: pageSize, offset },
+      '',
+      signal
+    )
+    if (typeof page.total === 'number') total = page.total
+    const entities = page.entities ?? []
+    for (const member of entities) {
+      if (member.primaryKey) ids.add(member.primaryKey)
+    }
+    if (entities.length < pageSize || offset + pageSize >= total) break
+  }
+  return { ids, total }
+}
+
+async function appendObjectSetToCanvas(asset: ObjectSetAsset, expandAll = false) {
   const seq = ++querySeq
   queryAbort?.abort()
   queryAbort = new AbortController()
+  const abort = queryAbort
   runningQuery.value = true
   try {
+    const resolved = expandAll ? null : await resolveObjectSetMemberIds(asset, abort.signal)
     const resp = await graphQuery(
       {
         mode: 'expand',
@@ -5460,17 +5488,37 @@ async function appendObjectSetToCanvas(asset: ObjectSetAsset) {
         maxHops: 1,
         direction: 'both'
       },
-      queryAbort.signal
+      abort.signal
     )
     if (seq !== querySeq) return
-    mergeIntoCanvas(resp.graph)
+    let incoming = resp.graph
+    if (resolved) {
+      const memberIds = new Set(resp.graph.nodes.filter(node => resolved.ids.has(node.id)).map(node => node.id))
+      incoming = {
+        nodes: resp.graph.nodes.filter(node => memberIds.has(node.id)),
+        edges: resp.graph.edges.filter(edge => memberIds.has(edge.from) && memberIds.has(edge.to)),
+        truncated: resp.graph.truncated
+      }
+    }
+    mergeIntoCanvas(incoming)
     activeMode.value = 'expand'
     stageView.value = 'canvas'
     resetCanvasViewport()
-    if (!selectedNode.value && canvasGraph.value.nodes.length) selectNode(canvasGraph.value.nodes[0]!.id)
-    if (!canvasGraph.value.truncated) statusNotice.value = `已加入「${asset.name}」及其直接关联`
+    if (expandAll) {
+      if (!selectedNode.value && canvasGraph.value.nodes.length) selectNode(canvasGraph.value.nodes[0]!.id)
+      if (!canvasGraph.value.truncated) statusNotice.value = `已加入「${asset.name}」及其直接关联`
+    } else {
+      const memberIds = incoming.nodes.map(node => node.id)
+      if (memberIds.length) applyNodeSelection(memberIds)
+      const total = resolved ? resolved.total : memberIds.length
+      if (total > 300) {
+        statusNotice.value = `对象集共有 ${total} 个成员，已载入前 ${memberIds.length} 个`
+      } else if (!incoming.truncated) {
+        statusNotice.value = `已加入「${asset.name}」的 ${memberIds.length} 个成员`
+      }
+    }
   } catch (err) {
-    if (queryAbort.signal.aborted || seq !== querySeq) return
+    if (abort.signal.aborted || seq !== querySeq) return
     reportError('并入对象集失败', err)
   } finally {
     if (seq === querySeq) runningQuery.value = false
@@ -7780,11 +7828,13 @@ onBeforeUnmount(() => {
   hydrateSeq++
   querySeq++
   probeSeq++
+  multiProbeSeq++
   drawerSeq++
   overviewAbort?.abort()
   hydrateAbort?.abort()
   queryAbort?.abort()
   probeAbort?.abort()
+  multiProbeAbort?.abort()
   drawerAbort?.abort()
 })
 </script>

@@ -10,7 +10,7 @@
         <button :aria-pressed="sets" @click="sets = true">对象集</button>
       </nav>
       <template v-if="sets">
-        <p>选择一个对象集，连同直接关联的对象一起加入画布。</p>
+        <p>选择一个对象集，默认只加入成员；勾选后可同时展开 1 跳全部关联。</p>
         <div class="rows">
           <label v-for="asset in overview.objectSets" :key="`${asset.id}@${asset.revision}`">
             <input v-model="chosenSet" type="radio" name="asset" :value="asset" />
@@ -18,6 +18,10 @@
           </label>
           <p v-if="!overview.objectSets?.length">暂无可用对象集，可先到对象集工作台保存。</p>
         </div>
+        <label class="set-expand">
+          <input v-model="expandSetAll" type="checkbox" />
+          <span>同时展开 1 跳全部关联</span>
+        </label>
       </template>
       <template v-else>
         <div class="search">
@@ -54,7 +58,7 @@
         <button v-if="!sets && chosen.size" @click="chosen.clear()">清空已选（{{ chosen.size }}）</button>
         <button class="cancel" @click="cancel">取消</button>
         <button class="primary" :disabled="sets ? !chosenSet : !chosen.size" @click="confirm">
-          {{ sets ? '加入对象集及关联' : `添加到图谱${chosen.size ? `（${chosen.size}）` : ''}` }}
+          {{ sets ? (expandSetAll ? '加入对象集及关联' : '加入对象集成员') : `添加到图谱${chosen.size ? `（${chosen.size}）` : ''}` }}
         </button>
       </footer>
     </div>
@@ -74,10 +78,11 @@ const props = defineProps<{
   tint: (type: string) => string
   typeLabel: (type: string) => string
 }>()
-const emit = defineEmits<{ close: []; add: [nodes: GraphNode[]]; importSet: [asset: Asset] }>()
+const emit = defineEmits<{ close: []; add: [nodes: GraphNode[]]; importSet: [asset: Asset, expandAll: boolean] }>()
 const dialog = ref<HTMLDialogElement>()
 const search = ref<HTMLInputElement>()
 const sets = ref(false)
+const expandSetAll = ref(false)
 const spec = ref(props.initialType)
 const keyword = ref('')
 const rows = shallowRef<GraphNode[]>([])
@@ -116,7 +121,7 @@ function cancel() {
   emit('close')
 }
 function confirm() {
-  if (sets.value && chosenSet.value) emit('importSet', chosenSet.value)
+  if (sets.value && chosenSet.value) emit('importSet', chosenSet.value, expandSetAll.value)
   else if (!sets.value && chosen.size) emit('add', [...chosen.values()])
   cancel()
 }
@@ -145,6 +150,7 @@ select { max-width: 40%; }
 .rows { overflow: auto; height: min(345px, 45dvh); }
 label { padding-block: 10px; cursor: pointer; }
 label:has(:checked):not(.existing) { background: #eff6ff; }
+.set-expand { border-bottom: 0; padding-block: 12px; font-size: 13px; color: var(--gr-muted); }
 .existing { cursor: default; opacity: .68; }
 strong { flex: 1; overflow-wrap: anywhere; font-weight: 600; }
 small { display: block; color: var(--gr-faint); font-weight: 400; margin-top: 2px; }

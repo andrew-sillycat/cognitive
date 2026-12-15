@@ -1302,8 +1302,9 @@ try {
   await picker.getByRole('radio', { name: /互保闭环风险主体集/ }).check()
   const box = await picker.boundingBox()
   assert.ok(box && box.x >= 0 && box.x + box.width <= 390 && Math.abs(box.x + box.width / 2 - 195) < 2)
-  await picker.getByRole('button', { name: '加入对象集及关联' }).click()
-  await page.getByText(/已加入「互保闭环风险主体集」及其直接关联/).waitFor()
+  await picker.getByRole('button', { name: '加入对象集成员', exact: true }).click()
+  await page.getByText(/已加入「互保闭环风险主体集」的 3 个成员/).waitFor()
+  assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 3, '对象集默认导入后成员必须处于选中状态')
 
   // 10. S2c-1 Canvas multi-select: Shift 加选/减选、浮动操作条、双对象直查路径、三对象拦截、批量移出撤销、工具条单行
   await page.setViewportSize({ width: 1366, height: 860 })
@@ -1559,6 +1560,127 @@ try {
   const paramExpandBody = (await paramExpandReqPromise).postDataJSON()
   assert.deepEqual(paramExpandBody?.seedIds, ['ORG-B'], '移除 ORG-A 标签后参数条展开只能以剩余起点查询')
   assert.equal(queryRequestBodies.length - bodiesBeforeParamExpand, 1, '参数条多起点展开只能发一次查询请求')
+
+  // 11. S2c-3 Object set import loads members only by default, records selection, restores 1-hop on demand, and blocks expand without seeds
+  await page.setViewportSize({ width: 1366, height: 860 })
+  await page.goto(`${uiOrigin}/#/cognitive/graph`)
+  await page.reload()
+  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+  await page.getByText('v1 · 已保存').waitFor()
+  await grNode('ORG-A').waitFor()
+  const setMembers = ['ORG-A', 'ORG-B', 'ORG-C']
+  const oneHopOnly = ['PER-A', 'FIN-A', 'ASSET-A', 'CON-A']
+  {
+    const openBlankCanvas = async () => {
+      await page.getByRole('button', { name: /新建子图/ }).click()
+      await page.waitForFunction(() => document.querySelectorAll('.gr-svg .gr-node-card').length === 0)
+    }
+    const importObjectSet = async expandAll => {
+      await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+      await picker.getByRole('button', { name: '对象集', exact: true }).click()
+      await picker.getByRole('radio', { name: /互保闭环风险主体集/ }).check()
+      if (expandAll) {
+        await picker.getByRole('checkbox', { name: /同时展开 1 跳全部关联/ }).check()
+      }
+      await picker
+        .getByRole('button', { name: expandAll ? '加入对象集及关联' : '加入对象集成员', exact: true })
+        .click()
+    }
+
+    await openBlankCanvas()
+    await importObjectSet(false)
+    await page.getByText(/已加入「互保闭环风险主体集」的 3 个成员/).waitFor()
+    assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 3, '默认导入只载入对象集成员，不得带入一跳关联对象')
+    for (const id of setMembers) {
+      assert.equal(await grNode(id).count(), 1, `默认导入必须包含成员 ${id}`)
+    }
+    for (const id of oneHopOnly) {
+      assert.equal(await grNode(id).count(), 0, `默认导入不得带入一跳关联对象 ${id}`)
+    }
+    assert.equal(await page.locator('.gr-svg .gr-node-card.selected').count(), 3, '默认导入后成员必须全部处于选中状态')
+    for (const id of setMembers) {
+      assert.ok(await nodeIsSelected(id), `默认导入后成员 ${id} 必须处于选中状态`)
+    }
+    await page.locator('.gr-bulk-bar', { hasText: '已选 3 个对象' }).waitFor()
+    await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-set-members-only.png'), animations: 'disabled' })
+
+    await openBlankCanvas()
+    await importObjectSet(true)
+    await page.getByText(/已加入「互保闭环风险主体集」及其直接关联/).waitFor()
+    assert.ok((await page.locator('.gr-svg .gr-node-card').count()) > 3, '勾选同时展开后必须并入一跳关联对象')
+    for (const id of [...setMembers, ...oneHopOnly]) {
+      assert.equal(await grNode(id).count(), 1, `勾选同时展开后画布必须包含 ${id}`)
+    }
+
+    const grCanvasBox = await page.locator('.gr-svg-scroll').boundingBox()
+    assert.ok(grCanvasBox, 'Expected SVG canvas for expand-without-seed test')
+    await page.mouse.click(grCanvasBox.x + 14, grCanvasBox.y + 14)
+    await grNode('ORG-A').click()
+    await grNode('ORG-B').click({ modifiers: ['Shift'] })
+    await exploreToolbarBtn.click()
+    await page.locator('.gr-around').getByRole('button', { name: '按关系与跳数展开…', exact: true }).click()
+    const noSeedBar = page.locator('.gr-param-bar')
+    await noSeedBar.getByRole('group', { name: '展开跳数上限' }).waitFor()
+    assert.equal(await noSeedBar.locator('.gr-pb-seed-chip').count(), 2, '多选参数条起点必须显示两个标签')
+    await noSeedBar.getByRole('button', { name: '移除起点 ORG-A', exact: true }).click()
+    await noSeedBar.getByRole('button', { name: '移除起点 ORG-B', exact: true }).click()
+    const noSeedExpandBtn = noSeedBar.getByRole('button', { name: '▷ 展开', exact: true })
+    assert.equal(await noSeedExpandBtn.isDisabled(), true, '移除全部起点后「▷ 展开」必须禁用')
+    const bodiesBeforeNoSeedExpand = queryRequestBodies.length
+    await noSeedExpandBtn.click({ force: true })
+    await delay(200)
+    assert.equal(queryRequestBodies.length, bodiesBeforeNoSeedExpand, '无起点时点击「▷ 展开」不得发出查询请求')
+  }
+
+  // 11b. Conditional (filter-based) object set default import must paginate at the backend page size and load only members
+  {
+    const condSetName = '按类型筛选对象集'
+    const createCond = await page.evaluate(async name => {
+      const res = await fetch('/api/cognitive/object-sets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'save', asset: { name, definition: { entityType: 'Organization' } } })
+      })
+      return { ok: res.ok, status: res.status, body: await res.text() }
+    }, condSetName)
+    assert.ok(createCond.ok, `创建按条件筛选对象集失败: ${createCond.status} ${createCond.body}`)
+
+    await page.goto(`${uiOrigin}/#/cognitive/graph`)
+    await page.reload()
+    await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+    await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+    await page.getByText('v1 · 已保存').waitFor()
+    await grNode('ORG-A').waitFor()
+    await page.getByRole('button', { name: /新建子图/ }).click()
+    await page.waitForFunction(() => document.querySelectorAll('.gr-svg .gr-node-card').length === 0)
+    await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
+    await picker.getByRole('button', { name: '对象集', exact: true }).click()
+    await picker.getByRole('radio', { name: new RegExp(condSetName) }).check()
+    const condExecReqPromise = page.waitForRequest(
+      req =>
+        req.method() === 'POST' &&
+        req.url().includes('/api/cognitive/object-sets') &&
+        (req.postData() || '').includes('"execute"')
+    )
+    await picker.getByRole('button', { name: '加入对象集成员', exact: true }).click()
+    const condExecBody = (await condExecReqPromise).postDataJSON()
+    assert.ok(
+      condExecBody?.limit > 0 && condExecBody.limit <= 100,
+      `按条件筛选对象集求值单页上限不得超过后端 100，实际 ${JSON.stringify(condExecBody)}`
+    )
+    assert.equal(condExecBody?.offset, 0, '对象集成员分页必须从 offset 0 开始累计')
+    await page.getByText(new RegExp(`已加入「${condSetName}」的 3 个成员`)).waitFor()
+    assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 3, '按条件筛选的对象集默认导入必须只载入 3 个成员')
+    for (const id of setMembers) {
+      assert.equal(await grNode(id).count(), 1, `按条件筛选导入必须包含成员 ${id}`)
+      assert.ok(await nodeIsSelected(id), `按条件筛选导入后成员 ${id} 必须处于选中状态`)
+    }
+    for (const id of oneHopOnly) {
+      assert.equal(await grNode(id).count(), 0, `按条件筛选导入不得带入一跳关联对象 ${id}`)
+    }
+    await page.screenshot({ path: join(screenshotDir, 'graph-v2-1366-conditional-set-members.png'), animations: 'disabled' })
+  }
 
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
   console.log('Graph Reasoning V2 (渐进减负 + 现状查证/情景推演三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
