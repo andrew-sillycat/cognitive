@@ -938,8 +938,11 @@
           <!-- Vertex-Style Incremental Canvas Action & Status Toolbar -->
           <div class="gr-canvas-toolbar" aria-label="子图增量编辑与视图工具栏">
             <div class="gr-canvas-edit-group">
-              <button type="button" v-if="displayGraph.nodes.length || stageView !== 'canvas'" class="gr-primary-btn compact" :disabled="runningQuery" @click="openPicker()">
-                ＋ 添加对象
+              <button type="button" v-if="displayGraph.nodes.length || stageView !== 'canvas'" class="gr-primary-btn compact gr-add-btn" :disabled="runningQuery" @click="openPicker()">
+                <svg class="gr-add-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 4v12M4 10h12" />
+                </svg>
+                <span class="gr-add-label">＋ 添加对象</span>
               </button>
               <button
                 type="button"
@@ -958,10 +961,16 @@
               </span>
               <div class="gr-undo-group" role="group" aria-label="撤销与重做">
                 <button type="button" :disabled="!undoStack.length" title="撤销上一步画布变更" aria-label="撤销" @click="undoCanvas">
-                  ↶
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M7.2 5.4 3.4 9.2l3.8 3.8" />
+                    <path d="M3.4 9.2h7.1a5 5 0 0 1 0 10h-.9" />
+                  </svg>
                 </button>
                 <button type="button" :disabled="!redoStack.length" title="重做画布变更" aria-label="重做" @click="redoCanvas">
-                  ↷
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m12.8 5.4 3.8 3.8-3.8 3.8" />
+                    <path d="M16.6 9.2H9.5a5 5 0 0 0 0 10h.9" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -980,6 +989,21 @@
                 @click="onVerifyClick(btn.mode)"
               >
                 {{ btn.label }}
+              </button>
+            </div>
+
+            <div class="gr-verify-fold-group">
+              <button
+                ref="verifyFoldTrigger"
+                type="button"
+                class="gr-tool-pill verify-fold"
+                aria-haspopup="menu"
+                :aria-expanded="verifyFoldOpen ? 'true' : 'false'"
+                :aria-pressed="verifyParamMode ? 'true' : 'false'"
+                :class="{ active: !!verifyParamMode }"
+                @click="onVerifyFoldClick"
+              >
+                查证 ▾
               </button>
             </div>
 
@@ -1694,7 +1718,7 @@
               </header>
 
               <p v-if="!pathResults.length" class="gr-empty-note">
-                {{ currentModeResponse ? '在指定跳数与方向约束下未找到连通路径。' : '选择起终点并点击左栏「查找多跳路径」枚举全部有效关联链。' }}
+                {{ currentModeResponse ? '在指定跳数与方向约束下未找到连通路径。' : '选择起终点并点击画布工具条「查找路径」枚举全部有效关联链。' }}
               </p>
               <div v-else class="gr-card-list">
                 <article
@@ -1755,7 +1779,7 @@
               </header>
 
               <p v-if="!visibleCycleResults.length" class="gr-empty-note">
-                {{ currentModeResponse ? '所选关系类型下未检出有向闭环。' : '点击左栏「扫描闭环与互保环」识别连环互保或循环持股结构。' }}
+                {{ currentModeResponse ? '所选关系类型下未检出有向闭环。' : '点击画布工具条「互保闭环」识别连环互保或循环持股结构。' }}
               </p>
               <div v-else class="gr-card-list">
                 <article
@@ -1832,7 +1856,7 @@
               </header>
 
               <p v-if="!penetrationHolders.length" class="gr-empty-note">
-                {{ currentModeResponse ? '目标主体在当前范围内无上游股权或实际控制关系。' : '选择目标企业并点击左栏「计算穿透持股比例」查看直接与间接持股汇总。' }}
+                {{ currentModeResponse ? '目标主体在当前范围内无上游股权或实际控制关系。' : '选择目标企业并点击画布工具条「股权穿透」查看直接与间接持股汇总。' }}
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" aria-label="股权穿透计算结果表">
@@ -1907,7 +1931,7 @@
                     · 波及 <strong>{{ simulationReport.impactedCount }}</strong> 个实体 ·
                     受险敞口 <strong>{{ formatFenToWan(simulationReport.totalAtRiskExposureFen) }}</strong>
                   </small>
-                  <small v-else>点击上方已存的底稿情景胶囊，或在左栏「情景参数」中运行情景推演</small>
+                  <small v-else>点击上方已存的底稿情景胶囊，或点击画布工具条「情景推演」运行情景推演</small>
                 </div>
                 <div class="gr-head-actions">
                   <button
@@ -2070,7 +2094,7 @@
               </div>
 
               <p v-if="!simulationImpacts.length" class="gr-empty-note">
-                {{ currentModeResponse ? '当前冲击条件下未产生下游波及或红线突破。' : '点击底稿情景胶囊或左栏「情景参数」中运行情景推演生成波及报告。' }}
+                {{ currentModeResponse ? '当前冲击条件下未产生下游波及或红线突破。' : '点击底稿情景胶囊或画布工具条「情景推演」运行情景推演生成波及报告。' }}
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" aria-label="风险冲击波及清单">
@@ -2424,6 +2448,21 @@
       </template>
     </div>
 
+    <div ref="verifyFoldMenu" popover="manual" @focusout="closeVerifyFoldOnBlur" class="gr-verify-menu" aria-label="查证">
+      <button
+        v-for="btn in verifyButtons"
+        :key="btn.mode"
+        type="button"
+        :class="{ active: activeMode === btn.mode }"
+        :aria-pressed="activeMode === btn.mode"
+        :aria-disabled="verifyUnavailableReason ? 'true' : undefined"
+        :disabled="runningQuery"
+        @click="onVerifyMenuPick(btn.mode)"
+      >
+        {{ btn.label }}
+      </button>
+    </div>
+
     <!-- Reusable SceneViewPanel Slide-Over Drawer (Teleported to body + Escape & Focus Management) -->
     <Teleport to="body">
       <div v-if="drawerState" class="gr-drawer-shade" @click.self="closeDrawer">
@@ -2719,6 +2758,9 @@ const templateTargetMap = reactive<Record<string, string>>({})
 
 const pickerType = ref<string | null>(null)
 const aroundMenu = ref<HTMLElement>()
+const verifyFoldMenu = ref<HTMLElement>()
+const verifyFoldTrigger = ref<HTMLElement>()
+const verifyFoldOpen = ref(false)
 const neighborFailed = ref(false)
 
 // Histogram Selection
@@ -2947,6 +2989,14 @@ const pickingHintText = computed(() => {
   }
   return flow.notice || '单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消'
 })
+
+function clearVerifyHint() {
+  if (verifyHintTimer) {
+    clearTimeout(verifyHintTimer)
+    verifyHintTimer = null
+  }
+  verifyHint.value = ''
+}
 
 function flashVerifyHint(message: string) {
   verifyHint.value = message
@@ -4146,6 +4196,7 @@ function onScenarioToolbarClick() {
 }
 
 function exitSandboxMode() {
+  clearVerifyHint()
   clearSandboxState()
   activeMode.value = 'expand'
   resultsCollapsed.value = true
@@ -4153,6 +4204,7 @@ function exitSandboxMode() {
 }
 
 function exitToFactCanvas() {
+  clearVerifyHint()
   clearSandboxState()
   activeMode.value = 'expand'
   resultsCollapsed.value = true
@@ -4377,6 +4429,37 @@ function addObjects(nodes: GraphNode[]) {
 
 function closeAroundOnBlur(event: FocusEvent) {
   if (!aroundMenu.value?.contains(event.relatedTarget as Node | null)) aroundMenu.value?.hidePopover()
+}
+
+function closeVerifyFoldOnBlur(event: FocusEvent) {
+  const target = event.relatedTarget as Node | null
+  if (verifyFoldTrigger.value?.contains(target)) return
+  if (!verifyFoldMenu.value?.contains(target)) {
+    verifyFoldMenu.value?.hidePopover()
+    verifyFoldOpen.value = false
+  }
+}
+
+function onVerifyFoldClick(event: MouseEvent) {
+  const menu = verifyFoldMenu.value
+  if (!menu) return
+  if (menu.matches(':popover-open')) {
+    menu.hidePopover()
+    verifyFoldOpen.value = false
+    return
+  }
+  const rect = (event.currentTarget as Element).getBoundingClientRect()
+  menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 264))}px`
+  menu.style.top = `${Math.max(8, Math.min(rect.bottom + 4, window.innerHeight - 320))}px`
+  menu.showPopover()
+  verifyFoldOpen.value = true
+  void nextTick(() => menu.querySelector('button')?.focus())
+}
+
+function onVerifyMenuPick(mode: VerifyMode) {
+  verifyFoldMenu.value?.hidePopover()
+  verifyFoldOpen.value = false
+  onVerifyClick(mode)
 }
 
 function showAround(event: MouseEvent, id: string) {
@@ -6000,7 +6083,14 @@ async function executeCyclesRequest() {
 }
 
 function handlePathsClick() {
-  startPathFlow(selectedNodeId.value ? [selectedNodeId.value] : [])
+  const selected = selectedNodeId.value
+  if (selected && selected === pathSourceId.value && pathTargetId.value && pathResults.value.length) {
+    activeMode.value = 'paths'
+    resultsCollapsed.value = false
+    errorMsg.value = ''
+    return
+  }
+  startPathFlow(selected ? [selected] : [])
 }
 
 function handlePenetrateClick() {
@@ -6466,11 +6556,24 @@ useEventListener(window, 'pointerdown', e => {
   if (aroundMenu.value?.matches(':popover-open') && !e.composedPath().includes(aroundMenu.value)) {
     aroundMenu.value.hidePopover()
   }
+  if (
+    verifyFoldMenu.value?.matches(':popover-open') &&
+    !e.composedPath().includes(verifyFoldMenu.value) &&
+    !(verifyFoldTrigger.value && e.composedPath().includes(verifyFoldTrigger.value))
+  ) {
+    verifyFoldMenu.value.hidePopover()
+    verifyFoldOpen.value = false
+  }
 })
 
 useEventListener(window, 'keydown', (e: KeyboardEvent) => {
   if (e.key === 'Escape' && aroundMenu.value?.matches(':popover-open')) {
     aroundMenu.value.hidePopover()
+    return
+  }
+  if (e.key === 'Escape' && verifyFoldMenu.value?.matches(':popover-open')) {
+    verifyFoldMenu.value.hidePopover()
+    verifyFoldOpen.value = false
     return
   }
   if (e.key === 'Escape') {
@@ -7038,6 +7141,27 @@ onBeforeUnmount(() => {
     width: 100%; display: flex; justify-content: space-between; cursor: pointer;
     padding: 9px; border: 0; background: transparent; font: inherit; border-radius: 5px;
     &:hover { background: var(--gr-surface-low); color: var(--gr-primary); }
+  }
+}
+
+.gr-verify-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(200px, 94vw);
+  box-sizing: border-box;
+  border: 1px solid var(--gr-border);
+  border-radius: 10px;
+  padding: 6px;
+  color: var(--gr-ink);
+  box-shadow: 0 8px 30px #15234924;
+  button {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 9px; border: 0; background: transparent; font: inherit; border-radius: 5px; cursor: pointer;
+    &:hover { background: var(--gr-surface-low); color: var(--gr-primary); }
+    &.active { background: var(--gr-primary-tint); color: var(--gr-primary-deep); font-weight: 700; }
+    &[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+    &:disabled { opacity: 0.48; cursor: not-allowed; }
   }
 }
 
@@ -7855,6 +7979,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   flex-wrap: nowrap;
   overflow-x: auto;
+  container: gr-toolbar / inline-size;
 }
 
 .gr-canvas-edit-group,
@@ -7869,6 +7994,25 @@ onBeforeUnmount(() => {
 
 .gr-canvas-scenario-group {
   margin-left: auto;
+  position: sticky;
+  right: 0;
+  padding-left: 8px;
+  background: var(--gr-bg);
+}
+
+.gr-verify-fold-group {
+  display: none;
+  flex-shrink: 0;
+}
+
+.gr-add-icon {
+  display: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .gr-verify-group {
@@ -7892,6 +8036,63 @@ onBeforeUnmount(() => {
     border-color: #93c5fd;
     color: var(--gr-primary-deep);
     font-weight: 700;
+  }
+}
+
+.gr-tool-pill.verify-fold {
+  padding: 0 9px;
+
+  &.active {
+    background: var(--gr-primary-tint);
+    border-color: #93c5fd;
+    color: var(--gr-primary-deep);
+    font-weight: 700;
+  }
+}
+
+@container gr-toolbar (max-width: 616px) {
+  .gr-verify-group {
+    display: none;
+  }
+
+  .gr-verify-fold-group {
+    display: flex;
+  }
+}
+
+@container gr-toolbar (max-width: 436px) {
+  .gr-primary-btn.compact.gr-add-btn {
+    position: relative;
+    width: 29px;
+    min-width: 29px;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .gr-canvas-toolbar .gr-undo-group button {
+    min-width: 28px;
+    padding: 0 6px;
+  }
+
+  .gr-canvas-toolbar .gr-tool-pill.verify-fold {
+    padding: 0 6px;
+  }
+
+  .gr-add-icon {
+    display: block;
+  }
+
+  .gr-add-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
@@ -8256,6 +8457,16 @@ onBeforeUnmount(() => {
     font-size: 13px;
     cursor: pointer;
     white-space: nowrap;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     &:last-child {
       border-right: 0;

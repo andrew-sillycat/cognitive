@@ -173,7 +173,7 @@ try {
     const report = await page.evaluate(() => {
       const docOverflow = document.documentElement.scrollWidth > window.innerWidth
       const offenders = []
-      for (const sel of ['.gr-topbar', '.gr-mode-switcher', '.gr-canvas-toolbar', '.gr-param-bar', '.gr-results', '.gr-right-rail']) {
+      for (const sel of ['.gr-topbar', '.gr-canvas-toolbar', '.gr-param-bar', '.gr-results', '.gr-right-rail']) {
         const el = document.querySelector(sel)
         if (!el) continue
         const rect = el.getBoundingClientRect()
@@ -597,7 +597,7 @@ try {
   // Re-clicking toolbar 查找路径 preserves its executed result without issuing a new query
   const queryCountBeforeRepath = queryRequestCount
   await page.locator('.gr-verify-group').getByRole('button', { name: '查找路径', exact: true }).click()
-  await page.getByRole('button', { name: /展开关系明细表/ }).click()
+  await page.getByRole('button', { name: '▼ 收起明细', exact: true }).waitFor()
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
   assert.equal(queryRequestCount, queryCountBeforeRepath, '再次点击工具条「查找路径」必须命中上次结果，不得重复发查询')
   await page.locator('.gr-verify-group').getByRole('button', { name: '互保闭环', exact: true }).click()
@@ -617,6 +617,27 @@ try {
   await page.getByText(/已从对象集工作台带入：互保闭环风险主体集 · v1/).waitFor()
   assert.deepEqual(guardedMutations, [], 'Navigating from Object Sets to Graph Reasoning must remain GET-only until user runs expand')
   guardGetOnly = false
+
+  const handoffParamBar = page.locator('.gr-param-bar')
+  await handoffParamBar.waitFor()
+  assert.equal(
+    await handoffParamBar.getByRole('group', { name: '展开来源' }).getByRole('button', { name: '对象集', exact: true }).getAttribute('aria-pressed'),
+    'true',
+    '从对象集工作台带入后探索参数条「来源」必须停在「对象集」'
+  )
+  assert.equal(
+    await handoffParamBar.getByRole('group', { name: '画布合成策略' }).getByRole('button', { name: '并入画布', exact: true }).getAttribute('aria-pressed'),
+    'true',
+    '从对象集工作台带入后探索参数条必须默认并入画布'
+  )
+  const beforeHandoffIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  assert.ok(beforeHandoffIds.length >= 1, '对象集带入前画布必须已有节点以验证并入而非替换')
+  await handoffParamBar.getByRole('button', { name: '▷ 展开', exact: true }).click()
+  await page.getByText(/增量(并入完成|查询完成)/).waitFor()
+  const afterHandoffIds = await page.locator('.gr-svg .gr-node-card').evaluateAll(els => els.map(el => el.getAttribute('data-node-id')))
+  for (const id of beforeHandoffIds) {
+    assert.ok(afterHandoffIds.includes(id), `对象集带入后「▷ 展开」必须并入画布，原节点 ${id} 不得被替换`)
+  }
 
   await page.getByRole('button', { name: '载入对象集构图', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-C"]').waitFor()
@@ -785,9 +806,12 @@ try {
   await rightRail.waitFor()
   assert.ok((await rightRail.innerText()).includes('PER-A'), 'Clicking a node after cancelling picking must select it normally instead of continuing picking')
 
-  // Select PER-A → 查找路径 → type FIN in the 终点 combobox → pick FIN-A → result
+  // Select PER-A → 查找路径 (命中上次结果) → 重新选点 → 选 PER-A 为起点 → 在终点组合框输入 FIN → 选 FIN-A → 结果
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
   await verifyPathsBtn.click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '重新选点', exact: true }).click()
+  await page.locator('.gr-pb-picking', { hasText: '作为起点' }).waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
   await page.locator('.gr-pb-picking', { hasText: '作为终点' }).waitFor()
   await page.locator('#gr-pb-path-target').fill('FIN')
   await page.locator('.gr-pb-listbox').getByRole('option', { name: /FIN-A/ }).first().click()
@@ -919,6 +943,11 @@ try {
     'true',
     '退出情景推演后左栏必须恢复到进入前的「底稿」页签'
   )
+  assert.equal(
+    await page.locator('#gr-verify-hint', { hasText: '情景推演中不可' }).count(),
+    0,
+    '退出情景推演后不得残留「情景推演中不可…」提示'
+  )
 
   // 8. Slide-over SceneViewPanel Evidence Drawer + inert background + Escape Key Close + Focus Return
   const drawerTrigger = page.getByRole('button', { name: '查看原件证据', exact: true })
@@ -981,58 +1010,157 @@ try {
     )
   }
 
+  const assertToolbarIconButtons = async label => {
+    const report = await page.evaluate(() => {
+      const toolbar = document.querySelector('.gr-canvas-toolbar')
+      if (!toolbar) return { ok: false, reason: 'toolbar missing' }
+      const toolbarHeight = toolbar.getBoundingClientRect().height
+      const buttons = Array.from(
+        toolbar.querySelectorAll('.gr-undo-group button, .gr-view-toggle button, .gr-add-btn')
+      )
+      const tops = []
+      const sizes = buttons.map(btn => {
+        const r = btn.getBoundingClientRect()
+        if (r.width > 0 && r.height > 0) tops.push(r.top)
+        return {
+          label: btn.getAttribute('aria-label') || btn.textContent.trim(),
+          width: Math.round(r.width * 10) / 10,
+          height: Math.round(r.height * 10) / 10
+        }
+      })
+      const spread = tops.length ? Math.max(...tops) - Math.min(...tops) : 999
+      return {
+        ok: true,
+        toolbarHeight: Math.round(toolbarHeight * 10) / 10,
+        spread: Math.round(spread * 10) / 10,
+        sizes
+      }
+    })
+    assert.ok(
+      report.ok && report.sizes.length >= 4,
+      `Toolbar icon probe found too few icon buttons at ${label}: ${JSON.stringify(report)}`
+    )
+    assert.ok(report.toolbarHeight <= 40, `Toolbar height must not exceed 40px at ${label}: ${JSON.stringify(report)}`)
+    assert.ok(report.spread <= 2, `Toolbar icon buttons must align within 2px at ${label}: ${JSON.stringify(report)}`)
+    for (const icon of report.sizes) {
+      assert.ok(
+        icon.height >= 24,
+        `Toolbar icon button "${icon.label}" must be at least 24px tall at ${label}: ${JSON.stringify(icon)}`
+      )
+      assert.ok(
+        icon.width >= 24,
+        `Toolbar icon button "${icon.label}" must be at least 24px wide at ${label}: ${JSON.stringify(icon)}`
+      )
+      assert.ok(
+        icon.height <= report.toolbarHeight,
+        `Toolbar icon button "${icon.label}" must not exceed toolbar height at ${label}: ${JSON.stringify({
+          icon,
+          toolbarHeight: report.toolbarHeight
+        })}`
+      )
+    }
+  }
+
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.locator('.gr-svg .gr-node-card').first().waitFor()
-  await page.locator('.gr-svg .gr-node-card').first().click()
+  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-svg .gr-node-card').first().waitFor()
+  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
   assert.ok(
     (await page.locator('aside.gr-left-rail:not(.is-collapsed)').count()) >= 1,
     'Left rail must be expanded for toolbar layout check'
   )
   await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).waitFor()
-  for (const vp of [
-    { width: 1366, height: 768 },
-    { width: 1440, height: 900 }
-  ]) {
-    await page.setViewportSize(vp)
-    await delay(150)
-    assert.ok(
-      await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).isVisible(),
-      `Toolbar layout check must run with a node selected at ${vp.width}x${vp.height}`
-    )
-    await assertToolbarSingleRow(`${vp.width}x${vp.height}`)
-  }
-
-  await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
-  await page.getByText('v1 · 已保存').waitFor()
-  await page.locator('.gr-svg .gr-node-card').first().waitFor()
-  await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
   const scenarioCountBadge = page.locator('.gr-canvas-toolbar .gr-tool-pill.scenario .gr-scenario-count')
   await scenarioCountBadge.waitFor()
   assert.ok(
     Number((await scenarioCountBadge.innerText()).trim()) >= 1,
     'Toolbar 情景推演 button must show a saved-scenario count badge for the single-row layout check'
   )
-  for (const vp of [
+  const toolbarScenarioBtn = page.locator('.gr-canvas-toolbar .gr-tool-pill.scenario')
+  const desktopViewports = [
     { width: 1366, height: 768 },
     { width: 1440, height: 900 }
-  ]) {
+  ]
+  for (const vp of desktopViewports) {
+    await page.setViewportSize(vp)
+    await delay(150)
+    assert.ok(
+      await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '探索关联', exact: true }).isVisible(),
+      `Toolbar layout check must run with a node selected at ${vp.width}x${vp.height}`
+    )
+    await assertToolbarSingleRow(`${vp.width}x${vp.height}-selected`)
+  }
+
+  await toolbarScenarioBtn.click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor()
+  for (const vp of desktopViewports) {
+    await page.setViewportSize(vp)
+    await delay(150)
+    await assertToolbarSingleRow(`${vp.width}x${vp.height}-sandbox`)
+  }
+  for (const vp of desktopViewports) {
     await page.setViewportSize(vp)
     await delay(150)
     assert.ok(
       await scenarioCountBadge.isVisible(),
       `Saved scenario count badge must stay visible at ${vp.width}x${vp.height}`
     )
-    await assertToolbarSingleRow(`${vp.width}x${vp.height}-saved-scenarios`)
+    await assertToolbarSingleRow(`${vp.width}x${vp.height}-sandbox-saved-scenarios`)
   }
+  await toolbarScenarioBtn.click()
+  await page.locator('.gr-canvas-area.is-sandbox').waitFor({ state: 'hidden' })
 
   await page.setViewportSize({ width: 800, height: 1100 })
   await delay(150)
   await checkNoOverflow('800-tablet')
+  assert.equal(await page.locator('.gr-verify-fold-group').isVisible(), false, '800 宽下工具条无需折叠查证按钮')
+  assert.equal(await page.locator('.gr-verify-group').isVisible(), true, '800 宽下工具条必须完整显示三个查证按钮')
+  await assertToolbarIconButtons('800-tablet')
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-800.png'), animations: 'disabled' })
 
   await page.setViewportSize({ width: 390, height: 844 })
   await delay(150)
   await checkNoOverflow('390-mobile')
+  const verifyFoldBtn = page.locator('.gr-verify-fold-group').getByRole('button', { name: /查证/ })
+  assert.equal(await verifyFoldBtn.isVisible(), true, '390 宽下必须出现「查证 ▾」折叠按钮')
+  assert.equal(await page.locator('.gr-verify-group').isVisible(), false, '390 宽下三个查证按钮必须折叠进「查证 ▾」')
+  await verifyFoldBtn.click()
+  const verifyFoldMenu = page.locator('.gr-verify-menu')
+  await verifyFoldMenu.waitFor()
+  assert.equal(await verifyFoldBtn.getAttribute('aria-expanded'), 'true', '390 宽下打开「查证 ▾」菜单后 aria-expanded 必须为 true')
+  for (const verifyName of ['查找路径', '股权穿透', '互保闭环']) {
+    assert.equal(
+      await verifyFoldMenu.getByRole('button', { name: verifyName, exact: true }).count(),
+      1,
+      `390 宽下「查证 ▾」菜单必须包含「${verifyName}」`
+    )
+  }
+  await verifyFoldBtn.click()
+  await verifyFoldMenu.waitFor({ state: 'hidden' })
+  assert.equal(await verifyFoldBtn.getAttribute('aria-expanded'), 'false', '390 宽下再次点击「查证 ▾」必须关闭菜单且 aria-expanded 变为 false')
+  await verifyFoldBtn.click()
+  await verifyFoldMenu.waitFor()
+  assert.equal(await verifyFoldBtn.getAttribute('aria-expanded'), 'true', '390 宽下重新打开「查证 ▾」菜单后 aria-expanded 必须恢复为 true')
+  await page.keyboard.press('Escape')
+  await verifyFoldMenu.waitFor({ state: 'hidden' })
+  assert.equal(await verifyFoldBtn.getAttribute('aria-expanded'), 'false', '390 宽下 Esc 关闭「查证 ▾」菜单后 aria-expanded 必须为 false')
+  await assertToolbarIconButtons('390-mobile')
+  const scenarioHit = await page.evaluate(() => {
+    const btn = document.querySelector('.gr-canvas-toolbar .gr-tool-pill.scenario')
+    if (!btn) return { inView: false, hit: false }
+    const r = btn.getBoundingClientRect()
+    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    return {
+      inView: r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight,
+      hit: !!el && (el === btn || btn.contains(el))
+    }
+  })
+  assert.ok(scenarioHit.inView && scenarioHit.hit, `390 宽下「情景推演」按钮必须在视口内可见且可点：${JSON.stringify(scenarioHit)}`)
+  await page.locator('.gr-canvas-toolbar').evaluate(el => {
+    el.scrollLeft = 0
+  })
   await page.screenshot({ path: join(screenshotDir, 'graph-v2-390.png'), animations: 'disabled' })
 
   await page.getByRole('button', { name: '＋ 添加对象', exact: true }).click()
