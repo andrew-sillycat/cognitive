@@ -14,6 +14,7 @@ import (
 	"sort"
 	"strings"
 
+	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 	"dintal.io/ontology/store/sqlutil"
@@ -27,6 +28,7 @@ var (
 )
 
 type Change struct {
+	GraphTemplate *schema.GraphReasoningPreset `json:"graph_template,omitempty"`
 	Base           string        `json:"base"`
 	Revision       int           `json:"revision"`
 	Action         string        `json:"action"`
@@ -82,6 +84,9 @@ type Change struct {
 }
 
 type Document struct {
+	GraphTemplates []schema.GraphReasoningPreset `json:"graph_templates"`
+	AddedTemplates []string `json:"added_templates,omitempty"`
+	ChangedTemplates []string `json:"changed_templates,omitempty"`
 	CanGenerateJoinTable  bool       `json:"can_generate_join_table,omitempty"`
 	RelationPolicyEnabled bool       `json:"relation_policy_enabled"`
 	ObjectWizard          bool       `json:"object_wizard"`
@@ -212,6 +217,7 @@ func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider
 // Only the editable sections are stored. Other declarations (including
 // legacy policies omitted by JSON) are always taken from the same pinned base.
 type definitions struct {
+	GraphReasoning *schema.GraphReasoningDef
 	Entities   map[string]schema.EntityTypeDef
 	Relations  []schema.RelationDef
 	Structs    map[string]schema.StructTypeDef
@@ -253,6 +259,9 @@ func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
 	var defs definitions
 	if err = json.Unmarshal([]byte(data), &defs); err != nil {
 		return nil, fmt.Errorf("decode ontology draft: %w", err)
+	}
+	if defs.GraphReasoning != nil {
+		d.model.GraphReasoning = defs.GraphReasoning
 	}
 	d.model.EntityTypes = defs.Entities
 	d.model.Relations = defs.Relations
@@ -311,6 +320,7 @@ func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, 
 		}
 	}
 	raw, err := json.Marshal(definitions{
+		GraphReasoning: d.model.GraphReasoning,
 		Entities:   d.model.EntityTypes,
 		Relations:  d.model.Relations,
 		Structs:    d.model.StructTypes,
@@ -446,6 +456,14 @@ func (d *draft) document() *Document {
 	d.describeInterfaces(doc)
 	d.describeActions(doc)
 	d.describeJourneys(doc)
+	doc.GraphTemplates = graphreasoning.EditablePresets(m)
+	for _, diff := range templateDiffs(b, m) {
+		doc.ChangedTemplates = append(doc.ChangedTemplates, diff.Key)
+		if diff.Action == "added" {
+			doc.AddedTemplates = append(doc.AddedTemplates, diff.Key)
+		}
+		doc.Dirty = true
+	}
 	// Re-index reverse entity usages after all editable sections are loaded in d.model.
 	doc.Dirty = doc.Dirty || len(doc.RemovedEntities) > 0 || len(doc.RemovedRelations) > 0
 	return doc

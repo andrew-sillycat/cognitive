@@ -80,6 +80,8 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 	}
 	var err error
 	switch c.Kind {
+	case "graph_template":
+		err = d.changeGraphTemplate(c)
 	case "entity":
 		err = s.changeEntity(ctx, m, c)
 	case "property":

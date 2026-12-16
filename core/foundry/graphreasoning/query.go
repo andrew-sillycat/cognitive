@@ -75,12 +75,17 @@ func (svc *Service) seeds(ctx context.Context, scope Scope, req QueryRequest) ([
 }
 
 func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*QueryResponse, error) {
-	ctx, cancel := context.WithTimeout(ctx, queryTimeout)
-	defer cancel()
 	model, err := svc.model(scope)
 	if err != nil {
 		return nil, err
 	}
+	return svc.queryModel(ctx, scope, model, req)
+}
+
+func (svc *Service) queryModel(ctx context.Context, scope Scope, model *schema.OntologyModel, req QueryRequest) (*QueryResponse, error) {
+	var err error
+	ctx, cancel := context.WithTimeout(ctx, queryTimeout)
+	defer cancel()
 	if isReasoningMode(req.Mode) {
 		if err := resolveSearchSpec(model, &req); err != nil {
 			return nil, err
@@ -137,6 +142,9 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 	loaded, _, _, err := svc.load(ctx, scope.DataTenant, model, loadRequired, nil)
 	if err != nil {
 		return nil, err
+	}
+	if req.Mode == "penetrate" && len(req.Spec.TargetTypes) > 0 && !slices.Contains(req.Spec.TargetTypes, loaded.nodes[req.TargetID].EntityType) {
+		return nil, query.ErrInvalid
 	}
 	authoritative := loaded
 	data := loaded

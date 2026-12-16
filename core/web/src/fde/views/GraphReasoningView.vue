@@ -218,6 +218,13 @@
               </optgroup>
             </select>
           </label>
+          <label v-if="subgraphPresets.length">
+            <span>套用后自动分析</span>
+            <select v-model="templateAnalysis" aria-label="套用后自动分析">
+              <option value="">不执行</option>
+              <option v-for="p in subgraphPresets" :key="p.id" :value="p.id">{{ p.label }}</option>
+            </select>
+          </label>
           <label>
             <span>展开跳数</span>
             <select v-model.number="templateMaxHops" aria-label="模板展开跳数">
@@ -640,6 +647,18 @@
 
         <template v-else-if="leftTab === 'templates'">
           <div class="gr-rail-scroll">
+            <div class="gr-label-line">
+              <span class="gr-section-kicker">分析模板（{{ libraryPresets.length }}）</span>
+              <button v-if="overview.canWriteGraphs" class="gr-action-btn compact" :disabled="runningQuery" @click="templateManagerOpen = true">管理模板</button>
+            </div>
+            <div class="gr-analysis-library">
+              <button v-for="p in libraryPresets" :key="p.id" type="button"
+                :title="p.description" :disabled="runningQuery" @click="launchTemplate(p)">
+                <strong>{{ p.label }}</strong><small>{{ algorithmNames[p.algorithm as AnalysisAlgorithm] }}</small>
+              </button>
+              <p v-if="!libraryPresets.length" class="gr-hint">暂无已发布的分析模板。</p>
+            </div>
+            <div class="gr-label-line"><span class="gr-section-kicker">子图模板（{{ templateGraphs.length }}）</span></div>
             <p v-if="!templateGraphs.length" class="gr-hint">
               可将常用多跳排查规则保存为参数化模板，一键套用到任意目标主体。
             </p>
@@ -859,6 +878,7 @@
                     v-for="h in [1, 2, 3, 4]"
                     :key="h"
                     type="button"
+                    :disabled="simulatePreset?.lockedParameters?.includes('max_hops')"
                     :aria-pressed="shockMaxHops === h"
                     :class="{ active: shockMaxHops === h }"
                     @click="shockMaxHops = h"
@@ -975,7 +995,8 @@
 
             <div class="gr-verify-group" role="group" aria-label="关系查证">
               <button
-                v-for="btn in verifyButtons"
+                v-for="btn in toolbarButtons"
+                :title="btn.label"
                 :key="btn.presetId || btn.mode"
                 type="button"
                 class="gr-tool-pill verify"
@@ -988,6 +1009,10 @@
               >
                 {{ btn.label }}
               </button>
+              <button v-if="morePresets.length" ref="moreTrigger" class="gr-tool-pill verify" type="button"
+                aria-haspopup="menu" :aria-expanded="verifyFoldOpen && moreOnly"
+                :class="{ active: morePresets.some(p => p.id === activePresetId && p.algorithm === activeMode) }"
+                @click="onVerifyFoldClick($event, true)">更多分析 ▾</button>
             </div>
 
             <div class="gr-verify-fold-group">
@@ -1037,16 +1062,16 @@
               </div>
             </div>
 
-            <div v-if="simulatePreset" class="gr-canvas-scenario-group">
+            <div v-if="scenarioEntry" class="gr-canvas-scenario-group">
               <button
                 type="button"
                 class="gr-tool-pill scenario"
                 :aria-pressed="isSandboxMode"
                 :aria-disabled="!canvasGraph.nodes.length ? 'true' : undefined"
-                :title="isSandboxMode ? `退出${simulatePreset.label}` : canvasScenarios.length ? `底稿已存 ${canvasScenarios.length} 个情景` : simulatePreset.label"
+                :title="isSandboxMode ? `退出${scenarioEntry.label}` : canvasScenarios.length ? `底稿已存 ${canvasScenarios.length} 个情景` : scenarioEntry.label"
                 @click="onScenarioToolbarClick"
               >
-                {{ simulatePreset.label }}
+                {{ scenarioEntry.label }}
                 <b v-if="canvasScenarios.length" class="gr-scenario-count">{{ canvasScenarios.length }}</b>
               </button>
             </div>
@@ -1209,14 +1234,14 @@
 
             <div v-else-if="verifyParamMode === 'penetrate'" class="gr-pb-row">
               <label class="gr-pb-field">
-                <span class="gr-pb-label">目标企业</span>
+                <span class="gr-pb-label">{{ traceTargetLabel }}</span>
                 <span class="gr-pb-combo">
                   <input
                     id="gr-pb-pen-target"
                     :value="searchFields.penTarget.query"
                     type="text"
                     role="combobox"
-                    aria-label="目标企业"
+                    :aria-label="traceTargetLabel"
                     aria-autocomplete="list"
                     :aria-expanded="searchFields.penTarget.open && searchFields.penTarget.results.length > 0"
                     @input="onComboInput('penTarget', ($event.target as HTMLInputElement).value)"
@@ -1243,6 +1268,7 @@
                 <input
                   id="gr-pb-pen-threshold"
                   v-model.number="penetrateThresholdPct"
+                  :disabled="traceLocks.includes('threshold_bps')"
                   type="number"
                   min="1"
                   max="100"
@@ -1252,7 +1278,7 @@
               </label>
               <span class="gr-pb-group" role="group" aria-label="最大层级">
                 <span class="gr-pb-label">层级</span>
-                <button v-for="h in [2, 3, 4, 5]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="penetrateMaxHops === h" :class="{ active: penetrateMaxHops === h }" @click="penetrateMaxHops = h">{{ h }}</button>
+                <button v-for="h in [2, 3, 4, 5]" :key="h" type="button" class="gr-pb-chip" :disabled="traceLocks.includes('max_hops')" :aria-pressed="penetrateMaxHops === h" :class="{ active: penetrateMaxHops === h }" @click="penetrateMaxHops = h">{{ h }}</button>
               </span>
               <span class="gr-pb-group" role="group" aria-label="查询数据范围">
                 <span class="gr-pb-label">数据范围</span>
@@ -1262,7 +1288,7 @@
             </div>
 
             <div v-else class="gr-pb-row">
-              <label v-if="cycleVariants.length > 1" class="gr-pb-field narrow">
+              <label v-if="cycleVariants.length > 1 && !cycleLocks.includes('relations')" class="gr-pb-field narrow">
                 <span class="gr-pb-label">预设</span>
                 <select id="gr-pb-cycle-preset" :value="activeCyclePreset" @change="selectCyclePreset(($event.target as HTMLSelectElement).value)">
                   <option v-for="variant in cycleVariants" :key="variant.id" :value="variant.id">{{ variant.label }}</option>
@@ -1270,7 +1296,7 @@
               </label>
               <span class="gr-pb-group" role="group" aria-label="最大节点数">
                 <span class="gr-pb-label">节点数</span>
-                <button v-for="h in [3, 4, 5, 6]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="cycleMaxLen === h" :class="{ active: cycleMaxLen === h }" @click="cycleMaxLen = h">{{ h }}</button>
+                <button v-for="h in [3, 4, 5, 6]" :key="h" type="button" class="gr-pb-chip" :disabled="cycleLocks.includes('max_hops')" :aria-pressed="cycleMaxLen === h" :class="{ active: cycleMaxLen === h }" @click="cycleMaxLen = h">{{ h }}</button>
               </span>
               <span class="gr-pb-group gr-pb-relations" role="group" aria-label="关系">
                 <span class="gr-pb-label">关系</span>
@@ -1278,6 +1304,7 @@
                   <input
                     type="checkbox"
                     :value="rel.key"
+                    :disabled="cycleLocks.includes('relations')"
                     :checked="cycleRelations.includes(rel.key)"
                     @change="toggleCycleRelation(rel.key, ($event.target as HTMLInputElement).checked)"
                   />
@@ -2352,6 +2379,9 @@
 
           <h2 class="gr-inspector-title">{{ selectedNode.label }}</h2>
 
+          <div v-if="inspectorPresets.length" class="gr-inspector-presets">
+            <button v-for="p in inspectorPresets" :key="p.id" class="gr-mini-btn accent" :disabled="runningQuery" @click="launchTemplate(p)">{{ p.label }}</button>
+          </div>
           <div
             class="gr-inspector-btns"
             :class="{ single: !sceneLinkForEntity(selectedNode.entityType, selectedNode.id) }"
@@ -2557,6 +2587,9 @@
       <template v-if="selectedNode">
         <strong v-if="aroundMenuMulti">已选 {{ selectionIds.length }} 个对象</strong>
         <strong v-else>{{ selectedNode.label }}</strong>
+        <template v-if="!aroundMenuMulti">
+          <button v-for="p in objectMenuPresets" :key="p.id" :disabled="runningQuery" @click="aroundMenu?.hidePopover(); launchTemplate(p)">{{ p.label }}</button>
+        </template>
         <button :disabled="runningQuery" @click="aroundMenu?.hidePopover(); incrementalExpandSelectedNode()">
           {{ aroundMenuMulti ? `展开全部直接关联（${selectionIds.length} 个起点 · 1 跳）` : '展开全部直接关联' }}
         </button>
@@ -2575,7 +2608,7 @@
 
     <div ref="verifyFoldMenu" popover="manual" @focusout="closeVerifyFoldOnBlur" class="gr-verify-menu" aria-label="查证">
       <button
-        v-for="btn in verifyButtons"
+        v-for="btn in menuButtons"
         :key="btn.presetId || btn.mode"
         type="button"
         :class="{ active: activeMode === btn.mode && verifyButtonActive(btn) }"
@@ -2586,7 +2619,17 @@
       >
         {{ btn.label }}
       </button>
+      <button v-for="p in moreSimulations" :key="p.id" :disabled="runningQuery" @click="verifyFoldMenu?.hidePopover(); verifyFoldOpen = false; launchTemplate(p)">
+        {{ p.label }}
+      </button>
     </div>
+
+    <GraphTemplateManager
+      v-if="templateManagerOpen"
+      :nodes="selectableNodes"
+      @close="templateManagerOpen = false"
+      @published="refreshTemplates"
+    />
 
     <!-- Reusable SceneViewPanel Slide-Over Drawer (Teleported to body + Escape & Focus Management) -->
     <Teleport to="body">
@@ -2634,6 +2677,8 @@ import { useEventListener } from '@vueuse/core'
 import type { ComponentPublicInstance } from 'vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import GraphTemplateManager from '../components/GraphTemplateManager.vue'
+import { algorithmNames, appliesTo, defaultHops, placements, type AnalysisAlgorithm } from '../composables/graphTemplates'
 import GraphObjectPicker from '../components/GraphObjectPicker.vue'
 import GraphRelationPicker from '../components/GraphRelationPicker.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
@@ -2672,6 +2717,7 @@ import {
   type GraphNodePosition,
   type GraphOverview,
   type GraphPathResult,
+  type GraphPlacement,
   type GraphPenetrationHolder,
   type GraphPenetrationPath,
   type GraphQueryResponse,
@@ -2884,6 +2930,8 @@ const graphSaveMergeResults = ref(true)
 const saveConfirmOpen = ref(false)
 const saveConfirmPrimaryBtn = ref<HTMLButtonElement>()
 const saveVersionBtn = ref<HTMLButtonElement>()
+const templateManagerOpen = ref(false)
+const templateAnalysis = ref('')
 const templateRootSpec = ref('iface:CreditSubject')
 const templateMaxHops = ref(3)
 const templateTargetMap = reactive<Record<string, string>>({})
@@ -2892,6 +2940,8 @@ const pickerType = ref<string | null>(null)
 const aroundMenu = ref<HTMLElement>()
 const verifyFoldMenu = ref<HTMLElement>()
 const verifyFoldTrigger = ref<HTMLElement>()
+const moreTrigger = ref<HTMLElement>()
+const moreOnly = ref(false)
 const verifyFoldOpen = ref(false)
 const neighborFailed = ref(false)
 
@@ -2960,11 +3010,53 @@ let pickingEndpointBackup: {
 const verifyHint = ref('')
 let verifyHintTimer: ReturnType<typeof setTimeout> | null = null
 const cycleScope = ref<'anchor' | 'all'>('all')
-const reasoningPresets = computed<GraphReasoningPreset[]>(() => overview.value?.reasoningPresets ?? [])
+const reasoningPresets = computed(() =>
+  [...(overview.value?.reasoningPresets ?? [])].sort((a, b) => (a.presentation?.order ?? 0) - (b.presentation?.order ?? 0))
+)
+const libraryPresets = computed(() => reasoningPresets.value.filter(p =>
+  placements(p).some(k => k === 'toolbar' || k === 'more' || k === 'scenario')
+))
+const objectMenuPresets = computed(() => forSelectedObject('object_menu'))
+const inspectorPresets = computed(() => forSelectedObject('inspector'))
+const subgraphPresets = computed(() => reasoningPresets.value.filter(p =>
+  placements(p).includes('subgraph') && (!templateRootSpec.value.startsWith('type:') || appliesTo(p, templateRootSpec.value.slice(5)))
+))
+function forSelectedObject(place: GraphPlacement) {
+  const node = selectedNode.value
+  return !node || isSandboxMode.value ? [] : reasoningPresets.value.filter(p =>
+    p.algorithm !== 'simulate' && placements(p).includes(place) && appliesTo(p, node.entityType)
+  )
+}
+function launchTemplate(p: GraphReasoningPreset) {
+  if (p.algorithm === 'simulate') {
+    if (!canvasGraph.value.nodes.length) return flashVerifyHint('画布为空，请先添加对象')
+    selectSimulatePreset(p.id)
+    enterSandboxMode()
+  } else if (p.algorithm === 'cycles' || p.algorithm === 'penetrate') {
+    onVerifyClick(p.algorithm, p.id)
+  }
+}
+
+async function refreshTemplates(version: string) {
+  templateManagerOpen.value = false
+  cancelInFlightCanvasRequests()
+  clearModeResponses()
+  activeMode.value = 'expand'
+  resultsCollapsed.value = true
+  try {
+    overview.value = await graphOverview()
+    statusNotice.value = '模型 ' + version + ' 已发布，分析模板已更新'
+  } catch (err) {
+    reportError('发布已成功，请刷新以加载新的分析模板', err)
+  }
+}
+
 const activePresetId = ref('')
-const presetResultCache = reactive<
-  Record<string, { response: GraphQueryResponse; requestKey: string; scope?: { withinSubgraph: boolean; count: number } }>
->({})
+const presetResultCache = new Map<string, {
+  response: GraphQueryResponse
+  requestKey: string
+  scope?: { withinSubgraph: boolean; count: number }
+}>()
 function reasoningPresetFor(mode: string) {
   return (
     reasoningPresets.value.find(preset => preset.id === activePresetId.value && preset.algorithm === mode) ??
@@ -2976,7 +3068,7 @@ function verifyButtonActive(btn: { mode: VerifyMode; presetId: string }) {
 }
 function forgetPresetResults(mode: VerifyMode) {
   for (const preset of reasoningPresets.value.filter(item => item.algorithm === mode)) {
-    delete presetResultCache[preset.id]
+    presetResultCache.delete(preset.id)
   }
   if (reasoningPresets.value.some(preset => preset.id === activePresetId.value && preset.algorithm === mode)) {
     activePresetId.value = ''
@@ -2985,7 +3077,7 @@ function forgetPresetResults(mode: VerifyMode) {
 function applyReasoningPreset(mode: VerifyMode, presetId: string) {
   if (!presetId || activePresetId.value === presetId) return false
   activePresetId.value = presetId
-  const cached = presetResultCache[presetId]
+  const cached = presetResultCache.get(presetId)
   if (cached) {
     modeResponses[mode] = cached.response
     lastRequestKeys[mode] = cached.requestKey
@@ -2998,14 +3090,15 @@ function applyReasoningPreset(mode: VerifyMode, presetId: string) {
   previewPositions.value = {}
   const preset = reasoningPresetFor(mode)
   if (preset?.algorithm === 'cycles') {
-    if (cycleVariants.value[0]) activeCyclePreset.value = cycleVariants.value[0].id
-    if (cycleDefaultRelations.value.length) cycleRelations.value = cycleDefaultRelations.value.slice()
+    activeCyclePreset.value = cycleVariants.value[0]?.id ?? ''
+    cycleRelations.value = cycleDefaultRelations.value.slice()
+    selectedCycleIndex.value = 0
     cycleRelationsTouched.value = false
-    if (preset.maxHops) cycleMaxLen.value = preset.maxHops
+    cycleMaxLen.value = defaultHops(preset)
   }
   if (preset?.algorithm === 'penetrate') {
-    if (preset.thresholdBps) penetrateThresholdPct.value = preset.thresholdBps / 100
-    if (preset.maxHops) penetrateMaxHops.value = preset.maxHops
+    penetrateThresholdPct.value = (preset.thresholdBps || 5000) / 100
+    penetrateMaxHops.value = defaultHops(preset)
   }
   return true
 }
@@ -3013,7 +3106,7 @@ function applySimulatePreset(presetId: string) {
   const preset = simulatePresets.value.find(item => item.id === presetId)
   if (!preset) return false
   activeSimulatePresetId.value = preset.id
-  const cached = presetResultCache[preset.id]
+  const cached = presetResultCache.get(preset.id)
   if (cached) {
     modeResponses.simulate = cached.response
     lastRequestKeys.simulate = cached.requestKey
@@ -3026,11 +3119,11 @@ function applySimulatePreset(presetId: string) {
   lastExecutedSimSnapshot.value = null
   executedShockBadgeSuffix.value = ''
   activeSavedScenarioId.value = ''
-  if (preset.maxHops) shockMaxHops.value = preset.maxHops
+  shockMaxHops.value = defaultHops(preset)
   return true
 }
 function selectSimulatePreset(presetId: string) {
-  if (!presetId || presetId === simulatePreset.value?.id) return
+  if (!presetId || presetId === activeSimulatePresetId.value) return
   if (applySimulatePreset(presetId) && !modeResponses.simulate) {
     primeDefaultScenarioHighlight()
   }
@@ -3062,6 +3155,24 @@ const verifyButtons = computed<{ mode: VerifyMode; label: string; presetId: stri
       presetId: preset.id
     }))
 ])
+
+const pinnedPresets = computed(() => reasoningPresets.value.filter(p =>
+  p.algorithm !== 'simulate' && placements(p).includes('toolbar')
+).slice(0, 2))
+const morePresets = computed(() => reasoningPresets.value.filter(p =>
+  placements(p).includes('more') || (placements(p).includes('toolbar') && !pinnedPresets.value.includes(p))
+))
+const moreSimulations = computed(() => morePresets.value.filter(p => p.algorithm === 'simulate'))
+const toolbarButtons = computed(() => verifyButtons.value.filter(b =>
+  !b.presetId || pinnedPresets.value.some(p => p.id === b.presetId)
+))
+const menuButtons = computed(() => verifyButtons.value.filter(b =>
+  (!moreOnly.value && toolbarButtons.value.includes(b)) || morePresets.value.some(p => p.id === b.presetId)
+))
+const scenarioEntry = computed(() => isSandboxMode.value ? simulatePreset.value :
+  simulatePresets.value.find(p => placements(p).includes('scenario')))
+const cycleLocks = computed(() => reasoningPresetFor('cycles')?.lockedParameters ?? [])
+const traceLocks = computed(() => reasoningPresetFor('penetrate')?.lockedParameters ?? [])
 
 // Simulation controls
 const activeShockPreset = ref('')
@@ -3547,6 +3658,7 @@ const penetrationHolders = computed<GraphPenetrationHolder[]>(
 )
 const unmergedVerifyGroups = computed(() =>
   verifyButtons.value
+    .filter(b => !b.presetId || reasoningPresetFor(b.mode)?.id === b.presetId)
     .map(b => ({ ...b, ...unmergedCountsForGraph(mergeableGraphForMode(b.mode)) }))
     .filter(g => g.nodes > 0 || g.edges > 0)
 )
@@ -4276,7 +4388,7 @@ const layoutGraph = computed<{
     const ringIds = closedCycleUniqueNodes(c.nodeIds)
     ringIds.forEach(id => {
       highlightNodes.add(id)
-      nodeBadges.set(id, { text: '互保闭环', tone: 'cycle' })
+      nodeBadges.set(id, { text: reasoningPresetFor('cycles')?.label || '闭环', tone: 'cycle' })
     })
     c.edgeIds?.forEach(eid => highlightEdges.add(eid))
     if (!highlightEdges.size) {
@@ -4768,7 +4880,7 @@ function replaceCanvas(
 function clearSandboxState() {
   delete modeResponses.simulate
   delete lastRequestKeys.simulate
-  for (const preset of simulatePresets.value) delete presetResultCache[preset.id]
+  for (const preset of simulatePresets.value) presetResultCache.delete(preset.id)
   simulatedActionSpec.value = null
   lastExecutedSimSnapshot.value = null
   executedShockBadgeSuffix.value = ''
@@ -4799,7 +4911,12 @@ function enterSandboxMode() {
 
 function primeDefaultScenarioHighlight() {
   const scenario = simulatePreset.value?.scenarios?.[0]
-  if (!scenario) return
+  if (!scenario) {
+    shockKind.value = 'contagion'
+    shockSetKey.value = ''
+    shockContagionEntityId.value = shockSourceNodes.value[0]?.id || ''
+    return
+  }
   activeShockPreset.value = scenario.id
   const hops = simulatePreset.value?.maxHops || 3
   shockMaxHops.value = hops
@@ -4828,7 +4945,7 @@ function onScenarioToolbarClick() {
     return
   }
   if (isSandboxMode.value) exitSandboxMode()
-  else enterSandboxMode()
+  else if (scenarioEntry.value) launchTemplate(scenarioEntry.value)
 }
 
 function exitSandboxMode() {
@@ -4890,7 +5007,7 @@ function confirmDiscardDirty(actionLabel: string): boolean {
 function clearModeResponses() {
   cancelPicking()
   previewPositions.value = {}
-  for (const key of Object.keys(presetResultCache)) delete presetResultCache[key]
+  presetResultCache.clear()
   activePresetId.value = ''
   activeSimulatePresetId.value = ''
   delete modeResponses.expand
@@ -5081,14 +5198,15 @@ function closeAroundOnBlur(event: FocusEvent) {
 
 function closeVerifyFoldOnBlur(event: FocusEvent) {
   const target = event.relatedTarget as Node | null
-  if (verifyFoldTrigger.value?.contains(target)) return
+  if (verifyFoldTrigger.value?.contains(target) || moreTrigger.value?.contains(target)) return
   if (!verifyFoldMenu.value?.contains(target)) {
     verifyFoldMenu.value?.hidePopover()
     verifyFoldOpen.value = false
   }
 }
 
-function onVerifyFoldClick(event: MouseEvent) {
+function onVerifyFoldClick(event: MouseEvent, onlyMore = false) {
+  moreOnly.value = onlyMore
   const menu = verifyFoldMenu.value
   if (!menu) return
   if (menu.matches(':popover-open')) {
@@ -5225,6 +5343,25 @@ async function applyGraphTemplate(tpl: GraphInstance) {
     replaceCanvas(res.hydrated, [], [], false)
     baselineSignature.value = 'template-unsaved'
     statusNotice.value = `已按模板「${tpl.name}」围绕 ${rootId} 实例化生成 ${res.hydrated.nodes.length} 个实体子图，并完成挂载规则求值`
+    const analysisId = res.instance.template?.analysisPreset
+    if (analysisId) {
+      const p = reasoningPresets.value.find(item => item.id === analysisId && placements(item).includes('subgraph'))
+      const root = resolveNode(rootId)
+      if (!p || !root || !appliesTo(p, root.entityType)) {
+        statusNotice.value += '，关联的分析模板不可用或不适用，已跳过'
+      } else if (p.algorithm === 'cycles' || p.algorithm === 'penetrate') {
+        queryWithinSubgraph.value = true
+        applyReasoningPreset(p.algorithm, p.id)
+        if (p.algorithm === 'penetrate') {
+          penetrateTargetId.value = rootId
+          executePenetrateRequest()
+        } else {
+          cycleAnchorId.value = ''
+          cycleScope.value = 'all'
+          await executeCyclesRequest()
+        }
+      }
+    }
   } catch (err) {
     if (hydrateAbort.signal.aborted || seq !== hydrateSeq) return
     reportError('套用子图模板失败', err)
@@ -5241,6 +5378,7 @@ function openGraphSaveModal(mode: 'branch' | 'template') {
   exportBarOpen.value = false
   graphFormShared.value = false
   if (mode === 'template') {
+    templateAnalysis.value = ''
     graphFormName.value = `${templateRootDisplayLabel.value.split(' ')[0]} ${templateMaxHops.value} 跳研判模板`
     graphFormDesc.value = '基于本体类型/多态接口与关系骨架的参数化多跳排查模板'
   } else {
@@ -5362,12 +5500,14 @@ async function submitGraphSave() {
             template: templateRootSpec.value.startsWith('iface:')
               ? {
                   rootInterface: templateRootSpec.value.slice(6),
+                  analysisPreset: subgraphPresets.value.find(p => p.id === templateAnalysis.value)?.id,
                   maxHops: templateMaxHops.value,
                   relations: selectedRelations.value,
                   direction: 'both' as GraphDirection
                 }
               : {
                   rootEntityType: templateRootSpec.value.replace(/^type:/, ''),
+                  analysisPreset: subgraphPresets.value.find(p => p.id === templateAnalysis.value)?.id,
                   maxHops: templateMaxHops.value,
                   relations: selectedRelations.value,
                   direction: 'both' as GraphDirection
@@ -5804,12 +5944,14 @@ const activeScenarioNeedsUpdate = computed<boolean>(() => {
 
 // Saved Subgraph Scenarios
 function runSavedScenario(sc: GraphSavedScenario) {
+  if (!simulatePreset.value) return flashVerifyHint('当前模型没有已发布的情景推演模板')
   activeSavedScenarioId.value = sc.id
   activeMode.value = 'simulate'
   resultsCollapsed.value = false
   inspectorFactsCollapsedInSandbox.value = true
   selectLeftTab('scenario')
-  shockMaxHops.value = sc.maxHops || 3
+  shockMaxHops.value = simulatePreset.value?.lockedParameters?.includes('max_hops')
+    ? defaultHops(simulatePreset.value) : sc.maxHops || 3
   if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
     shockKind.value = 'collateral'
     shockEntityId.value = sc.entityId || ''
@@ -6754,11 +6896,11 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
       } else {
         activePresetId.value = req.preset
       }
-      presetResultCache[req.preset] = {
+      presetResultCache.set(req.preset, {
         response: resp,
         requestKey: lastRequestKeys[req.mode]!,
         scope: executedScopeByMode[req.mode as VerifyMode]
-      }
+      })
     }
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
@@ -7151,6 +7293,10 @@ function handlePathsClick() {
   startPathFlow(selected ? [selected] : [])
 }
 
+const traceTargetLabel = computed(() => {
+  const types = penetrateTargetTypes()
+  return types.length === 1 ? '目标' + shortTypeLabel(types[0]!) : '目标对象'
+})
 function penetrateTargetTypes() {
   return reasoningPresetFor('penetrate')?.targetTypes ?? []
 }
@@ -7572,11 +7718,11 @@ function openExportBar(
   const firstOpt = exportTypeOptions.value[0]
   exportEntityType.value = firstOpt?.entityType || ''
   if (scope === 'cycle') {
-    exportSetName.value = '互保闭环风险主体集'
+    exportSetName.value = (reasoningPresetFor('cycles')?.label || '闭环') + '风险主体集'
   } else if (scope === 'simulation') {
     exportSetName.value = `情景推演受影响${entityTypeLabel(exportEntityType.value)}集`
   } else if (scope === 'penetration') {
-    exportSetName.value = `${penetrateTargetId.value}穿透关联股东集`
+    exportSetName.value = [penetrateTargetId.value, reasoningPresetFor('penetrate')?.label, '关联对象集'].join(' · ')
   } else {
     exportSetName.value = `关联分析${entityTypeLabel(exportEntityType.value)}子集`
   }
@@ -7725,7 +7871,8 @@ useEventListener(window, 'pointerdown', e => {
   if (
     verifyFoldMenu.value?.matches(':popover-open') &&
     !e.composedPath().includes(verifyFoldMenu.value) &&
-    !(verifyFoldTrigger.value && e.composedPath().includes(verifyFoldTrigger.value))
+    !(verifyFoldTrigger.value && e.composedPath().includes(verifyFoldTrigger.value)) &&
+    !(moreTrigger.value && e.composedPath().includes(moreTrigger.value))
   ) {
     verifyFoldMenu.value.hidePopover()
     verifyFoldOpen.value = false
@@ -7733,6 +7880,7 @@ useEventListener(window, 'pointerdown', e => {
 })
 
 useEventListener(window, 'keydown', (e: KeyboardEvent) => {
+  if (templateManagerOpen.value) return
   if (e.key === 'Escape' && aroundMenu.value?.matches(':popover-open')) {
     aroundMenu.value.hidePopover()
     return
@@ -8312,7 +8460,26 @@ onBeforeUnmount(() => {
   }
 }
 
+.gr-analysis-library {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 18px;
+  button {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    text-align: left; padding: 10px; border: 1px solid var(--gr-border);
+    border-radius: 6px; color: var(--gr-ink); font: inherit;
+    background: var(--gr-surface); cursor: pointer;
+    &:hover { color: var(--gr-primary); border-color: var(--gr-primary); }
+  }
+  small { color: var(--gr-faint); white-space: nowrap; }
+  strong { overflow-wrap: anywhere; }
+}
+
+.gr-inspector-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
 .gr-verify-menu {
+  max-height: min(310px, 80dvh);
+  overflow-y: auto;
   position: fixed;
   inset: auto;
   margin: 0;
@@ -9199,6 +9366,9 @@ onBeforeUnmount(() => {
 }
 
 .gr-tool-pill.verify {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0 9px;
 
   &[aria-disabled='true'] {
@@ -9222,6 +9392,13 @@ onBeforeUnmount(() => {
     border-color: #93c5fd;
     color: var(--gr-primary-deep);
     font-weight: 700;
+  }
+}
+
+@container gr-toolbar (max-width: 760px) {
+  .gr-verify-group:has(button:nth-child(4)) {
+    display: none;
+    + .gr-verify-fold-group { display: flex; }
   }
 }
 

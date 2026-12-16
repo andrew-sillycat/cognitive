@@ -480,6 +480,14 @@ func validateGraphInput(model *schema.OntologyModel, g *GraphInstance) error {
 				return query.ErrInvalid
 			}
 		}
+		if id := g.Template.AnalysisPreset; id != "" {
+			compatible := slices.ContainsFunc(offeredPresets(model), func(p schema.GraphReasoningPreset) bool {
+				return p.ID == id && p.Algorithm != "simulate" && HasPlacement(p, "subgraph") && (g.Template.RootEntityType == "" || len(p.TargetTypes) == 0 || slices.Contains(p.TargetTypes, g.Template.RootEntityType))
+			})
+			if !compatible {
+				return query.ErrInvalid
+			}
+		}
 		if g.Template.Relations, err = cleanIDs(g.Template.Relations, 64); err != nil {
 			return err
 		}

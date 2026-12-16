@@ -16,6 +16,7 @@ import (
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/ontology/query"
+	"dintal.io/ontology/schema"
 )
 
 func writeGraphResult(w http.ResponseWriter, r *http.Request, out any, err error) {
@@ -76,6 +77,31 @@ func (s *server) handleGraphReasoning(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	out, err := svc.Overview(r.Context(), scope, hasFactoryPermission(r, "factory:write"))
+	writeGraphResult(w, r, out, err)
+}
+
+func (s *server) handleGraphPreview(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	reader, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
+	if !hasFactoryPermission(r, "factory:write") {
+		writeJSONStatus(w, 403, map[string]string{"message": "无权试运行分析模板"})
+		return
+	}
+	if s.deps.GraphReasoning == nil {
+		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
+		return
+	}
+	var body struct {
+		Template schema.GraphReasoningPreset `json:"template"`
+		TargetID string                      `json:"targetId"`
+	}
+	if !decodeStrictJSON(w, r, &body) {
+		return
+	}
+	out, err := s.deps.GraphReasoning.Preview(r.Context(), objectScope(reader), body.Template, body.TargetID)
 	writeGraphResult(w, r, out, err)
 }
 

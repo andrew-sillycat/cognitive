@@ -22,6 +22,9 @@ func (s *Service) Export(ctx context.Context, tenant, base string, revision int)
 	if err := modelcheck.ValidateRelationDefinitions(d.model); err != nil {
 		return nil, invalid("无法导出，%v", err)
 	}
+	if err := checkGraphTemplates(d.published, d.model); err != nil {
+		return nil, invalid("无法导出，%v", err)
+	}
 	for _, b := range d.model.StorageBindings {
 		if b.ValidateDeploymentNeutral() != nil {
 			return nil, invalid("模型存储绑定包含连接配置，无法导出")

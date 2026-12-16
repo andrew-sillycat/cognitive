@@ -13,17 +13,26 @@ type GraphReasoningDef struct {
 	Presets []GraphReasoningPreset `yaml:"presets,omitempty" json:"presets,omitempty"`
 }
 
+// Missing presentation keeps the original toolbar or scenario entry.
+type GraphReasoningPresentation struct {
+	Placements []string `yaml:"placements" json:"placements"`
+	Order      int      `yaml:"order,omitempty" json:"order,omitempty"`
+}
+
 type GraphReasoningPreset struct {
-	ID           string                  `yaml:"id" json:"id"`
-	Label        string                  `yaml:"label" json:"label"`
-	Algorithm    string                  `yaml:"algorithm" json:"algorithm"`
-	Description  string                  `yaml:"description,omitempty" json:"description,omitempty"`
-	Direction    string                  `yaml:"direction,omitempty" json:"direction,omitempty"`
-	Relations    []string                `yaml:"relations,omitempty" json:"relations,omitempty"`
-	RelationMode string                  `yaml:"relation_mode,omitempty" json:"relationMode,omitempty"`
-	MaxHops      int                     `yaml:"max_hops,omitempty" json:"maxHops,omitempty"`
-	TargetTypes  []string                `yaml:"target_types,omitempty" json:"targetTypes,omitempty"`
-	Variants     []GraphReasoningVariant `yaml:"variants,omitempty" json:"variants,omitempty"`
+	Disabled         bool                        `yaml:"disabled,omitempty" json:"disabled,omitempty"`
+	Presentation     *GraphReasoningPresentation `yaml:"presentation,omitempty" json:"presentation,omitempty"`
+	LockedParameters []string                    `yaml:"locked_parameters,omitempty" json:"lockedParameters,omitempty"`
+	ID               string                      `yaml:"id" json:"id"`
+	Label            string                      `yaml:"label" json:"label"`
+	Algorithm        string                      `yaml:"algorithm" json:"algorithm"`
+	Description      string                      `yaml:"description,omitempty" json:"description,omitempty"`
+	Direction        string                      `yaml:"direction,omitempty" json:"direction,omitempty"`
+	Relations        []string                    `yaml:"relations,omitempty" json:"relations,omitempty"`
+	RelationMode     string                      `yaml:"relation_mode,omitempty" json:"relationMode,omitempty"`
+	MaxHops          int                         `yaml:"max_hops,omitempty" json:"maxHops,omitempty"`
+	TargetTypes      []string                    `yaml:"target_types,omitempty" json:"targetTypes,omitempty"`
+	Variants         []GraphReasoningVariant     `yaml:"variants,omitempty" json:"variants,omitempty"`
 
 	WeightFields   []string `yaml:"weight_fields,omitempty" json:"weightFields,omitempty"`
 	WeightBasisBps int64    `yaml:"weight_basis_bps,omitempty" json:"weightBasisBps,omitempty"`

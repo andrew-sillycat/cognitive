@@ -21,6 +21,7 @@ var reasoningAlgorithms = []string{schema.GraphReasoningAlgorithmPenetrate, sche
 var searchDirections = []string{"both", "inbound", "outbound"}
 
 type searchSpec struct {
+	TargetTypes    []string
 	Algorithm      string
 	Relations      []string
 	Exclusive      bool
@@ -222,7 +223,9 @@ func adaptLegacyPreset(model *schema.OntologyModel, preset schema.GraphReasoning
 			switch {
 			case slices.Contains(variant.Relations, "external_guarantee"):
 				variant.Relations = guarantee
-			case slices.ContainsFunc(variant.Relations, func(key string) bool { return key == "equity_ownership" || key == "equity_holding" || key == "actual_control" }):
+			case slices.ContainsFunc(variant.Relations, func(key string) bool {
+				return key == "equity_ownership" || key == "equity_holding" || key == "actual_control"
+			}):
 				variant.Relations = control
 			}
 			variants = append(variants, variant)
@@ -267,11 +270,11 @@ func offeredPresets(model *schema.OntologyModel) []schema.GraphReasoningPreset {
 	offer := func(preset schema.GraphReasoningPreset) bool {
 		preset.ID, preset.Label, preset.Algorithm = strings.TrimSpace(preset.ID), strings.TrimSpace(preset.Label), strings.TrimSpace(preset.Algorithm)
 		preset.Variants = offeredVariants(model, preset.Variants)
-		if preset.ID == "" || preset.Label == "" || seen[preset.ID] || !slices.Contains(reasoningAlgorithms, preset.Algorithm) ||
+		if preset.Disabled || preset.ID == "" || preset.Label == "" || seen[preset.ID] || !slices.Contains(reasoningAlgorithms, preset.Algorithm) ||
 			len(preset.Variants) == 0 && !relationsDeclared(model, preset.Relations) {
 			return false
 		}
-		if !validSpec(newSearchSpec(preset)) {
+		if !validSpec(newSearchSpec(preset)) || preset.Presentation != nil && ValidateTemplate(model, preset) != nil {
 			return false
 		}
 		seen[preset.ID] = true
@@ -307,7 +310,8 @@ func offeredSimulateFinance(model *schema.OntologyModel) *schema.GraphReasoningF
 
 func newSearchSpec(preset schema.GraphReasoningPreset) *searchSpec {
 	spec := &searchSpec{
-		Algorithm: preset.Algorithm, Relations: slices.Clone(preset.Relations),
+		TargetTypes: preset.TargetTypes,
+		Algorithm:   preset.Algorithm, Relations: slices.Clone(preset.Relations),
 		Exclusive: preset.RelationMode == schema.GraphReasoningRelationModeExclusive,
 		Direction: strings.TrimSpace(preset.Direction), MaxHops: preset.MaxHops,
 		WeightFields: slices.Clone(preset.WeightFields), WeightBasisBps: cmp.Or(preset.WeightBasisBps, defaultWeightBasisBps),
@@ -350,7 +354,7 @@ func resolveSearchSpec(model *schema.OntologyModel, req *QueryRequest) error {
 			return query.ErrInvalid
 		}
 		req.Spec = spec
-		return nil
+		return checkParameters(preset, req)
 	}
 	return query.ErrInvalid
 }

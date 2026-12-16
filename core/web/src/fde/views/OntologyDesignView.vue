@@ -550,6 +550,7 @@ const changes = computed(() => {
     ...(d.interfaces ?? []).filter(i => i.changed).map(i => '接口 · ' + i.label),
     ...(d.actions ?? []).filter(a => a.changed).map(a => '行动 · ' + a.label),
     ...(d.journeys ?? []).filter(j => j.changed).map(j => '旅程 · ' + j.label),
+    ...(d.changed_templates ?? []).map(k => '分析模板 · ' + (d.graph_templates?.find(t => t.id === k)?.label || k)),
     ...(d.removed_structs ?? []).map(k => '已删除结构体 · ' + k),
     ...(d.removed_interfaces ?? []).map(k => '已删除接口 · ' + k),
     ...(d.removed_actions ?? []).map(k => '已删除行动 · ' + k),

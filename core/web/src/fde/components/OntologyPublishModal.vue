@@ -64,7 +64,7 @@
           <h3>本次变更差异 <span>{{ report.diffs.length }}</span></h3>
           <div v-if="report.diffs.length" class="diff-list">
             <div v-for="item in report.diffs" :key="item.kind + ':' + item.key" class="diff-row">
-              <OntologyBadge :kind="item.key" :resource="item.kind === 'entity' ? 'object' : item.kind" :size="24" />
+              <OntologyBadge :kind="item.key" :resource="item.kind === 'entity' ? 'object' : item.kind === 'graph_template' ? 'logic' : item.kind" :size="24" />
               <div class="diff-copy">
                 <div class="diff-title">
                   <span class="diff-action" :class="item.action">{{ actionLabel(item.action) }}</span>

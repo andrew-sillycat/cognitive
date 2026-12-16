@@ -145,12 +145,12 @@ type SkeletonRelationType struct {
 }
 
 type OntologySkeleton struct {
-	EntityTypes []SkeletonEntityType   `json:"entityTypes"`
+	EntityTypes []SkeletonEntityType    `json:"entityTypes"`
 	Interfaces  []SkeletonInterfaceMeta `json:"interfaces"`
-	Relations   []SkeletonRelationType `json:"relations"`
-	Functions   []SkeletonFunctionMeta `json:"functions"`
-	Rules       []SkeletonRuleMeta     `json:"rules"`
-	Actions     []SkeletonActionMeta   `json:"actions"`
+	Relations   []SkeletonRelationType  `json:"relations"`
+	Functions   []SkeletonFunctionMeta  `json:"functions"`
+	Rules       []SkeletonRuleMeta      `json:"rules"`
+	Actions     []SkeletonActionMeta    `json:"actions"`
 }
 
 type NodeInterfaceProjection struct {
@@ -253,6 +253,7 @@ type SavedScenario struct {
 }
 
 type TemplateSpec struct {
+	AnalysisPreset   string   `json:"analysisPreset,omitempty"`
 	RootEntityType   string   `json:"rootEntityType,omitempty"`
 	RootInterface    string   `json:"rootInterface,omitempty"`
 	MaxHops          int      `json:"maxHops"`

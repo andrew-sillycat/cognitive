@@ -217,6 +217,7 @@ func NewHandler(deps Deps) http.Handler {
 	s.registerSceneViews(mux)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/overview", s.handleGraphReasoning)
 	mux.HandleFunc("POST /api/cognitive/graph-reasoning/query", s.handleGraphReasoning)
+	mux.HandleFunc("POST /api/cognitive/graph-reasoning/preview", s.handleGraphPreview)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
 	mux.HandleFunc("POST /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/nodes", s.handleGraphNodeSearch)

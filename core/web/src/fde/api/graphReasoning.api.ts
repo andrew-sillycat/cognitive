@@ -224,6 +224,7 @@ export interface GraphSavedScenario {
 }
 
 export interface GraphTemplateSpec {
+  analysisPreset?: string
   rootEntityType?: string
   rootInterface?: string
   maxHops: number
@@ -307,7 +308,13 @@ export interface GraphReasoningLabels {
   noFacilityLabel?: string
 }
 
+export type GraphPlacement = 'toolbar' | 'more' | 'object_menu' | 'inspector' | 'scenario' | 'subgraph'
+export type GraphParameter = 'max_hops' | 'threshold_bps' | 'relations'
+
 export interface GraphReasoningPreset {
+  disabled?: boolean
+  presentation?: { placements: GraphPlacement[]; order?: number }
+  lockedParameters?: GraphParameter[]
   id: string
   label: string
   algorithm: GraphReasoningMode
@@ -614,6 +621,15 @@ export async function graphQuery(body: GraphQueryRequest, signal?: AbortSignal):
     signal
   })
   return parseGraphJson<GraphQueryResponse>(res, '关联分析执行失败')
+}
+
+export async function previewGraphTemplate(template: GraphReasoningPreset, targetId: string) {
+  const res = await cognitiveFetch('/api/cognitive/graph-reasoning/preview', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ template, targetId })
+  })
+  return parseGraphJson<GraphQueryResponse>(res, '试运行失败')
 }
 
 export async function graphHydrate(

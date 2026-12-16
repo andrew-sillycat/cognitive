@@ -26,7 +26,7 @@ type Publisher interface {
 var validVersionPattern = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$`)
 
 type DraftDiffItem struct {
-	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct" | "interface" | "action" | "journey"
+	Kind    string   `json:"kind"`   // "entity" | "relation" | "struct" | "interface" | "action" | "journey" | "graph_template"
 	Action  string   `json:"action"` // "added" | "modified" | "deleted"
 	Key     string   `json:"key"`
 	Label   string   `json:"label"`
@@ -517,7 +517,7 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 			})
 		}
 	}
-	return diffs
+	return append(diffs, templateDiffs(base, next)...)
 }
 
 func (s *Service) Precheck(ctx context.Context, tenant, org, base string, revision int) (*PrecheckReport, error) {
@@ -565,6 +565,11 @@ func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draf
 			schemaErr = marshalErr.Error()
 		} else if _, parseErr := loader.Parse(rawYAML); parseErr != nil {
 			schemaErr = parseErr.Error()
+		}
+	}
+	if schemaErr == "" {
+		if err := checkGraphTemplates(d.published, candidate); err != nil {
+			schemaErr = err.Error()
 		}
 	}
 	baseCheck := modelcheck.ValidateModel(d.published)

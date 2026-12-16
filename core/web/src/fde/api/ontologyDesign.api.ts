@@ -1,3 +1,4 @@
+import type { GraphReasoningPreset } from './graphReasoning.api'
 import { cognitiveFetch } from './cognitiveFetch'
 import { groupQuery, type GroupScope } from './groups.api'
 
@@ -182,6 +183,9 @@ export interface DesignRelation extends Definition, RelationOptions {
 }
 
 export interface OntologyDraft {
+  graph_templates?: GraphReasoningPreset[]
+  changed_templates?: string[]
+  added_templates?: string[]
   can_generate_join_table?: boolean
   relation_design?: boolean
   relation_contract?: boolean
@@ -345,8 +349,17 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command, scope?: G
   })
 }
 
+export function saveGraphTemplate({ base, revision }: OntologyDraft, item: GraphReasoningPreset, action: 'create' | 'update' | 'delete') {
+  const url = '/graph-templates' + (action === 'create' ? '' : '/' + encodeURIComponent(item.id))
+  return readDraft(url, {
+    method: action === 'create' ? 'POST' : action === 'delete' ? 'DELETE' : 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base, revision, key: item.id, label: item.label, graph_template: item })
+  })
+}
+
 export interface DraftDiffItem {
-  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey'
+  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey' | 'graph_template'
   action: 'added' | 'modified' | 'deleted'
   key: string
   label: string
