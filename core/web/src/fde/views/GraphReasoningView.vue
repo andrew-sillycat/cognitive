@@ -1106,13 +1106,15 @@
                 <button type="button" class="gr-pb-btn" aria-label="关闭探索参数" @click="expandParamOpen = false">×</button>
               </span>
             </div>
-            <div v-else-if="verifyParamMode === 'paths'" class="gr-pb-row">
+            <div v-else-if="verifyParamMode === 'paths'" class="gr-pb-row gr-pb-path">
               <label class="gr-pb-field">
                 <span class="gr-pb-label">起点</span>
                 <span class="gr-pb-combo">
                   <input
                     id="gr-pb-path-source"
                     :value="searchFields.pathSource.query"
+                    placeholder="搜索或点选对象"
+                    :title="searchFields.pathSource.query"
                     type="text"
                     role="combobox"
                     aria-label="起点"
@@ -1144,6 +1146,8 @@
                   <input
                     id="gr-pb-path-target"
                     :value="searchFields.pathTarget.query"
+                    placeholder="搜索或点选对象"
+                    :title="searchFields.pathTarget.query"
                     type="text"
                     role="combobox"
                     aria-label="终点"
@@ -1168,28 +1172,39 @@
                   </ul>
                 </span>
               </label>
-              <span class="gr-pb-group" role="group" aria-label="跳数">
+              <span class="gr-pb-group gr-path-steps" role="group" aria-label="跳数">
                 <span class="gr-pb-label">跳数</span>
                 <button v-for="h in [2, 3, 4, 5]" :key="h" type="button" class="gr-pb-chip" :aria-pressed="pathMaxHops === h" :class="{ active: pathMaxHops === h }" @click="pathMaxHops = h">{{ h }}</button>
               </span>
-              <span class="gr-pb-group" role="group" aria-label="方向">
+              <select v-model="pathMaxHops" class="gr-path-compact" aria-label="跳数">
+                <option v-for="h in [2, 3, 4, 5]" :key="h" :value="h">{{ h }} 跳</option>
+              </select>
+              <span class="gr-pb-group gr-path-steps" role="group" aria-label="方向">
                 <span class="gr-pb-label">方向</span>
                 <button type="button" class="gr-pb-chip" :aria-pressed="pathDirection === 'both'" :class="{ active: pathDirection === 'both' }" @click="pathDirection = 'both'">双向</button>
                 <button type="button" class="gr-pb-chip" :aria-pressed="pathDirection === 'outbound'" :class="{ active: pathDirection === 'outbound' }" @click="pathDirection = 'outbound'">正向</button>
                 <button type="button" class="gr-pb-chip" :aria-pressed="pathDirection === 'inbound'" :class="{ active: pathDirection === 'inbound' }" @click="pathDirection = 'inbound'">反向</button>
               </span>
-              <span class="gr-pb-group gr-pb-relations" role="group" aria-label="关系">
-                <span class="gr-pb-label">关系</span>
-                <label v-for="rel in relationCatalog" :key="rel.key" class="gr-pb-rel">
-                  <input v-model="pathRelations" type="checkbox" :value="rel.key" />
-                  <span>{{ rel.label || rel.key }}</span>
-                </label>
-              </span>
-              <span class="gr-pb-group" role="group" aria-label="查询数据范围">
+              <select v-model="pathDirection" class="gr-path-compact" aria-label="方向">
+                <option value="both">双向</option>
+                <option value="outbound">正向</option>
+                <option value="inbound">反向</option>
+              </select>
+              <GraphRelationPicker v-model="pathRelations" :relations="relationCatalog" />
+              <span class="gr-pb-group gr-path-scope" role="group" aria-label="查询数据范围">
                 <span class="gr-pb-label">数据范围</span>
                 <button type="button" class="gr-pb-chip" :aria-pressed="!queryWithinSubgraph" :class="{ active: !queryWithinSubgraph }" @click="setQueryScope(false)">全库</button>
                 <button type="button" class="gr-pb-chip" :aria-pressed="queryWithinSubgraph" :class="{ active: queryWithinSubgraph }" @click="setQueryScope(true)">仅画布对象</button>
               </span>
+              <select
+                class="gr-path-compact gr-path-scope-select"
+                aria-label="查询数据范围"
+                :value="queryWithinSubgraph ? 'canvas' : 'all'"
+                @change="setQueryScope(($event.target as HTMLSelectElement).value === 'canvas')"
+              >
+                <option value="all">全库</option>
+                <option value="canvas">仅画布对象</option>
+              </select>
             </div>
 
             <div v-else-if="verifyParamMode === 'penetrate'" class="gr-pb-row">
@@ -2620,6 +2635,7 @@ import type { ComponentPublicInstance } from 'vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute } from 'vue-router'
 import GraphObjectPicker from '../components/GraphObjectPicker.vue'
+import GraphRelationPicker from '../components/GraphRelationPicker.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { setsRequest, type Asset as ObjectSetAsset } from '../api/objectSets'
@@ -3160,7 +3176,7 @@ const currentVerifyHasResult = computed(() => {
 const currentVerifyRequestValid = computed(() => {
   const mode = currentVerifyMode.value
   if (mode === 'paths') {
-    return Boolean(pathSourceId.value && pathTargetId.value && pathSourceId.value !== pathTargetId.value)
+    return Boolean(pathRelations.value.length && pathSourceId.value && pathTargetId.value && pathSourceId.value !== pathTargetId.value)
   }
   if (mode === 'penetrate') {
     return Boolean(penetrateTargetId.value) && isPenetrateThresholdValid.value
@@ -7059,6 +7075,10 @@ function handlePickNode(id: string) {
 
 function executePathRequest() {
   if (!pathSourceId.value || !pathTargetId.value || pathSourceId.value === pathTargetId.value) return
+  if (!pathRelations.value.length) {
+    flashVerifyHint('请至少选择一种关系，再重新计算')
+    return
+  }
   activeMode.value = 'paths'
   if (cachedRequestMatches('paths')) {
     resultsCollapsed.value = false
@@ -9298,6 +9318,66 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
+}
+
+.gr-param-bar:has(.gr-pb-path) {
+  container: path-bar / inline-size;
+}
+
+.gr-pb-path {
+  flex-wrap: nowrap;
+  gap: 8px;
+
+  .gr-pb-group, .gr-pb-icon {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+
+  .gr-pb-field {
+    min-width: 0;
+    flex: 1 1 0;
+    max-width: 260px;
+  }
+
+  .gr-pb-combo {
+    min-width: 0;
+    flex: 1;
+    input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+  }
+
+  .gr-path-compact {
+    display: none;
+    height: 26px;
+    padding-left: 7px;
+    border: 1px solid var(--gr-border-strong);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+}
+
+@container path-bar (max-width: 965px) {
+  .gr-pb-path {
+    gap: 6px;
+    .gr-path-steps { display: none; }
+    .gr-path-compact:not(.gr-path-scope-select) { display: block; }
+  }
+}
+
+@container path-bar (max-width: 730px) {
+  .gr-pb-path {
+    .gr-path-scope { display: none; }
+    .gr-path-scope-select { display: block; }
+  }
+}
+
+@container path-bar (max-width: 570px) {
+  .gr-pb-path {
+    flex-wrap: wrap;
+    gap: 6px 4px;
+    .gr-pb-field { flex-basis: calc(50% - 18px); max-width: none; }
+  }
 }
 
 .gr-pb-field {

@@ -861,11 +861,50 @@ try {
   assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Picking flow must start with no selected node / collapsed inspector')
   await verifyPathsBtn.click()
   await page.locator('.gr-pb-picking', { hasText: '作为起点' }).waitFor()
+  const pathRow = page.locator('.gr-pb-path')
+  const pathRelations = pathRow.getByRole('button', { name: /^关系，/ })
+  const relationPanel = pathRow.getByRole('group', { name: '路径关系多选' })
+  const checkPathRow = async () => {
+    const sizes = await pathRow.evaluate(row => ({
+      height: row.clientHeight, width: row.clientWidth, content: row.scrollWidth
+    }))
+    assert.ok(sizes.height <= 30 && sizes.content <= sizes.width + 1, `路径参数必须单行且无遮挡 ${JSON.stringify(sizes)}`)
+  }
+  await checkPathRow()
+  await pathRelations.click()
+  const pathCheckboxes = relationPanel.getByRole('checkbox')
+  assert.equal(await pathCheckboxes.count(), overview.relationTypes.length)
+  assert.equal(await relationPanel.locator('input:checked').count(), overview.relationTypes.length)
+  await relationPanel.getByRole('button', { name: '清空' }).click()
+  assert.equal(await relationPanel.locator('input:checked').count(), 0)
+  await page.keyboard.press('Escape')
+  await relationPanel.waitFor({ state: 'hidden' })
+  assert.ok(await page.locator('.gr-pb-picking', { hasText: '作为起点' }).isVisible(), '清空后 Esc 只应收起关系菜单')
+  await pathRelations.click()
+  await relationPanel.getByRole('checkbox', { name: '股权出资' }).check()
+  await relationPanel.getByRole('checkbox', { name: '融资债权债务' }).check()
+  assert.match(await pathRelations.innerText(), /已选 2 项/)
+  await page.keyboard.press('Escape')
+  await relationPanel.waitFor({ state: 'hidden' })
+  assert.ok(await page.locator('.gr-pb-picking', { hasText: '作为起点' }).isVisible(), '关闭关系菜单不应取消选点')
+  const filteredPathQuery = page.waitForRequest(req =>
+    req.url().endsWith('/graph-reasoning/query') && req.method() === 'POST' && req.postDataJSON().mode === 'paths'
+  )
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
   assert.equal(await page.locator('aside.gr-right-rail').count(), 0, 'Picking a node must not jump the right inspector')
   await page.locator('.gr-svg .gr-node-card[data-node-id="FIN-A"]').click()
+  assert.deepEqual((await filteredPathQuery).postDataJSON().relations.sort(), ['credit_obligation', 'equity_ownership'])
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
   assert.equal(await page.locator('.gr-param-bar').count(), 1, 'Paths parameter bar must stay visible in the active mode')
+  await checkPathRow()
+  await pathRelations.click()
+  await relationPanel.getByRole('button', { name: '清空' }).click()
+  assert.ok(await page.getByRole('button', { name: '重新计算', exact: true }).isDisabled(), '空关系不可按全库关系查询')
+  await relationPanel.getByRole('button', { name: '全选' }).click()
+  await pathRow.getByText('起点', { exact: true }).click()
+  await relationPanel.waitFor({ state: 'hidden' })
+  await page.locator('.gr-param-bar').getByRole('button', { name: '重新计算', exact: true }).click()
+  await page.locator('.gr-pb-dirty').waitFor({ state: 'hidden' })
 
   // Esc cancels picking, hides the hint, and never issues a query request
   const queryCountBeforeEsc = queryRequestCount
