@@ -5,6 +5,7 @@
 这里保存可核对的外部资料、研究结论和设计建议。[产品文档](../core/docs/README.md)与[方案工程](../solutions/README.md)分别管理已采用的设计和交付内容。
 
 - [竞品分析](competitors/) · [Palantir 研究入口](competitors/palantir/README.md) · [离线研究图册](competitors/palantir/index.html)
+- [Rattle 架构、契约检查与 Cognitive 运行时实验](reports/rattle/README.md)
 - [原始报告和证据](reports/) · [跨产品专题](topics/)
 - [行业洞察](industry/) · [研究提炼](synthesis/) · [工具](tools/)
 

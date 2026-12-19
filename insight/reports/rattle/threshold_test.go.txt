@@ -1,0 +1,111 @@
+package logicruntime
+
+import (
+	"context"
+	"database/sql"
+	"dintal.io/harvest/foundry/logicassets"
+	"encoding/json"
+	"path/filepath"
+	"testing"
+)
+
+// Fictional review rule, in integer units. The editor never supplies the oracle.
+func TestStudyThreshold(t *testing.T) {
+	ctx := context.Background()
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "threshold.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	store, err := logicassets.NewStore(ctx, db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rt := &Runtime{Store: store}
+	for _, tc := range []struct {
+		id, cfg string
+		want    int
+	}{
+		{"ruleok", `{"editor":{"rules":[{"fact":"amount","operator":"gt","value":"100"}]}}`, 0},
+		{"exprok", `{"editor":{"ruleMode":"expression","expression":"amount > 100"}}`, 0},
+		{"inclusive", `{"editor":{"ruleMode":"expression","expression":"amount >= 100"}}`, 1},
+		{"offbyone", `{"editor":{"rules":[{"fact":"amount","operator":"gt","value":"101"}]}}`, 1},
+	} {
+		d, e := store.SaveDraft(ctx, "lab", "author", logicassets.Draft{Definition: logicassets.Definition{
+			ID: tc.id, Name: tc.id, Purpose: "Synthetic review threshold",
+			Contract:       json.RawMessage(`{"inputs":[{"name":"amount","type":"Integer","required":true}],"output":{"name":"review","type":"Boolean"}}`),
+			Implementation: logicassets.Implementation{Kind: "rule", Config: json.RawMessage(tc.cfg)},
+		}})
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e = store.SaveVersion(ctx, "lab", tc.id, "author", "1.0.0", d.Revision); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = rt.Activate(ctx, "lab", tc.id, "1.0.0", 0); e != nil {
+			t.Fatal(e)
+		}
+		mismatches := []int{}
+		for n := 0; n <= 200; n++ {
+			run, e := rt.RunPinned(ctx, "lab", tc.id, "1.0.0", "reviewer", map[string]any{"amount": n}, false)
+			if e != nil || run.Status != "completed" {
+				t.Fatal(tc.id, n, e, run)
+			}
+			if run.Output != (n > 100) {
+				mismatches = append(mismatches, n)
+			}
+		}
+		t.Logf("%s activated, completed=201, mismatches=%v", tc.id, mismatches)
+		if len(mismatches) != tc.want {
+			t.Errorf("unexpected baseline for %s", tc.id)
+		}
+	}
+}
+
+// The child is reachable in the plan but conditional at execution.
+func TestStudyReadSet(t *testing.T) {
+	ctx := context.Background()
+	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "conditional.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	store, err := logicassets.NewStore(ctx, db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rt := &Runtime{Store: store}
+	save := func(id, kind, contract, cfg string) {
+		t.Helper()
+		d, e := store.SaveDraft(ctx, "lab", "author", logicassets.Draft{Definition: logicassets.Definition{ID: id, Name: id, Contract: json.RawMessage(contract), Implementation: logicassets.Implementation{Kind: kind, Config: json.RawMessage(cfg)}}})
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e = store.SaveVersion(ctx, "lab", id, "author", "1.0.0", d.Revision); e != nil {
+			t.Fatal(e)
+		}
+	}
+	save("limitcheck", "rule", `{"inputs":[{"name":"amount","type":"Integer","required":true}],"output":{"name":"review","type":"Boolean"}}`, `{"editor":{"rules":[{"fact":"amount","operator":"gt","value":"100"}]}}`)
+	save("route", "orchestration", `{"inputs":[{"name":"amount","type":"Integer","required":true},{"name":"enabled","type":"Boolean","required":true},{"name":"fallback","type":"Boolean","required":true}],"output":{"name":"review","type":"Boolean"}}`, `{"editor":{"blockGraph":{"blocks":[{"id":"select","kind":"conditional","when":{"variable":"enabled","operator":"==","value":"true"},"thenMode":"path","thenBlocks":[{"id":"invoke","kind":"logic","logicRef":"limitcheck","version":"1.0.0","arguments":{"amount":"amount"},"outputName":"high","outputType":"Boolean"}],"thenExit":"high","elseMode":"variable","elseExit":"fallback","outputName":"decision","outputType":"Boolean"}],"output":{"source":"decision"}}}}`)
+	if _, e := rt.Activate(ctx, "lab", "route", "1.0.0", 0); e != nil {
+		t.Fatal(e)
+	}
+	for _, enabled := range []bool{true, false} {
+		run, e := rt.Run(ctx, "lab", "route", "reviewer", map[string]any{"amount": 101, "enabled": enabled, "fallback": true})
+		if e != nil || run.Status != "completed" || run.Output != true {
+			t.Fatal(e, run)
+		}
+		calls := 0
+		for _, step := range run.Trace {
+			if step.Stage == "logic" {
+				calls++
+			}
+		}
+		t.Logf("enabled=%t output=%v deps=%v calls=%d", enabled, run.Output, run.Dependencies, calls)
+		if len(run.Dependencies) != 1 || run.Dependencies[0].ID != "limitcheck" || calls != map[bool]int{true: 1, false: 0}[enabled] {
+			t.Fatal(run)
+		}
+	}
+}
