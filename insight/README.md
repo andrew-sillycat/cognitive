@@ -6,6 +6,7 @@
 
 - [竞品分析](competitors/) · [Palantir 研究入口](competitors/palantir/README.md) · [离线研究图册](competitors/palantir/index.html)
 - [Rattle 架构、契约检查与 Cognitive 运行时实验](reports/rattle/README.md)
+- [企业怎样委托 AI 办业务 · 16 个项目对照、双案验收与 90 天试点](topics/2026-12-20-enterprise-agent-os/README.md)
 - [原始报告和证据](reports/) · [跨产品专题](topics/)
 - [行业洞察](industry/) · [研究提炼](synthesis/) · [工具](tools/)
 
