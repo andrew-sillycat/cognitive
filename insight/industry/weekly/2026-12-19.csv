@@ -1,0 +1,14 @@
+﻿事件日,方向,分类,标题,原文,证据边界,核对日
+2026-12-13,RAG,arXiv v1,Policy-Gated Verifiable Inference for GraphRAG,https://arxiv.org/abs/2612.20492v1,作者摘要及提交历史，未复现,2026-12-20
+2026-12-14,Agent,预发布,openai-agents-python v1.0.0-alpha.7,https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7,GitHub published_at UTC，发行说明,2026-12-20
+2026-12-14,本体,新建,aws-samples/sample-ontology-builder,https://github.com/aws-samples/sample-ontology-builder,created_at UTC，能力据仓库描述,2026-12-20
+2026-12-15,Agent,arXiv v1,Biomedical AI Agent Efficiency: Benchmarking and Improvement with TraceCoach,https://arxiv.org/abs/2612.23640v1,作者摘要及提交历史，未复现,2026-12-20
+2026-12-15,产业,厂商公告,Siemens Mendix,https://news.siemens.com/en-us/siemens-mendix-headless/,预告公开测试，未核验正式上线,2026-12-20
+2026-12-15,产业,厂商案例,E2B × Runtime,https://e2b.dev/customers/runtime,交付周期与反事实估计，未独立复核,2026-12-20
+2026-12-15,产业,客户评估,Home Office · M365 Copilot evaluation report,https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report,发布日，试点自报节时,2026-12-20
+2026-12-15,本体,arXiv v1,AISS: An Ontology for Aircraft Turnaround Operations and Event Confirmation,https://arxiv.org/abs/2612.24231v1,作者摘要及提交历史，未复现,2026-12-20
+2026-12-16,本体,新建,darelikz/ClaimOntology,https://github.com/darelikz/ClaimOntology,created_at UTC，能力据仓库描述,2026-12-20
+2026-12-18,Agent,提交,fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel (#10221),https://github.com/langchain-ai/langgraph/commit/a17c5dc0f228aeec0306ff935080b1a8479b1ea2,提交与差异，未核对发版归属,2026-12-20
+2026-12-18,Agent,正式版,openai-agents-python v0.28.0,https://github.com/openai/openai-agents-python/releases/tag/v0.28.0,GitHub published_at UTC，发行说明,2026-12-20
+2026-12-18,本体,正式版,context-ontology-accelerator v0.4.1,https://github.com/aws/context-ontology-accelerator/releases/tag/v0.4.1,GitHub published_at UTC，发行说明,2026-12-20
+2026-12-19,RAG,提交,refactor(memory): improve and clean memory retrieval (#23876),https://github.com/infiniflow/ragflow/commit/99b71423cfb31fbd251592837c3c4bc8c7ff2cbb,提交与差异，未核对发版归属,2026-12-20
