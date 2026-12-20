@@ -3,12 +3,14 @@ title: 关系探索的 AI Skill 设计
 status: Draft
 version: v0.2
 designed_at: 2026-12-17
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 approved_at: null
 parent: README.md
 ---
 
 # 02　AI Skill 设计
+
+K01–K04 的范围、时点和不完整结果遵守[只读基线契约](../../technical/overlay-eval-scenario-spec.md)。截断时不得断言无路径、无环或给出完整持股结论。
 
 [返回关系探索](README.md)　·　[现有页面与实测](01-SaaS功能架构.md)　·　[全局助手共用机制](../../09-方案运行时/08-页面技能与全局助手.md)
 

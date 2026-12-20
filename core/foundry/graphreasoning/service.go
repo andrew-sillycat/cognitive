@@ -157,11 +157,16 @@ func scalars(raw sql.NullString) (map[string]any, error) {
 	return props, nil
 }
 
-func scanEdgeRows(rows *sql.Rows, model *schema.OntologyModel) ([]Edge, error) {
+func relationLabels(model *schema.OntologyModel) map[string]string {
 	labels := map[string]string{}
 	for _, relation := range model.Relations {
 		labels[relation.Type] = relation.Alias
 	}
+	return labels
+}
+
+func scanEdgeRows(rows *sql.Rows, model *schema.OntologyModel) ([]Edge, error) {
+	labels := relationLabels(model)
 	edges := []Edge{}
 	for rows.Next() {
 		var edge Edge
@@ -181,42 +186,45 @@ func scanEdgeRows(rows *sql.Rows, model *schema.OntologyModel) ([]Edge, error) {
 	return edges, rows.Err()
 }
 
-func readEdges(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel) ([]Edge, error) {
-	rows, err := tx.QueryContext(ctx, `SELECT rel.relation_id,rel.relation_type,rel.from_entity_id,rel.to_entity_id,COALESCE(rel.confidence,0),rel.properties
-		FROM entity_relation rel
-		JOIN entity src ON src.id=rel.from_entity_id AND src.tenant_id=rel.tenant_id AND src.lifecycle_state='active'
-		JOIN entity dst ON dst.id=rel.to_entity_id AND dst.tenant_id=rel.tenant_id AND dst.lifecycle_state='active'
-		WHERE rel.tenant_id=? AND rel.lifecycle_state='active' AND rel.review_state='approved'
-		ORDER BY rel.relation_id LIMIT ?`, tenant, maxScannedEdges)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	return scanEdgeRows(rows, model)
-}
-
-func readSubgraphEdges(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, nodeIDs []string, limit int) ([]Edge, error) {
-	if len(nodeIDs) == 0 || limit <= 0 {
+// readEdges always applies visibility and scope before the scan budget.
+// nil scope is tenant-wide, a non-nil empty scope cannot match any edge.
+func readEdges(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, ids []string, incident bool, at time.Time, limit int) ([]Edge, error) {
+	if (ids != nil && len(ids) == 0) || limit <= 0 {
 		return []Edge{}, nil
 	}
-	inClause := `?` + strings.Repeat(",?", len(nodeIDs)-1)
-	queryText := `SELECT rel.relation_id,rel.relation_type,rel.from_entity_id,rel.to_entity_id,COALESCE(rel.confidence,0),rel.properties
-		FROM entity_relation rel
-		JOIN entity src ON src.id=rel.from_entity_id AND src.tenant_id=rel.tenant_id AND src.lifecycle_state='active'
-		JOIN entity dst ON dst.id=rel.to_entity_id AND dst.tenant_id=rel.tenant_id AND dst.lifecycle_state='active'
-		WHERE rel.tenant_id=? AND rel.lifecycle_state='active' AND rel.review_state='approved'
-		AND rel.from_entity_id IN (` + inClause + `) AND rel.to_entity_id IN (` + inClause + `)
-		ORDER BY rel.relation_id LIMIT ?`
-	args := make([]any, 0, 2+2*len(nodeIDs))
-	args = append(args, tenant)
-	for _, id := range nodeIDs {
-		args = append(args, id)
+	text := `SELECT rel.relation_id,rel.relation_type,rel.from_entity_id,rel.to_entity_id,COALESCE(rel.confidence,0),rel.properties
+ FROM entity_relation rel
+ JOIN entity src ON src.id=rel.from_entity_id AND src.tenant_id=rel.tenant_id AND src.lifecycle_state='active'
+ JOIN entity dst ON dst.id=rel.to_entity_id AND dst.tenant_id=rel.tenant_id AND dst.lifecycle_state='active'
+ WHERE rel.tenant_id=? AND rel.lifecycle_state='active' AND rel.review_state='approved'`
+	args := []any{tenant}
+	if tx.Dialect() == sqlutil.DialectSQLite {
+		// Preserve microseconds for canonical UTC writes. Older rows use the
+		// SQLite datetime default, date-only strings or timestamps with offsets.
+		text += ` AND CASE WHEN length(rel.effective_from)=27 AND substr(rel.effective_from,27)='Z'
+    THEN rel.effective_from<=? ELSE julianday(rel.effective_from)<=julianday(?) END
+   AND (rel.effective_to IS NULL OR CASE WHEN length(rel.effective_to)=27 AND substr(rel.effective_to,27)='Z'
+    THEN rel.effective_to>? ELSE julianday(rel.effective_to)>julianday(?) END)`
+		stamp := at.UTC().Format("2006-01-02T15:04:05.000000Z")
+		args = append(args, stamp, stamp, stamp, stamp)
+	} else {
+		text += " AND rel.effective_from<=? AND (rel.effective_to IS NULL OR rel.effective_to>?)"
+		args = append(args, at, at)
 	}
-	for _, id := range nodeIDs {
-		args = append(args, id)
+	if ids != nil {
+		in := "(?" + strings.Repeat(",?", len(ids)-1) + ")"
+		join := " AND "
+		if incident {
+			join = " OR "
+		}
+		text += " AND (rel.from_entity_id IN " + in + join + "rel.to_entity_id IN " + in + ")"
+		for range 2 {
+			for _, id := range ids {
+				args = append(args, id)
+			}
+		}
 	}
-	args = append(args, limit)
-	rows, err := tx.QueryContext(ctx, queryText, args...)
+	rows, err := tx.QueryContext(ctx, text+" ORDER BY rel.relation_id LIMIT ?", append(args, limit)...)
 	if err != nil {
 		return nil, err
 	}
@@ -224,45 +232,24 @@ func readSubgraphEdges(ctx context.Context, tx *sqlutil.Tx, tenant string, model
 	return scanEdgeRows(rows, model)
 }
 
-// readIncidentNeighborhood loads 1-hop incident active edges and their endpoint nodes for
-// authoritative Ontology Function & Rule evaluation without scanning the entire tenant graph.
-func readIncidentNeighborhood(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, baseNodes map[string]Node) (*graph, error) {
+// readIncidentNeighborhood loads active edges for 1-hop rule evaluation.
+func readIncidentNeighborhood(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, baseNodes map[string]Node, at time.Time) (*graph, error) {
 	if len(baseNodes) == 0 {
 		return &graph{nodes: map[string]Node{}, edges: []Edge{}}, nil
 	}
-	ids := slices.Sorted(maps.Keys(baseNodes))
-	inClause := `?` + strings.Repeat(",?", len(ids)-1)
-	queryText := `SELECT rel.relation_id,rel.relation_type,rel.from_entity_id,rel.to_entity_id,COALESCE(rel.confidence,0),rel.properties
-		FROM entity_relation rel
-		JOIN entity src ON src.id=rel.from_entity_id AND src.tenant_id=rel.tenant_id AND src.lifecycle_state='active'
-		JOIN entity dst ON dst.id=rel.to_entity_id AND dst.tenant_id=rel.tenant_id AND dst.lifecycle_state='active'
-		WHERE rel.tenant_id=? AND rel.lifecycle_state='active' AND rel.review_state='approved'
-		AND (rel.from_entity_id IN (` + inClause + `) OR rel.to_entity_id IN (` + inClause + `))
-		ORDER BY rel.relation_id LIMIT ?`
-	args := make([]any, 0, 2+2*len(ids))
-	args = append(args, tenant)
-	for _, id := range ids {
-		args = append(args, id)
-	}
-	for _, id := range ids {
-		args = append(args, id)
-	}
-	args = append(args, maxScannedEdges)
-	rows, err := tx.QueryContext(ctx, queryText, args...)
+	edges, err := readEdges(ctx, tx, tenant, model, slices.Sorted(maps.Keys(baseNodes)), true, at, maxScannedEdges+1)
 	if err != nil {
 		return nil, err
 	}
-	edges, err := scanEdgeRows(rows, model)
-	rows.Close()
-	if err != nil {
-		return nil, err
+	if len(edges) > maxScannedEdges {
+		return &graph{nodes: baseNodes, truncated: true}, nil
 	}
 	allNodes := maps.Clone(baseNodes)
 	missingIDs := []string{}
 	seenMissing := map[string]bool{}
 	for _, e := range edges {
 		for _, endpoint := range []string{e.From, e.To} {
-			if _, ok := allNodes[endpoint]; !ok && !seenMissing[endpoint] && len(missingIDs) < maxSeeds {
+			if _, ok := allNodes[endpoint]; !ok && !seenMissing[endpoint] {
 				seenMissing[endpoint] = true
 				missingIDs = append(missingIDs, endpoint)
 			}
@@ -278,6 +265,20 @@ func readIncidentNeighborhood(ctx context.Context, tx *sqlutil.Tx, tenant string
 	return &graph{nodes: allNodes, edges: edges}, nil
 }
 
+func describeNode(node Node, model *schema.OntologyModel) Node {
+	def := model.EntityTypes[node.EntityType]
+	node.TypeLabel = cmp.Or(def.Alias, node.EntityType)
+	node.Label = node.ID
+	for _, key := range append([]string{"legal_name", "name", "masked_name"}, def.IdentityFields...) {
+		if value, ok := node.Properties[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
+			node.Label = fmt.Sprint(value)
+			break
+		}
+	}
+	initNodeSlices(&node)
+	return node
+}
+
 func scanNodeRows(rows *sql.Rows, model *schema.OntologyModel, target map[string]Node) error {
 	for rows.Next() {
 		var node Node
@@ -290,17 +291,7 @@ func scanNodeRows(rows *sql.Rows, model *schema.OntologyModel, target map[string
 		if err != nil {
 			return err
 		}
-		def := model.EntityTypes[node.EntityType]
-		node.TypeLabel = cmp.Or(def.Alias, node.EntityType)
-		node.Label = node.ID
-		for _, key := range append([]string{"legal_name", "name", "masked_name"}, def.IdentityFields...) {
-			if value, ok := node.Properties[key]; ok && strings.TrimSpace(fmt.Sprint(value)) != "" {
-				node.Label = fmt.Sprint(value)
-				break
-			}
-		}
-		initNodeSlices(&node)
-		target[node.ID] = node
+		target[node.ID] = describeNode(node, model)
 	}
 	return rows.Err()
 }
@@ -457,7 +448,7 @@ func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entit
 		}
 	}
 	if len(out) > 0 {
-		evalGraph, err := readIncidentNeighborhood(ctx, tx, scope.DataTenant, model, matchedMap)
+		evalGraph, err := readIncidentNeighborhood(ctx, tx, scope.DataTenant, model, matchedMap, time.Now().UTC())
 		if err != nil {
 			return nil, err
 		}
@@ -471,23 +462,43 @@ func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entit
 	return out, nil
 }
 
-func (svc *Service) loadWithCandidates(ctx context.Context, tenant string, model *schema.OntologyModel, required, candidates []string, preview *Overview) (*graph, map[string]int, map[string]int, error) {
+type graphRead struct {
+	required   []string // fail if a requested object is not visible
+	candidates []string // optional objects to include even if disconnected
+	canvas     []string // nil means tenant-wide
+	at         time.Time
+	preview    *Overview
+}
+
+func (svc *Service) load(ctx context.Context, tenant string, model *schema.OntologyModel, r graphRead) (*graph, map[string]int, map[string]int, error) {
 	tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return nil, nil, nil, err
 	}
 	defer tx.Rollback()
-	edges, err := readEdges(ctx, tx, tenant, model)
+	return readGraph(ctx, tx, tenant, model, r)
+}
+
+func readGraph(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, r graphRead) (*graph, map[string]int, map[string]int, error) {
+	if r.at.IsZero() {
+		r.at = time.Now().UTC()
+	}
+	preview := r.preview
+	edges, err := readEdges(ctx, tx, tenant, model, r.canvas, false, r.at, maxScannedEdges+1)
 	if err != nil {
 		return nil, nil, nil, err
+	}
+	truncated := len(edges) > maxScannedEdges
+	if truncated {
+		edges = edges[:maxScannedEdges]
 	}
 	ids := map[string]bool{}
 	var entityCounts, relCounts map[string]int
 	if preview == nil {
-		for _, id := range required {
+		for _, id := range r.required {
 			ids[id] = true
 		}
-		for _, id := range candidates {
+		for _, id := range r.candidates {
 			ids[id] = true
 		}
 		for _, edge := range edges {
@@ -530,16 +541,12 @@ func (svc *Service) loadWithCandidates(ctx context.Context, tenant string, model
 			maps.Copy(nodes, extra)
 		}
 	}
-	for _, id := range required {
+	for _, id := range r.required {
 		if _, ok := nodes[id]; !ok {
 			return nil, nil, nil, sql.ErrNoRows
 		}
 	}
-	return &graph{nodes: nodes, edges: edges, truncated: len(edges) == maxScannedEdges}, entityCounts, relCounts, nil
-}
-
-func (svc *Service) load(ctx context.Context, tenant string, model *schema.OntologyModel, required []string, preview *Overview) (*graph, map[string]int, map[string]int, error) {
-	return svc.loadWithCandidates(ctx, tenant, model, required, nil, preview)
+	return &graph{nodes: nodes, edges: edges, truncated: truncated}, entityCounts, relCounts, nil
 }
 
 func endpoints(single string, many []string) []string {
@@ -623,7 +630,7 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 		Graphs:           graphs,
 		SeedNodes:        []Node{},
 	}
-	data, entityCounts, relCounts, err := svc.load(ctx, scope.DataTenant, model, nil, out)
+	data, entityCounts, relCounts, err := svc.load(ctx, scope.DataTenant, model, graphRead{preview: out})
 	if err != nil {
 		return nil, err
 	}

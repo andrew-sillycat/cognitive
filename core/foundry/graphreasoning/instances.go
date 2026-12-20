@@ -203,7 +203,7 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 		return nil, err
 	}
 	if target.Kind == "template" && rootID != "" {
-		data, _, _, err := svc.loadWithCandidates(ctx, scope.DataTenant, model, []string{rootID}, target.NodeIDs, nil)
+		data, _, _, err := svc.load(ctx, scope.DataTenant, model, graphRead{required: []string{rootID}, candidates: target.NodeIDs})
 		if err != nil {
 			return nil, err
 		}
@@ -257,11 +257,12 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 			resp.StaleNodeIDs = append(resp.StaleNodeIDs, nid)
 		}
 	}
-	liveEdges, err := readSubgraphEdges(ctx, tx, scope.DataTenant, model, activeNodeList, maxSubgraphEdges+1)
+	at := time.Now().UTC()
+	liveEdges, err := readEdges(ctx, tx, scope.DataTenant, model, activeNodeList, false, at, maxSubgraphEdges+1)
 	if err != nil {
 		return nil, err
 	}
-	evalNeighborhood, err := readIncidentNeighborhood(ctx, tx, scope.DataTenant, model, liveNodes)
+	evalNeighborhood, err := readIncidentNeighborhood(ctx, tx, scope.DataTenant, model, liveNodes, at)
 	if err != nil {
 		return nil, err
 	}
@@ -595,7 +596,7 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 			var subEdges []Edge
 			var edgeErr error
 			if readErr == nil && len(g.NodeIDs) > 0 {
-				subEdges, edgeErr = readSubgraphEdges(ctx, tx, scope.DataTenant, model, g.NodeIDs, maxSubgraphEdges)
+				subEdges, edgeErr = readEdges(ctx, tx, scope.DataTenant, model, g.NodeIDs, false, time.Now().UTC(), maxSubgraphEdges)
 			}
 			scenEntityTypes := map[string]string{}
 			var scenErr error

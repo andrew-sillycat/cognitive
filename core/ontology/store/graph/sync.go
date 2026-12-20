@@ -2,7 +2,10 @@ package graph
 
 import (
 	"context"
-	"log"
+	"database/sql"
+	"errors"
+	"fmt"
+	"time"
 
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
@@ -10,7 +13,7 @@ import (
 
 // SyncConfig 同步配置
 type SyncConfig struct {
-	// MinConfidence 关系置信度下限，低于此值不同步到图库
+	// Deprecated: 关系可见性由审核结论、有效期和两端状态决定。
 	MinConfidence float64
 	// SearchableProps 需要同步到图库节点的属性名列表（按 entity_type）
 	// key = entity_type, value = 属性名列表
@@ -30,9 +33,6 @@ type Syncer struct {
 
 // NewSyncer 创建同步器
 func NewSyncer(graphStore Store, regStore registry.RegistryStore, relStore registry.RelationStore, cfg SyncConfig) *Syncer {
-	if cfg.MinConfidence <= 0 {
-		cfg.MinConfidence = 0.5
-	}
 	return &Syncer{
 		graph:    graphStore,
 		registry: regStore,
@@ -55,8 +55,7 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 		return s.graph.DeleteNode(ctx, entityID)
 	}
 	if entity.LifecycleState != registry.LifecycleActive {
-		// 非 verified 不入图
-		return nil
+		return s.graph.DeleteNode(ctx, entityID)
 	}
 
 	node := s.entityToNode(entity)
@@ -70,19 +69,21 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 
 // SyncRelation 同步单条关系到图库
 func (s *Syncer) SyncRelation(ctx context.Context, rel *registry.RelationInstance) error {
-	if !s.projectsRelation(rel.RelationType) {
+	if !s.projectsRelation(rel.RelationType) || !rel.EligibleAt(time.Now()) || rel.TenantID == "" {
 		return s.graph.DeleteEdge(ctx, rel.ID)
 	}
-	if s.endpointExcludedFromGraph(ctx, rel.FromEntityID) || s.endpointExcludedFromGraph(ctx, rel.ToEntityID) {
-		return s.graph.DeleteEdge(ctx, rel.ID)
+	if s.registry == nil {
+		return fmt.Errorf("graph sync requires endpoint registry")
 	}
-	if rel.LifecycleState != registry.LifecycleActive {
-		return nil
+	for _, id := range []string{rel.FromEntityID, rel.ToEntityID} {
+		entity, err := s.registry.Get(ctx, id)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return err
+		}
+		if entity == nil || entity.TenantID != rel.TenantID || entity.LifecycleState != registry.LifecycleActive || !s.projectsEntity(entity.EntityType) {
+			return s.graph.DeleteEdge(ctx, rel.ID)
+		}
 	}
-	if rel.Confidence < s.config.MinConfidence {
-		return nil
-	}
-
 	edge := s.relationToEdge(rel)
 	return s.graph.UpsertEdge(ctx, edge)
 }
@@ -118,8 +119,7 @@ func (s *Syncer) BulkSync(ctx context.Context, entityType string, tenantID strin
 			continue
 		}
 		if err := s.syncRelationsForEntity(ctx, e.ID); err != nil {
-			log.Printf("graph sync: relations for %s: %v", e.ID, err)
-			// 继续处理其他实体
+			return 0, fmt.Errorf("graph sync relations for %s: %w", e.ID, err)
 		}
 	}
 
@@ -155,21 +155,6 @@ func (s *Syncer) entityToNode(e *registry.Entity) *Node {
 		TenantID:   e.TenantID,
 		Props:      props,
 	}
-}
-
-func (s *Syncer) endpointExcludedFromGraph(ctx context.Context, entityID string) bool {
-	if s.registry == nil || entityID == "" {
-		return false
-	}
-	ent, err := s.registry.Get(ctx, entityID)
-	if err != nil {
-		// Fail-closed on registry lookup errors so unreadable endpoints never leak into business graph.
-		return true
-	}
-	if ent == nil {
-		return false
-	}
-	return !s.projectsEntity(ent.EntityType)
 }
 
 func (s *Syncer) projectsEntity(entityType string) bool {
@@ -291,37 +276,16 @@ func (s *Syncer) relationToEdge(r *registry.RelationInstance) *Edge {
 }
 
 func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) error {
-	// 查出发边
-	outRels, err := s.relation.QueryRelations(ctx, registry.RelationFilter{
-		FromEntityID: entityID,
-	})
-	if err != nil {
-		return err
-	}
-	for _, rel := range outRels {
-		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence &&
-			s.projectsRelation(rel.RelationType) && !s.endpointExcludedFromGraph(ctx, rel.ToEntityID) {
-			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
+	for _, filter := range []registry.RelationFilter{{FromEntityID: entityID}, {ToEntityID: entityID}} {
+		rels, err := s.relation.QueryRelations(ctx, filter)
+		if err != nil {
+			return err
+		}
+		for _, rel := range rels {
+			if err := s.SyncRelation(ctx, rel); err != nil {
 				return err
 			}
 		}
 	}
-
-	// 查入边
-	inRels, err := s.relation.QueryRelations(ctx, registry.RelationFilter{
-		ToEntityID: entityID,
-	})
-	if err != nil {
-		return err
-	}
-	for _, rel := range inRels {
-		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence &&
-			s.projectsRelation(rel.RelationType) && !s.endpointExcludedFromGraph(ctx, rel.FromEntityID) {
-			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
-				return err
-			}
-		}
-	}
-
 	return nil
 }

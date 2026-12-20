@@ -12,6 +12,8 @@ last_updated: 2026-12-20
 
 > **工程架构**　[内核、工作环境与应用的分工和迁移 v0.3](technical/engineering-architecture.md) · [基线与反例复现](technical/engineering-architecture-evidence.md) · [内核 ActionLog、openCypher Core 与图投影同步](technical/action-log-and-graph-sync.md)（2026-12-20，待评审）。第 3 节用互保核查说明 [SAG2 文档检索和业务图查询](technical/engineering-architecture.md#sag2-和图数据库各自连接什么)的分工，专题稿统一了四格 `ActionLog(tx_seq)` 账本、`Apache AGE / Memgraph / CypherLite` 三端查询公约及单向同步边界；第 8 节说明图库如何对照验证和分批启用。保留标准方案与独立应用的划分、迁移、回退和四项架构验证。
 
+> **情景推演与业务评测**　[四项契约与 Batch 0、1A 验收](technical/overlay-eval-scenario-spec.md)覆盖只读基线、动作提交、关系有效期和独立评测。
+
 > **首客场景与专项设计**　[产品稿 v0.3](00-纲领/2026-12-20-Cognitive整体产品架构-评审稿.md) · [首客方案 v0.2](00-纲领/2026-12-19-Cognitive企业智能体操作系统-评审稿.md) · [技术架构与执行边界](technical/enterprise-agent-os.md)。保留产品定位、报价审批、合同交接、软件演进与可重复实验的专项依据。
 
 > **Cognitive Evolution**　[认知演化架构与分批实施](technical/cognitive-evolution.md)（2026-12-19，待评审）。从关系探索四个 Skill 的实际结果出发，说明问题如何定位、两个版本如何对照、谁能决定发布和回退。

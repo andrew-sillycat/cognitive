@@ -62,7 +62,10 @@ func graphAnswer(r *graph.QueryResponse, anchor, anchorLabel string, receipt *Sk
 	var lines []string
 	add := func(format string, a ...any) { lines = append(lines, fmt.Sprintf(format, a...)) }
 	if r.Truncated {
-		add("结果已截断，以下仅统计本次返回的内容。")
+		add("结果已截断，仅列出已返回的内容。请缩小范围后重查。")
+		if r.Mode == "paths" && len(r.Paths) == 0 || r.Mode == "penetrate" && r.Penetration == nil {
+			return strings.Join(lines, "\n")
+		}
 	}
 	switch r.Mode {
 	case "paths":
@@ -76,7 +79,11 @@ func graphAnswer(r *graph.QueryResponse, anchor, anchorLabel string, receipt *Sk
 				count++
 			}
 		}
-		add("找到 %d 条路径，最短 %d 跳，共 %d 条。", len(r.Paths), hops, count)
+		if r.Truncated {
+			add("已返回 %d 条路径，其中 %d 条为 %d 跳。", len(r.Paths), count, hops)
+		} else {
+			add("找到 %d 条路径，最短 %d 跳，共 %d 条。", len(r.Paths), hops, count)
+		}
 		for i, v := range r.Paths[:min(count, 5)] {
 			add("%d. %s", i+1, path(v.NodeIDs, v.EdgeIDs))
 		}
@@ -108,12 +115,15 @@ func graphAnswer(r *graph.QueryResponse, anchor, anchorLabel string, receipt *Sk
 				continue
 			}
 			state := map[string]string{"verified_match": "达到阈值，人工核验一致", "verified_human_only": "人工已核验实控", "unverified_candidate": "达到阈值，待人工认定", "below_threshold": "未达阈值"}[h.VerificationState]
+			if r.Truncated {
+				state = "仅统计已返回路径，无法判定完整比例"
+			}
 			add("%s　直接 %.2f%% + 间接 %.2f%% = 合计 %.2f%%（%s）", h.HolderLabel, float64(h.DirectBps)/100, float64(h.IndirectBps)/100, float64(h.TotalBps)/100, state)
 			for _, v := range h.Paths[:min(len(h.Paths), 3)] {
 				add("  %s · %s", path(v.NodeIDs, v.EdgeIDs), v.Formula)
 			}
 		}
-		if count == 0 {
+		if count == 0 && !r.Truncated {
 			add("按当前条件未找到符合的持有人。")
 		} else if count > 6 {
 			add("其余持有人请在穿透表中查看。")
@@ -135,7 +145,9 @@ func graphAnswer(r *graph.QueryResponse, anchor, anchorLabel string, receipt *Sk
 			}
 			details = append(details, detail)
 		}
-		if anchor == "" {
+		if r.Truncated && count == 0 {
+			add("当前数据不足以排除闭环。")
+		} else if anchor == "" {
 			add("在当前范围内找到 %d 个闭环。", count)
 		} else {
 			add("在当前范围内，%s 参与了 %d 个闭环。", label(anchor), count)

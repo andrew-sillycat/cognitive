@@ -213,8 +213,7 @@ func main() {
 	// 图同步：PostgreSQL → Memgraph（仅在图库可用时执行）
 	if graphStore != nil {
 		syncer := graphsync.NewSyncer(graphStore, regStore, regStore, graphsync.SyncConfig{
-			MinConfidence: 0.5,
-			Ontology:      model,
+			Ontology: model,
 		})
 		for entityType := range model.EntityTypes {
 			synced, err := syncer.BulkSync(ctx, entityType, "default")

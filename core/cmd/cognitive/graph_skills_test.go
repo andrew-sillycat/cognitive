@@ -27,22 +27,7 @@ func checkGraphSkills(t *testing.T, handler http.Handler, user, other authn.Prin
 	base := copilot.GraphPage{Domain: overview.Domain, Version: overview.ModelVersion, GraphID: "GRAPH_QINGCHUAN_RING_DD", Revision: 1}
 	request := func(who authn.Principal, msg string, page copilot.GraphPage, status int) copilot.Conversation {
 		t.Helper()
-		body, _ := json.Marshal(copilot.Request{Message: msg, Graph: &page})
-		req := httptest.NewRequest("POST", "/api/copilot/conversations", bytes.NewReader(body))
-		req.Header.Set("Content-Type", "application/json")
-		req = req.WithContext(authn.WithPrincipal(t.Context(), who))
-		rec := httptest.NewRecorder()
-		handler.ServeHTTP(rec, req)
-		if rec.Code != status {
-			t.Fatalf("%s: %d want %d %.250s", msg, rec.Code, status, rec.Body.String())
-		}
-		var c copilot.Conversation
-		if status == 200 {
-			if err := json.Unmarshal(rec.Body.Bytes(), &c); err != nil || len(c.Turns) != 1 || c.Turns[0].Skill == nil {
-				t.Fatalf("%s: %.450s", msg, rec.Body.String())
-			}
-		}
-		return c
+		return requestGraphSkill(t, handler, who, msg, page, status)
 	}
 	for _, test := range []struct {
 		idx             int
@@ -228,4 +213,24 @@ func checkGraphSkills(t *testing.T, handler http.Handler, user, other authn.Prin
 	denied := user
 	denied.Permissions = nil
 	request(denied, "互保闭环", base, 403)
+}
+
+func requestGraphSkill(t *testing.T, handler http.Handler, who authn.Principal, msg string, page copilot.GraphPage, status int) copilot.Conversation {
+	t.Helper()
+	body, _ := json.Marshal(copilot.Request{Message: msg, Graph: &page})
+	req := httptest.NewRequest("POST", "/api/copilot/conversations", bytes.NewReader(body))
+	req.Header.Set("Content-Type", "application/json")
+	req = req.WithContext(authn.WithPrincipal(t.Context(), who))
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	if rec.Code != status {
+		t.Fatalf("%s: %d want %d %.250s", msg, rec.Code, status, rec.Body.String())
+	}
+	var c copilot.Conversation
+	if status == 200 {
+		if err := json.Unmarshal(rec.Body.Bytes(), &c); err != nil || len(c.Turns) != 1 || c.Turns[0].Skill == nil {
+			t.Fatalf("%s: %.450s", msg, rec.Body.String())
+		}
+	}
+	return c
 }

@@ -14,6 +14,7 @@ import (
 
 	"dintal.io/harvest/aip/copilot"
 	aipfunction "dintal.io/harvest/aip/function"
+	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/ontology/query"
@@ -232,11 +233,13 @@ func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
 	writeGraphResult(w, r, map[string]any{"nodes": nodes}, err)
 }
 
-type graphEvaluator struct{ server *server }
+type graphEvaluator struct {
+	functions *functions.Service
+	runtime   *logicruntime.Runtime
+}
 
 func (adapter graphEvaluator) EvaluateFunction(ctx context.Context, namespace string, def functions.Definition, inputs map[string]any) (map[string]any, error) {
-	deps := adapter.server.deps
-	if deps.Functions == nil {
+	if adapter.functions == nil {
 		return nil, query.ErrInvalid
 	}
 	values := make(map[string]any, len(inputs))
@@ -249,9 +252,9 @@ func (adapter graphEvaluator) EvaluateFunction(ctx context.Context, namespace st
 		}
 		values[k] = v
 	}
-	run, err := aipfunction.EvaluateDefinition(ctx, deps.Functions, namespace, def, values)
+	run, err := aipfunction.EvaluateDefinition(ctx, adapter.functions, namespace, def, values)
 	if err != nil {
-		if deps.Functions.ValidateValues(ctx, namespace, def.Spec.Inputs, values) == nil {
+		if adapter.functions.ValidateValues(ctx, namespace, def.Spec.Inputs, values) == nil {
 			run, err = aipfunction.Evaluate(ctx, def.Spec, values)
 		}
 	}
@@ -262,8 +265,7 @@ func (adapter graphEvaluator) EvaluateFunction(ctx context.Context, namespace st
 }
 
 func (adapter graphEvaluator) EvaluateRule(ctx context.Context, namespace, ruleID, version, actor string, inputs map[string]any) (bool, error) {
-	deps := adapter.server.deps
-	if deps.LogicRuntime == nil {
+	if adapter.runtime == nil {
 		return false, query.ErrInvalid
 	}
 	values := make(map[string]any, len(inputs))
@@ -276,7 +278,7 @@ func (adapter graphEvaluator) EvaluateRule(ctx context.Context, namespace, ruleI
 		}
 		values[k] = v
 	}
-	run, err := deps.LogicRuntime.RunPinned(ctx, namespace, ruleID, version, actor, values, false)
+	run, err := adapter.runtime.RunPinned(ctx, namespace, ruleID, version, actor, values, false)
 	if err != nil {
 		return false, err
 	}

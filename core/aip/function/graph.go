@@ -84,6 +84,19 @@ func (b GraphBinding) checkPorts(req graph.QueryRequest) ([]byte, error) {
 // InvokeGraph pins the model for the whole run. A page may use a template
 // that is unavailable to Copilot. Always check that distinction server-side.
 func InvokeGraph(ctx context.Context, svc *graph.Service, scope graph.Scope, req graph.QueryRequest, skillID, id, version string) (*graph.QueryResponse, error) {
+	return invokeGraph(ctx, svc, scope, req, skillID, id, version, nil)
+}
+
+// InvokeGraphBranch uses the same registered function, port and Skill checks.
+// The branch is chosen by the server and is not an input port.
+func InvokeGraphBranch(ctx context.Context, svc *graph.Service, scope graph.Scope, req graph.QueryRequest, skillID, id, version string, branch *graph.GraphBranch) (*graph.QueryResponse, error) {
+	if branch == nil {
+		return nil, query.ErrInvalid
+	}
+	return invokeGraph(ctx, svc, scope, req, skillID, id, version, branch)
+}
+
+func invokeGraph(ctx context.Context, svc *graph.Service, scope graph.Scope, req graph.QueryRequest, skillID, id, version string, branch *graph.GraphBranch) (*graph.QueryResponse, error) {
 	b, ok := RegisteredGraph(req.Mode)
 	if !ok || b.Spec.ID != id || b.Spec.Version != version || (skillID != "" && b.SkillID != skillID) ||
 		req.Shock != nil || req.DisabledEdgeIDs != nil || req.ActionSimulation != nil || req.Spec != nil ||
@@ -116,7 +129,12 @@ func InvokeGraph(ctx context.Context, svc *graph.Service, scope graph.Scope, req
 	if req.AnchorID != "" && len(req.ScopeNodeIDs) > 0 && !slices.Contains(req.ScopeNodeIDs, req.AnchorID) {
 		return nil, query.ErrInvalid
 	}
-	out, err := view.Query(ctx, scope, req)
+	var out *graph.QueryResponse
+	if branch == nil {
+		out, err = view.Query(ctx, scope, req)
+	} else {
+		out, err = view.QueryBranch(ctx, scope, branch, req)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -126,6 +144,15 @@ func InvokeGraph(ctx context.Context, svc *graph.Service, scope graph.Scope, req
 	_, live, _, err := svc.PublishedView(scope)
 	if err != nil || live != model {
 		return nil, query.ErrInvalid
+	}
+	if branch != nil {
+		if out.Baseline == nil {
+			return nil, query.ErrInvalid
+		}
+		raw, err = json.Marshal([]any{json.RawMessage(raw), out.Baseline})
+		if err != nil {
+			return nil, err
+		}
 	}
 	out.FunctionRun = &graph.FunctionRun{ID: id, Version: version, RunID: rand.Text(), RequestHash: fmt.Sprintf("%x", sha256.Sum256(raw)), Domain: model.Domain, ModelVersion: model.Version}
 	return out, nil

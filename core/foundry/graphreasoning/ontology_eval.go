@@ -59,45 +59,48 @@ func (svc *Service) WithEvaluator(eval Evaluator) *Service {
 }
 
 type loadedRuleAsset struct {
-	Meta       SkeletonRuleMeta
-	PortTypes  map[string]string
-	Executable bool
+	// Include the complete contract and executable configuration in baseline
+	// identities, even if the reduced UI metadata does not change.
+	DefinitionDigest string
+	Meta             SkeletonRuleMeta
+	PortTypes        map[string]string
+	Executable       bool
 }
 
 type ontologyAssetBundle struct {
-	Namespace      string
-	CalcFunctions  []functions.Definition
-	AllFunctions   []SkeletonFunctionMeta
-	Rules          []loadedRuleAsset
-	SceneByEntity  map[string]string
-	Skeleton       OntologySkeleton
+	Namespace     string
+	CalcFunctions []functions.Definition
+	AllFunctions  []SkeletonFunctionMeta
+	Rules         []loadedRuleAsset
+	SceneByEntity map[string]string
+	Skeleton      OntologySkeleton
 }
 
 var fallbackRelationPropLabels = map[string]string{
-	"share_bps":           "持股/交易占比",
-	"paid_in_fen":         "实缴出资额",
-	"beneficial_bps":      "受益/实控比例",
-	"control_kind":        "控制方式",
-	"control_basis":       "实控认定依据",
-	"amount_fen":          "担保责任金额",
+	"share_bps":            "持股/交易占比",
+	"paid_in_fen":          "实缴出资额",
+	"beneficial_bps":       "受益/实控比例",
+	"control_kind":         "控制方式",
+	"control_basis":        "实控认定依据",
+	"amount_fen":           "担保责任金额",
 	"guarantee_amount_fen": "担保责任金额",
-	"nature":              "担保责任性质",
-	"resolution_verified": "股东会/董事会决议已核验",
-	"party_role":          "融资参与角色",
-	"ownership_share_bps": "共有物权份额",
-	"lease_end_date":      "租约到期日",
-	"annual_rent_fen":     "年租金",
-	"has_waiver_letter":   "破租承诺函已收齐",
-	"direction":           "购销方向",
-	"annual_trade_fen":    "年度交易额",
-	"contract_role":       "合同签约角色",
-	"role_title":          "治理职务",
-	"valid_from":          "任职起始日",
-	"valid_to":            "任职截止日",
-	"kinship_kind":        "亲属关系类别",
-	"revenue_share_bps":   "并表营收占比",
-	"debt_share_bps":      "并表负债占比",
-	"change_kind":         "并表变动类别",
+	"nature":               "担保责任性质",
+	"resolution_verified":  "股东会/董事会决议已核验",
+	"party_role":           "融资参与角色",
+	"ownership_share_bps":  "共有物权份额",
+	"lease_end_date":       "租约到期日",
+	"annual_rent_fen":      "年租金",
+	"has_waiver_letter":    "破租承诺函已收齐",
+	"direction":            "购销方向",
+	"annual_trade_fen":     "年度交易额",
+	"contract_role":        "合同签约角色",
+	"role_title":           "治理职务",
+	"valid_from":           "任职起始日",
+	"valid_to":             "任职截止日",
+	"kinship_kind":         "亲属关系类别",
+	"revenue_share_bps":    "并表营收占比",
+	"debt_share_bps":       "并表负债占比",
+	"change_kind":          "并表变动类别",
 }
 
 var fallbackInterfacePropLabels = map[string]string{
@@ -288,7 +291,12 @@ func parseRulePayload(id, name, version, status string, contractRaw, configRaw j
 	if joined == nil {
 		joined = []string{}
 	}
+	digest, err := hashJSON([]json.RawMessage{contractRaw, configRaw})
+	if err != nil {
+		return loadedRuleAsset{}, false
+	}
 	return loadedRuleAsset{
+		DefinitionDigest: digest,
 		Meta: SkeletonRuleMeta{
 			ID:              id,
 			Name:            cmp.Or(strings.TrimSpace(name), id),
@@ -988,6 +996,11 @@ func buildActionSuggestedParams(ctx context.Context, eval Evaluator, model *sche
 }
 
 func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *schema.OntologyModel, bundle *ontologyAssetBundle, fullGraph *graph, allAdj map[string][]step, node Node) Node {
+	if fullGraph != nil && fullGraph.truncated {
+		initNodeSlices(&node)
+		node.RiskStatus = "missing_evidence"
+		return node
+	}
 	initNodeSlices(&node)
 	node.Interfaces = []string{}
 	node.InterfaceProjections = []NodeInterfaceProjection{}
@@ -1212,6 +1225,7 @@ func (svc *Service) enrichSubgraph(ctx context.Context, scope Scope, model *sche
 	}
 	var allAdj map[string][]step
 	if fullGraph != nil {
+		sub.Truncated = sub.Truncated || fullGraph.truncated
 		allAdj = fullGraph.adjacency(nil, "both")
 	}
 	for i := range sub.Nodes {

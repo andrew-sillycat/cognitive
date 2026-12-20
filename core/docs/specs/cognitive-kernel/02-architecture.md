@@ -31,7 +31,7 @@ flowchart TB
     PROJ["同事务时空属性图投射器 (ontology/projection/lpg + ontology/spatial)\n三元组实时折叠 AGE Vertex/Edge + PostGIS 几何与 H3 网格双写"]
     OAG["读侧：OAG 语义与时空图网关 (ontology/oag + aip/contextcompiler)\nopenCypher Core + 双时态切片 + PostGIS 空间混编 + Lazy Upcast"]
     EVAL["双轨同源求值与门禁 (aip/function + aip/logic)\nReasoningSPI 智能基线 ↔ CEL+Decimal 结晶 · dwell_duration · 1秒熔断"]
-    SEAL["沙箱回测与封存器 (ontology/sandbox + foundry/seal)\ntx_seq 水位线快照回放 · Ed25519 单调防回滚封存"]
+    SEAL["只读回放与封存器 (ontology/overlay + foundry/seal)\nsnapshot_id 冻结输入回放 · Ed25519 单调防回滚封存"]
   end
 
   subgraph PGBase["重型 PostgreSQL 16+ 一体化底座（单集群同一 ACID 事务边界）"]
@@ -207,8 +207,8 @@ CREATE TABLE object_heads (
 
 -- 7. 双时态三元组/断言追加账本（Bitemporal Triple Ledger）：严禁 UPDATE/DELETE 覆盖历史业务值
 CREATE TABLE fact_assertions (
-    tx_seq             BIGSERIAL PRIMARY KEY,          -- 全局单调递增水位线（零拷贝快照与认知时间穿梭锚点）
-    assertion_id       TEXT NOT NULL UNIQUE,
+    tx_seq             BIGINT NOT NULL,                -- 租户内按提交排序，同一事实事务共享
+    assertion_id       TEXT PRIMARY KEY,
     tenant_id          TEXT NOT NULL,
     case_id            TEXT NOT NULL REFERENCES case_ledger(case_id),
     subject_ref        TEXT NOT NULL,                  -- "<EntityType>:<ObjectID>"
@@ -306,7 +306,7 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
      - **乐观锁前置**：所有针对已有对象的写操作先锁并校验 `object_heads.instance_rev = $expected_instance_rev`（不匹配当场回滚并返回 `409 CONFLICT_STALE_REVISION`），通过后 `instance_rev + 1`；
      - **状态跃迁守卫**：任何修改 `business_state` 的请求必须匹配 TBox `TransitionDef`，通过前置 `LogicGuard` 后更新 `object_heads.state_entered_at` 并投射进 AGE 顶点（禁止通过普通 `facts:propose` 覆盖 `business_state`）；
      - **草稿与正式隔离**：`AI_DRAFT_PENDING` 落 `graph_scope = "case:<case_id>"`（同步投射 `entity_spatial_projection` 的对应 `case` 作用域）并递增 `pending_draft_count`；`facts:adopt` 实名采信后 `MERGE` 更新 `"global"` 正式顶点/边与空间投影，扣减 `pending_draft_count`；
-   - **可重建性保证**：`onto_graph` 与 `entity_spatial_projection` 可在任意时刻清空后，按 `fact_assertions` 的 `tx_seq` 从 `1` 顺序重放 100% 无损重建。
+   - **投影重建条件**　只有具备完整基线和全部提交增量的来源才能重建。按租户内 `tx_seq` 顺序消费，每次完整应用同一事务的所有断言后再推进游标，重复消费按断言标识去重。缺少版本、断言或撤权信息时停止重建并报告。当前只读基线不能代替完整账本。
 
 ---
 
@@ -327,7 +327,7 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
    - 编译器在 AST 层对路径上每一个节点与边强制注入 `tenant_id = $__tenant` 与 `graph_scope IN ['global', $__case_scope]`（若请求指定 `confirmed_only: true` 则仅限 `'global'`），并强制封顶 `LIMIT <= 200`、单跳扇出上限 `fan_out <= 200`；
    - **双时态过滤（对齐端侧 `CypherLite` `AT TIME`）**：
      - 默认返回当前有效拓扑（自动织入 `r.valid_to_ms IS NULL OR r.valid_to_ms > $__now_ms`）；
-     - 当请求携带 `temporal_filter.as_of_valid_time` 时，织入业务有效时间窗口谓词；当携带 `temporal_filter.as_of_recorded_at`（或 `as_of_tx_seq`）做历史合规抗辩穿梭时，自动路由至基于 `tx_seq` 投影的只读快照图空间执行相同 Cypher 查询。
+     - `temporal_filter.as_of_valid_time` 按业务生效时点过滤。按入库时间或 `as_of_tx_seq` 追溯时必须先定位[可恢复的快照](../../architecture/technical/overlay-eval-scenario-spec.md)，校验内容、依赖和当前权限。无法精确定位时拒绝，禁止从实时图补数。1A 仅支持已冻结的指定画布。
 3. **时空属性图混编执行与内建高精度图算子**：
    - 在 PostgreSQL 单条参数化 SQL 中可执行 **`SELECT * FROM cypher('onto_graph', $$ ... $$, $params)` 关联 `entity_spatial_projection` 的 `PostGIS` GiST 算子**（`ST_DWithin` 米级球面距离、`ST_Contains` 围栏落位、`ST_Intersects` 多边形交叠），单次往返完成如 *“3 跳内隐性关联且实际办公距离 `< 100m`”* 的时空图联合穿透；
    - 若请求指定内建确定性领域图算子，在捞出的局部子图上用纯 Go + `shopspring/decimal` 执行：
@@ -402,7 +402,7 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
 | `POST /v1/packs/{id}/commits` | 提交构件级 JSON 变更或飞轮结晶提案（语义 PR 草稿） | Builder Agent / Human | **是** |
 | `POST /v1/packs/{id}/diff` · `merge` | 构件级 JSON 语义 Diff、AST 爆炸半径与 LCA 三方合并 | Builder Agent / Human | **是** |
 | `POST /v1/releases:compile-gate` | 静态合规、Shape/一致性、`openCypher Core` 与写传染门禁 | Agent / CI / Workbench | **是** |
-| `POST /v1/sandbox:replay` | 基于 `tx_seq` 时间点重放的双版本/双模型样本卷回测账单 | Builder Agent / Human | **是** |
+| `POST /v1/sandbox:replay` | 基于 `snapshot_id` 冻结输入重放的双版本/双模型样本卷回测账单 | Builder Agent / Human | **是** |
 | `POST /v1/releases` · `POST /v1/channels/{ch}:activate` | **签发不可变 Release 与生产通道乐观锁 CAS 切流** | **仅具名 Human 终审人** | **严禁暴露给 MCP** |
 | `POST /v1/views:export` | 导出浅 Copy `ViewDescriptor` 或深 Copy `.cogslice.json` | Workbench / Human | 否 |
 | `POST /v1/oag:query` | JSON 图查询 / 受控 `OAG-Cypher` + 双时态切片 + PostGIS 空间邻近/围栏过滤 + 穿透/环路图算子 | Role Agent / 前端 / 治理台 | **是** |

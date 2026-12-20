@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"time"
 
 	"dintal.io/ontology/registry"
 )
@@ -92,7 +93,7 @@ func (s *RegistryStore) Delete(ctx context.Context, id string) error {
 }
 
 func (s *RegistryStore) GetRelation(ctx context.Context, id string) (*registry.RelationInstance, error) {
-	row := pgQueryRow(ctx, s.db, "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs FROM entity_relation WHERE relation_id=?", id)
+	row := pgQueryRow(ctx, s.db, "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs,effective_from,effective_to FROM entity_relation WHERE relation_id=?", id)
 	return scanRelation(row)
 }
 
@@ -100,18 +101,36 @@ func (s *RegistryStore) PutRelation(ctx context.Context, r *registry.RelationIns
 	if r.ID == "" {
 		r.ID = registry.ComputeScopedRelationID(r.RelationType, r.FromEntityID, r.ToEntityID, r.IdentityProps, r.Props)
 	}
-	props, _ := json.Marshal(r.Props)
+	props, err := json.Marshal(r.Props)
+	if err != nil {
+		return err
+	}
 	refs, _ := json.Marshal(r.ProvenanceRefs)
-	_, err := pgExec(ctx, s.db,
-		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs)
-		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
-		 ON CONFLICT (relation_id) DO UPDATE SET properties=EXCLUDED.properties,confidence=EXCLUDED.confidence,run_id=EXCLUDED.run_id,review_state=EXCLUDED.review_state,lifecycle_state=EXCLUDED.lifecycle_state,schema_version=EXCLUDED.schema_version,provenance_refs=EXCLUDED.provenance_refs`,
-		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.Confidence, nullStr(r.RunID), nullStr(r.ReviewState), r.LifecycleState, r.SchemaVersion, refs)
-	return err
+	from, until, err := r.WriteInterval(time.Now())
+	if err != nil {
+		return err
+	}
+	result, err := pgExec(ctx, s.db,
+		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs,effective_from,effective_to)
+ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+ ON CONFLICT(relation_id) DO UPDATE SET properties=excluded.properties,confidence=excluded.confidence,run_id=excluded.run_id,review_state=excluded.review_state,lifecycle_state=excluded.lifecycle_state,schema_version=excluded.schema_version,provenance_refs=excluded.provenance_refs,
+ effective_from=CASE WHEN ? THEN entity_relation.effective_from ELSE excluded.effective_from END,
+ effective_to=CASE WHEN ? THEN entity_relation.effective_to ELSE excluded.effective_to END
+ WHERE entity_relation.tenant_id=excluded.tenant_id AND entity_relation.from_entity_id=excluded.from_entity_id AND entity_relation.to_entity_id=excluded.to_entity_id AND entity_relation.relation_type=excluded.relation_type`,
+		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.Confidence, nullStr(r.RunID), nullStr(r.ReviewState), r.LifecycleState, r.SchemaVersion, refs, from, until, r.EffectiveFrom.IsZero(), r.EffectiveFrom.IsZero())
+	if err != nil {
+		return err
+	}
+	if n, err := result.RowsAffected(); err != nil {
+		return err
+	} else if n != 1 {
+		return fmt.Errorf("relation identity conflict")
+	}
+	return nil
 }
 
 func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.RelationFilter) ([]*registry.RelationInstance, error) {
-	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs FROM entity_relation WHERE 1=1"
+	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs,effective_from,effective_to FROM entity_relation WHERE 1=1"
 	var args []any
 	if filter.TenantID != "" {
 		q += " AND tenant_id=?"
@@ -151,7 +170,7 @@ func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.Rela
 	defer rows.Close()
 	var result []*registry.RelationInstance
 	for rows.Next() {
-		relation, err := scanRelationRows(rows)
+		relation, err := scanRelation(rows)
 		if err != nil {
 			return nil, err
 		}
@@ -202,29 +221,12 @@ func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 	return &e, nil
 }
 
-func scanRelation(row *sql.Row) (*registry.RelationInstance, error) {
+func scanRelation(row rowScanner) (*registry.RelationInstance, error) {
 	var relation registry.RelationInstance
 	var propsJSON, refsJSON []byte
 	var runID, reviewState sql.NullString
 	var confidence sql.NullFloat64
-	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
-	if err != nil {
-		return nil, err
-	}
-	_ = json.Unmarshal(propsJSON, &relation.Props)
-	_ = json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
-	relation.Confidence = relationConfidence(confidence)
-	relation.RunID = runID.String
-	relation.ReviewState = reviewState.String
-	return &relation, nil
-}
-
-func scanRelationRows(rows *sql.Rows) (*registry.RelationInstance, error) {
-	var relation registry.RelationInstance
-	var propsJSON, refsJSON []byte
-	var runID, reviewState sql.NullString
-	var confidence sql.NullFloat64
-	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
+	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON, &relation.EffectiveFrom, &relation.EffectiveTo)
 	if err != nil {
 		return nil, err
 	}

@@ -249,5 +249,6 @@ func (t *Tx) QueryRowContext(ctx context.Context, query string, args ...any) *sq
 	return t.raw.QueryRowContext(ctx, Rebind(t.dialect, query), args...)
 }
 
-func (t *Tx) Commit() error   { return t.raw.Commit() }
-func (t *Tx) Rollback() error { return t.raw.Rollback() }
+func (t *Tx) Dialect() Dialect { return t.dialect }
+func (t *Tx) Commit() error    { return t.raw.Commit() }
+func (t *Tx) Rollback() error  { return t.raw.Rollback() }

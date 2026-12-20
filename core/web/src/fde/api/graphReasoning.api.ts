@@ -428,6 +428,7 @@ export interface GraphPenetrationHolder {
   humanControlVerified?: boolean
   humanControlBasis?: string
   verificationState?:
+    | 'incomplete'
     | 'verified_match'
     | 'verified_human_only'
     | 'unverified_candidate'

@@ -83,6 +83,10 @@ func (svc *Service) Query(ctx context.Context, scope Scope, req QueryRequest) (*
 }
 
 func (svc *Service) queryModel(ctx context.Context, scope Scope, model *schema.OntologyModel, req QueryRequest) (*QueryResponse, error) {
+	return svc.queryGraph(ctx, scope, model, req, nil)
+}
+
+func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.OntologyModel, req QueryRequest, branch *GraphBranch) (*QueryResponse, error) {
 	var err error
 	ctx, cancel := context.WithTimeout(ctx, queryTimeout)
 	defer cancel()
@@ -152,50 +156,41 @@ func (svc *Service) queryModel(ctx context.Context, scope Scope, model *schema.O
 			return nil, err
 		}
 		req.ScopeNodeIDs = cleanedScope
-		loadRequired = append(loadRequired, cleanedScope...)
-	}
-	loaded, _, _, err := svc.load(ctx, scope.DataTenant, model, loadRequired, nil)
-	if err != nil {
-		return nil, err
-	}
-	if req.Mode == "penetrate" && len(req.Spec.TargetTypes) > 0 && !slices.Contains(req.Spec.TargetTypes, loaded.nodes[req.TargetID].EntityType) {
-		return nil, query.ErrInvalid
-	}
-	authoritative := loaded
-	data := loaded
-	if len(req.ScopeNodeIDs) > 0 {
-		data = loaded.clone()
-		if err := data.restrictToNodes(req.ScopeNodeIDs); err != nil {
-			return nil, err
-		}
-		for _, id := range required {
-			if _, ok := data.nodes[id]; !ok {
+		for _, id := range loadRequired {
+			if !slices.Contains(cleanedScope, id) {
 				return nil, query.ErrInvalid
 			}
 		}
+		loadRequired = cleanedScope
 	}
-	data.truncated = data.truncated || clipped
-	bundle, err := svc.loadOntologyAssets(ctx, scope, model, nil, nil)
+	data, bundle, info, err := svc.readQueryGraph(ctx, scope, model, loadRequired, req.ScopeNodeIDs, branch)
 	if err != nil {
 		return nil, err
 	}
-	out := &QueryResponse{Mode: req.Mode, Paths: []PathResult{}, Cycles: []CycleResult{}, Warnings: []string{}}
+	if req.Mode == "penetrate" && len(req.Spec.TargetTypes) > 0 && !slices.Contains(req.Spec.TargetTypes, data.nodes[req.TargetID].EntityType) {
+		return nil, query.ErrInvalid
+	}
+	data.truncated = data.truncated || clipped
+	out := &QueryResponse{Baseline: info, Mode: req.Mode, Paths: []PathResult{}, Cycles: []CycleResult{}, Warnings: []string{}}
 	switch req.Mode {
 	case "expand":
 		out.Graph, _ = data.expand(required, req)
-		svc.enrichSubgraph(ctx, scope, model, bundle, authoritative, &out.Graph)
+		svc.enrichSubgraph(ctx, scope, model, bundle, data, &out.Graph)
 	case "simulate":
 		if err := svc.simulateWithOntology(ctx, scope, model, bundle, data, required, req, out); err != nil {
 			return nil, err
 		}
 	default:
 		data.search(ctx, req, out)
-		svc.enrichSubgraph(ctx, scope, model, bundle, authoritative, &out.Graph)
+		svc.enrichSubgraph(ctx, scope, model, bundle, data, &out.Graph)
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
 	out.Truncated = out.Graph.Truncated
+	if out.Truncated {
+		out.Warnings = append(out.Warnings, "结果不完整，仅展示已返回的关联。请缩小范围后重查。")
+	}
 	return out, nil
 }
 
@@ -453,6 +448,8 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 				holder.HumanControlBasis = basis
 			}
 			switch {
+			case data.truncated:
+				holder.VerificationState = "incomplete"
 			case holder.HumanControlVerified && holder.ExceedsControlThreshold:
 				holder.VerificationState = "verified_match"
 			case holder.HumanControlVerified:

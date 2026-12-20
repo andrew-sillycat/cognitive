@@ -345,6 +345,7 @@ type QueryRequest struct {
 }
 
 type QueryResponse struct {
+	Baseline    *BaselineInfo      `json:"baseline,omitempty"`
 	FunctionRun *FunctionRun       `json:"functionRun,omitempty"`
 	Mode        string             `json:"mode"`
 	Graph       Subgraph           `json:"graph"`
@@ -392,7 +393,7 @@ type PenetrationHolder struct {
 	ExceedsControlThreshold bool              `json:"exceedsControlThreshold"`
 	HumanControlVerified    bool              `json:"humanControlVerified"`
 	HumanControlBasis       string            `json:"humanControlBasis,omitempty"`
-	VerificationState       string            `json:"verificationState"` // "verified_match" | "verified_human_only" | "unverified_candidate" | "below_threshold"
+	VerificationState       string            `json:"verificationState"` // "verified_match" | "verified_human_only" | "unverified_candidate" | "below_threshold" | "incomplete"
 	Paths                   []PenetrationPath `json:"paths"`
 }
 

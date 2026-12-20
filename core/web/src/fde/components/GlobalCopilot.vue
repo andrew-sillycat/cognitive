@@ -89,7 +89,7 @@
           </template>
         </section>
         <section v-else-if="turn.skill" class="report graph-report">
-          <small>{{ turn.skill.label || '关系探索' }} · {{ turn.skill.status === 'complete' ? '已查询' : '任务提示' }} · {{ turn.version }}</small>
+          <small>{{ turn.skill.label || '关系探索' }} · {{ turn.skill.truncated ? '结果不完整' : turn.skill.status === 'complete' ? '已查询' : '任务提示' }} · {{ turn.version }}</small>
           <div v-if="turn.skill.conditions" class="conditions">{{ turn.skill.conditions }}</div>
           <p class="answer">{{ turn.answer }}</p>
           <p v-for="warning in turn.skill.warnings" :key="warning" class="note">{{ warning }}</p>
@@ -104,7 +104,7 @@
           <div v-if="live?.id === turn.id && graph && !graph.blocked" class="graph-actions">
             <button type="button" @click="locate(0)">在图上查看</button>
             <template v-if="live.preview.result.paths.length > 1">
-              <button type="button" @click="locate(0, true)">只看最短</button>
+              <button v-if="!turn.skill.truncated" type="button" @click="locate(0, true)">只看最短</button>
               <button v-for="i in Math.min(live.preview.result.paths.length, 5)" :key="i" type="button" @click="locate(i - 1)">路径 {{ i }}</button>
             </template>
           </div>

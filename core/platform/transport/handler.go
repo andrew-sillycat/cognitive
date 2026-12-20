@@ -139,23 +139,29 @@ type server struct {
 	deps Deps
 }
 
+// GraphService wires the same calculation and pinned rule runtimes for
+// the HTTP handlers, Copilot and server-side branch queries.
+func (deps Deps) GraphService() *graphreasoning.Service {
+	svc := deps.GraphReasoning
+	if deps.Functions != nil || deps.LogicAssets != nil {
+		svc = svc.WithAssets(deps.Functions, deps.LogicAssets)
+	}
+	if deps.Functions != nil || deps.LogicRuntime != nil {
+		svc = svc.WithEvaluator(graphEvaluator{functions: deps.Functions, runtime: deps.LogicRuntime})
+	}
+	return svc
+}
+
 // NewHandler 把 cognitive 服务层投影成 /api/cognitive/... 路由,返回可挂载的 http.Handler。
 func NewHandler(deps Deps) http.Handler {
 	if deps.SceneViews != nil && (deps.Functions != nil || deps.LogicAssets != nil) {
 		deps.SceneViews = deps.SceneViews.WithAssets(deps.Functions, deps.LogicAssets)
 	}
-	s := &server{deps: deps}
-	if s.deps.GraphReasoning != nil {
-		if s.deps.Functions != nil || s.deps.LogicAssets != nil {
-			s.deps.GraphReasoning = s.deps.GraphReasoning.WithAssets(s.deps.Functions, s.deps.LogicAssets)
-		}
-		if s.deps.Functions != nil || s.deps.LogicRuntime != nil {
-			s.deps.GraphReasoning = s.deps.GraphReasoning.WithEvaluator(graphEvaluator{s})
-		}
-		if s.deps.Copilot != nil {
-			s.deps.Copilot = s.deps.Copilot.WithGraph(s.deps.GraphReasoning, s.deps.PilotTenant)
-		}
+	deps.GraphReasoning = deps.GraphService()
+	if deps.GraphReasoning != nil && deps.Copilot != nil {
+		deps.Copilot = deps.Copilot.WithGraph(deps.GraphReasoning, deps.PilotTenant)
 	}
+	s := &server{deps: deps}
 	mux := http.NewServeMux()
 	if deps.OSDK != nil {
 		s.registerOSDK(mux)

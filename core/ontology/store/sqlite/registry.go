@@ -5,13 +5,14 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"time"
 
 	"dintal.io/ontology/registry"
 )
 
 // RegistryStore 镜像 mysql.RegistryStore，逐方法对照移植。
 // 与 mysql 版的唯一差异：ON DUPLICATE KEY UPDATE → ON CONFLICT(...) DO UPDATE SET col=excluded.col。
-// scanEntity/scanEntityRows/scanRelation/scanRelationRows 保留；relationConfidence、nullStr 已在 helpers.go，此处不重定义。
+// scanEntity/scanEntityRows/scanRelation 保留；relationConfidence、nullStr 已在 helpers.go，此处不重定义。
 type RegistryStore struct {
 	db *sql.DB
 }
@@ -94,10 +95,8 @@ func (s *RegistryStore) Delete(ctx context.Context, id string) error {
 	return err
 }
 
-// GetRelation 与 mysql 版保持一致地保留了 SELECT discovery_mode 列（PutRelation/QueryRelations 不查它）。
-// 这是 mysql 包里既有的不一致，镜像移植原样保留，不在 sqlite 侧擅自修正。
 func (s *RegistryStore) GetRelation(ctx context.Context, id string) (*registry.RelationInstance, error) {
-	row := s.db.QueryRowContext(ctx, "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs FROM entity_relation WHERE relation_id=?", id)
+	row := s.db.QueryRowContext(ctx, "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs,effective_from,effective_to FROM entity_relation WHERE relation_id=?", id)
 	return scanRelation(row)
 }
 
@@ -105,21 +104,40 @@ func (s *RegistryStore) PutRelation(ctx context.Context, r *registry.RelationIns
 	if r.ID == "" {
 		r.ID = registry.ComputeScopedRelationID(r.RelationType, r.FromEntityID, r.ToEntityID, r.IdentityProps, r.Props)
 	}
-	props, _ := json.Marshal(r.Props)
+	props, err := json.Marshal(r.Props)
+	if err != nil {
+		return err
+	}
 	refs, _ := json.Marshal(r.ProvenanceRefs)
-	// PutRelation 不写 effective_from，该列取 DEFAULT datetime('now')；故同 relation_id 重写时
-	// 仅 PK(relation_id) 冲突，UNIQUE(from_entity_id,relation_type,to_entity_id,effective_from) 因新时间戳不触发。
-	// ON CONFLICT 目标锁定 PK relation_id，与 mysql ON DUPLICATE KEY 在此场景下的实际行为等价。
-	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs)
-		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
-		 ON CONFLICT(relation_id) DO UPDATE SET properties=excluded.properties,confidence=excluded.confidence,run_id=excluded.run_id,review_state=excluded.review_state,lifecycle_state=excluded.lifecycle_state,schema_version=excluded.schema_version,provenance_refs=excluded.provenance_refs`,
-		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.Confidence, nullStr(r.RunID), nullStr(r.ReviewState), r.LifecycleState, r.SchemaVersion, refs)
-	return err
+	from, until, err := r.WriteInterval(time.Now())
+	if err != nil {
+		return err
+	}
+	var end any
+	if until != nil {
+		end = until.Format("2006-01-02T15:04:05.000000Z")
+	}
+	result, err := s.db.ExecContext(ctx,
+		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs,effective_from,effective_to)
+ VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+ ON CONFLICT(relation_id) DO UPDATE SET properties=excluded.properties,confidence=excluded.confidence,run_id=excluded.run_id,review_state=excluded.review_state,lifecycle_state=excluded.lifecycle_state,schema_version=excluded.schema_version,provenance_refs=excluded.provenance_refs,
+ effective_from=CASE WHEN ? THEN entity_relation.effective_from ELSE excluded.effective_from END,
+ effective_to=CASE WHEN ? THEN entity_relation.effective_to ELSE excluded.effective_to END
+ WHERE entity_relation.tenant_id=excluded.tenant_id AND entity_relation.from_entity_id=excluded.from_entity_id AND entity_relation.to_entity_id=excluded.to_entity_id AND entity_relation.relation_type=excluded.relation_type`,
+		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.Confidence, nullStr(r.RunID), nullStr(r.ReviewState), r.LifecycleState, r.SchemaVersion, refs, from.Format("2006-01-02T15:04:05.000000Z"), end, r.EffectiveFrom.IsZero(), r.EffectiveFrom.IsZero())
+	if err != nil {
+		return err
+	}
+	if n, err := result.RowsAffected(); err != nil {
+		return err
+	} else if n != 1 {
+		return fmt.Errorf("relation identity conflict")
+	}
+	return nil
 }
 
 func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.RelationFilter) ([]*registry.RelationInstance, error) {
-	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs FROM entity_relation WHERE 1=1"
+	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs,effective_from,effective_to FROM entity_relation WHERE 1=1"
 	var args []any
 	if filter.TenantID != "" {
 		q += " AND tenant_id=?"
@@ -159,13 +177,13 @@ func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.Rela
 	defer rows.Close()
 	var result []*registry.RelationInstance
 	for rows.Next() {
-		relation, err := scanRelationRows(rows)
+		relation, err := scanRelation(rows)
 		if err != nil {
 			return nil, err
 		}
 		result = append(result, relation)
 	}
-	return result, nil
+	return result, rows.Err()
 }
 
 func scanEntity(row *sql.Row) (*registry.Entity, error) {
@@ -212,34 +230,30 @@ func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 	return &e, nil
 }
 
-func scanRelation(row *sql.Row) (*registry.RelationInstance, error) {
+func scanRelation(row rowScanner) (*registry.RelationInstance, error) {
 	var relation registry.RelationInstance
 	var propsJSON, refsJSON []byte
 	var runID, reviewState sql.NullString
 	var confidence sql.NullFloat64
-	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
+	var from string
+	var until sql.NullString
+	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON, &from, &until)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(propsJSON, &relation.Props)
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
-	relation.Confidence = relationConfidence(confidence)
-	relation.RunID = runID.String
-	relation.ReviewState = reviewState.String
-	return &relation, nil
-}
-
-func scanRelationRows(rows *sql.Rows) (*registry.RelationInstance, error) {
-	var relation registry.RelationInstance
-	var propsJSON, refsJSON []byte
-	var runID, reviewState sql.NullString
-	var confidence sql.NullFloat64
-	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
+	relation.EffectiveFrom, err = parseFactTime(from)
 	if err != nil {
 		return nil, err
 	}
-	json.Unmarshal(propsJSON, &relation.Props)
-	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	if until.Valid {
+		to, err := parseFactTime(until.String)
+		if err != nil {
+			return nil, err
+		}
+		relation.EffectiveTo = &to
+	}
 	relation.Confidence = relationConfidence(confidence)
 	relation.RunID = runID.String
 	relation.ReviewState = reviewState.String

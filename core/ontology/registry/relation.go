@@ -29,7 +29,7 @@ type RelationInstance struct {
 	SchemaVersion  string
 	ProvenanceRefs []int64
 	EffectiveFrom  time.Time
-	EffectiveTo    *time.Time // nil = 当前有效
+	EffectiveTo    *time.Time // nil = 无截止时点
 	CreatedAt      time.Time
 }
 
@@ -39,6 +39,35 @@ const (
 	ReviewApproved = "approved"
 	ReviewRejected = "rejected"
 )
+
+// WriteInterval returns microsecond UTC bounds for both SQL stores. An
+// omitted interval defaults to now on insert and is preserved on update.
+// To close a relation, send its actual start along with the end.
+func (r *RelationInstance) WriteInterval(now time.Time) (time.Time, *time.Time, error) {
+	from := r.EffectiveFrom
+	if from.IsZero() {
+		if r.EffectiveTo != nil {
+			return time.Time{}, nil, fmt.Errorf("relation end requires an explicit start")
+		}
+		from = now
+	}
+	from = from.UTC().Truncate(time.Microsecond)
+	if r.EffectiveTo == nil {
+		return from, nil, nil
+	}
+	end := r.EffectiveTo.UTC().Truncate(time.Microsecond)
+	if !from.Before(end) {
+		return time.Time{}, nil, fmt.Errorf("invalid relation interval")
+	}
+	return from, &end, nil
+}
+
+// EligibleAt checks the relation itself. Callers also check both endpoints
+// and their tenant. Approval and confidence have distinct meanings.
+func (r *RelationInstance) EligibleAt(at time.Time) bool {
+	return r.LifecycleState == LifecycleActive && r.ReviewState == ReviewApproved &&
+		!r.EffectiveFrom.IsZero() && !at.Before(r.EffectiveFrom) && (r.EffectiveTo == nil || at.Before(*r.EffectiveTo))
+}
 
 type RelationFilter struct {
 	TenantID       string

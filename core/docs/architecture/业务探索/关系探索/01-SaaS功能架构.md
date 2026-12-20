@@ -3,12 +3,14 @@ title: 关系探索的 SaaS 功能架构
 status: Draft
 version: v0.2
 designed_at: 2026-12-17
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 approved_at: null
 parent: README.md
 ---
 
 # 01　SaaS 功能架构
+
+先在授权范围内按业务时点筛选两端和已批准关系，再按预算截断。部分结果不支持排除风险。保存情景参数与[冻结历史输入](../../technical/overlay-eval-scenario-spec.md)分别管理。
 
 [返回关系探索](README.md)　·　[下一篇　AI Skill 设计](02-AI-Skill设计.md)
 

@@ -2,10 +2,12 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -20,6 +22,7 @@ import (
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
+	"dintal.io/ontology/overlay"
 	"dintal.io/ontology/query"
 	"dintal.io/ontology/store/sqlite"
 	"dintal.io/ontology/store/sqlutil"
@@ -59,7 +62,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	service := graphreasoning.New(db, snap, sets)
 	assistant, err := copilot.New(ctx, db, snap, nil)
 	must(err)
-	handler := transport.NewHandler(transport.Deps{
+	deps := transport.Deps{
 		PilotTenant:      tenant,
 		GraphReasoning:   service,
 		Copilot:          assistant,
@@ -69,7 +72,8 @@ func TestGraphReasoningCredit(t *testing.T) {
 		LogicRuntime:     logicRT,
 		LocalBrowserDemo: true,
 		OSDKDemoTenant:   tenant,
-	})
+	}
+	handler := transport.NewHandler(deps)
 	alice := authn.Principal{TenantID: tenant, OrgID: "demo", Subject: "alice", Permissions: []string{"factory:read", "factory:write"}}
 	bob := alice
 	bob.Subject, bob.Permissions = "bob", []string{"factory:read"}
@@ -181,7 +185,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	send(spoofedDemo, "", "", 401, nil)
 	const media = "application/json"
 	send(alice, `{"mode":"cycles"}`, "text/plain", 415, nil)
-	for _, bad := range []string{`{"mode":"cycles","scopeNodeIds":[]}`, `{"mode":"paths","sourceId":"PER-A","targetId":"ASSET-A","thresholdBps":100}`, `{"mode":"cycles","disabledEdgeIds":["r1"]}`, `{"mode":"expand","seedIds":["ORG-A"],"objectSet":{"id":"foreign","revision":1}}`} {
+	for _, bad := range []string{`{"mode":"cycles","snapshotId":"untrusted"}`, `{"mode":"cycles","scopeNodeIds":[]}`, `{"mode":"paths","sourceId":"PER-A","targetId":"ASSET-A","thresholdBps":100}`, `{"mode":"cycles","disabledEdgeIds":["r1"]}`, `{"mode":"expand","seedIds":["ORG-A"],"objectSet":{"id":"foreign","revision":1}}`} {
 		send(alice, bad, media, 400, nil)
 	}
 	for _, body := range []string{`{"mode":"cycles","tenant":"other"}`, `{"mode":"cycles"} {}`, `{"mode":"paths","targetId":"ORG-A"}`, `{"mode":"expand","seedIds":["ORG-A"],"maxHops":5}`, `{"mode":"cycles","maxHops":7}`, `{"mode":"penetrate","targetId":"ORG-A","preset":"guarantee_cycles"}`, `{"mode":"cycles","preset":"missing"}`, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-10001}}`} {
@@ -260,6 +264,15 @@ func TestGraphReasoningCredit(t *testing.T) {
 	}) {
 		t.Fatalf("expected ORG-A net_assets_fen shock rule transition: %+v", orgShock)
 	}
+	noShock := run(`{"mode":"simulate","seedIds":["ASSET-A"],"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}`).Simulation
+	if noShock == nil || !noShock.ReadOnly || len(noShock.FacilityImpacts) != 1 || noShock.FacilityImpacts[0].AfterLtvBps != 5250 {
+		t.Fatalf("action-only preview must use the original valuation: %+v", noShock)
+	}
+	var exposure int64
+	must(store.QueryRowContext(ctx, `SELECT json_extract(props,'$.exposure_amount_fen') FROM entity WHERE id='FIN-A'`).Scan(&exposure))
+	if exposure != 4500000000 {
+		t.Fatal("preview changed the facility")
+	}
 	var original int64
 	must(store.QueryRowContext(ctx, `SELECT json_extract(props,'$.appraised_value_fen') FROM entity WHERE tenant_id=? AND id=?`, tenant, "ASSET-A").Scan(&original))
 	if original != 6000000000 || changes() != before {
@@ -267,6 +280,85 @@ func TestGraphReasoningCredit(t *testing.T) {
 	}
 	t.Run("page skills", func(t *testing.T) {
 		checkGraphSkills(t, handler, bob, other, first, run)
+	})
+	t.Run("frozen credit branches", func(t *testing.T) {
+		checkCreditBranches(t, db, deps.GraphService(), snap, graphreasoning.Scope{Tenant: tenant, Org: "demo", User: "alice", DataTenant: tenant})
+	})
+	t.Run("validity and canvas budget", func(t *testing.T) {
+		const paths = `{"mode":"paths","sourceId":"PER-A","targetId":"ASSET-A","maxHops":3,"scopeNodeIds":["PER-A","ORG-A","ASSET-A"]}`
+		original := run(paths)
+		if original.Truncated || len(original.Paths) != 3 || len(original.Graph.Edges) != 4 {
+			t.Fatal("expected three distinct two-hop paths on four edges")
+		}
+		const cycles = `{"mode":"cycles","preset":"guarantee_cycles","anchorId":"ORG-B","scopeNodeIds":["ORG-A","ORG-B","ORG-C"]}`
+		if r := run(cycles); r.Truncated || len(r.Cycles) != 1 || !slices.Equal(r.Cycles[0].EdgeIDs, ring.EdgeIDs) {
+			t.Fatal("missing initial scoped cycle")
+		}
+		changed, err := db.ExecContext(ctx, "UPDATE entity_relation SET effective_from='2020-01-01',effective_to='2021-01-01' WHERE tenant_id=? AND relation_type='external_guarantee' AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'", tenant)
+		must(err)
+		num, err := changed.RowsAffected()
+		must(err)
+		if num != 1 {
+			t.Fatal(num)
+		}
+		expired := run(cycles)
+		if len(expired.Cycles) != 0 || expired.Truncated {
+			t.Errorf("expired relation: %d cycles, truncated=%t", len(expired.Cycles), expired.Truncated)
+		}
+		t.Logf("K04 with one expired approved edge count=%d truncated=%v", len(expired.Cycles), expired.Truncated)
+		_, err = db.ExecContext(ctx, "UPDATE entity_relation SET effective_to=NULL WHERE tenant_id=? AND relation_type='external_guarantee' AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'", tenant)
+		must(err)
+		for _, id := range []string{"TEMP-1", "TEMP-2"} {
+			_, err = db.ExecContext(ctx, "INSERT INTO entity(id,entity_type,tenant_id,identity_fields,props,lifecycle_state) VALUES(?,'Organization',?,'{}','{}','active')", id, tenant)
+			must(err)
+		}
+		_, err = db.ExecContext(ctx, "WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<10000) INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties) SELECT printf('!extra-%05d',n),?,'TEMP-1','external_guarantee','TEMP-2','approved','active',datetime('2010-01-01', '+'||n||' seconds'),'{}' FROM ids", tenant)
+		must(err)
+		after := run(paths)
+		if after.Truncated || !reflect.DeepEqual(original.Paths, after.Paths) || !reflect.DeepEqual(original.Graph.Edges, after.Graph.Edges) {
+			t.Fatalf("unrelated rows displaced the paths: %v", after.Paths)
+		}
+		t.Logf("K01 across 10,000 unrelated edges: %d paths, %d distinct edges", len(after.Paths), len(after.Graph.Edges))
+		clipped := run(cycles)
+		if len(clipped.Cycles) != 1 || clipped.Truncated || !slices.Equal(clipped.Cycles[0].EdgeIDs, ring.EdgeIDs) {
+			t.Errorf("unrelated rows displaced the ring: %d cycles, truncated=%t", len(clipped.Cycles), clipped.Truncated)
+		}
+
+		// Exactly 10,000 one-way edges fit the scan. Expansion has a separate 600-edge display budget.
+		if r := run(`{"mode":"cycles","anchorId":"TEMP-1","scopeNodeIds":["TEMP-1","TEMP-2"]}`); r.Truncated || len(r.Cycles) != 0 {
+			t.Error("exact scan budget was marked incomplete")
+		}
+		if r := run(`{"mode":"expand","seedIds":["TEMP-1"],"scopeNodeIds":["TEMP-1","TEMP-2"],"maxHops":1}`); !r.Truncated || len(r.Graph.Edges) != 600 || len(r.Warnings) == 0 {
+			t.Errorf("display budget: %d edges truncated=%t", len(r.Graph.Edges), r.Truncated)
+		}
+		if r := run(`{"mode":"cycles","anchorId":"ORG-B"}`); !r.Truncated || len(r.Warnings) == 0 {
+			t.Error("global scan must report an incomplete result")
+		}
+		page := copilot.GraphPage{Domain: overview.Domain, Version: overview.ModelVersion, GraphID: "GRAPH_QINGCHUAN_RING_DD", Revision: 1}
+		c := requestGraphSkill(t, handler, bob, "青川集团卷入了哪些互保环", page, 200)
+		turn := c.Turns[0]
+		if c.Preview == nil || !c.Preview.Result.Truncated || !turn.Skill.Truncated || !strings.Contains(turn.Answer, "不足以排除闭环") || strings.Contains(turn.Answer, "0 个闭环") {
+			t.Errorf("incomplete graph presented as definitive: %s", turn.Answer)
+		}
+		_, err = db.ExecContext(ctx, "UPDATE entity_relation SET relation_id='z' || relation_id WHERE relation_id LIKE '!extra-%'")
+		must(err)
+		if r := run(paths); r.Truncated || !reflect.DeepEqual(original.Paths, r.Paths) {
+			t.Errorf("changing the sort order of unrelated edges changed the paths: %v", r.Paths)
+		}
+		partial := run(`{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A","preset":"equity_penetration"}`)
+		if !partial.Truncated || partial.Penetration == nil || len(partial.Penetration.Holders) != 1 || partial.Penetration.Holders[0].VerificationState != "incomplete" {
+			t.Fatal("K03 must withhold its verification verdict on a partial scan")
+		}
+		// Move the same edges inside the saved canvas. Never freeze a partial baseline.
+		_, err = db.ExecContext(ctx, `UPDATE entity_relation SET from_entity_id='ORG-A',to_entity_id='ORG-B' WHERE relation_id LIKE 'z!extra-%'`)
+		must(err)
+		scope := graphreasoning.Scope{Tenant: tenant, Org: "demo", User: "alice", DataTenant: tenant}
+		ref := graphreasoning.CanvasRef{GraphID: page.GraphID, Revision: page.Revision}
+		if b, err := deps.GraphService().FreezeGraph(ctx, scope, ref); b != nil || !errors.Is(err, overlay.ErrSnapshot) {
+			t.Fatalf("over-budget snapshot: branch=%v err=%v", b != nil, err)
+		}
+		_, err = db.ExecContext(ctx, `DELETE FROM entity_relation WHERE relation_id LIKE 'z!extra-%'; DELETE FROM entity WHERE id IN ('TEMP-1','TEMP-2')`)
+		must(err)
 	})
 	scope := objectset.Scope{Tenant: tenant, DataTenant: tenant, Org: "demo", User: "alice"}
 	asset, err := sets.Save(ctx, scope, objectset.Asset{Name: "私有风险源", Definition: query.ObjectSet{EntityType: "Organization", IDs: []string{"ORG-B"}}}, false)
@@ -309,7 +401,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	}
 	_, err = store.ExecContext(ctx, `WITH RECURSIVE nums(num) AS (SELECT 1 UNION ALL SELECT num+1 FROM nums WHERE num<10001)
 		INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties)
-		SELECT 'edge-'||num,?,'ORG-A','external_guarantee','ORG-B','approved','active','version-'||num,CASE WHEN num%2=0 THEN '' ELSE NULL END FROM nums`, tenant)
+		SELECT 'edge-'||num,?,'ORG-A','external_guarantee','ORG-B','approved','active',datetime('2011-01-01','+'||num||' seconds'),CASE WHEN num%2=0 THEN '' ELSE NULL END FROM nums`, tenant)
 	must(err)
 	var large graphreasoning.Overview
 	send(alice, "", "", 200, &large)

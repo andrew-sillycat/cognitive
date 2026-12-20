@@ -1819,7 +1819,10 @@
                 </div>
                 <div class="gr-head-actions">
                   <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('paths') }}</span>
-                  <span class="gr-meta-pill">{{ pathResults.length }} 条路径</span>
+                  <span class="gr-meta-pill" :class="{ warn: currentModeResponse?.truncated }">
+                    <template v-if="currentModeResponse?.truncated && !pathResults.length">结果不完整</template>
+                    <template v-else>{{ currentModeResponse?.truncated ? '已返回 ' : '' }}{{ pathResults.length }} 条路径</template>
+                  </span>
                   <button v-if="shortestOnly" type="button" class="gr-action-btn compact" @click="shortestOnly = false">
                     查看全部 {{ modeResponses.paths?.paths.length }} 条
                   </button>
@@ -1835,7 +1838,7 @@
               </header>
 
               <p v-if="!pathResults.length" class="gr-empty-note">
-                {{ currentModeResponse ? '在指定跳数与方向约束下未找到连通路径。' : '选择起终点并点击画布工具条「查找路径」枚举全部有效关联链。' }}
+                {{ currentModeResponse?.truncated ? '结果不完整，无法判断是否存在路径。' : currentModeResponse ? '在指定跳数与方向约束下未找到连通路径。' : '选择起终点并点击画布工具条「查找路径」枚举全部有效关联链。' }}
               </p>
               <div v-else class="gr-card-list">
                 <article
@@ -1874,8 +1877,9 @@
                 </div>
                 <div class="gr-head-actions">
                   <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('cycles') }}</span>
-                  <span class="gr-meta-pill" :class="{ warn: visibleCycleResults.length > 0 }">
-                    {{ visibleCycleResults.length }} {{ reasoningLabel('cycles', 'unit', '个闭环') }}
+                  <span class="gr-meta-pill" :class="{ warn: currentModeResponse?.truncated || visibleCycleResults.length > 0 }">
+                    <template v-if="currentModeResponse?.truncated && !visibleCycleResults.length">结果不完整</template>
+                    <template v-else>{{ currentModeResponse?.truncated ? '已返回 ' : '' }}{{ visibleCycleResults.length }} {{ reasoningLabel('cycles', 'unit', '个闭环') }}</template>
                   </span>
                   <button
                     v-if="cycleUnmergedCount > 0"
@@ -1897,7 +1901,7 @@
               </header>
 
               <p v-if="!visibleCycleResults.length" class="gr-empty-note">
-                {{ currentModeResponse ? reasoningLabel('cycles', 'emptyResult', '所选关系类型下未检出有向闭环。') : reasoningLabel('cycles', 'emptyIdle', `点击画布工具条「${reasoningPresetFor('cycles')?.label ?? ''}」检出所选关系下的有向闭环。`) }}
+                {{ currentModeResponse?.truncated ? '结果不完整，无法排除闭环。' : currentModeResponse ? reasoningLabel('cycles', 'emptyResult', '所选关系类型下未检出有向闭环。') : reasoningLabel('cycles', 'emptyIdle', `点击画布工具条「${reasoningPresetFor('cycles')?.label ?? ''}」检出所选关系下的有向闭环。`) }}
               </p>
               <div v-else class="gr-card-list">
                 <article
@@ -1975,7 +1979,7 @@
               </header>
 
               <p v-if="!penetrationHolders.length" class="gr-empty-note">
-                {{ currentModeResponse ? reasoningLabel('penetrate', 'emptyResult', '目标对象在当前范围内无上游所选关系。') : reasoningLabel('penetrate', 'emptyIdle', `选择目标对象并点击画布工具条「${reasoningPresetFor('penetrate')?.label ?? ''}」查看直接与间接权重汇总。`) }}
+                {{ currentModeResponse?.truncated ? '返回的路径不全，无法核定持股比例。' : currentModeResponse ? reasoningLabel('penetrate', 'emptyResult', '目标对象在当前范围内无上游所选关系。') : reasoningLabel('penetrate', 'emptyIdle', `选择目标对象并点击画布工具条「${reasoningPresetFor('penetrate')?.label ?? ''}」查看直接与间接权重汇总。`) }}
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" :aria-label="reasoningLabel('penetrate', 'title', '穿透计算结果表')">
@@ -1994,7 +1998,7 @@
                     <tr
                       v-for="h in penetrationHolders"
                       :key="h.holderId"
-                      :class="{ highlight: h.exceedsControlThreshold }"
+                      :class="{ highlight: !currentModeResponse?.truncated && h.exceedsControlThreshold }"
                       tabindex="0"
                       @click="selectNode(h.holderId)"
                       @keydown.enter.prevent="selectNode(h.holderId)"
@@ -2011,7 +2015,8 @@
                       </td>
                       <td>
                         <div class="gr-verdict-cell">
-                          <span v-if="h.verificationState === 'verified_match'" class="gr-badge controller">
+                          <span v-if="currentModeResponse?.truncated" class="gr-badge">仅统计已返回路径</span>
+                          <span v-else-if="h.verificationState === 'verified_match'" class="gr-badge controller">
                             {{ reasoningLabel('penetrate', 'verifiedMatch', '达阈值 · 与人工认定一致') }}
                           </span>
                           <span v-else-if="h.verificationState === 'verified_human_only'" class="gr-badge controller">
@@ -4433,7 +4438,9 @@ const layoutGraph = computed<{
     nodeBadges.set(targetId, { text: '穿透目标', tone: 'path' })
     for (const h of penetrationHolders.value) {
       highlightNodes.add(h.holderId)
-      if (h.humanControlVerified && h.exceedsControlThreshold) {
+      if (currentModeResponse.value?.truncated) {
+        nodeBadges.set(h.holderId, { text: '路径不完整', tone: 'path' })
+      } else if (h.humanControlVerified && h.exceedsControlThreshold) {
         nodeBadges.set(h.holderId, {
           text: `穿透+实控 ${formatBps(h.totalBps)}`,
           tone: 'controller'
