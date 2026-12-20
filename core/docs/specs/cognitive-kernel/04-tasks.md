@@ -4,6 +4,8 @@
 > **状态**：Baseline Locked（四份规格评审签收后按本拓扑顺序启动编码）  
 > **上游依据**：[`01-requirements.md`](01-requirements.md) · [`02-architecture.md`](02-architecture.md) · [`03-ux-and-ax.md`](03-ux-and-ax.md)
 
+> **2026-12-20 选型调整**　[工程架构评审稿](../../architecture/technical/engineering-architecture.md#企业数据接入事实存储与图查询)将相似度检索归入 Supabase 按需提供的能力。内核不要求单独安装向量组件或预装向量扩展。其余内核规格沿用原基线。
+
 ---
 
 ## 1. 研发执行纪律（吸收自 `fde-workbench` 实战规范）
@@ -19,7 +21,7 @@
 ```mermaid
 flowchart LR
   subgraph M1["M1 · PG一体化基座与TBox版本核"]
-    T01["T01: PG16(AGE+pgvector+PostGIS)\n10表基座与 JCS/Ed25519 签发核"] --> T02["T02: TBox 对象级版本库、单调兼容\n三轨状态/时空模态与三方 Merge"]
+    T01["T01: PG16(AGE+PostGIS)\n10表基座与 JCS/Ed25519 签发核"] --> T02["T02: TBox 对象级版本库、单调兼容\n三轨状态/时空模态与三方 Merge"]
     T02 --> T03["T03: CEL+Decimal 结晶编译器\n(含 dwell_duration) 与 compile-gate"]
   end
 
@@ -47,13 +49,13 @@ flowchart LR
 
 ## 3. 原子 Task 卡明细
 
-### Milestone 1：重型 PostgreSQL（JSONB + AGE + pgvector + PostGIS）基座与 TBox 版本核
+### Milestone 1：重型 PostgreSQL（JSONB + AGE + PostGIS）基座与 TBox 版本核
 
-#### `T01` · PostgreSQL（JSONB + Apache AGE + pgvector + PostGIS + btree_gist）基座、JCS 摘要与 Ed25519 单调签发器
+#### `T01` · PostgreSQL（JSONB + Apache AGE + PostGIS + btree_gist）基座、JCS 摘要与 Ed25519 单调签发器
 - **前置依赖**：无
 - **覆盖需求**：`01-requirements` §1.1, FR-05.3, FR-07.2；`02-architecture` §1.1, §3
 - **代码落点与锚点**：
-  - 更新 `docker-compose.yml`（提供预装 `age`、`pgvector`、`postgis` 与 `btree_gist` 的 PostgreSQL 16+ 镜像及初始化脚本）；
+  - 更新 `docker-compose.yml`（提供预装 `age`、`postgis` 与 `btree_gist` 的 PostgreSQL 16+ 镜像及初始化脚本）；
   - 新建 PG 迁移与连接池基础包（`jackc/pgx/v5`，保持 `CGO_ENABLED=0`），建齐 `02-architecture` §3 定义的 10 张 PG 表（含 `object_heads`、`entity_spatial_projection`、`spatial_trajectories` 分区母表）与 `onto_graph` 图空间；
   - 扩展 `ontology/fact/digest.go` 实现严格按 Unicode 码点序的 **JCS (RFC 8785)** 规范化摘要；
   - 新建 `foundry/seal/authority.go`：实现 `Ed25519` 私钥权限校验（`0600`、禁符号链接）、签名/验签及基于 `semantic_refs` 乐观锁的单调修订防回滚头。

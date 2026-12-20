@@ -1,8 +1,10 @@
 # Cognitive 文档
 
+**功能架构**　[各应用设计覆盖情况](architecture/README.md#产品功能架构) · [关系探索评审稿](architecture/业务探索/关系探索/README.md) · [页面技能与全局助手](architecture/09-方案运行时/08-页面技能与全局助手.md) · [后续功能设计模板](architecture/10-工程方法/功能架构设计模板.md)
+
 **当前工程计划**　[本体管理、全局助手与模型能力治理](engineering/2026-12-12-llm-capability-and-kernel-plan.md) · [Copilot 服务接口](../aip/copilot/README.md) · [Palantir AIP 接入与评测调研](../../insight/reports/2026-12-12-Palantir-LLM接入与能力治理.md)
 
-文章、研究、工程设计与历史记录统一在本目录；运行资源位于仓库根目录 `model_packs/`。
+本目录维护工程设计与历史记录。文章与研究分别在行业资产和 insight 中维护；运行资源位于仓库根目录 `model_packs/`。
 
 | 分类 | 内容与入口 |
 | --- | --- |
@@ -11,7 +13,7 @@
 | [接口](interfaces/README.md) | API、协议与接口契约 |
 | [交互](ux/) | 交互规格、HTML 原型；原型位于 `prototypes/` |
 | [研究](../../insight/) | `competitors/` 竞品、`topics/` 专题、`reports/` 调研报告 |
-| [文章](articles/) | 文章、分享、演示材料及配套图片；原根目录文章在 `workspace-notes/` |
+| [文章迁移说明](articles/README.md) | 行业资产中的文章、演示材料及配图，含历史版本入口 |
 | [工程](engineering/) | 开发整改、实施计划、审查与验证记录 |
 | [交接](handoff/) | 项目交接与 `multi-window/` 协作协议 |
 | [素材](assets/) | 跨文档共享图片 |

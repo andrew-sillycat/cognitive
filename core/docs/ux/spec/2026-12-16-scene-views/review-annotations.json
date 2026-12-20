@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "featureVersion": "0.1.0",
+  "status": "planned",
+  "annotations": [
+    {
+      "id": "NOTE-SV-01",
+      "route": "/cognitive/scene-views/:viewId/published",
+      "anchor": "[data-review-id='scene-queue']",
+      "title": "队列范围与当前选择",
+      "placement": "top-left",
+      "requirementIds": [
+        "FR-SV-01",
+        "FR-SV-02"
+      ]
+    },
+    {
+      "id": "NOTE-SV-02",
+      "route": "/cognitive/scene-views/:viewId/published",
+      "anchor": "[data-review-id='scene-facts']",
+      "title": "核查事实及原件",
+      "placement": "top-left",
+      "requirementIds": [
+        "FR-SV-06",
+        "FR-SV-07"
+      ]
+    },
+    {
+      "id": "NOTE-SV-03",
+      "route": "/cognitive/scene-views/:viewId/published",
+      "anchor": "[data-review-id='scene-proposal']",
+      "title": "预检、确认与回执",
+      "placement": "top-left",
+      "requirementIds": [
+        "FR-SV-01",
+        "FR-SV-03"
+      ]
+    },
+    {
+      "id": "NOTE-SV-04",
+      "route": "/cognitive/scene-views",
+      "anchor": "[data-review-id='scene-directory']",
+      "title": "业务入口和发布位置",
+      "placement": "top-left",
+      "requirementIds": [
+        "FR-SV-04"
+      ]
+    },
+    {
+      "id": "NOTE-SV-05",
+      "route": "/cognitive/scene-views",
+      "anchor": "[data-review-id='scene-preview']",
+      "title": "布局预览和版本差异",
+      "placement": "top-left",
+      "requirementIds": [
+        "FR-SV-05"
+      ]
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 # 02 · Cognitive 统一认知底座架构与契约规格书（Architecture & Contract Spec）
 
-> **SDD 阶段**：Stage 2 / 4（架构、存储与接口契约基线 · v1.2 重型 PG [JSONB + AGE + pgvector + PostGIS] + 双轴版本/三轨状态 + `@cognitive/protocol` 双仓协同版）  
+> **SDD 阶段**：Stage 2 / 4（架构、存储与接口契约基线 · v1.2 重型 PG [JSONB + AGE + PostGIS] + 双轴版本/三轨状态 + `@cognitive/protocol` 双仓协同版）<br/>
 > **状态**：Baseline Locked  
 > **上游依据**：[`01-requirements.md`](01-requirements.md)  
 > **坐标纪律**：本规格严禁写入源码行号，所有存量代码定位一律使用可通过 `grep -n` 唯一解析的声明符号锚点。
+
+> **2026-12-20 选型与同步契约收敛**　对齐[工程架构评审稿](../../architecture/technical/engineering-architecture.md#企业数据接入事实存储与图查询)与[内核 ActionLog 账本、openCypher Core 与图投影同步架构](../../architecture/technical/action-log-and-graph-sync.md)：权威底座保持标准 `PostgreSQL 16+`（公有云可选 Supabase 托管套件，同库向量扩展按需启用，不单独安装独立向量组件）；全量图默认同库 `Apache AGE`、超大算力可选外挂 `Memgraph`、端侧离线切片用 `CypherLite`，三端统一锁定 `openCypher Core` 并统一以四格 `ActionLog(tx_seq)` 驱动图同步。
 
 ---
 
@@ -37,7 +39,7 @@ flowchart TB
     PG_TRIPLE[("写侧中间态：双时态三元组账本与实例头\nfact_assertions + object_heads + case_ledger\n*不对消费端开放读取*")]
     PG_AGE[("读侧唯一消费态：属性图引擎\nApache AGE (openCypher)\nglobal 底图 ∪ case 草稿子图")]
     PG_GIS[("同库时空投影与分区轨迹\nPostGIS (GEOGRAPHY GiST)\nentity_spatial_projection + spatial_trajectories")]
-    PG_VEC[("飞轮与术语语义索引\npgvector + FTS")]
+    PG_FTS[("术语与原文全文索引\nPostgreSQL FTS")]
   end
 
   VERIFY["bin/cognitive-verify\n零依赖离线 3 秒验真 CLI"]
@@ -51,8 +53,8 @@ flowchart TB
   PROJ -->|3a. MERGE 顶点与边| PG_AGE
   PROJ -->|3b. 同步空间几何与 H3| PG_GIS
   OAG -->|4. AGE 图查询 ⋈ PostGIS 空间算子| PG_AGE & PG_GIS
-  VCS -.深 Copy 导出 .cogslice.json\n(GeoJSON/H3 + 状态机 + openCypher Core).-> DEEP_AGENT
-  SEAL -.导出 .seal.json.-> VERIFY
+  VCS -.->|"深 Copy 导出 .cogslice.json<br/>(GeoJSON/H3 + 状态机 + openCypher Core)"| DEEP_AGENT
+  SEAL -.->|"导出 .seal.json"| VERIFY
 ```
 
 ### 1.1 技术栈硬约束清单
@@ -65,7 +67,7 @@ flowchart TB
 | **平台时空计算扩展** | **PostgreSQL 同库 `PostGIS` 扩展** + Go 内核纯 Go **RFC 7946 `GeoJSON` & `H3` 网格索引计算** | Go 内核经 `pgx/v5` 传标准 GeoJSON/EWKT 调用 `PostGIS`，保持 **`CGO_ENABLED=0`**；支持 `Apache AGE` 图遍历与 `ST_DWithin / ST_Intersects` 单 SQL 混编联查 |
 | **端侧深 Copy 对位栈** | **Agent 层既有 `JSON + CypherLite`**（单文件 `.cyl` openCypher 引擎，内置 MVCC 与 `AT TIME` 时态查询） | 平台深 Copy 导出签名 `.cogslice.json`（含 `GeoJSON + H3` 网格码、状态机契约与 `openCypher Core` 种子），端侧无需编译 C++ PostGIS 即可执行同构时空图查询 |
 | **跨仓契约协同层** | **`contracts/`（OpenAPI 3.1 + JSON Schema 2020-12）→ 自动生成 `@cognitive/protocol`（TypeScript）** | 为 Go 底座与 TypeScript `fde-workbench` 提供唯一协议源与共享黄金一致性测试卷，编译期杜绝双仓手抄 DTO 漂移 |
-| **向量与全文索引** | PostgreSQL 同库 **`pgvector`** + PG 原生全文检索 | 仅供飞轮缺口聚类、相似案例与术语候选提示（只读派生索引，不直接认领实体身份） |
+| **全文与相似度检索** | PostgreSQL 原生全文检索。相似度检索由 Supabase 按需提供 | 启动、事实写入与关系查询均不要求向量索引。相似案例和术语检索只提供候选，身份由业务规则核对 |
 | **确定性结晶引擎** | `github.com/google/cel-go` + `github.com/shopspring/decimal` | 财务比率、穿透累计持股与金额勾稽**严禁使用 `float64`**；CEL 必停机、无副作用且支持静态 AST 抽属性依赖边 |
 | **智能感知与语义门限** | 标准库 `net/http` 极薄 **`ReasoningSPI`**（JSON Schema 强约束输出） | 无重型 Agent 框架依赖；支持 1 秒原子熔断平滑降级为 `needs_human_review` |
 | **协议、摘要与密码学** | OpenAPI 3.1 JSON + 原生 MCP + `coreos/go-oidc/v3` + **JCS (RFC 8785)** + 标准库 `crypto/ed25519` | 面向 Agent 全程 Typed JSON；按 Unicode 码点序生成跨环境一致哈希与离线可验真签名 |
@@ -93,12 +95,11 @@ flowchart TB
 
 ---
 
-## 3. PostgreSQL（JSONB + Apache AGE + pgvector + PostGIS）核心存储契约
+## 3. PostgreSQL（JSONB + Apache AGE + PostGIS）核心存储契约
 
 数据库初始化统一启用：
 ```sql
 CREATE EXTENSION IF NOT EXISTS age;
-CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 LOAD 'age';
@@ -358,19 +359,20 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
        "crystallized_operators": [ /* 闭合的 CEL+Decimal 公式与含 dwell_duration 的确定性门限清单 */ ],
        "reasoning_rubrics": [ /* 未结晶语义门限的 Intent + Prohibitions Rubric 清单 */ ],
        "cypherlite_seed": {
-         "dialect": "opencypher-core-v1",
-         "statements": [
-           {
-             "cypher": "MERGE (n:Enterprise {entity_id: $id}) SET n.instance_rev = $rev, n.business_state = $st, n.h3_r9 = $h3, n.geojson = $geo",
-             "params": { "id": "ent_9527", "rev": 12, "st": "ONBOARDED", "h3": "89309a52c67ffff", "geo": "{...}" }
-           }
+         "format": "structured-graph-v1",
+         "last_tx_seq": 1042,
+         "nodes": [
+           { "entity_id": "ent_9527", "entity_type": "Enterprise", "instance_rev": 12, "business_state": "ONBOARDED", "h3_r9": "89309a52c67ffff", "geojson": "{...}", "props": {} }
+         ],
+         "edges": [
+           { "relation_id": "rel_301", "relation_type": "EXTERNAL_GUARANTEE", "from_id": "ent_9527", "to_id": "ent_9528", "review_state": "approved", "valid_from_ms": 1735689600000, "valid_to_ms": null, "props": {} }
          ]
        },
-       "query_templates": { /* 预通过 OAG 编译校验的参数化 openCypher Core 查询模板（支持 AT TIME 与 H3 k-ring 匹配） */ },
+       "query_templates": { /* 预通过 OAG 编译校验的参数化 openCypher Core 查询模板（时点窗口与 H3 k-ring 谓词由网关统一织入） */ },
        "attestation": { "algorithm": "Ed25519", "key_id": "...", "signature": "..." }
      }
      ```
-   - 端侧 Agent 运行时校验证书签名后，将 `cypherlite_seed` 灌入本地 `CypherLite`（`.cyl` 文件）：时态查询直接映射 `CypherLite` 原生 `AT TIME`，空间邻近查询通过 `n.h3_r9 IN $k_ring_cells` 网格预筛 + 纯函数球面距离精算完成，**零 C++ PostGIS 依赖即可实现端云行为同构**。
+   - 端侧 Agent 运行时校验证书签名后，将 `cypherlite_seed` 中的结构化 `nodes / edges` 批量事务灌入本地 `CypherLite`（`.cyl` 文件），后续联网可凭 `since_tx_seq` 拉取增量 JSON 差量包（含新增、更新及因撤权/解除需删除的 ID），严禁反向传图（端回云仅提交受控 `Action` 提案）：空间邻近查询通过 `n.h3_r9 IN $k_ring_cells` 网格预筛 + 纯函数球面距离精算完成，**零 C++ PostGIS 依赖即可实现端云行为同构**。详见 [ActionLog 与图同步专题](../../architecture/technical/action-log-and-graph-sync.md)。
 
 ### 5.2 跨代码仓协议单一事实源（`contracts/` → `@cognitive/protocol` TypeScript 包）
 为确保 `cognitive`（Go）与尽调工作台 `fde-workbench`（TypeScript）跨仓核心设计零偏差，`cognitive/contracts/` 作为唯一契约权威源：

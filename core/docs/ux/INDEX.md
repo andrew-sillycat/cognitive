@@ -1,5 +1,7 @@
 # UX 规范与交互参考目录
 
+2026-12-16 · [场景视图如何让人办完一件事](spec/2026-12-16-scene-views/prd.md)。产品评审稿，含 Workshop 详情和动作配置图、押品筛选复现及分期验收条件。
+
 2026-12-14 · [图谱、地域、时间变化与多模态证据](spec/2026-12-14-graph-map-analysis.md)。讨论存档，Graph 尚在联调，Map 暂缓开发。
 
 2026-12-13 · [首批八个模块如何借鉴 Palantir](spec/2026-12-13-palantir-module-review.md) · [本体管理功能栏](../../web/src/fde/components/OntologyNav.vue)。每张新工单先列对应截图、当前入口、保留和暂缓的能力，再写一条失败路径。

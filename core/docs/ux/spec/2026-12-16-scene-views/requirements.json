@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.0",
+  "feature": {
+    "id": "FEATURE-SCENE-VIEWS",
+    "name": "场景视图",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "actors": [
+    {
+      "id": "OP",
+      "name": "业务核查人员"
+    },
+    {
+      "id": "BUILDER",
+      "name": "视图设计者"
+    }
+  ],
+  "sources": [
+    {
+      "id": "USER",
+      "type": "user-request",
+      "title": "参考指定的 Palantir 研究图册评审场景视图，业务功能不使用模拟结果"
+    },
+    {
+      "id": "WORKSHOP",
+      "type": "reference",
+      "title": "图册 86、87，队列、当前对象与动作",
+      "url": "https://www.palantir.com/docs/foundry/workshop/getting-started"
+    },
+    {
+      "id": "OBJECT",
+      "type": "reference",
+      "title": "图册 58、84，对象视图与跨应用引用",
+      "url": "https://www.palantir.com/docs/foundry/workshop-widgets/object-view"
+    },
+    {
+      "id": "CURRENT",
+      "type": "code",
+      "title": "dev 2db3d70c 工作区的 sceneview、transport 和 Vue 实现，定位见评审稿"
+    },
+    {
+      "id": "LOCAL",
+      "type": "observation",
+      "title": "本地演示租户在 ASSET-A 链接改筛选为商业地产后，队列与详情不一致"
+    },
+    {
+      "id": "DD",
+      "type": "design-draft",
+      "title": "尽调本体评审稿 v0.1 的事项、报表和本部营收占比示例，尚非运行契约"
+    },
+    {
+      "id": "ASSUMPTION-01",
+      "type": "assumption",
+      "title": "先用押品核查验证单主对象和固定布局，数据授权与任务集合另行校验"
+    },
+    {
+      "id": "ASSUMPTION-02",
+      "type": "assumption",
+      "title": "以尽调事项验证跨报表的扩展需求，与当前单押品办理分期"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-SV-01",
+      "priority": "P0",
+      "title": "选择一致",
+      "actorIds": [
+        "OP"
+      ],
+      "businessPurpose": "业务人员看到、询问和操作同一笔记录。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "LOCAL",
+        "WORKSHOP",
+        "ASSUMPTION-01"
+      ],
+      "preconditions": [
+        "已打开发布版"
+      ],
+      "flow": [
+        "定位来访记录或选择队列行",
+        "改变筛选或切换记录",
+        "按当前选择同步详情、证据、地址和助手"
+      ],
+      "rules": [
+        "链接仅用于首次定位和明确导航。按对象类型和主键选择，不能使用行号",
+        "重新筛选时暂停旧操作，失去选择后等待用户明确选择",
+        "目标不在当前页时按完整范围核实"
+      ],
+      "exceptions": [
+        "无结果、无权、读取失败或目标不在范围时清除旧详情、抽屉、助手引用和待确认操作，不改选另一笔",
+        "丢弃过期请求结果"
+      ],
+      "data": [
+        "base",
+        "viewId",
+        "revision",
+        "entity",
+        "record",
+        "perspective",
+        "query"
+      ],
+      "permissions": [
+        "factory:read",
+        "当前对象读取权限"
+      ],
+      "acceptance": [
+        "A 被筛掉、列表无结果、目标无效或详情失败时，旧证据、抽屉、助手引用和未提交预检均清空",
+        "选 B 后迟到的 A 响应不覆盖 B",
+        "跨页定位按服务端范围确认，不能只用第一页判断"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views/:viewId/published"
+        ],
+        "components": [
+          "src/fde/views/SceneViewPublishedView.vue",
+          "src/fde/components/SceneViewPanel.vue"
+        ]
+      }
+    },
+    {
+      "id": "FR-SV-02",
+      "priority": "P0",
+      "title": "范围与来源",
+      "actorIds": [
+        "OP"
+      ],
+      "businessPurpose": "避免演示记录混入业务，确保限定办理范围始终生效。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "OBJECT",
+        "ASSUMPTION-01"
+      ],
+      "preconditions": [
+        "来源与模型版本明确"
+      ],
+      "flow": [
+        "识别实例来源与入口对象集",
+        "加载可用范围和筛选项",
+        "对限定办理的场景再次验证目标"
+      ],
+      "rules": [
+        "普通对象集是筛选条件。限定办理时，服务端从已发布配置解析约束，不能仅信任链接",
+        "列表、详情、助手、预检和提交按各自权限复核，关联对象另验读取权限",
+        "筛选可撤销，候选来自授权范围，明确缺失或超出限制"
+      ],
+      "exceptions": [
+        "空库显示空状态，来源不可用明确报错，不回退样例",
+        "集合失效或成员变化时阻止范围外办理"
+      ],
+      "data": [
+        "source_kind",
+        "setId",
+        "setRevision",
+        "published_queue",
+        "record"
+      ],
+      "permissions": [
+        "factory:read",
+        "集合、记录及属性读取权限",
+        "独立的执行权限"
+      ],
+      "acceptance": [
+        "实例入口空库返回空",
+        "普通入口不出现演示记录，不把种子标为实单",
+        "限定集合时，集合变更或主对象不在范围内，阻止办理",
+        "无权查看的字段不进入筛选项、证据或助手"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views/:viewId/published",
+          "/cognitive/object-sets"
+        ],
+        "components": [
+          "src/fde/views/SceneViewPublishedView.vue",
+          "src/fde/views/ObjectSetsView.vue"
+        ]
+      }
+    },
+    {
+      "id": "FR-SV-03",
+      "priority": "P0",
+      "title": "核查与行动",
+      "actorIds": [
+        "OP"
+      ],
+      "businessPurpose": "在确认前看清对象和变化，按服务回执判断是否生效。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "WORKSHOP",
+        "ASSUMPTION-01"
+      ],
+      "preconditions": [
+        "有明确选择且行动已发布"
+      ],
+      "flow": [
+        "填写参数并预检",
+        "查看目标、变化及阻止原因",
+        "确认提交后按请求编号核对结果"
+      ],
+      "rules": [
+        "按记录和视图修订绑定预检，改变参数、切换对象、事实更新或过期后重验",
+        "预检、提案受理、审批生效分开表达",
+        "已提交请求按原目标查询，待审批不覆盖原值"
+      ],
+      "exceptions": [
+        "无执行权限或无目标时禁止提交",
+        "网络超时先按原请求查状态，不推断成功"
+      ],
+      "data": [
+        "record",
+        "preflightToken",
+        "plannedEdits",
+        "requestKey",
+        "proposalId",
+        "status"
+      ],
+      "permissions": [
+        "factory:read",
+        "提交需要 actions:execute、operational:propose 或 scene:execute 之一，且业务条件满足"
+      ],
+      "acceptance": [
+        "确认区显示当前对象和拟变更内容",
+        "改参数、换对象、预检过期或事实变化则重新预检",
+        "重复提交不生成第二份提案",
+        "待审批仍显示原值，回执不明先查原请求"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views/:viewId/published"
+        ],
+        "components": [
+          "src/fde/views/SceneViewPublishedView.vue",
+          "src/fde/components/SceneViewPanel.vue"
+        ]
+      }
+    },
+    {
+      "id": "FR-SV-04",
+      "priority": "P1",
+      "title": "场景入口",
+      "actorIds": [
+        "OP",
+        "BUILDER"
+      ],
+      "businessPurpose": "让使用者按任务打开场景，设计者单独维护发布入口。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "OBJECT",
+        "ASSUMPTION-01"
+      ],
+      "preconditions": [
+        "当前身份可见场景目录"
+      ],
+      "flow": [
+        "设计者选择发布位置",
+        "从目录、对象集、对象档案或关系探索按类型查找合适场景",
+        "带记录或集合版本打开已发布页，办理后可返回来源"
+      ],
+      "rules": [
+        "单个匹配可直达，多个匹配展示名称供选择，零匹配不展示无效操作",
+        "只传工作区、版本及对象引用，排除模拟值",
+        "业务入口不显示编辑、删除和诊断。打开本身不派单"
+      ],
+      "exceptions": [
+        "失效版本明确提示重新选择，不自动改写目标"
+      ],
+      "data": [
+        "published_name",
+        "published_revision",
+        "entity",
+        "record",
+        "setId",
+        "setRevision",
+        "拟增加的发布位置"
+      ],
+      "permissions": [
+        "factory:read",
+        "配置变更需要 factory:write"
+      ],
+      "acceptance": [
+        "业务人员按任务打开已发布场景，管理者另进配置",
+        "图上有两个匹配视图时明确选择，只有一个时直达，没有时不出现假入口",
+        "打开页面不产生业务写入"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views",
+          "/cognitive/graph",
+          "/cognitive/object-sets",
+          "/cognitive/scene-views/:viewId/published"
+        ],
+        "components": [
+          "src/fde/views/SceneViewsView.vue",
+          "src/fde/views/GraphReasoningView.vue",
+          "src/fde/views/ObjectSetsView.vue",
+          "src/fde/views/SceneViewPublishedView.vue"
+        ]
+      }
+    },
+    {
+      "id": "FR-SV-05",
+      "priority": "P1",
+      "title": "配置与预览",
+      "actorIds": [
+        "BUILDER"
+      ],
+      "businessPurpose": "设计者按业务页面检查工作结果后再发布。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "WORKSHOP",
+        "ASSUMPTION-01"
+      ],
+      "preconditions": [
+        "本体已生效，用户有编辑权限"
+      ],
+      "flow": [
+        "选择主对象和业务来源",
+        "配置队列列、筛选与排序",
+        "配置页签、字段、直接关联、核查输入及行动",
+        "在同一布局预览并比较发布差异"
+      ],
+      "rules": [
+        "选哪个区域就展示该区设置。预览只读，无记录时只显示布局",
+        "复用一套主对象和视角定义，页签不承担授权",
+        "保存与发布分开，发布前检查依赖，差异包含来源、队列、视角、核查、行动和入口"
+      ],
+      "exceptions": [
+        "字段丢失、输入冲突、不可用行动或过期版本应定位问题且保持原发布版可用"
+      ],
+      "data": [
+        "View",
+        "QueueSpec",
+        "Perspective",
+        "LinkSection",
+        "CheckSpec.inputs",
+        "actions",
+        "revision"
+      ],
+      "permissions": [
+        "factory:write",
+        "预览记录另外验证读取权限"
+      ],
+      "acceptance": [
+        "设计者可配置列、筛选、排序、详情、核查绑定和行动",
+        "按实际布局预览，不可提交",
+        "发布前能看到非字段差异，保存草稿不影响发布版"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views"
+        ],
+        "components": [
+          "src/fde/views/SceneViewsView.vue",
+          "src/fde/components/ScenePublicationSummary.vue",
+          "src/fde/components/SceneViewPanel.vue"
+        ]
+      }
+    },
+    {
+      "id": "FR-SV-06",
+      "priority": "P1",
+      "title": "证据与结果",
+      "actorIds": [
+        "OP"
+      ],
+      "businessPurpose": "核查人员能判断为什么需要补材料，追到对应原件。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "OBJECT",
+        "WORKSHOP",
+        "LOCAL",
+        "ASSUMPTION-01"
+      ],
+      "preconditions": [
+        "已选择有权查看的记录"
+      ],
+      "flow": [
+        "选择业务视角",
+        "查看重点字段、关联及核查结果",
+        "展开依据和授权原件后返回原选择"
+      ],
+      "rules": [
+        "保持原值，明确缺失、证据不足、零和否的差异。显示单位一致，原始单位可查",
+        "计算使用已有函数和规则，显示输入与来源。不引入独立指标定义",
+        "未确认的多项关联不自动求和，缺失结构化证据时说明限制"
+      ],
+      "exceptions": [
+        "只有编号或定位信息时不承诺能打开文件。未授权不泄露内容，缺证不显示通过",
+        "未配置补件行动时不生成成功提示"
+      ],
+      "data": [
+        "Perspective.fields",
+        "evidence_anchors",
+        "check_results",
+        "linked",
+        "Function",
+        "Action"
+      ],
+      "permissions": [
+        "factory:read",
+        "属性、证据及原件读取权限"
+      ],
+      "acceptance": [
+        "字段或函数值显示来源、单位和适用范围",
+        "缺证、否、零、未授权分别呈现",
+        "只在可读且可定位时打开原件，再返回仍保留当前选择"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views/:viewId/published"
+        ],
+        "components": [
+          "src/fde/views/SceneViewPublishedView.vue",
+          "src/fde/components/SceneViewPanel.vue"
+        ]
+      }
+    },
+    {
+      "id": "FR-SV-07",
+      "priority": "后续",
+      "title": "尽调事项",
+      "actorIds": [
+        "OP"
+      ],
+      "businessPurpose": "在同一笔尽调中比对合并报表和本部报表。",
+      "sourceRefs": [
+        "USER",
+        "CURRENT",
+        "DD",
+        "ASSUMPTION-02"
+      ],
+      "preconditions": [
+        "存在可加载的事项、报表关系及已核实的取数函数"
+      ],
+      "flow": [
+        "选择事项、企业和期间",
+        "按报表范围读取唯一采信版本",
+        "比较两侧收入并按需在当前事项发起提案"
+      ],
+      "rules": [
+        "事项为办理主对象，财报是被引用的事实对象。切换报表保留事项",
+        "限定本案、同主体、同期间、同币种，引用双方来源。函数结果默认只读"
+      ],
+      "exceptions": [
+        "少报表、版本冲突、分母为零或函数不可用时给出原因，不生成替代数值"
+      ],
+      "data": [
+        "DueDiligenceCase",
+        "FinancialStatement.revenue_fen",
+        "parentShare",
+        "case_id",
+        "revision"
+      ],
+      "permissions": [
+        "本案及两份采信记录可读",
+        "有权提交当前事项的提案"
+      ],
+      "acceptance": [
+        "相同企业的两次尽调不串案",
+        "按事项、主体、期间和口径读取唯一采信版本",
+        "提案归属当前事项，查询不新建事项"
+      ],
+      "uiTargets": {
+        "routes": [
+          "/cognitive/scene-views/:viewId/published"
+        ],
+        "components": [
+          "src/fde/views/SceneViewPublishedView.vue",
+          "src/fde/components/SceneViewPanel.vue"
+        ]
+      }
+    }
+  ],
+  "assumptions": [
+    "ASSUMPTION-01",
+    "ASSUMPTION-02"
+  ],
+  "openQuestions": [
+    "哪些场景仅按对象集筛选，哪些还必须限制可办理集合？",
+    "第一批是否只发布到目录、对象集、对象档案和关系探索？"
+  ]
+}

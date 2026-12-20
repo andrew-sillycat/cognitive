@@ -1,13 +1,17 @@
 ---
 title: DeepSeek Harness 集成与生产推理机
 status: Draft
-version: v0.2
+version: v0.3
 designed_at: 2026-08-27
-last_updated: 2026-12-12
+last_updated: 2026-12-17
+approved_at: null
+parent: ../README.md
 source: /Users/andredw/workspace/harness/deepseek-harness
 ---
 
 # DeepSeek Harness 集成与生产推理机
+
+> [方案 C](09-Harness底座与Skill统一管理和发布.md)定义 Cognitive 内部的任务运行时与技能发布。本文只展开可选的外部委派。独立模型调用验证不代表已经接入全局助手，委派、撤权和恢复仍需联调。
 
 ## 1. 结论
 
@@ -46,7 +50,7 @@ Reasoning Package
   └─ manifest    依赖、能力、入口和发布指纹
 ```
 
-## 2. 为什么 Harness 是生产底座
+## 2. 长任务可使用哪些 DSH 能力
 
 `deepseek-harness` 已经提供一套适合作为生产推理机 Agent 底座的执行原语：
 
