@@ -106,6 +106,12 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			return
 		}
 
+		// The legacy editor sends a projection that cannot round-trip guards,
+		// typed success criteria or waits. Keep the pinned publication readable.
+		if tenant == s.deps.PilotTenant && kind == "journey" {
+			fail(http.StatusConflict, "journeys：试点保留原定义只读。请在本体设计器导出原版本并核对行动和状态迁移。")
+			return
+		}
 		var doc *ontologydesign.Document
 		var err error
 		switch action {

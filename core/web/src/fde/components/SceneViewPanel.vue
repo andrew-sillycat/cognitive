@@ -220,6 +220,15 @@
 
         <p v-if="isSampleSource" class="svp-rail-muted">合成样例视图仅供核对演示，不开放业务行动写入。</p>
         <template v-else>
+          <label v-if="record?.cases" class="svp-param-field">
+            <span>尽调案卷</span>
+            <select v-model="caseId" :disabled="!!actionBusyId || !record.cases.length" @change="resetActionRuntime(true)">
+              <option value="">{{ record.cases.length ? '请选择本次办理的案号' : '暂无可办案卷，请先在尽调台立案' }}</option>
+              <option v-for="item in record.cases" :key="item.id" :value="item.id">
+                {{ item.id }} · {{ item.title }}（{{ item.status }}）
+              </option>
+            </select>
+          </label>
           <article v-for="act in resolvedActions" :key="act.id" class="svp-action-card">
             <div class="svp-action-head">
               <h4>{{ act.name || act.label || act.id }}</h4>
@@ -295,6 +304,7 @@
             >
               <strong>{{ submissionTitle(submissions[act.id]!.status) }}</strong>
               <p v-if="submissions[act.id]!.proposalId">
+                <span v-if="submissions[act.id]!.caseId">案号 {{ submissions[act.id]!.caseId }} · </span>
                 提案编号：<code>{{ submissions[act.id]!.proposalId }}</code>（审批生效前原业务记录保持不变）
               </p>
               <button
@@ -311,7 +321,7 @@
             <div class="svp-action-btns">
               <button
                 type="button"
-                :disabled="!record || actionBusyId === act.id"
+                :disabled="!record || !!actionBusyId || (!!record.cases && !caseId)"
                 @click="runValidate(act.id)"
               >
                 {{ actionBusyId === act.id && actionStage === 'validate' ? '预检中…' : '1. 预检门禁与后果' }}
@@ -628,6 +638,11 @@ function formatSnapshotVal(val: unknown): string {
 }
 
 // Governed Action State Machine
+const caseId = ref('')
+watch(() => props.record?.cases, () => {
+  caseId.value = ''
+  resetActionRuntime(true)
+})
 const actionInputs = reactive<Record<string, Record<string, unknown>>>({})
 const preflights = reactive<Record<string, SceneActionValidationResult | undefined>>({})
 const submissions = reactive<Record<string, SceneActionApplyResult | undefined>>({})
@@ -655,6 +670,7 @@ watch(
   [() => props.view.id, () => props.view.published_revision, () => props.record?.id],
   ([vId, rev, rId], [oldVId, oldRev, oldRId]) => {
     if (vId !== oldVId || rev !== oldRev || rId !== oldRId) {
+      caseId.value = ''
       resetActionRuntime(true)
     }
   }
@@ -717,7 +733,8 @@ async function runValidate(actionId: string) {
       actionId,
       props.base,
       props.view.published_revision,
-      buildActionParams(actionId)
+      buildActionParams(actionId),
+      caseId.value || undefined
     )
     if (signal.aborted || props.record?.id !== expectedRecordId || props.view.id !== expectedViewId) return
     preflights[actionId] = res
@@ -762,7 +779,8 @@ async function runApply(actionId: string) {
       expectedRev,
       buildActionParams(actionId),
       pre.preflightToken,
-      idemKey
+      idemKey,
+      pre.caseId
     )
     if (signal.aborted || props.record?.id !== expectedRecordId || props.view.id !== expectedViewId) return
     submissions[actionId] = res

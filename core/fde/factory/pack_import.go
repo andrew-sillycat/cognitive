@@ -82,6 +82,11 @@ func (s *FactoryPackImportService) Import(ctx context.Context, workspaceID strin
 		return nil, fmt.Errorf("industry pack %s not found", packID)
 	}
 
+	if _, err := os.Stat(filepath.Join(packDir, "ontology", "metrics.json")); err == nil {
+		return nil, fmt.Errorf("ontology/metrics.json 已停用，请先将事实迁移到属性、计算迁移到函数")
+	} else if !os.IsNotExist(err) {
+		return nil, err
+	}
 	if !req.Replace {
 		if existing, err := s.workspace.GetCognitions(ctx, workspaceID, "solution", "draft"); err != nil {
 			return nil, err
@@ -115,7 +120,6 @@ func (s *FactoryPackImportService) Import(ctx context.Context, workspaceID strin
 	files := []sourceFile{
 		{path: "ontology/classes.json", key: "classes", kind: "object"},
 		{path: "ontology/relations.json", key: "relations", kind: "relation"},
-		{path: "ontology/metrics.json", key: "metrics", kind: "metric"},
 		{path: "ontology/analysis_specs.json", key: "definitions", kind: "analysis_spec"},
 		{path: "ontology/journey_templates.json", key: "templates", kind: "journey"},
 		{path: "knowledge/rules.json", key: "rules", kind: "policy"},

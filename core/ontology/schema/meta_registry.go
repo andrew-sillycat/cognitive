@@ -84,7 +84,6 @@ func buildRegistry() map[string]MetaModelDef {
 		"analysis_spec":        analysisSpecMetaDef(),
 		"function":             functionSpecMetaDef(),
 		"evidence_type":        evidenceTypeSpecMetaDef(),
-		"metric_spec":          metricSpecMetaDef(),
 		"analysis_method_spec": analysisMethodSpecMetaDef(),
 		"report_section_spec":  reportSectionSpecMetaDef(),
 		"report_template_spec": reportTemplateSpecMetaDef(),

@@ -204,22 +204,19 @@ func doGET(t *testing.T, mux *http.ServeMux, path string) *httptest.ResponseReco
 	return rec
 }
 
-func TestHandlerHeader(t *testing.T) {
-	_, mux := newTestPresentation(t)
-	rec := doGET(t, mux, "/api/harvest/collector/col-001/header")
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status = %d, body = %s", rec.Code, rec.Body.String())
+func TestReadDoesNotStartCollection(t *testing.T) {
+	h, mux := newTestPresentation(t)
+	NewHandler(h.svc, h.store, nil, idGen()).Routes(mux)
+	for _, path := range []string{"harvest/collector/col-001/header", "harvest/collector/col-001/report", "harvest/collector/col-001/files", "harvest/collector/col-001/dashboard", "collectors/col-001/files", "collectors/col-001/status-tree"} {
+		rec := doGET(t, mux, "/api/"+path)
+		if rec.Code != http.StatusServiceUnavailable || rec.Body.String() != ErrNoProfile.Error()+"\n" {
+			t.Fatalf("%s: %d %s", path, rec.Code, rec.Body.String())
+		}
 	}
-	var h HeaderMeta
-	if err := json.Unmarshal(rec.Body.Bytes(), &h); err != nil {
-		t.Fatalf("decode: %v", err)
-	}
-	if h.ID != "col-001" || !h.Locked {
-		t.Errorf("header mismatch: %+v", h)
-	}
-	// OBS 未接 → 文件数空态 0
-	if h.TotalFiles != 0 {
-		t.Errorf("unconfigured totalFiles = %d, want 0", h.TotalFiles)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/collectors/col-001/trigger", nil))
+	if rec.Code != http.StatusServiceUnavailable {
+		t.Fatalf("%d %s", rec.Code, rec.Body.String())
 	}
 }
 
@@ -235,36 +232,6 @@ func TestHandlerConfig(t *testing.T) {
 	}
 	if len(c.TypeRoutes) != 4 || c.Schedule.StartHour != 22 {
 		t.Errorf("config mismatch: routes=%d start=%d", len(c.TypeRoutes), c.Schedule.StartHour)
-	}
-}
-
-func TestHandlerFilesEmptyState(t *testing.T) {
-	_, mux := newTestPresentation(t)
-	rec := doGET(t, mux, "/api/harvest/collector/col-001/files")
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status = %d, body = %s", rec.Code, rec.Body.String())
-	}
-	var files []FileItemView
-	if err := json.Unmarshal(rec.Body.Bytes(), &files); err != nil {
-		t.Fatalf("decode: %v", err)
-	}
-	if len(files) != 0 {
-		t.Errorf("unconfigured files should be empty, got %d", len(files))
-	}
-}
-
-func TestHandlerDashboardEmptyState(t *testing.T) {
-	_, mux := newTestPresentation(t)
-	rec := doGET(t, mux, "/api/harvest/collector/col-001/dashboard")
-	if rec.Code != http.StatusOK {
-		t.Fatalf("status = %d", rec.Code)
-	}
-	var d DashboardContract
-	if err := json.Unmarshal(rec.Body.Bytes(), &d); err != nil {
-		t.Fatalf("decode: %v", err)
-	}
-	if d.TotalFiles != 0 {
-		t.Errorf("unconfigured dashboard totalFiles = %d, want 0", d.TotalFiles)
 	}
 }
 

@@ -25,10 +25,8 @@ type GovernanceProjectionService struct {
 	dataSupply          DataSupplyStore
 	classificationStore GovernanceClassificationStore
 
-	// 内存存（本轮）：指标决策 + 修正回流。持久化随指标平台/回流管线落地再替换。
-	mu              sync.Mutex
-	metricDecisions map[string]string // entityID/metricID → confirm|reject
-	fixes           []governanceFixRecord
+	mu    sync.Mutex
+	fixes []governanceFixRecord
 }
 
 // NewGovernanceProjectionService 注入与 EntityWorkbench 同源的依赖。

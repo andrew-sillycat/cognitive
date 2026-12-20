@@ -38,7 +38,11 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	db, gs := open()
 	defer func() { db.Close() }()
 	snap := &mockWorkbenchSnapshot{model: &schema.OntologyModel{Version: "1.0.0", EntityTypes: map[string]schema.EntityTypeDef{"Customer": {Alias: "客户", Properties: map[string]schema.PropertyDef{"phone": {Type: "phone", TermRef: "手机号"}}}, "Contact": {Alias: "联系人"}}}}
-	termService := glossary.NewSourceGlossaryService(snap, glossary.NewMemSourceTermStore(), nil, nil)
+	termStore := glossary.NewMemSourceTermStore()
+	if err := termStore.Create(ctx, &glossary.SourceTerm{Term: "手机号", Category: "客户域/联系方式"}); err != nil {
+		t.Fatal(err)
+	}
+	termService := glossary.NewSourceGlossaryService(snap, termStore, nil, nil)
 	handler := func() http.Handler {
 		return NewHandler(Deps{Groups: gs, SourceGlossary: termService, Snapshot: snap, BusinessMap: businessmap.NewBusinessMapService(snap, nil, nil)})
 	}

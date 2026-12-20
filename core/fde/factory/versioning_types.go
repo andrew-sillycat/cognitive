@@ -42,7 +42,7 @@ type factoryReleaseManifest struct {
 var factoryPrimitiveKinds = map[string]struct{}{
 	"object": {}, "property": {}, "relation": {}, "event": {}, "function": {},
 	"logic": {}, "policy": {}, "action": {}, "evidence": {}, "journey": {},
-	"metric": {}, "analysis_spec": {},
+	"analysis_spec": {},
 }
 
 func factoryDraftDigest(raw string) string {

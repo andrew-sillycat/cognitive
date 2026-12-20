@@ -391,7 +391,7 @@ function goGovernance(srcName: string) {
 }
 
 function goCollector() {
-  void router.push({ name: 'CognitiveFileCollector', params: { collectorId: 'col-001' } })
+  void router.push({ name: 'CognitiveFileCollector' })
 }
 
 const summary = ref<DatasourcesSummaryContract | null>(null)

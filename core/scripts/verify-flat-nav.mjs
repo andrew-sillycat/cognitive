@@ -30,7 +30,7 @@ try {
   const features = page.getByRole('navigation', { name: '本体功能', exact: true })
   const feature = name => features.getByRole('link', { name, exact: true })
   const featureToggle = button('本体功能')
-  const featureNames = ['本体总览', '对象类型', '属性目录', '共享属性', '关系类型', '接口类型', '结构体', '值类型', '规则逻辑', '行动类型', '函数', '业务旅程', '资产分组']
+  const featureNames = ['本体总览', '对象类型', '属性目录', '共享属性', '关系类型', '接口类型', '结构体', '规则逻辑', '行动类型', '函数', '业务旅程', '术语词典', '资产分组']
   const rail = page.locator('aside#ontology-features')
   const expectExpandedRail = async name => {
     await expectFeature(name)
@@ -54,7 +54,7 @@ try {
   }
   const copilot = page.locator('#global-copilot')
   const context = 'scope=project&workspace_id=nav-check&group=example&ux_mode=change'
-  const apps = ['本体管理', '对象浏览', '关联分析', '场景视图', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
+  const apps = ['本体管理', '业务探索', '场景视图', '资源目录', 'AI 编排', '开发者控制台', '系统设置']
   const shot = async name => {
     if (name.endsWith('-copilot')) await copilot.locator('.availability').waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + ' overflow')
@@ -140,8 +140,8 @@ try {
   await shot('flat-catalog')
   const company = page.locator('.catalog .item', { hasText: 'Organization' })
   await search.fill('Organi')
-  await feature('值类型').click()
-  await expectFeature('值类型')
+  await feature('术语词典').click()
+  await expectFeature('术语词典')
   await search.waitFor({ state: 'hidden' })
   await page.goBack()
   await expectFeature('对象类型')
@@ -278,8 +278,8 @@ try {
   // parameters must be absent both in the URL and in the assistant.
   await company.click()
   await page.waitForURL(/copilotEntity=Organization/)
-  await switchApp('本体管理', '对象浏览', true)
-  await page.locator('.ox-page').waitFor()
+  await switchApp('本体管理', '业务探索', true)
+  await page.locator('.ox-shell').waitFor()
   await features.waitFor({ state: 'hidden' })
   await featureToggle.waitFor({ state: 'hidden' })
   checkContext(page.url())
@@ -288,7 +288,7 @@ try {
   assert.equal(await copilot.locator('.context').count(), 0)
   await button('收起全局助手').click()
   await page.reload()
-  await page.locator('.ox-page').waitFor()
+  await page.locator('.ox-shell').waitFor()
   checkContext(page.url())
   await page.goBack()
   await page.waitForURL(/copilotEntity=Organization/)
@@ -322,12 +322,30 @@ try {
   await checkTarget('函数', /ontology\/functions/, features)
   await checkTarget('业务旅程', /ontology\/journeys/, features)
   await shot('ontology-overview')
-  await switchApp('本体管理', '对象浏览')
-  await checkTarget('事实图谱', /instance-graph/)
-  await checkTarget('语义溯源', /lineage/)
-  await switchApp('对象浏览', '关联分析')
-  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
-  await switchApp('关联分析', '场景视图')
+  await switchApp('本体管理', '业务探索')
+  const tabs = page.getByRole('navigation', { name: '业务探索', exact: true })
+  const relations = tabs.getByRole('link', { name: '关系探索' })
+  assert.equal(await tabs.getByRole('link').count(), 2)
+  for (const label of ['流程探索', '空间探索']) {
+    const planned = tabs.getByRole('button', { name: new RegExp(label + '\\s*待规划') })
+    assert.ok(await planned.isDisabled())
+    await planned.getByText('待规划').waitFor()
+  }
+  for (const width of [320, mobile.width, 641, tablet.width, 1081, desktop.width]) {
+    await page.setViewportSize({ ...desktop, width })
+    assert.ok(await tabs.evaluate(nav => {
+      const bounds = nav.getBoundingClientRect()
+      const utilities = nav.nextElementSibling.getBoundingClientRect()
+      return bounds.right <= innerWidth && utilities.right <= innerWidth &&
+        Array.from(nav.children).every(item => item.scrollWidth <= item.clientWidth && item.scrollHeight <= item.clientHeight)
+    }), 'Exploration tabs must fit at ' + width)
+  }
+  checkContext(await relations.getAttribute('href'))
+  await relations.click()
+  await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
+  assert.equal(await relations.getAttribute('aria-current'), 'page')
+  await switchApp('业务探索', '场景视图')
+  await tabs.waitFor({ state: 'hidden' })
   await page.getByRole('heading', { name: '场景视图', exact: true }).waitFor()
   await switchApp('场景视图', 'AI 编排')
   await page.getByRole('heading', { name: 'AI 编排', exact: true }).waitFor()
@@ -394,13 +412,13 @@ try {
   }
   await search.waitFor()
   assert.equal(await search.inputValue(), 'Organi')
-  await switchApp('本体管理', '对象浏览')
-  await page.locator('.ox-page').waitFor()
-  await switchApp('对象浏览', '本体管理')
+  await switchApp('本体管理', '业务探索')
+  await page.locator('.ox-shell').waitFor()
+  await switchApp('业务探索', '本体管理')
   await search.waitFor()
   assert.equal(await search.inputValue(), '', 'Leaving ontology should discard local searches')
-  await switchApp('本体管理', '对象浏览')
-  await page.locator('.ox-page').waitFor()
+  await switchApp('本体管理', '业务探索')
+  await page.locator('.ox-shell').waitFor()
   await page.goto(page.url() + '&type=Organization&instance=missing&copilotEntity=Other&copilotRelation=OtherLink')
   await page.waitForURL(/instance=missing/)
   await button('全局助手').click()

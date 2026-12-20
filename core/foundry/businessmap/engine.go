@@ -11,10 +11,6 @@ import (
 )
 
 // PlatformCapabilityReader 抽象平台能力清单读取。
-//
-// platform/capability 的服务装配链（WithRecommendEngine）依赖 aip/recommend，
-// 而 foundry 不得直接 import aip（分层约束只拦直接引用）。这里只声明读取接口，
-// *platformcapability.PlatformCapabilityService 结构化满足它，由调用方完成装配。
 type PlatformCapabilityReader interface {
 	GetPlatformCapabilities(ctx context.Context, req platformcapability.GetPlatformCapabilitiesRequest) (*platformcapability.PlatformCapabilityListView, error)
 }

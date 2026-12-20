@@ -25,7 +25,7 @@ type factoryBuilderReferenceCandidate struct {
 var factoryBuilderPrimitiveKinds = map[string]struct{}{
 	"object": {}, "property": {}, "relation": {}, "event": {}, "function": {},
 	"logic": {}, "policy": {}, "action": {}, "evidence": {}, "journey": {},
-	"metric": {}, "analysis_spec": {},
+	"analysis_spec": {},
 }
 
 // validateFactoryBuilderCandidateReferences checks only references that can be
@@ -71,9 +71,6 @@ func validateFactoryBuilderCandidateReferences(candidates []factoryBuilderRefere
 				known[strings.TrimSpace(item.ID)] = struct{}{}
 			}
 			for _, item := range model.AnalysisSpecs {
-				known[strings.TrimSpace(item.ID)] = struct{}{}
-			}
-			for _, item := range model.MetricSpecs {
 				known[strings.TrimSpace(item.ID)] = struct{}{}
 			}
 			for _, item := range model.AnalysisMethods {
@@ -152,7 +149,7 @@ func validateFactoryBuilderCandidateReferences(candidates []factoryBuilderRefere
 				}
 			}
 		case "analysis", "analysis_spec":
-			for _, field := range []string{"metric_refs", "method_refs", "function_refs", "logic_refs", "section_refs"} {
+			for _, field := range []string{"method_refs", "function_refs", "logic_refs", "section_refs"} {
 				if values, ok := payload[field].([]any); ok {
 					for _, value := range values {
 						appendRefIssue(id, field, value)
@@ -160,7 +157,7 @@ func validateFactoryBuilderCandidateReferences(candidates []factoryBuilderRefere
 				}
 			}
 		case "report_section", "report_section_spec":
-			for _, field := range []string{"analysis_refs", "metric_refs", "method_refs"} {
+			for _, field := range []string{"analysis_refs", "method_refs"} {
 				if values, ok := payload[field].([]any); ok {
 					for _, value := range values {
 						appendRefIssue(id, field, value)

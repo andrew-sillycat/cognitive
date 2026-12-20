@@ -344,8 +344,8 @@ func changeAction(m *schema.OntologyModel, c Change) error {
 		prop := strings.TrimSpace(st.Property)
 		from := strings.TrimSpace(st.From)
 		to := strings.TrimSpace(st.To)
-		if from == "" {
-			from = "*"
+		if from == "" || from == "*" || to == "*" {
+			return invalid("请逐条指定明确的起始状态和目标状态，不支持通配符")
 		}
 		if to == "" {
 			return invalid("状态流转必须指定目标状态（To）")
@@ -422,6 +422,9 @@ func changeAction(m *schema.OntologyModel, c Change) error {
 	next.Preconditions = preconditions
 	next.Effects = effects
 	next.StateTransitions = transitions
+	if err := next.ValidateStateChanges(); err != nil {
+		return invalid("%s", err)
+	}
 	next.SkillRef = schema.SkillRefDef{
 		SkillID:      skillID,
 		RuntimeOwner: runtimeOwner,

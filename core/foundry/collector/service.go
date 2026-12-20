@@ -5,7 +5,10 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"sync"
+	"time"
 
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/ports"
@@ -61,7 +64,17 @@ type TaxonomyProvider interface {
 }
 
 // Service 采集服务。
+// Execution snapshots are process-local, just like the collector store.
+var ErrNoProfile = errors.New("当前配置暂无采集结果，请先运行采集")
+
+type profileSnapshot struct {
+	col   Collector
+	items []FileItem
+}
+
 type Service struct {
+	mu         sync.RWMutex
+	results    map[string]profileSnapshot
 	files      FileLister
 	structured StructuredParser
 	llm        LLMProfiler
@@ -73,6 +86,17 @@ type Service struct {
 // NewService 构造采集服务。
 func NewService(files FileLister, sp StructuredParser, llm LLMProfiler, ds ports.IDatasetRepository, tax TaxonomyProvider, idGen func() string) *Service {
 	return &Service{files: files, structured: sp, llm: llm, datasets: ds, taxonomy: tax, idGen: idGen}
+}
+
+// Latest returns the last completed result for this configuration. A GET must never run a collection.
+func (s *Service) Latest(col Collector) ([]FileItem, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	report, ok := s.results[col.ID]
+	if !ok || report.col.ConfigRev != col.ConfigRev || report.col.SourceID != col.SourceID || report.col.Bucket != col.Bucket || report.col.Prefix != col.Prefix {
+		return nil, ErrNoProfile
+	}
+	return append([]FileItem{}, report.items...), nil
 }
 
 // handlerFor 按 A 类型路由选 handler。
@@ -139,6 +163,7 @@ func (s *Service) Profile(ctx context.Context, col Collector) ([]FileItem, error
 		// A 类型路由 → handler
 		item.Status = FileRunning
 		res, perr := s.runHandler(ctx, rf, col.Config)
+		item.ProfiledAt = time.Now().UTC().Format(time.RFC3339)
 		if perr != nil {
 			item.Status = FileFailed
 			item.ErrorReason = perr.Error()
@@ -167,6 +192,12 @@ func (s *Service) Profile(ctx context.Context, col Collector) ([]FileItem, error
 		item.Status = FileDone
 		items = append(items, item)
 	}
+	s.mu.Lock()
+	if s.results == nil {
+		s.results = make(map[string]profileSnapshot)
+	}
+	s.results[col.ID] = profileSnapshot{col: col, items: append([]FileItem{}, items...)}
+	s.mu.Unlock()
 	return items, nil
 }
 

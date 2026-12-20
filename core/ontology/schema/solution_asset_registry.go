@@ -8,25 +8,23 @@ func solutionAssetMetaDef(name, alias, description string, fields []MetaFieldDef
 }
 
 func analysisSpecMetaDef() MetaModelDef {
-	return solutionAssetMetaDef("analysis_spec", "分析方案", "定义分析目标、范围、指标、方法、证据和输出契约的方案资产", []MetaFieldDef{
+	return solutionAssetMetaDef("analysis_spec", "分析方案", "定义分析目标、范围、方法、证据和输出契约的方案资产", []MetaFieldDef{
 		{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "分析方案唯一标识"},
 		{Name: "analysis_kind", Alias: "分析类型", Type: "enum", Required: false, Description: "分析方案类型", EnumValues: []string{"scheduled", "ad_hoc", "diagnostic", "forecast", "risk"}},
 		{Name: "subject_scope", Alias: "对象范围", Type: "array", Required: true, Description: "分析针对的对象类型", RefTarget: "entity_type"},
-		{Name: "metric_refs", Alias: "指标引用", Type: "array", Required: false, Description: "使用的指标", RefTarget: "metric_spec"},
 		{Name: "method_refs", Alias: "方法引用", Type: "array", Required: false, Description: "使用的分析方法", RefTarget: "analysis_method_spec"},
 		{Name: "function_refs", Alias: "函数引用", Type: "array", Required: false, Description: "使用的确定性计算函数", RefTarget: "function"},
 		{Name: "logic_refs", Alias: "事理引用", Type: "array", Required: false, Description: "使用的判断逻辑", RefTarget: "logic"},
 		{Name: "section_refs", Alias: "章节引用", Type: "array", Required: false, Description: "输出的报告章节", RefTarget: "report_section_spec"},
 		{Name: "output_contract", Alias: "输出契约", Type: "object", Required: true, Description: "结果、证据和未知值处理要求"},
 	}, []MetaRefDef{
-		{Field: "metric_refs", Target: "metric_spec", Cardinality: "N:M", Description: "分析使用多个指标"},
 		{Field: "method_refs", Target: "analysis_method_spec", Cardinality: "N:M", Description: "分析使用多个方法"},
 		{Field: "function_refs", Target: "function", Cardinality: "N:M", Description: "分析使用多个函数"},
 		{Field: "logic_refs", Target: "logic", Cardinality: "N:M", Description: "分析使用判断逻辑"},
 		{Field: "section_refs", Target: "report_section_spec", Cardinality: "N:M", Description: "分析输出报告章节"},
 	}, []string{
 		"AnalysisSpec 描述分析语义，不描述 Workflow 步骤",
-		"所有指标、方法、事理和章节引用必须闭合",
+		"所有函数、方法、事理和章节引用必须闭合",
 	})
 }
 
@@ -61,20 +59,6 @@ func evidenceTypeSpecMetaDef() MetaModelDef {
 	})
 }
 
-func metricSpecMetaDef() MetaModelDef {
-	return solutionAssetMetaDef("metric_spec", "指标规格", "定义可复用指标的口径、公式、粒度、时间和来源", []MetaFieldDef{
-		{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "指标唯一标识"},
-		{Name: "metric_kind", Alias: "类型", Type: "enum", Required: true, Description: "指标类型", EnumValues: []string{"measure", "derived", "forecast"}},
-		{Name: "formula", Alias: "公式", Type: "string", Required: false, Description: "确定性计算公式或函数引用"},
-		{Name: "grain", Alias: "粒度", Type: "string", Required: true, Description: "指标事实归属的对象粒度", RefTarget: "entity_type"},
-		{Name: "dimensions", Alias: "维度", Type: "array", Required: false, Description: "指标可切分的属性或对象维度"},
-		{Name: "source_bindings", Alias: "来源绑定", Type: "array", Required: false, Description: "指标数据来源"},
-	}, nil, []string{
-		"MetricSpec 是指标口径；实际数值必须存为 MetricObservation 或 FactAssertion",
-		"属性、状态和信号不得仅因可聚合而声明为 MetricSpec",
-	})
-}
-
 func analysisMethodSpecMetaDef() MetaModelDef {
 	return solutionAssetMetaDef("analysis_method_spec", "分析方法规格", "定义比较、排序、趋势、异常和下钻等可复用分析方法", []MetaFieldDef{
 		{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "方法唯一标识"},
@@ -97,7 +81,6 @@ func reportSectionSpecMetaDef() MetaModelDef {
 		{Name: "mode", Alias: "模式", Type: "enum", Required: true, Description: "章节是否必选", EnumValues: []string{"required", "configured", "optional"}},
 		{Name: "scope", Alias: "对象范围", Type: "array", Required: false, Description: "章节针对的对象类型", RefTarget: "entity_type"},
 		{Name: "analysis_refs", Alias: "分析引用", Type: "array", Required: false, Description: "章节使用的分析方案", RefTarget: "analysis_spec"},
-		{Name: "metric_refs", Alias: "指标引用", Type: "array", Required: false, Description: "章节使用的指标", RefTarget: "metric_spec"},
 		{Name: "expansion_triggers", Alias: "展开触发器", Type: "array", Required: false, Description: "动态增加章节或页面的条件"},
 	}, nil, []string{
 		"章节规格和章节运行实例必须分开",

@@ -4,9 +4,9 @@
       <ExplorerHome
         ref="explorerRef"
         :library-key="libraryKey"
+        :sample="creditDemo ? '合成样例' : ''"
         :nodes="instanceNodes"
         :types="typeItems"
-        :sample="fixtureMode ? '样例数据' : ''"
         :truncated="graphResult.data?.truncated"
         :service-state="combinedState"
         :service-message="resultMessage"
@@ -38,11 +38,6 @@ import {
 } from '../api/businessMap.api'
 import ExplorerHome from '../components/ExplorerHome.vue'
 import { workspaceQuery } from '../composables/workspaceQuery'
-import {
-  OBJECT_EXPLORER_FIXTURE_GRAPH,
-  OBJECT_EXPLORER_FIXTURE_TYPES,
-  objectExplorerFixtureTimeline,
-} from '../mocks/objectExplorer.fixture'
 import { ServiceStateEnum } from '../types'
 import type {
   BusinessMapEntityListContract,
@@ -80,7 +75,6 @@ let revision = 0
 let activityRevision = 0
 
 const creditDemo = import.meta.env.DEV && import.meta.env.VITE_CREDIT_DEMO === '1'
-const fixtureMode = computed(() => route.query.fixture === 'object-explorer-demo')
 
 const parsedRoute = computed(() =>
   parseExplorerRouteQuery(route.query as Record<string, unknown>),
@@ -88,7 +82,7 @@ const parsedRoute = computed(() =>
 
 const libraryKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
-  const sample = fixtureMode.value ? 'fixture' : creditDemo ? 'credit' : ''
+  const sample = creditDemo ? 'credit' : ''
   if (!sample && !claims?.sub) return ''
   const { scope, workspace_id, group } = workspaceQuery(route.query)
   return JSON.stringify([
@@ -104,7 +98,7 @@ const libraryKey = computed(() => {
 })
 
 const contextKey = computed(() =>
-  JSON.stringify([workspaceQuery(route.query), fixtureMode.value, libraryKey.value]),
+  JSON.stringify([workspaceQuery(route.query), libraryKey.value]),
 )
 
 const typeItems = computed(() => typesResult.value.data?.items || [])
@@ -144,23 +138,6 @@ async function loadExplorer() {
   graphResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
   typesResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
 
-  if (fixtureMode.value) {
-    typesResult.value = {
-      state: ServiceStateEnum.Ready,
-      data: OBJECT_EXPLORER_FIXTURE_TYPES,
-      message: '',
-    }
-    graphResult.value = {
-      state: ServiceStateEnum.Ready,
-      data: OBJECT_EXPLORER_FIXTURE_GRAPH,
-      message: '',
-    }
-    if (parsedRoute.value.mode === 'profile') {
-      void loadTimeline()
-    }
-    return
-  }
-
   const workspace = Object.fromEntries(
     Object.entries(workspaceQuery(route.query)).filter(
       ([k, v]) => k !== 'ux_mode' && typeof v === 'string',
@@ -189,15 +166,6 @@ async function loadTimeline() {
   if (mode !== 'profile' || !typeKey || !instanceId) return
   const ticket = ++activityRevision
   timelineResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
-
-  if (fixtureMode.value) {
-    timelineResult.value = {
-      state: ServiceStateEnum.Ready,
-      data: objectExplorerFixtureTimeline(instanceId, typeKey),
-      message: '',
-    }
-    return
-  }
 
   const result = await getInstanceTimeline({
     instance_id: instanceId,
@@ -265,7 +233,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ox-shell {
-  min-height: calc(100dvh - 48px);
+  min-height: var(--app-content-height);
 }
 
 .ox-toast {

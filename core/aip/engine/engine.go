@@ -11,7 +11,6 @@ import (
 	"dintal.io/harvest/aip/intent/planner"
 	"dintal.io/harvest/aip/kmclient"
 	"dintal.io/harvest/aip/trace"
-	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/runtime"
 	"dintal.io/ontology/schema"
@@ -20,40 +19,26 @@ import (
 // ensure interface compliance
 var _ planner.OntologyAccessor = (*ontologyAccessor)(nil)
 
-// Engine 端到端编排引擎：本体演化 → 采集 → 查询 → 溯源
+// Engine 端到端编排引擎：本体演化 → 查询 → 溯源
 type Engine struct {
-	mu          sync.Mutex
-	kernel      *runtime.Kernel
-	evolver     *runtime.Evolver
-	router      *intent.Router
-	synonym     *intent.SynonymIndex
-	planner     *planner.Planner
-	store       Registry
-	km          km.KMClient
-	ragKBID     string
-	ontTrace    *trace.OntologyTracer
-	qTrace      *trace.QueryTracer
-	seq         int
-	trigger     ReviewTrigger
-	reviewQueue ReviewAssigneeReader
-	tracker     provenance.Tracker
+	mu       sync.Mutex
+	kernel   *runtime.Kernel
+	evolver  *runtime.Evolver
+	router   *intent.Router
+	synonym  *intent.SynonymIndex
+	planner  *planner.Planner
+	store    Registry
+	km       km.KMClient
+	ragKBID  string
+	ontTrace *trace.OntologyTracer
+	qTrace   *trace.QueryTracer
+	seq      int
 }
 
 // Registry 实体存储接口（engine 不直接操作数据库）
 type Registry interface {
 	Put(ctx context.Context, e *registry.Entity) error
 	Query(ctx context.Context, f registry.EntityFilter) ([]*registry.Entity, error)
-}
-
-// ReviewTrigger 审核任务提交窄接口（*review.Trigger 自动满足；engine 不依赖 fde 具体类型）
-type ReviewTrigger interface {
-	Submit(entityID, entityType, taskID string) error
-}
-
-// ReviewAssigneeReader 审核任务受理人读取窄接口（装配层用适配器满足；engine 不依赖 fde 具体类型）
-// AssigneeOf 的 ok 表示“任务存在”，与原 Get 非 nil 语义一致；受理人为空字符串也算存在。
-type ReviewAssigneeReader interface {
-	AssigneeOf(taskID string) (string, bool)
 }
 
 type Config struct {
@@ -304,11 +289,6 @@ func (e *Engine) Evolve(ctx context.Context, req EvolveRequest) error {
 	accessor := &ontologyAccessor{kernel: e.kernel}
 	e.planner = planner.NewPlanner(accessor)
 
-	// 自动采集编排：将新属性数据上传到 RAG
-	if e.km != nil && e.ragKBID != "" {
-		e.autoCollect(ctx, req)
-	}
-
 	return nil
 }
 
@@ -429,12 +409,6 @@ func (e *Engine) assembleAnswer(question string, intent *intent.Intent, results 
 		SourceRefs: refs,
 		Confidence: intent.Confidence,
 	}
-}
-
-func (e *Engine) autoCollect(ctx context.Context, req EvolveRequest) {
-	content := fmt.Sprintf("%s.%s: %s (%s)", req.EntityType, req.Field, req.FieldDesc, req.FieldType)
-	filename := fmt.Sprintf("auto_collect_%s_%s.txt", req.EntityType, req.Field)
-	_, _ = e.km.UploadDocument(e.ragKBID, req.Field, []byte(content), filename)
 }
 
 func (e *Engine) calcCoverage(intent *intent.Intent, results []trace.ResultTrace) float64 {

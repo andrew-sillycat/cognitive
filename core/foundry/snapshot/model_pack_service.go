@@ -59,7 +59,6 @@ type PackStats struct {
 	Orchestrations    int `json:"orchestrations"`
 	Journeys          int `json:"journeys"`
 	AnalysisSpecs     int `json:"analysis_specs"`
-	MetricSpecs       int `json:"metric_specs"`
 	AnalysisMethods   int `json:"analysis_methods"`
 	ReportSections    int `json:"report_sections"`
 	ReportTemplates   int `json:"report_templates"`
@@ -310,7 +309,6 @@ func modelStats(m *schema.OntologyModel) PackStats {
 		Orchestrations:    len(m.Orchestrations),
 		Journeys:          len(m.Journeys),
 		AnalysisSpecs:     len(m.AnalysisSpecs),
-		MetricSpecs:       len(m.MetricSpecs),
 		AnalysisMethods:   len(m.AnalysisMethods),
 		ReportSections:    len(m.ReportSections),
 		ReportTemplates:   len(m.ReportTemplates),
@@ -546,7 +544,6 @@ func (s *ModelPackService) declaredAssets(m *modelpack.Manifest, scope string) [
 	add(m.CapabilitiesFile)
 	add(m.OrchestrationsFile)
 	add(m.AnalysisSpecsFile)
-	add(m.MetricsFile)
 	add(m.AnalysisMethodsFile)
 	add(m.ReportSectionsFile)
 	add(m.ReportTemplatesFile)
@@ -573,7 +570,7 @@ func (s *ModelPackService) isDeclaredAsset(rel string, m *modelpack.Manifest) bo
 	if rel == "manifest.yaml" {
 		return true
 	}
-	declared := []string{m.RelationsFile, m.RulesFile, m.ActionsFile, m.ProvenanceFile, m.CapabilitiesFile, m.OrchestrationsFile, m.AnalysisSpecsFile, m.MetricsFile, m.AnalysisMethodsFile, m.ReportSectionsFile, m.ReportTemplatesFile, m.WorkflowsFile, m.FunctionsFile, m.EvidenceTypesFile, m.JourneysFile, m.ResourceBindingsFile, m.HarnessBindingsFile, m.DeliveryManifestsFile}
+	declared := []string{m.RelationsFile, m.RulesFile, m.ActionsFile, m.ProvenanceFile, m.CapabilitiesFile, m.OrchestrationsFile, m.AnalysisSpecsFile, m.AnalysisMethodsFile, m.ReportSectionsFile, m.ReportTemplatesFile, m.WorkflowsFile, m.FunctionsFile, m.EvidenceTypesFile, m.JourneysFile, m.ResourceBindingsFile, m.HarnessBindingsFile, m.DeliveryManifestsFile}
 	for _, d := range declared {
 		if d != "" && rel == filepath.ToSlash(d) {
 			return true
@@ -699,7 +696,7 @@ func (s *ModelPackService) verifyModel(ctx context.Context, m *schema.OntologyMo
 		{
 			Item:   "Journey/方案资产已重载",
 			Status: verifyStatus(true, true),
-			Detail: fmt.Sprintf("Journey %d · 分析方案 %d · 指标 %d · 方法 %d · 报告章节 %d · Workflow %d（旧编排 %d 兼容读取）", len(m.Journeys), len(m.AnalysisSpecs), len(m.MetricSpecs), len(m.AnalysisMethods), len(m.ReportSections), len(m.Workflows), len(m.Orchestrations)),
+			Detail: fmt.Sprintf("Journey %d · 分析方案 %d · 方法 %d · 报告章节 %d · Workflow %d（旧编排 %d 兼容读取）", len(m.Journeys), len(m.AnalysisSpecs), len(m.AnalysisMethods), len(m.ReportSections), len(m.Workflows), len(m.Orchestrations)),
 		},
 		{
 			Item:   "seed 投影",

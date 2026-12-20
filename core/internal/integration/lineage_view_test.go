@@ -5,12 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/foundry/lineage"
 )
 
 func newLineageView() *lineage.LineageViewService {
-	reasoning := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
+	reasoning := testReasoningLineage()
 	knowledge := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	knowledge.SetReasoningLookup(reasoning)
 	return lineage.NewLineageViewService(knowledge, reasoning, staticSnapshot{model: lineageTestModel()})

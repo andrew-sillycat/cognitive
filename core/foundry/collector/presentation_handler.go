@@ -1,8 +1,6 @@
 package collector
 
 import (
-	"context"
-	"errors"
 	"net/http"
 	"strings"
 )
@@ -15,8 +13,7 @@ import (
 //	GET /api/harvest/collector/{id}/config     → ConfigContract
 //
 // 与 Handler（/api/collectors/... 设计态 CRUD）职责分离：本层只读投影，喂前端展示。
-// files/dashboard 依赖 svc.Profile；OBS connector（T-026）未接时 profile 报 ErrNotConfigured，
-// 本层按空态返回（200 + 空契约），不 500，也不静默假装成功——空态即诚实呈现"未就绪"。
+// 只展示当前配置已完成的采集结果。
 type PresentationHandler struct {
 	svc   *Service
 	store CollectorStore
@@ -58,51 +55,27 @@ func (h *PresentationHandler) handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if sub == "config" {
+		writeJSON(w, ProjectConfig(col.Config))
+		return
+	}
+	if sub != "header" && sub != "files" && sub != "dashboard" && sub != "report" {
+		http.Error(w, "unknown sub-resource", http.StatusNotFound)
+		return
+	}
+	items, err := h.svc.Latest(*col)
+	if err != nil {
+		writeOrErr(w, nil, err)
+		return
+	}
 	switch sub {
 	case "header":
-		total, perr := h.fileCount(r.Context(), *col)
-		if perr != nil {
-			http.Error(w, perr.Error(), http.StatusInternalServerError)
-			return
-		}
-		writeJSON(w, ProjectHeader(*col, total))
-	case "config":
-		writeJSON(w, ProjectConfig(col.Config))
+		writeJSON(w, ProjectHeader(*col, len(items)))
 	case "files":
-		items, perr := h.profile(r.Context(), *col)
-		if perr != nil {
-			http.Error(w, perr.Error(), http.StatusInternalServerError)
-			return
-		}
 		writeJSON(w, ProjectFiles(items))
 	case "dashboard":
-		items, perr := h.profile(r.Context(), *col)
-		if perr != nil {
-			http.Error(w, perr.Error(), http.StatusInternalServerError)
-			return
-		}
 		writeJSON(w, ProjectDashboard(items))
-	default:
-		http.Error(w, "unknown sub-resource", http.StatusNotFound)
+	case "report":
+		writeJSON(w, map[string]any{"dashboard": ProjectDashboard(items), "files": ProjectFiles(items)})
 	}
-}
-
-// profile 跑 profile 取文件项；OBS connector 未接（ErrNotConfigured）时返回空列表（空态）。
-func (h *PresentationHandler) profile(ctx context.Context, col Collector) ([]FileItem, error) {
-	items, err := h.svc.Profile(ctx, col)
-	if err != nil {
-		if errors.Is(err, ErrNotConfigured) {
-			return nil, nil // 空态：依赖未就绪，诚实返回空
-		}
-		return nil, err
-	}
-	return items, nil
-}
-
-func (h *PresentationHandler) fileCount(ctx context.Context, col Collector) (int, error) {
-	items, err := h.profile(ctx, col)
-	if err != nil {
-		return 0, err
-	}
-	return len(items), nil
 }

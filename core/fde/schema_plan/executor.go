@@ -4,70 +4,53 @@ import (
 	"context"
 	"fmt"
 
-	"dintal.io/harvest/aip/kmclient"
 	"dintal.io/ontology/runtime"
 	"dintal.io/ontology/schema"
 )
 
 // Executor 执行已审核通过的 SchemaPlan
 type Executor struct {
-	kernel   *runtime.Kernel
-	evolver  *runtime.Evolver
-	kmClient km.KMClient
+	evolver *runtime.Evolver
 }
 
 func NewExecutor(kernel *runtime.Kernel) *Executor {
-	return &Executor{kernel: kernel, evolver: runtime.NewEvolver(kernel)}
+	return &Executor{evolver: runtime.NewEvolver(kernel)}
 }
-
-func (e *Executor) SetKMClient(c km.KMClient) { e.kmClient = c }
 
 // Execute 按步骤执行计划
 func (e *Executor) Execute(_ context.Context, plan *SchemaPlan) ([]string, error) {
+	if plan == nil {
+		return nil, fmt.Errorf("plan required")
+	}
 	if plan.Status != PlanApproved {
 		return nil, fmt.Errorf("plan not approved, status=%s", plan.Status)
 	}
-	plan.Status = PlanExecuting
-	var logs []string
-
-	for _, step := range plan.Steps {
+	if plan.Request == nil {
+		return nil, fmt.Errorf("missing property request")
+	}
+	// Check the whole plan before mutating the ontology. No source data or runtime adapters are available here.
+	var change *PlanStep
+	for i := range plan.Steps {
+		step := &plan.Steps[i]
 		switch step.Category {
 		case "ontology":
-			if err := e.applyOntology(plan.Request); err != nil {
-				return logs, fmt.Errorf("step %d ontology: %w", step.Order, err)
+			if change != nil {
+				return nil, fmt.Errorf("expected one ontology change")
 			}
-			logs = append(logs, fmt.Sprintf("Step %d: %s.%s added to ontology", step.Order, plan.Request.EntityType, plan.Request.PropertyName))
-
-		case "connector":
-			logs = append(logs, fmt.Sprintf("Step %d: connector configured (source=%s)", step.Order, plan.Request.DataSource))
-
-		case "routing":
-			storage, _ := step.Detail["storage"].(string)
-			if storage == "ragflow" && e.kmClient != nil {
-				content := []byte(fmt.Sprintf("# %s.%s\n\n采集数据占位文档，来源: %s",
-					plan.Request.EntityType, plan.Request.PropertyName, plan.Request.DataSource))
-				filename := fmt.Sprintf("%s_%s.md", plan.Request.EntityType, plan.Request.PropertyName)
-				ragDocID, err := e.kmClient.UploadDocument("industry", plan.Request.EntityType+"."+plan.Request.PropertyName, content, filename)
-				if err != nil {
-					logs = append(logs, fmt.Sprintf("Step %d: routing → ragflow (upload failed: %v)", step.Order, err))
-				} else {
-					logs = append(logs, fmt.Sprintf("Step %d: routing → ragflow (ragDocId=%s)", step.Order, ragDocID))
-				}
-			} else {
-				logs = append(logs, fmt.Sprintf("Step %d: routing → %v", step.Order, storage))
-			}
-
-		case "schedule":
-			cron := step.Detail["cron"]
-			logs = append(logs, fmt.Sprintf("Step %d: schedule registered (cron=%v)", step.Order, cron))
-
+			change = step
 		case "review":
-			// review step is pre-execution, skip
+		default:
+			return nil, fmt.Errorf("step %d: %s executor unavailable", step.Order, step.Category)
 		}
 	}
-
+	if change == nil {
+		return nil, fmt.Errorf("missing ontology step")
+	}
+	if err := e.applyOntology(plan.Request); err != nil {
+		return nil, fmt.Errorf("step %d ontology: %w", change.Order, err)
+	}
 	plan.Status = PlanDone
-	return logs, nil
+	return []string{fmt.Sprintf("Step %d: %s.%s added to ontology", change.Order, plan.Request.EntityType, plan.Request.PropertyName)}, nil
 }
 
 func (e *Executor) applyOntology(req *AddPropertyRequest) error {

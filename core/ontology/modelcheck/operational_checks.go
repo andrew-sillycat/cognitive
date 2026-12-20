@@ -119,6 +119,11 @@ func checkOperationalNamespace(m *schema.OntologyModel, r *ModelValidationReport
 		return
 	}
 	op := m.Operational
+	for i, code := range op.CasePolicy.RequiredMaterials {
+		if strings.TrimSpace(code) == "" || slices.Contains(op.CasePolicy.RequiredMaterials[:i], code) || !slices.ContainsFunc(m.MaterialCatalog, func(m schema.MaterialSpecDef) bool { return m.Code == code }) {
+			r.add(SeverityError, "operational.required_material_invalid", "operational.case_policy.required_materials", "unknown or duplicate required material %q", code)
+		}
+	}
 	switch op.CasePolicy.IsolationScope {
 	case "", schema.CaseIsolationTenant, schema.CaseIsolationBranchOrg:
 	default:

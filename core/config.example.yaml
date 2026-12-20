@@ -11,3 +11,19 @@ llm:
   api_key: ${OPENAI_API_KEY}
   model: gpt-4o
   max_tokens: 1024
+
+# 可选。仅覆盖全局助手。将示例内网 IP 替换为自己的 llama.cpp 服务地址。
+# copilot:
+#   base_url: http://192.168.1.20:18080/v1
+#   model: qwen4-35b-a3b
+#   max_tokens: 1024
+#   context_window: 262144
+#   tokenizer: llama.cpp
+#   enable_thinking: false
+#   allow_private_network: true
+#   timeout_seconds: 7200
+#   allow_local_demo: true  # 仅限显式关闭认证且只监听回环地址的本机预览
+#   alternatives:
+#     - base_url: http://127.0.0.1:8787/v1
+#       model: Pangu_505B_ultra
+#       max_tokens: 2048

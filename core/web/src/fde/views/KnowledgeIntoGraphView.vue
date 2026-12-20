@@ -276,7 +276,7 @@
                 max-tag-count="responsive"
                 placeholder="选择用户关心的业务对象；支撑对象由 Solution 自动展开"
                 :options="backfillTargetOptions" />
-              <small class="field-help">只选择业务目标。来源、期间、行业、指标定义、年度版本等支撑对象由 Solution 自动加入同一审核门禁。</small>
+              <small class="field-help">只选择业务目标。来源、期间、行业、年度版本等支撑对象由 Solution 自动加入同一审核门禁。</small>
             </div>
           </section>
 

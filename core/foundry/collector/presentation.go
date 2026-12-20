@@ -146,7 +146,7 @@ func projectImportance(l ImpLevel) FileImportance {
 	}
 }
 
-// profileTimeLabel 按文件状态派生展示时间串（对齐 mock：完成=时间，失败=时间·原因，排队=—）。
+// profileTimeLabel 按文件状态派生展示时间串，未执行的文件仅显示排队状态。
 func profileTimeLabel(it FileItem) string {
 	switch it.Status {
 	case FileDone:

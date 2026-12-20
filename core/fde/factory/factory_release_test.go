@@ -92,7 +92,7 @@ func TestFactoryReleaseAcceptsNativePrimitiveDraft(t *testing.T) {
 
 func TestFactoryReleaseAcceptsSolutionAnalysisAssets(t *testing.T) {
 	service, workspaces, workspaceID := newFactoryReleaseTestService(t)
-	raw := `{"goal":"经营分析方案","revision":"rev-analysis-1","candidates":[{"id":"revenue","title":"收入","kind":"metric","source":"附件一/指标定义","state":"accepted","payload":{"formula":"sum(revenue)"}},{"id":"enterprise_overview","title":"集团整体指标概览","kind":"analysis_spec","source":"附件一/固定经营分析内容框架","state":"accepted","payload":{"metrics":["revenue"],"methods":["period_comparison"]}}]}`
+	raw := `{"goal":"经营分析方案","revision":"rev-analysis-1","candidates":[{"id":"revenue","title":"收入","kind":"function","source":"附件一/指标定义","state":"accepted","payload":{"formula":"sum(revenue)"}},{"id":"enterprise_overview","title":"集团整体指标概览","kind":"analysis_spec","source":"附件一/固定经营分析内容框架","state":"accepted","payload":{"function_refs":["revenue"],"methods":["period_comparison"]}}]}`
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", raw); err != nil {
 		t.Fatal(err)
 	}

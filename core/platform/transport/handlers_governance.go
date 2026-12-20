@@ -14,9 +14,6 @@ import (
 //	GET  .../metadata-governance                                    对象列表（可选 ?src=）
 //	GET  .../metadata-governance/entities/{id}                      字段详情
 //	POST .../metadata-governance/entities/{id}/recommend-biz        字段中文名 AI 推荐
-//	POST .../metadata-governance/entities/{id}/discover-metrics     指标发现（治理路径 stub；真实发现在熔炉坊）
-//	POST .../metadata-governance/entities/{id}/metrics/{mid}/confirm 指标确认
-//	POST .../metadata-governance/entities/{id}/metrics/{mid}/reject  指标驳回
 //	GET  .../metadata-governance/overview/classify-report           总览日报
 //	POST .../metadata-governance/overview/classification-runs       生成持久化分类运行
 //	POST .../metadata-governance/overview/decisions                 确认/驳回分类卡片
@@ -99,18 +96,6 @@ func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, re
 			}
 			req.EntityID = id
 			result, err := s.deps.Governance.RecommendBiz(r.Context(), req)
-			writeEWResponse(w, result, err)
-			return
-		case len(parts) == 2 && parts[1] == "discover-metrics":
-			result, err := s.deps.Governance.DiscoverMetrics(r.Context(), id)
-			writeEWResponse(w, result, err)
-			return
-		case len(parts) == 4 && parts[1] == "metrics" && (parts[3] == "confirm" || parts[3] == "reject"):
-			decision := "confirm"
-			if parts[3] == "reject" {
-				decision = "reject"
-			}
-			result, err := s.deps.Governance.DecideMetric(r.Context(), id, parts[2], decision)
 			writeEWResponse(w, result, err)
 			return
 		}

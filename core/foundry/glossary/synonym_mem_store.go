@@ -14,26 +14,9 @@ type MemSynonymStore struct {
 	seq int
 }
 
-// NewMemSynonymStore 构造并 seed 几组示例同义词（与 SourceTerm seed 的词一致，但独立存）。
 func NewMemSynonymStore() *MemSynonymStore {
 	s := &MemSynonymStore{m: map[string]*Synonym{}}
-	s.seed()
 	return s
-}
-
-func (s *MemSynonymStore) seed() {
-	items := []*Synonym{
-		{ID: "syn-001", Term: "手机号", Aliases: []string{"手机", "电话", "联系电话", "phone", "mobile"}, Category: "客户域/联系方式"},
-		{ID: "syn-002", Term: "客户", Aliases: []string{"顾客", "客户方", "customer", "cust"}, Category: "客户域"},
-		{ID: "syn-003", Term: "单位", Aliases: []string{"机构", "部门", "org"}, Category: "组织域"},
-		{ID: "syn-004", Term: "逾期", Aliases: []string{"超时", "过期", "overdue"}, Category: "督办域/时限"},
-		{ID: "syn-005", Term: "金额", Aliases: []string{"金额数", "amount", "money"}},
-	}
-	for _, it := range items {
-		it.Note = ""
-		s.m[it.ID] = it
-	}
-	s.seq = len(items)
 }
 
 func (s *MemSynonymStore) List(_ context.Context) ([]Synonym, error) {

@@ -52,20 +52,20 @@ type ViewImpact struct {
 }
 
 type PrecheckReport struct {
-	Domain           string            `json:"domain"`
-	CurrentVersion   string            `json:"current_version"`
-	SuggestedVersion string            `json:"suggested_version"`
-	Base             string            `json:"base"`
-	Revision         int               `json:"revision"`
-	Dirty            bool              `json:"dirty"`
-	Ready            bool              `json:"ready"`
-	BlockingCount    int               `json:"blocking_count"`
-	WarningCount     int               `json:"warning_count"`
-	Diffs            []DraftDiffItem   `json:"diffs"`
-	Gates            []PrecheckGate    `json:"gates"`
-	ViewImpacts      []ViewImpact      `json:"view_impacts"`
+	Domain           string             `json:"domain"`
+	CurrentVersion   string             `json:"current_version"`
+	SuggestedVersion string             `json:"suggested_version"`
+	Base             string             `json:"base"`
+	Revision         int                `json:"revision"`
+	Dirty            bool               `json:"dirty"`
+	Ready            bool               `json:"ready"`
+	BlockingCount    int                `json:"blocking_count"`
+	WarningCount     int                `json:"warning_count"`
+	Diffs            []DraftDiffItem    `json:"diffs"`
+	Gates            []PrecheckGate     `json:"gates"`
+	ViewImpacts      []ViewImpact       `json:"view_impacts"`
 	Issues           []modelcheck.Issue `json:"issues,omitempty"`
-	Unscanned        []string          `json:"unscanned"`
+	Unscanned        []string           `json:"unscanned"`
 }
 
 type PublishRequest struct {
@@ -556,6 +556,12 @@ func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draf
 		candidate.Source.ContentHash = ""
 	}
 	var schemaErr string
+	for _, action := range candidate.Actions {
+		if err := action.ValidateStateChanges(); err != nil {
+			schemaErr = err.Error()
+			break
+		}
+	}
 	if err := modelcheck.ValidateRelationDefinitions(candidate); err != nil {
 		schemaErr = err.Error()
 	}

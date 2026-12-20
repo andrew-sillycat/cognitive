@@ -53,7 +53,7 @@ func TestStructuredPipelineRuntime_RealCSVArtifactsQualityGrantAndOntologyWrite(
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(snapshot, tasks, nil, "").WithPipelineRuntimeAdapters(runtimeAdapters)
+	svc := NewIngestService(snapshot, tasks, "").WithPipelineRuntimeAdapters(runtimeAdapters)
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -149,7 +149,7 @@ func TestStructuredPipelineRuntime_MultiTargetCandidatesWriteByOwnSchema(t *test
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(snapshot, tasks, nil, "").WithPipelineRuntimeAdapters(runtimeAdapters)
+	svc := NewIngestService(snapshot, tasks, "").WithPipelineRuntimeAdapters(runtimeAdapters)
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -216,7 +216,7 @@ func TestStructuredPipelineRuntime_BlocksOntologyVersionDriftAtWriteResume(t *te
 	artifactStore, _ := pipeline.NewFilePipelineRowArtifactStore(filepath.Join(dir, "artifacts"))
 	gatewayStore := newPipelineRuntimeGatewayStore()
 	adapters, _ := pipeline.NewStructuredPipelineRuntimeAdapters(artifactStore, PipelineSourceTaskStore(tasks), snapshot, foundrygateway.NewObjectGateway(snapshot, gatewayStore), 10)
-	svc := NewIngestService(snapshot, tasks, nil, "").WithPipelineRuntimeAdapters(adapters)
+	svc := NewIngestService(snapshot, tasks, "").WithPipelineRuntimeAdapters(adapters)
 	definition, _ := svc.GetPipelineDefinition(ctx, task.ID)
 	for index := range definition.Spec.Nodes {
 		if definition.Spec.Nodes[index].ID == "mapping" {

@@ -440,6 +440,8 @@ func (s *FactoryValidationService) Validate(ctx context.Context, workspaceID str
 			// Keep the adapter warning (for example, a dataset without bounded
 			// sample rows) instead of presenting the revision as evaluated.
 			result.Checks[5] = FactoryValidationCheck{Key: "dataset", Label: "数据集版本", State: "warning", Detail: datasetBindingDetail}
+		case result.Evaluation != nil && result.Evaluation.Total == 0:
+			result.Checks[5] = FactoryValidationCheck{Key: "dataset", Label: "规则评测", State: "warning", Detail: "没有执行任何案例，请检查规则和案例的绑定"}
 		case result.Evaluation != nil && result.Evaluation.Failed > 0:
 			result.Checks[5] = FactoryValidationCheck{Key: "dataset", Label: "规则评测", State: "failed", Detail: fmt.Sprintf("%d/%d 条案例未通过", result.Evaluation.Failed, result.Evaluation.Total)}
 		case result.Evaluation != nil && result.Evaluation.Review > 0:
@@ -522,9 +524,6 @@ func validateFactoryCandidateReferences(candidates []factoryReleaseCandidate, sn
 			for _, item := range model.AnalysisSpecs {
 				known[strings.TrimSpace(item.ID)] = struct{}{}
 			}
-			for _, item := range model.MetricSpecs {
-				known[strings.TrimSpace(item.ID)] = struct{}{}
-			}
 			for _, item := range model.AnalysisMethods {
 				known[strings.TrimSpace(item.ID)] = struct{}{}
 			}
@@ -603,7 +602,7 @@ func validateFactoryCandidateReferences(candidates []factoryReleaseCandidate, sn
 				}
 			}
 		case "analysis", "analysis_spec":
-			for _, field := range []string{"metric_refs", "method_refs", "function_refs", "logic_refs", "section_refs"} {
+			for _, field := range []string{"method_refs", "function_refs", "logic_refs", "section_refs"} {
 				if values, ok := payload[field].([]any); ok {
 					for _, value := range values {
 						appendRefIssue(id, field, value)
@@ -611,7 +610,7 @@ func validateFactoryCandidateReferences(candidates []factoryReleaseCandidate, sn
 				}
 			}
 		case "report_section", "report_section_spec":
-			for _, field := range []string{"analysis_refs", "metric_refs", "method_refs"} {
+			for _, field := range []string{"analysis_refs", "method_refs"} {
 				if values, ok := payload[field].([]any); ok {
 					for _, value := range values {
 						appendRefIssue(id, field, value)

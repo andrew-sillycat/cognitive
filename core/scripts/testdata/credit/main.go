@@ -8,10 +8,10 @@ import (
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/infrastructure"
 	"dintal.io/harvest/foundry/functions"
+	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
@@ -24,6 +24,7 @@ import (
 	"embed"
 	"encoding/csv"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"log"
 	"maps"
@@ -88,7 +89,7 @@ func extraObjectProps(id string) map[string]any {
 			"credit_overdue_cnt": 0,
 			"net_worth_fen":      int64(1400000000),
 		}
-	case "FIN-A":
+	case "FIN-A", "FIN-B":
 		return map[string]any{
 			"provenance": map[string]any{
 				"facility_id": "M40 · 融资申请表 1 页", "scope": "M40 · 融资申请表 1 页",
@@ -861,9 +862,18 @@ func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant
 }
 
 func main() {
+	secondFacility := flag.Bool("second-facility", false, "Add a separate credit application secured by ASSET-A")
+	pilot := flag.Bool("case-pilot", false, "Require independent review of M78 for this isolated case model")
+	flag.Parse()
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
 	check(err)
+	if *pilot {
+		op := schema.DefaultHighRiskOperationalSpec()
+		op.CasePolicy.RequiredMaterials = []string{"M78"}
+		m.Operational = &op
+		m.MaterialCatalog = []schema.MaterialSpecDef{{Code: "M78", Name: "承租人放弃优先购买权承诺函", MaxAgeDays: 30}}
+	}
 	for index, relation := range m.Relations {
 		if relation.Type == "external_guarantee" {
 			m.Relations[index].ForwardAPI = "guarantee"
@@ -927,6 +937,9 @@ func main() {
 	check(err)
 	types := map[string]string{}
 	objects := append(rows("objects.csv", "id,type,name"), []string{"ASSET-B", "CollateralAsset", "样例·二号商铺"})
+	if *secondFacility {
+		objects = append(objects, []string{"FIN-B", "CreditFacility", "样例·厂房改造融资"})
+	}
 	for _, row := range objects {
 		id, t, name := row[0], row[1], row[2]
 		keys := m.EntityTypes[t].IdentityFields
@@ -949,6 +962,9 @@ func main() {
 		[]string{"equity_ownership", "PER-A", "ORG-B", "synthetic-approved"},
 		[]string{"equity_ownership", "PER-A", "ORG-A", "synthetic-approved"},
 	)
+	if *secondFacility {
+		edges = append(edges, []string{"credit_obligation", "ORG-A", "FIN-B", "synthetic-approved"}, []string{"facility_mitigation", "ASSET-A", "FIN-B", "synthetic-approved"})
+	}
 	edgeProps := map[[3]string]map[string]any{
 		{"equity_ownership", "PER-A", "ORG-B"}:   {"share_bps": int64(8000), "paid_in_fen": int64(2560000000)},
 		{"equity_ownership", "ORG-B", "ORG-A"}:   {"share_bps": int64(6000), "paid_in_fen": int64(5100000000)},

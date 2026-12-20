@@ -15,18 +15,15 @@ func TestValidateModelChecksFinalSolutionAssetReferences(t *testing.T) {
 		},
 		Logic:           []schema.LogicDef{{ID: "risk", Intent: "判断风险", AppliesTo: "Contract", Resolution: schema.ResolutionDef{Kind: schema.ResolutionDeterministic}, Expression: "true"}},
 		Actions:         []schema.ActionDef{{ID: "notify", TargetEntity: "Contract"}},
-		MetricSpecs:     []schema.MetricSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "amount"}}},
 		AnalysisMethods: []schema.AnalysisMethodSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "ranking"}}},
 		AnalysisSpecs: []schema.AnalysisSpec{{
 			DefinitionEnvelope: schema.DefinitionEnvelope{ID: "risk_analysis"},
-			MetricRefs:         []string{"amount"},
 			MethodRefs:         []string{"ranking"},
 			LogicRefs:          []string{"risk"},
 		}},
 		ReportSections: []schema.ReportSectionSpec{{
 			DefinitionEnvelope: schema.DefinitionEnvelope{ID: "risk_section"},
 			AnalysisRefs:       []string{"risk_analysis"},
-			MetricRefs:         []string{"amount"},
 			MethodRefs:         []string{"ranking"},
 		}},
 		Workflows: []schema.WorkflowDefinition{{
@@ -50,7 +47,7 @@ func TestValidateModelRejectsDanglingAnalysisAndWorkflowReferences(t *testing.T)
 		},
 		AnalysisSpecs: []schema.AnalysisSpec{{
 			DefinitionEnvelope: schema.DefinitionEnvelope{ID: "analysis"},
-			MetricRefs:         []string{"missing_metric"},
+			MethodRefs:         []string{"missing_method"},
 		}},
 		Workflows: []schema.WorkflowDefinition{{
 			DefinitionEnvelope: schema.DefinitionEnvelope{ID: "workflow"},

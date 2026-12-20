@@ -1,4 +1,28 @@
 import { cognitiveFetch } from './cognitiveFetch'
+import type { GraphQueryRequest, GraphQueryResponse, GraphSkill } from './graphReasoning.api'
+
+type GraphOptions = Pick<GraphQueryRequest, 'sourceId' | 'targetId' | 'preset' | 'direction' | 'relations' | 'maxHops' | 'thresholdBps'>
+export interface GraphPage {
+  domain: string
+  version: string
+  graphId?: string
+  revision?: number
+  canvasOnly: boolean
+  canvas?: string[]
+  selected: string[]
+  paths: GraphOptions
+  expand: GraphOptions
+  analysis: GraphOptions
+  objectSet?: GraphQueryRequest['objectSet']
+  skill?: string
+  preset?: string
+  objects?: string[]
+}
+export interface GraphPreview {
+  request: GraphQueryRequest
+  result: GraphQueryResponse
+  anchor?: string
+}
 
 export interface CopilotContext {
   kind: 'entity' | 'relation' | 'draft_entity' | 'draft_relation' | 'scene_view'
@@ -16,11 +40,22 @@ export interface CopilotSummary {
 }
 
 export interface CopilotConversation extends CopilotSummary {
+  preview?: GraphPreview
   turns: {
     id: string
     message: string
     answer: string
-    source: 'model' | 'ontology' | 'help' | 'scene'
+    source: 'model' | 'ontology' | 'help' | 'scene' | 'skill'
+    skill?: GraphSkill & {
+      run?: GraphQueryResponse['functionRun']
+      status: 'complete' | 'clarify'
+      conditions?: string
+      endpoints?: string[]
+      truncated?: boolean
+      warnings?: string[]
+      evidence?: string[]
+    }
+    model_name?: string
     scene?: {
       view_name: string
       record_label: string
@@ -37,8 +72,15 @@ export interface CopilotConversation extends CopilotSummary {
   }[]
 }
 
+export interface CopilotModel {
+  name: string
+  context_window?: number
+}
+
 interface CopilotIndex {
   model_available: boolean
+  model_name?: string
+  models?: CopilotModel[]
   scene_model_available: boolean
   conversations: CopilotSummary[]
 }
@@ -69,6 +111,9 @@ export const copilotApi = {
   list: (signal: AbortSignal) => request<CopilotIndex>(endpoint, signal),
   detail: (id: string, signal: AbortSignal) =>
     request<CopilotConversation>(`${endpoint}/${encodeURIComponent(id)}`, signal),
-  send: (message: string, conversationId: string, context: CopilotContext | undefined, signal: AbortSignal, useSceneModel = false) =>
-    request<CopilotConversation>(endpoint, signal, { message, conversation_id: conversationId || undefined, context, use_scene_model: useSceneModel || undefined })
+  send: (message: string, conversationId: string, context: CopilotContext | undefined, signal: AbortSignal, useSceneModel = false, modelName?: string, graph?: GraphPage) =>
+    request<CopilotConversation>(endpoint, signal, {
+      message, conversation_id: conversationId || undefined, context, graph,
+      use_scene_model: useSceneModel || undefined, model_name: modelName || undefined
+    })
 }

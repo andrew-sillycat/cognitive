@@ -209,11 +209,11 @@ try {
   }
   assert.equal(await page.getByText('查看结构体草稿').count(), 0, 'Builder struct draft links must not appear on published route')
 
-  // Verify App Switcher highlights "场景视图" with 8 flat top-level apps
+  // Verify App Switcher highlights "场景视图" with 7 flat top-level apps
   await page.getByRole('button', { name: '切换应用', exact: true }).click()
   const nav = page.locator('nav.cognitive-nav')
   await nav.waitFor()
-  assert.equal(await nav.getByRole('link').count(), 8, 'Top-level app switcher must stay flat at 8 apps')
+  assert.equal(await nav.getByRole('link').count(), 7, 'Top-level app switcher must stay flat at 7 apps')
   assert.equal(
     await nav.getByRole('link', { name: '场景视图', exact: true }).getAttribute('aria-current'),
     'page',

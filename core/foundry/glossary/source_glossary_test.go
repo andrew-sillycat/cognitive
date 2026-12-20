@@ -8,7 +8,7 @@ import (
 // TestSourceGlossaryService_CategoryTree 验证按术语 category 路径拼递归树 + 计数累加。
 func TestSourceGlossaryService_CategoryTree(t *testing.T) {
 	ctx := context.Background()
-	svc := NewSourceGlossaryService(nil, NewMemSourceTermStore(), NewMemSynonymStore(), nil)
+	svc := NewSourceGlossaryService(nil, termsForTest(), NewMemSynonymStore(), nil)
 
 	tree, err := svc.GetCategories(ctx)
 	if err != nil {
@@ -35,7 +35,7 @@ func TestSourceGlossaryService_CategoryTree(t *testing.T) {
 // TestSourceGlossaryService_Stats 验证统计栏派生。
 func TestSourceGlossaryService_Stats(t *testing.T) {
 	ctx := context.Background()
-	svc := NewSourceGlossaryService(nil, NewMemSourceTermStore(), NewMemSynonymStore(), nil)
+	svc := NewSourceGlossaryService(nil, termsForTest(), NewMemSynonymStore(), nil)
 
 	stats, err := svc.GetStats(ctx)
 	if err != nil {
@@ -47,4 +47,13 @@ func TestSourceGlossaryService_Stats(t *testing.T) {
 	if stats.Defined != 3 { // 手机号/客户/逾期 有释义；单位/金额 无
 		t.Errorf("defined = %d, want 3", stats.Defined)
 	}
+}
+
+func termsForTest() *MemSourceTermStore {
+	s := NewMemSourceTermStore()
+	s.items = []SourceTerm{
+		{Term: "手机号", Category: "客户域/联系方式", Definition: "移动电话"},
+		{Term: "客户", Category: "客户域", Definition: "交易对手"},
+		{Term: "单位", Category: "组织域"}, {Term: "逾期", Category: "督办域/时限", Definition: "超过截止时间"}, {Term: "金额"}}
+	return s
 }

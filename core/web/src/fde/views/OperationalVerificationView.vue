@@ -559,6 +559,23 @@
                   <span>采集 / 到期:</span>
                   <span>{{ formatTime(art.collected_at) }} ⟶ {{ art.expires_at ? formatTime(art.expires_at) : '长期有效' }}</span>
                 </div>
+                <div v-if="overview?.operational_spec.case_policy?.required_materials?.includes(art.material_code)" class="art-row">
+                  <span v-if="art.metadata?.verified_by && art.metadata.verified_by === dossier.case.reviewer_actor_id">
+                    复核人 {{ art.metadata.verified_by }} · {{ formatTime(art.metadata.verified_at) }}
+                  </span>
+                  <template v-else>
+                    <span>必需材料 · 待指定复核人核验</span>
+                    <button
+                      v-if="overview.oidc_verified && overview.caller_user_id === dossier.case.reviewer_actor_id && dossier.case.status !== 'Sealed'"
+                      type="button"
+                      class="btn-ink-sm"
+                      :disabled="busyAction !== null"
+                      @click="verifyArtifact(art)"
+                    >
+                      确认原件已核验
+                    </button>
+                  </template>
+                </div>
                 <div v-if="art.reuse_authorized_cases?.length" class="art-reuse">
                   已授权复用案卷: <code>{{ art.reuse_authorized_cases.join(', ') }}</code>
                   <small v-if="art.metadata?.last_reuse_authorized_by">
@@ -1098,6 +1115,22 @@ async function handleRegisterArtifact(payload: Partial<DocumentArtifactRecord>) 
     handleApiFailure('登记收件原件', err, true)
   } finally {
     modalSubmitting.value = false
+  }
+}
+
+async function verifyArtifact(art: DocumentArtifactRecord) {
+  const id = activeRenderedCaseId.value
+  if (!id || id !== art.case_id || busyAction.value) return
+  if (!window.confirm(`确认已核对案卷 ${id} 的 ${art.material_code} 原件和内容哈希？\n${art.content_hash}`)) return
+  busyAction.value = `verify:${art.id}`
+  try {
+    await operationalApi.verifyArtifact(art.id, id, art.content_hash)
+    if (id === activeRenderedCaseId.value) await loadDossier(id)
+    notify('ok', '原件核验已登记', `案卷 ${id} · ${art.id}`)
+  } catch (err) {
+    handleApiFailure('原件核验', err)
+  } finally {
+    busyAction.value = null
   }
 }
 

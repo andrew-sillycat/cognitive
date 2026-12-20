@@ -45,15 +45,13 @@ func TestSQLiteSourceTermStore_RoundTrip(t *testing.T) {
 		t.Fatalf("update: %v", err)
 	}
 
-	// store 构造时 seed 了 5 条 demo 词，加新建 1 条 = 6。
 	n, _ := store.Count(ctx)
-	if n != 6 {
-		t.Errorf("count = %d, want 6 (5 seed + 1 new)", n)
+	if n != 1 {
+		t.Errorf("count = %d, want 1", n)
 	}
 
-	// category 过滤：seed 里"客户域/联系方式"+"客户域"命中 + 新建的"客户域/联系方式"，应 ≥2。
 	byCat, _ := store.List(ctx, SourceTermFilter{Category: "客户域"})
-	if len(byCat) < 2 {
-		t.Errorf("filter by category: got %d, want >=2", len(byCat))
+	if len(byCat) != 1 {
+		t.Errorf("filter by category: got %d, want 1", len(byCat))
 	}
 }

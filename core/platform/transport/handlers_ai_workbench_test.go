@@ -32,12 +32,11 @@ func newWorkbenchHandler() http.Handler {
 	return NewHandler(Deps{AIWorkbench: svc})
 }
 
-// TestAIWorkbenchClosedLoop 走完整指标设计闭环：建会话→上传→发现→确认→卡片流。
-func TestAIWorkbenchClosedLoop(t *testing.T) {
+func TestWorkbenchUploadAndRetiredEndpoints(t *testing.T) {
 	h := newWorkbenchHandler()
 
 	// §1 建会话
-	createBody, _ := json.Marshal(map[string]string{"scenario": "metric_design", "title": "指标设计"})
+	createBody, _ := json.Marshal(map[string]string{"scenario": "ontology_modeling", "title": "材料解析"})
 	rr := do(h, http.MethodPost, "/api/ai-workbench/sessions", "application/json", bytes.NewReader(createBody))
 	if rr.Code != http.StatusOK {
 		t.Fatalf("create session status = %d, body = %s", rr.Code, rr.Body.String())
@@ -47,7 +46,7 @@ func TestAIWorkbenchClosedLoop(t *testing.T) {
 		Scenario  string `json:"scenario"`
 	}
 	mustDecode(t, rr, &sess)
-	if sess.SessionID == "" || sess.Scenario != "metric_design" {
+	if sess.SessionID == "" || sess.Scenario != "ontology_modeling" {
 		t.Fatalf("bad session: %+v", sess)
 	}
 	sid := sess.SessionID
@@ -67,57 +66,16 @@ func TestAIWorkbenchClosedLoop(t *testing.T) {
 		t.Fatalf("bad doc: %+v", doc)
 	}
 
-	// §6 发现指标口径
-	discBody, _ := json.Marshal(map[string]any{"entity_ids": []string{"Task"}, "document_ids": []string{doc.DocumentID}})
-	rr = do(h, http.MethodPost, "/api/ai-workbench/sessions/"+sid+"/discover-metrics", "application/json", bytes.NewReader(discBody))
-	if rr.Code != http.StatusOK {
-		t.Fatalf("discover status = %d, body = %s", rr.Code, rr.Body.String())
+	for _, path := range []string{"/api/ai-workbench/sessions/" + sid + "/discover-metrics", "/api/ai-workbench/proposals/old/confirm"} {
+		rr = do(h, http.MethodPost, path, "application/json", bytes.NewReader([]byte("{}")))
+		if rr.Code != http.StatusNotFound {
+			t.Fatalf("%s: got %d, want 404", path, rr.Code)
+		}
 	}
-	var disc struct {
-		ProposalID string `json:"proposal_id"`
-		Candidates []struct {
-			Name string `json:"name"`
-		} `json:"candidates"`
-	}
-	mustDecode(t, rr, &disc)
-	if disc.ProposalID == "" || len(disc.Candidates) == 0 {
-		t.Fatalf("bad discover: %+v", disc)
-	}
-
-	// §7 确认提案
-	confBody, _ := json.Marshal(map[string]any{"decision": "confirm"})
-	rr = do(h, http.MethodPost, "/api/ai-workbench/proposals/"+disc.ProposalID+"/confirm", "application/json", bytes.NewReader(confBody))
-	if rr.Code != http.StatusOK {
-		t.Fatalf("confirm status = %d, body = %s", rr.Code, rr.Body.String())
-	}
-	var conf struct {
-		Status string `json:"status"`
-	}
-	mustDecode(t, rr, &conf)
-	if conf.Status != "written" {
-		t.Fatalf("confirm status = %q, want written", conf.Status)
-	}
-
-	// 重复确认 → 409
-	rr = do(h, http.MethodPost, "/api/ai-workbench/proposals/"+disc.ProposalID+"/confirm", "application/json", bytes.NewReader(confBody))
-	if rr.Code != http.StatusConflict {
-		t.Fatalf("duplicate confirm status = %d, want 409", rr.Code)
-	}
-
-	// §8 卡片流（分页）含 metric 卡
-	rr = do(h, http.MethodGet, "/api/ai-workbench/sessions/"+sid+"/cards?page=1&page_size=20", "", nil)
-	if rr.Code != http.StatusOK {
-		t.Fatalf("cards status = %d, body = %s", rr.Code, rr.Body.String())
-	}
-	var cards struct {
-		Data       []map[string]any `json:"data"`
-		Pagination struct {
-			Total int `json:"total"`
-		} `json:"pagination"`
-	}
-	mustDecode(t, rr, &cards)
-	if cards.Pagination.Total == 0 {
-		t.Fatalf("expected cards in stream, got 0")
+	body, contentType = multipartCSV(t, "empty.pdf", "")
+	rr = do(h, http.MethodPost, "/api/ai-workbench/sessions/"+sid+"/documents", contentType, body)
+	if rr.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("empty PDF: %d", rr.Code)
 	}
 }
 
@@ -144,7 +102,7 @@ func TestAIWorkbenchEntitiesPaginated(t *testing.T) {
 // TestAIWorkbenchBadScenario §错误：scenario 非法 → 400。
 func TestAIWorkbenchBadScenario(t *testing.T) {
 	h := newWorkbenchHandler()
-	body, _ := json.Marshal(map[string]string{"scenario": "bogus"})
+	body, _ := json.Marshal(map[string]string{"scenario": "metric_design"})
 	rr := do(h, http.MethodPost, "/api/ai-workbench/sessions", "application/json", bytes.NewReader(body))
 	if rr.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", rr.Code)

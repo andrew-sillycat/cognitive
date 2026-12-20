@@ -22,7 +22,7 @@ function mergeWorkbenchQuery(to: { query: LocationQuery }, seg: 'connect' | 'sch
 // Retired work pages can remain bookmarked. Do not pass old action or case
 // parameters into the ontology editor (which supports its own deep links).
 const ontologyHome = { name: 'CognitiveOntologyDesign', query: {}, hash: '' }
-const retiredWorkPaths = ['home', 'projects', 'research', 'factory', 'validation', 'verification-desk', 'delivery']
+const retiredWorkPaths = ['home', 'projects', 'research', 'factory', 'validation', 'verification-desk', 'delivery', 'agent-chat']
 
 const routes: RouteRecordRaw[] = [
   {
@@ -100,7 +100,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'ontology/ai-design',
         name: 'CognitiveOntologyAiDesign',
-        component: () => import('@/fde/views/OntologyAiDesignView.vue')
+        redirect: { name: 'CognitiveAiWorkbench' }
       },
       {
         path: 'ontology/definitions',
@@ -187,11 +187,6 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/AiFoundationView.vue')
       },
       {
-        path: 'agent-chat',
-        name: 'CognitiveAgentChat',
-        component: () => import('@/fde/views/AgentChatView.vue')
-      },
-      {
         path: 'ai-workbench',
         name: 'CognitiveAiWorkbench',
         component: () => import('@/fde/views/AiWorkbenchView.vue')
@@ -265,7 +260,7 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/FileProcessingPlaceholderView.vue')
       },
       {
-        path: 'metamodel/collector/:collectorId',
+        path: 'metamodel/collector/:collectorId?',
         name: 'CognitiveFileCollector',
         component: () => import('@/fde/views/FileDirectoryCollectorView.vue')
       }

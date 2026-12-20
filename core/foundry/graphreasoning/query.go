@@ -98,11 +98,23 @@ func (svc *Service) queryModel(ctx context.Context, scope Scope, model *schema.O
 	if req.Spec != nil {
 		basis = req.Spec.WeightBasisBps
 	}
-	if req.MaxHops < 1 || req.MaxHops > 6 || req.ThresholdBps < 0 || req.ThresholdBps > basis ||
+	if (req.ScopeNodeIDs != nil && len(req.ScopeNodeIDs) == 0) || req.MaxHops < 1 || req.MaxHops > 6 || req.ThresholdBps < 0 || req.ThresholdBps > basis ||
 		(req.Direction != "both" && req.Direction != "inbound" && req.Direction != "outbound") ||
 		((req.Shock != nil || len(req.DisabledEdgeIDs) > 0 || req.ActionSimulation != nil) && req.Mode != "simulate") ||
 		(req.ObjectSet != nil && req.Mode != "simulate" && req.Mode != "expand") {
 		return nil, query.ErrInvalid
+	}
+	if req.AnchorID != "" {
+		switch req.Mode {
+		case "penetrate":
+			if req.SourceID != "" && req.SourceID != req.AnchorID {
+				return nil, query.ErrInvalid
+			}
+			req.SourceID = req.AnchorID
+		case "cycles":
+		default:
+			return nil, query.ErrInvalid
+		}
 	}
 	var required []string
 	var clipped bool
@@ -124,6 +136,9 @@ func (svc *Service) queryModel(ctx context.Context, scope Scope, model *schema.O
 			required = append(required, req.SourceID)
 		}
 	case "cycles":
+		if req.AnchorID != "" {
+			required = []string{req.AnchorID}
+		}
 	default:
 		return nil, query.ErrInvalid
 	}
@@ -379,6 +394,9 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 				}
 			}
 			next, route := append(path, link.next), append(links, link.edge)
+			if closing && req.AnchorID != "" && !slices.Contains(next, req.AnchorID) {
+				continue
+			}
 			found := closing || spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate && (req.SourceID == "" || link.next == req.SourceID)
 			if found {
 				if results >= maxScannedEdges {

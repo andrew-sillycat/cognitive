@@ -27,13 +27,11 @@ import (
 //	GET /api/ingest/tasks/{id}/pipeline/runs/{run_id}/review
 //	POST /api/ingest/tasks/{id}/pipeline/runs/{run_id}/review/candidates[/{candidate_id}]
 //	POST /api/ingest/tasks/{id}/pipeline/runs/{run_id}/resume
-//	POST /api/ingest/tasks/{id}/commit|/rerun
 //	GET|POST /api/ingest/backfills
 //	GET /api/ingest/backfills/{id}
 //	POST /api/ingest/backfills/{id}/advance|/cancel
 //	POST /api/ingest/backfills/{id}/items/{item_id}/retry
 //	POST /api/ingest/backfills/{id}/items/{item_id}/reuse-design
-//	POST /api/ingest/batches/{batch_id}/rollback
 func (s *server) handleIngest(w http.ResponseWriter, r *http.Request) {
 	if s.deps.Ingest == nil {
 		http.Error(w, "ingest service not configured", http.StatusNotImplemented)
@@ -291,18 +289,8 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 	case sub == "runs" && r.Method == http.MethodGet:
 		runs, err := s.deps.Ingest.ListPipelineRuns(r.Context(), id)
 		writeIngestResponse(w, map[string]any{"items": runs}, err)
-	case sub == "commit" && r.Method == http.MethodPost:
-		var req factingestion.CommitRequest
-		json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req)
-		result, err := s.deps.Ingest.Commit(r.Context(), id, req)
-		writeIngestResponse(w, result, err)
-	case sub == "rerun" && r.Method == http.MethodPost:
-		var req struct {
-			FromStep string `json:"from_step"`
-		}
-		json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req)
-		result, err := s.deps.Ingest.Rerun(r.Context(), id, req.FromStep)
-		writeIngestResponse(w, result, err)
+	case (sub == "commit" || sub == "rerun") && r.Method == http.MethodPost:
+		http.Error(w, "直接入图已停用，请运行已发布管线", http.StatusGone)
 	default:
 		http.NotFound(w, r)
 	}
@@ -313,9 +301,7 @@ func (s *server) handleIngestBatches(w http.ResponseWriter, r *http.Request, par
 		http.NotFound(w, r)
 		return
 	}
-	batchID := parts[0]
-	err := s.deps.Ingest.Rollback(r.Context(), batchID)
-	writeIngestResponse(w, map[string]any{"batch_id": batchID, "rolled_back": err == nil}, err)
+	http.Error(w, "旧入图批次回滚已停用", http.StatusGone)
 }
 
 // writeIngestResponse "not found" → 404，其余 → 500。

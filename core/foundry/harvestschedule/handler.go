@@ -3,9 +3,12 @@ package harvestschedule
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strconv"
 	"strings"
+
+	"dintal.io/harvest/foundry/collector"
 )
 
 // Handler 把采集调度投影成 /api/harvest/* 与 /api/source/datasources/{id}/objects 路由。
@@ -80,6 +83,10 @@ func (h *Handler) createSchedule(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	if err := validateSchedulePayload(p); err != nil {
+		writeErr(w, http.StatusBadRequest, err.Error())
+		return
+	}
 	item, err := h.svc.Create(r.Context(), p)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
@@ -132,6 +139,10 @@ func (h *Handler) updateSchedule(w http.ResponseWriter, r *http.Request, id stri
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	if err := validateSchedulePayload(p); err != nil {
+		writeErr(w, http.StatusBadRequest, err.Error())
+		return
+	}
 	item, err := h.svc.Update(r.Context(), id, p)
 	if err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
@@ -146,7 +157,11 @@ func (h *Handler) triggerSchedule(w http.ResponseWriter, r *http.Request, id str
 	_ = decodeJSON(r, &body)
 	run, err := h.svc.Trigger(r.Context(), id)
 	if err != nil {
-		writeErr(w, http.StatusInternalServerError, err.Error())
+		status := http.StatusInternalServerError
+		if errors.Is(err, collector.ErrNotConfigured) {
+			status = http.StatusServiceUnavailable
+		}
+		writeErr(w, status, err.Error())
 		return
 	}
 	writeJSON(w, run)

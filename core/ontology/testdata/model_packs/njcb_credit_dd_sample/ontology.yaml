@@ -302,6 +302,7 @@ governance:
 graph_reasoning:
   presets:
     - id: equity_penetration
+      allow_copilot: true
       label: 股权穿透
       algorithm: penetrate
       description: 沿股权出资与实际控制关系向上游逐层穿透，按路径比例乘积汇总直接与间接受益比例，并与人工核准的实际控制关系交叉核验。
@@ -347,6 +348,7 @@ graph_reasoning:
         no_path: 直接登记
         missing_weight: 部分股权/控制边未标注比例，未纳入定量穿透
     - id: guarantee_cycles
+      allow_copilot: true
       label: 互保闭环
       algorithm: cycles
       description: 在有向担保与控制关系上检出闭环，按环内最小单笔金额估计风险锁定下界。

@@ -146,6 +146,7 @@ export interface EvidenceAnchor {
 }
 
 export interface SceneRecord {
+  cases?: { id: string; title: string; status: string }[]
   id: string
   label: string
   values: Record<string, string | number | boolean | null>
@@ -218,6 +219,7 @@ export interface SceneRuleVerdict {
 }
 
 export interface SceneActionValidationResult {
+  caseId?: string
   actionId: string
   valid: boolean
   violations: string[]
@@ -229,6 +231,7 @@ export interface SceneActionValidationResult {
 }
 
 export interface SceneActionApplyResult {
+  caseId?: string
   actionId: string
   status: 'PENDING_APPROVAL' | 'COMPLETED' | 'REJECTED' | 'FAILED' | 'IN_FLIGHT' | string
   requestKey?: string
@@ -380,13 +383,14 @@ export async function sceneValidateAction(
   actionId: string,
   base: string,
   revision: number,
-  parameters: Record<string, unknown>
+  parameters: Record<string, unknown>,
+  caseId?: string
 ): Promise<SceneActionValidationResult> {
   const query = new URLSearchParams({ base, revision: String(revision) })
   return request(
     `/${encodeURIComponent(viewId)}/records/${encodeURIComponent(recordId)}/actions/${encodeURIComponent(actionId)}/validate?${query}`,
     signal,
-    { method: 'POST', body: { parameters } }
+    { method: 'POST', body: { parameters, caseId } }
   )
 }
 
@@ -399,7 +403,8 @@ export async function sceneApplyAction(
   revision: number,
   parameters: Record<string, unknown>,
   preflightToken: string,
-  idempotencyKey: string
+  idempotencyKey: string,
+  caseId?: string
 ): Promise<SceneActionApplyResult> {
   const query = new URLSearchParams({ base, revision: String(revision) })
   return request(
@@ -408,7 +413,7 @@ export async function sceneApplyAction(
     {
       method: 'POST',
       headers: { 'Idempotency-Key': idempotencyKey },
-      body: { parameters, preflightToken }
+      body: { parameters, preflightToken, caseId }
     }
   )
 }

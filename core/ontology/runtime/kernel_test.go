@@ -68,7 +68,7 @@ func TestKernelHotReload(t *testing.T) {
 func TestKernelApplyRejectsBrokenFinalAssetReference(t *testing.T) {
 	k := NewKernel(testModel("1.0.0"))
 	candidate := testModel("2.0.0")
-	candidate.AnalysisSpecs = []schema.AnalysisSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "risk"}, MetricRefs: []string{"missing"}}}
+	candidate.AnalysisSpecs = []schema.AnalysisSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "risk"}, MethodRefs: []string{"missing"}}}
 	if err := k.Apply(candidate); err == nil {
 		t.Fatal("expected checkpoint to reject dangling analysis reference")
 	}

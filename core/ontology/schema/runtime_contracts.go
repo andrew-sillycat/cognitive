@@ -153,20 +153,6 @@ type AnalysisExecution struct {
 	ReleaseRef      string        `yaml:"release_ref" json:"release_ref"`
 }
 
-// MetricObservation is the runtime value of a MetricSpec for one subject and
-// period. It is never written back into MetricSpec.
-type MetricObservation struct {
-	ID              string         `yaml:"id,omitempty" json:"id,omitempty"`
-	MetricSpecRef   string         `yaml:"metric_spec_ref" json:"metric_spec_ref"`
-	SubjectRef      ObjectRef      `yaml:"subject_ref" json:"subject_ref"`
-	Period          TimeRange      `yaml:"period" json:"period"`
-	Dimensions      map[string]any `yaml:"dimensions,omitempty" json:"dimensions,omitempty"`
-	Value           any            `yaml:"value,omitempty" json:"value,omitempty"`
-	DataSnapshotRef string         `yaml:"data_snapshot_ref" json:"data_snapshot_ref"`
-	EvidenceRefs    []EvidenceRef  `yaml:"evidence_refs,omitempty" json:"evidence_refs,omitempty"`
-	ReleaseRef      string         `yaml:"release_ref" json:"release_ref"`
-}
-
 type Report struct {
 	ID                string        `yaml:"id" json:"id"`
 	ReportTemplateRef string        `yaml:"report_template_ref" json:"report_template_ref"`
@@ -180,12 +166,11 @@ type Report struct {
 }
 
 type ReportSectionInstance struct {
-	ID             string              `yaml:"id" json:"id"`
-	SectionSpecRef string              `yaml:"section_spec_ref" json:"section_spec_ref"`
-	ReportRef      string              `yaml:"report_ref" json:"report_ref"`
-	Sequence       int                 `yaml:"sequence" json:"sequence"`
-	Metrics        []MetricObservation `yaml:"metrics,omitempty" json:"metrics,omitempty"`
-	Conclusions    []string            `yaml:"conclusions,omitempty" json:"conclusions,omitempty"`
-	EvidenceRefs   []EvidenceRef       `yaml:"evidence_refs,omitempty" json:"evidence_refs,omitempty"`
-	PageRefs       []string            `yaml:"page_refs,omitempty" json:"page_refs,omitempty"`
+	ID             string        `yaml:"id" json:"id"`
+	SectionSpecRef string        `yaml:"section_spec_ref" json:"section_spec_ref"`
+	ReportRef      string        `yaml:"report_ref" json:"report_ref"`
+	Sequence       int           `yaml:"sequence" json:"sequence"`
+	Conclusions    []string      `yaml:"conclusions,omitempty" json:"conclusions,omitempty"`
+	EvidenceRefs   []EvidenceRef `yaml:"evidence_refs,omitempty" json:"evidence_refs,omitempty"`
+	PageRefs       []string      `yaml:"page_refs,omitempty" json:"page_refs,omitempty"`
 }

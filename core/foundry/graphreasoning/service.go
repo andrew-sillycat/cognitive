@@ -118,6 +118,18 @@ func (svc *Service) model(scope Scope) (*schema.OntologyModel, error) {
 	return model, nil
 }
 
+// PublishedView pins all lookups in one request to the same published ontology.
+// The caller checks the visible preset list again at execution time.
+func (svc *Service) PublishedView(scope Scope) (*Service, *schema.OntologyModel, []schema.GraphReasoningPreset, error) {
+	model, err := svc.model(scope)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	view := *svc
+	view.snap = snapshot.Static{Model: model}
+	return &view, model, offeredPresets(model), nil
+}
+
 func scalars(raw sql.NullString) (map[string]any, error) {
 	props := map[string]any{}
 	if !raw.Valid || strings.TrimSpace(raw.String) == "" || raw.String == `""` {

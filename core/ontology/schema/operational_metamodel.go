@@ -97,8 +97,9 @@ type OperationalSpecDef struct {
 
 // CasePolicyDef 尽调案卷（DDCase）治理与异人职责分离（SoD）契约。
 type CasePolicyDef struct {
-	IsolationScope     string `yaml:"isolation_scope,omitempty" json:"isolation_scope,omitempty"`           // tenant(默认) | branch_org(按支行机构物理隔离)
-	RequireSoDReviewer bool   `yaml:"require_sod_reviewer,omitempty" json:"require_sod_reviewer,omitempty"` // 强制主办客户经理与独立审核人异人分离
+	RequiredMaterials  []string `yaml:"required_materials,omitempty" json:"required_materials,omitempty"`
+	IsolationScope     string   `yaml:"isolation_scope,omitempty" json:"isolation_scope,omitempty"`           // tenant(默认) | branch_org(按支行机构物理隔离)
+	RequireSoDReviewer bool     `yaml:"require_sod_reviewer,omitempty" json:"require_sod_reviewer,omitempty"` // 强制主办客户经理与独立审核人异人分离
 }
 
 // CaseIsolationScope 常量。

@@ -6,7 +6,6 @@ export interface ForceNode {
   type: 'entity' | 'source' | 'category'
   color: string
   r: number
-  health?: 'good' | 'gap' | 'missing'
   s?: string
   meta?: string
   domain?: string
@@ -212,14 +211,7 @@ export function useForceGraph(
       lb.textContent = n.label
       g.appendChild(lb)
 
-      if (n.type === 'entity' && n.health) {
-        const meta = svgel('text', {
-          class: 'fg-label', 'font-size': '9', 'text-anchor': 'middle',
-          y: String(n.r + 27), fill: n.color
-        })
-        meta.textContent = n.health === 'good' ? '● 正常' : n.health === 'gap' ? '△ 有缺口' : '! 待配置'
-        g.appendChild(meta)
-      } else if (n.s) {
+      if (n.s) {
         const meta = svgel('text', {
           class: 'fg-label', 'font-size': '9', 'text-anchor': 'middle',
           y: String((n.type === 'category' ? n.r * 1.3 : n.r) + 27), fill: n.color

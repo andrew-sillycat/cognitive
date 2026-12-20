@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 
+	"dintal.io/harvest/aip/copilot"
 	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
@@ -33,11 +34,11 @@ func writeGraphResult(w http.ResponseWriter, r *http.Request, out any, err error
 	case errors.Is(err, graphreasoning.ErrConflict):
 		fail(409, err.Error())
 	case errors.Is(err, query.ErrInvalid), errors.Is(err, query.ErrGroups):
-		fail(400, "关联分析参数无效")
+		fail(400, "关系探索参数无效")
 	case errors.Is(err, context.DeadlineExceeded) || (r != nil && errors.Is(r.Context().Err(), context.DeadlineExceeded)):
-		fail(504, "关联分析超时，请缩小范围")
+		fail(504, "关系探索超时，请缩小范围")
 	default:
-		fail(500, "关联分析失败")
+		fail(500, "关系探索失败")
 	}
 }
 
@@ -49,7 +50,7 @@ func decodeStrictJSON(w http.ResponseWriter, r *http.Request, target any) bool {
 	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128<<10))
 	decoder.DisallowUnknownFields()
 	if decoder.Decode(target) != nil || decoder.Decode(new(any)) != io.EOF {
-		writeJSONStatus(w, 400, map[string]string{"message": "无效的关联分析请求"})
+		writeJSONStatus(w, 400, map[string]string{"message": "无效的关系探索请求"})
 		return false
 	}
 	return true
@@ -63,7 +64,7 @@ func (s *server) handleGraphReasoning(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.deps.GraphReasoning
 	if svc == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关系探索服务未启用"})
 		return
 	}
 	scope := objectScope(reader)
@@ -72,11 +73,26 @@ func (s *server) handleGraphReasoning(w http.ResponseWriter, r *http.Request) {
 		if !decodeStrictJSON(w, r, &req) {
 			return
 		}
-		out, err := svc.Query(r.Context(), scope, req)
+		var out *graphreasoning.QueryResponse
+		var err error
+		if b, ok := aipfunction.RegisteredGraph(req.Mode); ok && s.deps.PilotTenant != "" && s.deps.PilotTenant == scope.Tenant {
+			out, err = aipfunction.InvokeGraph(r.Context(), svc, scope, req, "", b.Spec.ID, b.Spec.Version)
+		} else if req.AnchorID != "" {
+			err = query.ErrInvalid
+		} else {
+			out, err = svc.Query(r.Context(), scope, req)
+		}
 		writeGraphResult(w, r, out, err)
 		return
 	}
 	out, err := svc.Overview(r.Context(), scope, hasFactoryPermission(r, "factory:write"))
+	if err == nil && s.deps.Copilot != nil {
+		writeJSON(w, struct {
+			*graphreasoning.Overview
+			Skills []copilot.GraphSkill `json:"skills"`
+		}{out, s.deps.Copilot.GraphSkills(scope, out.ReasoningPresets)})
+		return
+	}
 	writeGraphResult(w, r, out, err)
 }
 
@@ -91,7 +107,7 @@ func (s *server) handleGraphPreview(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.deps.GraphReasoning == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关系探索服务未启用"})
 		return
 	}
 	var body struct {
@@ -113,7 +129,7 @@ func (s *server) handleGraphInstances(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.deps.GraphReasoning
 	if svc == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关系探索服务未启用"})
 		return
 	}
 	scope := objectScope(reader)
@@ -163,6 +179,37 @@ func (s *server) handleGraphInstances(w http.ResponseWriter, r *http.Request) {
 	writeGraphResult(w, r, out, err)
 }
 
+// Object links can point outside the bounded overview. Resolve only the requested
+// object's direct neighbors, using the same scope and limits as an explicit expand.
+func (s *server) handleGraphNeighborhood(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	reader, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
+	svc := s.deps.GraphReasoning
+	if svc == nil {
+		writeJSONStatus(w, 503, map[string]string{"message": "关系探索服务未启用"})
+		return
+	}
+	id := strings.TrimSpace(r.URL.Query().Get("id"))
+	entity := strings.TrimSpace(r.URL.Query().Get("entityType"))
+	out, err := svc.Query(r.Context(), objectScope(reader), graphreasoning.QueryRequest{
+		Mode: "expand", SeedIDs: []string{id}, MaxHops: 1, Direction: "both",
+	})
+	if err != nil {
+		writeGraphResult(w, r, nil, err)
+		return
+	}
+	for _, node := range out.Graph.Nodes {
+		if node.ID == id && (entity == "" || node.EntityType == entity) {
+			writeGraphResult(w, r, out.Graph, nil)
+			return
+		}
+	}
+	writeGraphResult(w, r, nil, sql.ErrNoRows)
+}
+
 func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "private, no-store")
 	reader, ok := s.sceneViewScope(w, r)
@@ -171,7 +218,7 @@ func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	svc := s.deps.GraphReasoning
 	if svc == nil {
-		writeJSONStatus(w, 503, map[string]string{"message": "关联分析服务未启用"})
+		writeJSONStatus(w, 503, map[string]string{"message": "关系探索服务未启用"})
 		return
 	}
 	scope := objectScope(reader)

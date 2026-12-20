@@ -17,7 +17,12 @@ import (
 
 	"dintal.io/ontology/operational"
 	"dintal.io/ontology/schema"
+	"dintal.io/ontology/store/sqlutil"
 )
+
+const reserveRequestSQL = `INSERT INTO scene_view_action_request
+ (tenant_id,org_id,user_id,scoped_key,base_digest,view_id,revision,preflight_digest,proposal_tenant,result)
+ VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`
 
 const requestSchema = `CREATE TABLE IF NOT EXISTS scene_view_action_request (
  tenant_id TEXT NOT NULL, org_id TEXT NOT NULL, user_id TEXT NOT NULL, scoped_key TEXT NOT NULL,
@@ -41,19 +46,25 @@ func (pub *Published) plan(id string) (actionPlan, error) {
 	return pub.catalog.entity(pub.View.Entity).action(pub.model, pub.View, id)
 }
 
-func (pub *Published) factsDigest(ctx context.Context, detail Detail, plan actionPlan) (string, error) {
+func (pub *Published) factsDigest(ctx context.Context, db sqlutil.Executor, detail Detail, plan actionPlan, dd *operational.DDCase) (string, error) {
 	var hash string
-	err := pub.service.db.QueryRowContext(ctx, `SELECT content_hash FROM entity WHERE tenant_id=? AND entity_type=? AND id=? AND lifecycle_state='active'`, detail.tenant, pub.View.Entity, detail.Record.ID).Scan(&hash)
+	err := db.QueryRowContext(ctx, `SELECT content_hash FROM entity WHERE tenant_id=? AND entity_type=? AND id=? AND lifecycle_state='active'`, detail.tenant, pub.View.Entity, detail.Record.ID).Scan(&hash)
 	if errors.Is(err, sql.ErrNoRows) {
 		return "", ErrDrift
 	}
 	if err != nil {
 		return "", err
 	}
+	if dd != nil {
+		return pub.service.sign("case-facts", dd, detail.tenant, hash, detail.raw.Values, detail.Linked, plan.gates), nil
+	}
 	return pub.service.sign("facts", detail.tenant, hash, detail.raw.Values, detail.Linked, plan.gates), nil
 }
 
-func (pub *Published) signature(recordID, actionID string, params map[string]any, claims string) string {
+func (pub *Published) signature(recordID, actionID, caseID string, params map[string]any, claims string) string {
+	if caseID != "" {
+		claims = pub.service.sign("case", caseID, claims)
+	}
 	return pub.service.sign("preflight", pub.scope.Tenant, pub.scope.Org, pub.scope.User, pub.Base, pub.View.ID, pub.View.Revision, recordID, actionID, params, claims)
 }
 
@@ -66,15 +77,20 @@ func (pub *Published) Validate(ctx context.Context, recordID, actionID string, i
 	if err != nil {
 		return ActionResult{}, err
 	}
+	dd, err := pub.selectedCase(ctx, detail, input.CaseID)
+	if err != nil {
+		return ActionResult{}, err
+	}
 	result := pub.validate(ctx, detail, plan, input.Parameters, false)
+	result.CaseID = input.CaseID
 	if result.Valid {
-		digest, err := pub.factsDigest(ctx, detail, plan)
+		digest, err := pub.factsDigest(ctx, pub.service.db, detail, plan, dd)
 		if err != nil {
 			return ActionResult{}, err
 		}
 		expires := time.Now().UTC().Add(5 * time.Minute)
 		claims := fmt.Sprintf("%d.%s.%s", expires.Unix(), rand.Text(), digest)
-		result.PreflightToken = claims + "." + pub.signature(recordID, actionID, input.Parameters, claims)
+		result.PreflightToken = claims + "." + pub.signature(recordID, actionID, input.CaseID, input.Parameters, claims)
 		result.ExpiresAt = expires.Format(time.RFC3339)
 	}
 	return result, nil
@@ -110,6 +126,12 @@ func (pub *Published) Request(ctx context.Context, ops *operational.Coordinator,
 	if proposal == nil {
 		return result, ErrReplay
 	}
+	if result.CaseID != "" {
+		dd, e := ops.GetCaseForBranch(ctx, tenant, pub.scope.Org, result.CaseID)
+		if e != nil || !pub.CanExecuteActions || !pub.owns(dd, proposal.TargetEntityID) || proposal.CaseID != dd.ID || proposal.ProposedByID != pub.scope.User {
+			return ActionResult{}, ErrNotFound
+		}
+	}
 	switch proposal.Status {
 	case schema.ProposalStatusAccepted:
 		result.Status = "COMPLETED"
@@ -129,12 +151,15 @@ func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, r
 	if err != nil {
 		return ActionResult{}, err
 	}
+	if (pub.caseOps != nil) != (input.CaseID != "") {
+		return ActionResult{}, ErrPreflight
+	}
 	parts := strings.SplitN(input.PreflightToken, ".", 4)
 	if len(parts) != 4 {
 		return ActionResult{}, ErrPreflight
 	}
 	expires, err := strconv.ParseInt(parts[0], 10, 64)
-	signature := pub.signature(recordID, actionID, input.Parameters, strings.Join(parts[:3], "."))
+	signature := pub.signature(recordID, actionID, input.CaseID, input.Parameters, strings.Join(parts[:3], "."))
 	if err != nil || !hmac.Equal([]byte(signature), []byte(parts[3])) {
 		return ActionResult{}, ErrPreflight
 	}
@@ -152,7 +177,11 @@ func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, r
 	if err != nil {
 		return ActionResult{}, err
 	}
-	facts, err := pub.factsDigest(ctx, detail, plan)
+	dd, err := pub.selectedCase(ctx, detail, input.CaseID)
+	if err != nil {
+		return ActionResult{}, err
+	}
+	facts, err := pub.factsDigest(ctx, pub.service.db, detail, plan, dd)
 	if err != nil {
 		return ActionResult{}, err
 	}
@@ -166,15 +195,17 @@ func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, r
 	if pub.service.snap.CurrentModel() != pub.model {
 		return result, ErrConflict
 	}
+	result.CaseID = input.CaseID
 	result.RequestKey, result.ProposalID, result.Status = key, "PROP_"+rand.Text(), "PENDING_APPROVAL"
 	encoded, err := json.Marshal(result)
 	if err != nil {
 		return result, err
 	}
 	scope := pub.scope
-	reserved, err := pub.service.db.ExecContext(ctx, `INSERT INTO scene_view_action_request
- (tenant_id,org_id,user_id,scoped_key,base_digest,view_id,revision,preflight_digest,proposal_tenant,result)
- VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING`, scope.Tenant, scope.Org, scope.User, key, pub.Base, pub.View.ID, pub.View.Revision, digest, detail.tenant, string(encoded))
+	if dd != nil {
+		return pub.submitExisting(ctx, dd, detail, result, digest, string(encoded), facts, plan)
+	}
+	reserved, err := pub.service.db.ExecContext(ctx, reserveRequestSQL, scope.Tenant, scope.Org, scope.User, key, pub.Base, pub.View.ID, pub.View.Revision, digest, detail.tenant, string(encoded))
 	if err != nil {
 		return result, err
 	}
@@ -193,7 +224,7 @@ func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, r
 	for _, edit := range result.PlannedEdits {
 		patch[edit.Property] = edit.Value
 	}
-	dd, err := ops.CreateCase(finish, &operational.DDCase{ID: "SCENE_" + rand.Text(), TenantID: detail.tenant, BranchOrgID: scope.Org, SubjectEntityID: recordID, Title: plan.name(), OwnerActorID: actor})
+	dd, err = ops.CreateCase(finish, &operational.DDCase{ID: "SCENE_" + rand.Text(), TenantID: detail.tenant, BranchOrgID: scope.Org, SubjectEntityID: recordID, Title: plan.name(), OwnerActorID: actor})
 	if err == nil {
 		_, err = ops.SubmitProposal(finish, &operational.ChangeProposal{ID: result.ProposalID, TenantID: detail.tenant, CaseID: dd.ID, TargetKind: operational.ProposalTargetEntity, TargetType: pub.View.Entity, TargetEntityID: recordID, ProposedByKind: schema.ActorKindHuman, ProposedByID: actor, PatchProps: patch})
 	}

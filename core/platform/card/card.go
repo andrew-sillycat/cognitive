@@ -46,10 +46,6 @@ const (
 	CardTypeDryRun         CardType = "dry_run"
 	CardTypeReleaseCheck   CardType = "release_check"
 
-	// 熔炉坊指标设计（ai-workbench.md §6/§8）
-	CardTypeAnnotation CardType = "annotation" // 字段标注卡：上传表 → 列角色标注引导
-	CardTypeMetric     CardType = "metric"     // 指标候选卡：discover-metrics 产出，confirm 写术语库
-
 	// S4 探索诊断
 	CardTypeLineage CardType = "lineage"
 	CardTypeGap     CardType = "gap"

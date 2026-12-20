@@ -15,7 +15,10 @@ async function requestJson<T>(path: string): Promise<ServiceResult<T>> {
     if (response.status === 204) return { state: ServiceStateEnum.Empty, data: null, message: 'empty response', status: response.status }
     if (response.status === 403) return { state: ServiceStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
     if (response.status === 404 || response.status === 501) return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    if (!response.ok) return { state: ServiceStateEnum.Error, data: null, message: `${path} failed with ${response.status}`, status: response.status }
+    if (!response.ok) {
+      const reason = await response.json().catch(() => null)
+      return { state: ServiceStateEnum.Error, data: null, message: reason?.error || '请求失败 ' + response.status, status: response.status }
+    }
     const contentType = response.headers.get('content-type') ?? ''
     if (!contentType.includes('application/json')) {
       return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
@@ -36,7 +39,10 @@ async function postJson<T>(path: string, body: unknown): Promise<ServiceResult<T
     })
     if (response.status === 403) return { state: ServiceStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
     if (response.status === 404 || response.status === 501 || response.status === 405) return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
-    if (!response.ok) return { state: ServiceStateEnum.Error, data: null, message: `${path} failed with ${response.status}`, status: response.status }
+    if (!response.ok) {
+      const reason = await response.json().catch(() => null)
+      return { state: ServiceStateEnum.Error, data: null, message: reason?.error || '请求失败 ' + response.status, status: response.status }
+    }
     const contentType = response.headers.get('content-type') ?? ''
     if (!contentType.includes('application/json')) {
       return { state: ServiceStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
@@ -59,6 +65,7 @@ export interface HarvestScheduleStats {
 export interface HarvestScheduleItem {
   id: string
   src_id: string
+  collector_id?: string
   src_name: string
   src_cat: 'db' | 'api' | 'file' | 'mq' | 'upload'
   src_type: string
@@ -99,6 +106,7 @@ export interface HarvestScheduleListParams {
 
 export interface HarvestSchedulePayload {
   src_id: string
+  collector_id?: string
   task_name: string
   task_type: 'metadata_harvest' | 'source_profile'
   mode: 'cron' | 'event' | 'manual'
@@ -141,4 +149,9 @@ export function triggerHarvestSchedule(scheduleId: string): Promise<ServiceResul
 
 export function toggleHarvestSchedule(scheduleId: string, enabled: boolean): Promise<ServiceResult<HarvestScheduleItem>> {
   return postJson<HarvestScheduleItem>(`${SCHEDULES_BASE}/${encodeURIComponent(scheduleId)}/toggle`, { enabled })
+}
+
+export interface DirectoryCollector { id: string; source_id: string; bucket: string; prefix: string }
+export function getDirectoryCollectors() {
+  return requestJson<{ collectors: DirectoryCollector[] }>('/api/collectors')
 }

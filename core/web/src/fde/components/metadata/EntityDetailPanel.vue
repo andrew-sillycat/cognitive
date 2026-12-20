@@ -16,20 +16,9 @@
     <div class="detail-tabs">
       <span :class="['dtab', { active: activeTab === 'fields' }]" @click="activeTab = 'fields'">{{ t('cognitive.metadataGovernance.tabFieldDetail') }}<span class="dtab-cnt">{{ detailResult.data?.fields.length ?? 0 }}</span></span>
       <span :class="['dtab', { active: activeTab === 'preview' }]" @click="activeTab = 'preview'">{{ t('cognitive.metadataGovernance.tabDataPreview') }}</span>
-      <span :class="['dtab', { active: activeTab === 'metrics' }]" @click="activeTab = 'metrics'">{{ t('cognitive.metadataGovernance.tabMetricDetail') }}<span class="dtab-cnt">{{ metricCandidates.length }}</span></span>
     </div>
 
     <div v-if="activeTab === 'fields'">
-      <!-- 指标待确认提示条（点击跳指标详情 tab） -->
-      <button
-        v-if="metricCandidates.length"
-        class="metric-pending-bar"
-        @click="activeTab = 'metrics'">
-        <span class="mpb-ico">◈</span>
-        <span class="mpb-text">{{ t('cognitive.metadataGovernance.metricPendingHint', { n: metricCandidates.length }) }}</span>
-        <span class="mpb-arrow">→</span>
-      </button>
-
       <!-- AI 推荐中文名区 -->
       <div class="recommend-block">
         <div class="recommend-head">
@@ -71,7 +60,6 @@
         </div>
       </div>
 
-      <!-- AI 推荐指标区 → 移到"指标详情"tab -->
 
       <table v-if="detailResult.data.fields.length" class="field-sub-table">
         <thead>
@@ -131,52 +119,6 @@
       <ListPagination v-bind="previewPage.controls" label="元数据预览行分页" />
     </div>
 
-    <!-- 指标详情 tab -->
-    <div v-else-if="activeTab === 'metrics'">
-      <div class="recommend-block">
-        <div class="recommend-head">
-          <div class="recommend-title">
-            <span class="recommend-ico">◈</span>
-            <span>{{ t('cognitive.metadataGovernance.recommendMetrics') }}</span>
-            <span class="recommend-sub">{{ t('cognitive.metadataGovernance.recommendMetricsSub') }}</span>
-          </div>
-          <button
-            class="recommend-trigger"
-            :disabled="recommending || patching"
-            @click="emit('triggerMetricRecommend')">
-            <span v-if="metricRecommend.state === ServiceStateEnum.Loading">{{ t('cognitive.metadataGovernance.recommendMetricLoading') }}</span>
-            <span v-else>{{ t('cognitive.metadataGovernance.recommendMetrics') }}</span>
-          </button>
-        </div>
-        <div class="recommend-body">
-          <ServiceGapState
-            v-if="metricRecommend.state === ServiceStateEnum.Gap || metricRecommend.state === ServiceStateEnum.Error"
-            :state="metricRecommend.state"
-            :message="t('cognitive.metadataGovernance.recommendMetricGap')" />
-          <div v-else-if="metricRecommend.state === ServiceStateEnum.Ready && !metricCandidates.length" class="recommend-empty">
-            {{ t('cognitive.metadataGovernance.recommendMetricEmpty') }}
-          </div>
-          <div v-else class="metric-cards">
-            <div v-for="(m, mi) in metricCandidates" :key="mi" class="metric-card">
-              <div class="metric-card-head">
-                <span class="metric-name">{{ m.name }}</span>
-                <span class="metric-conf">{{ Math.round(m.confidence * 100) }}%</span>
-              </div>
-              <div class="metric-card-meta">
-                <span class="metric-tag">{{ t('cognitive.metadataGovernance.metricType') }}: {{ m.term_type }}</span>
-                <span class="metric-tag">{{ t('cognitive.metadataGovernance.metricLayer') }}: {{ m.layer }}</span>
-                <span v-if="m.bound_entity" class="metric-tag">{{ t('cognitive.metadataGovernance.metricBound') }}: {{ m.bound_entity }}</span>
-              </div>
-              <div v-if="m.calc" class="metric-card-calc">{{ t('cognitive.metadataGovernance.metricCalc') }}: <code>{{ m.calc }}</code></div>
-              <div class="metric-card-actions">
-                <button class="metric-act confirm" @click="emit('metricAction', 'confirm', m)">{{ t('cognitive.metadataGovernance.metricConfirm') }}</button>
-                <button class="metric-act reject" @click="emit('metricAction', 'reject', m)">{{ t('cognitive.metadataGovernance.metricReject') }}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </template>
   <ServiceGapState
     v-else-if="detailResult.state === ServiceStateEnum.Error"
@@ -203,8 +145,6 @@ import {
   type PatchCognitionRequest,
   type RecommendBizResponse,
   type RecommendSuggestion,
-  type AiForgeDiscoverMetricsResponse,
-  type AiForgeMetricCandidate
 } from '../../types'
 
 const props = defineProps<{
@@ -212,7 +152,6 @@ const props = defineProps<{
   detailResult: ServiceResult<MetadataGovernanceEntityDetail>
   patching: boolean
   bizRecommend: ServiceResult<RecommendBizResponse>
-  metricRecommend: ServiceResult<AiForgeDiscoverMetricsResponse>
   recommending: boolean
 }>()
 
@@ -221,12 +160,10 @@ const emit = defineEmits<{
   patchField: [field: MetadataGovernanceField, body: PatchCognitionRequest, msg: string]
   patchEntity: [body: PatchCognitionRequest, msg: string]
   triggerBizRecommend: []
-  triggerMetricRecommend: []
   adoptBiz: [field: MetadataGovernanceField, suggestion: RecommendSuggestion]
-  metricAction: [action: 'confirm' | 'reject', metric: AiForgeMetricCandidate]
 }>()
 
-const activeTab = ref<'fields' | 'preview' | 'metrics'>('fields')
+const activeTab = ref<'fields' | 'preview'>('fields')
 const fieldPage = useLocalList(() => props.detailResult.data?.fields ?? [], () => props.object?.id)
 const previewPage = useLocalList(() => props.detailResult.data?.preview_rows ?? [], () => props.object?.id)
 
@@ -292,9 +229,6 @@ const suggestionsByField = computed<{ field: MetadataGovernanceField; items: Rec
   }
   return result
 })
-
-// ── AI 推荐指标：候选列表（已由 view 层取前 3）──────────────────────────
-const metricCandidates = computed(() => props.metricRecommend.data?.candidates ?? [])
 
 </script>
 
@@ -364,14 +298,6 @@ const metricCandidates = computed(() => props.metricRecommend.data?.candidates ?
 .entity-detail-empty { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 300px; font-size: 13px; color: #9CA3AF; }
 .no-field { font-size: 11px; color: #9CA3AF; padding: 8px 0; }
 
-/* 指标待确认提示条 */
-.metric-pending-bar { display: flex; align-items: center; gap: 8px; width: 100%; margin-bottom: 12px; padding: 8px 12px; border: 1px solid rgba(166,106,46,0.3); border-radius: 8px; background: rgba(166,106,46,0.06); cursor: pointer; font-family: inherit; transition: 0.12s;
-  &:hover { background: rgba(166,106,46,0.12); border-color: #2563EB; }
-}
-.mpb-ico { color: #2563EB; font-size: 12px; flex: none; }
-.mpb-text { flex: 1; text-align: left; font-size: 12px; font-weight: 700; color: #2563EB; }
-.mpb-arrow { color: #2563EB; font-size: 13px; font-weight: 700; flex: none; }
-
 /* AI 推荐区 */
 .recommend-block { margin: 10px 0 14px; padding: 12px 14px; border: 1px solid rgba(181, 122, 78, 0.18); border-radius: 10px; background: rgba(181, 122, 78, 0.04); }
 .recommend-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
@@ -395,20 +321,5 @@ const metricCandidates = computed(() => props.metricRecommend.data?.candidates ?
 .recommend-chip-conf { font-size: 9px; color: #2563EB; font-weight: 700; padding: 1px 4px; border-radius: 3px; background: rgba(166, 106, 46, 0.1); }
 .recommend-chip-adopt { font-size: 9px; color: #9CA3AF; opacity: 0; transition: 0.12s; }
 .recommend-chip:hover .recommend-chip-adopt { opacity: 1; color: #2563EB; }
-
-/* 指标卡片 */
-.metric-cards { display: flex; flex-direction: column; gap: 8px; }
-.metric-card { padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 8px; background: #FFFFFF; }
-.metric-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-.metric-name { font-size: 12px; font-weight: 700; color: #111827; }
-.metric-conf { font-size: 10px; font-weight: 700; color: #2563EB; padding: 1px 5px; border-radius: 3px; background: rgba(166, 106, 46, 0.1); }
-.metric-card-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
-.metric-tag { font-size: 10px; color: #6B7280; }
-.metric-card-calc { font-size: 10px; color: #9CA3AF; code { font-family: 'SF Mono', Menlo, monospace; color: #2563EB; } }
-.metric-card-actions { display: flex; gap: 6px; margin-top: 8px; }
-.metric-act { padding: 3px 10px; border-radius: 5px; border: 1px solid; font-size: 10px; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.12s;
-  &.confirm { border-color: #2563EB; background: transparent; color: #2563EB; &:hover { background: #2563EB; color: #FFFFFF; } }
-  &.reject { border-color: #DC2626; background: transparent; color: #DC2626; &:hover { background: #DC2626; color: #FFFFFF; } }
-}
 
 </style>

@@ -18,12 +18,7 @@ entity_types:
 analysis_specs:
   - id: risk_analysis
     kind: ad_hoc
-    metric_refs: [amount]
     method_refs: [ranking]
-metric_specs:
-  - id: amount
-    kind: measure
-    grain: Contract
 analysis_methods:
   - id: ranking
     kind: ranking
@@ -42,7 +37,7 @@ actions:
 	if err != nil {
 		t.Fatalf("Parse: %v", err)
 	}
-	if len(model.AnalysisSpecs) != 1 || len(model.MetricSpecs) != 1 || len(model.AnalysisMethods) != 1 || len(model.Journeys) != 1 {
+	if len(model.AnalysisSpecs) != 1 || len(model.AnalysisMethods) != 1 || len(model.Journeys) != 1 {
 		t.Fatalf("final assets not parsed: %+v", model)
 	}
 }
@@ -61,10 +56,6 @@ analysis_specs:
     analysis_kind: risk
     evidence_requirements: [contract_pdf]
     trigger_conditions: [contract.updated]
-metric_specs:
-  - id: amount
-    metric_kind: derived
-    grain: Contract
 analysis_methods:
   - id: ranking
     method_kind: ranking
@@ -91,8 +82,8 @@ delivery_manifests:
 	if err != nil {
 		t.Fatalf("Parse: %v", err)
 	}
-	if model.AnalysisSpecs[0].AnalysisKind != "risk" || model.MetricSpecs[0].MetricKind != "derived" || model.AnalysisMethods[0].MethodKind != "ranking" {
-		t.Fatalf("canonical fields not parsed: %+v %+v %+v", model.AnalysisSpecs[0], model.MetricSpecs[0], model.AnalysisMethods[0])
+	if model.AnalysisSpecs[0].AnalysisKind != "risk" || model.AnalysisMethods[0].MethodKind != "ranking" {
+		t.Fatalf("canonical fields not parsed: %+v %+v", model.AnalysisSpecs[0], model.AnalysisMethods[0])
 	}
 	if len(model.ReportTemplates) != 1 || model.ReportTemplates[0].SectionOrder[0] != "risk_section" {
 		t.Fatalf("report template not parsed: %+v", model.ReportTemplates)

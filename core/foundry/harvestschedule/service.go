@@ -7,14 +7,13 @@ import (
 	"time"
 
 	"dintal.io/harvest/platform/jobcenter"
+	"github.com/robfig/cron/v3"
 )
 
 // Service 采集调度领域服务。
 //
 // 设计：harvestschedule 存前端契约的丰富字段（src_id/incr/range/profile/drift_check/on_fail 等），
 // 触发/toggle/cron 时委托给 jobcenter。jobcenter.Schedule.Params 不存的字段归本包 store 保管。
-//
-// 不改 jobcenter 包（它是通用作业中心）；本包是采集调度对 jobcenter 的领域封装。
 type Service struct {
 	store   ScheduleStore
 	jc      *jobcenter.Center
@@ -73,7 +72,17 @@ func (s *Service) List(ctx context.Context, q, mode string, enabled *bool) ([]Sc
 		return nil, err
 	}
 	q = strings.ToLower(strings.TrimSpace(q))
-	var out []ScheduleItem
+	runs, err := s.jcStore.ListRuns(ctx, "", "")
+	if err != nil {
+		return nil, err
+	}
+	latest := map[string]jobcenter.Run{}
+	for _, run := range runs {
+		if run.ScheduleID != "" && run.StartedAt.After(latest[run.ScheduleID].StartedAt) {
+			latest[run.ScheduleID] = run
+		}
+	}
+	out := []ScheduleItem{}
 	for _, it := range all {
 		if q != "" && !matchQuery(it, q) {
 			continue
@@ -83,6 +92,9 @@ func (s *Service) List(ctx context.Context, q, mode string, enabled *bool) ([]Sc
 		}
 		if enabled != nil && it.Enabled != *enabled {
 			continue
+		}
+		if run, ok := latest[it.ID]; ok {
+			it.LastRun = run.StartedAt.Format("2006-01-02 15:04:05") + " " + string(run.Status)
 		}
 		out = append(out, it)
 	}
@@ -116,25 +128,26 @@ func (s *Service) Create(ctx context.Context, p SchedulePayload) (ScheduleItem, 
 	}
 	id := s.idGen()
 	item := ScheduleItem{
-		ID:         id,
-		SrcID:      p.SrcID,
-		TaskName:   p.TaskName,
-		TaskType:   p.TaskType,
-		Mode:       p.Mode,
-		Enabled:    true,
-		Cron:       p.Cron,
-		Event:      p.Event,
-		EventDesc:  p.EventDesc,
-		Incr:       p.Incr,
-		Cursor:     p.Cursor,
-		Range:      p.Range,
-		Scope:      p.Scope,
-		Profile:    p.Profile,
-		DriftCheck: p.DriftCheck,
-		OnFail:     p.OnFail,
-		RetryMax:   p.RetryMax,
-		NextRun:    computeNextRun(p.Mode, p.Cron, true),
-		LastRun:    "—",
+		ID:          id,
+		SrcID:       p.SrcID,
+		CollectorID: p.CollectorID,
+		TaskName:    p.TaskName,
+		TaskType:    p.TaskType,
+		Mode:        p.Mode,
+		Enabled:     true,
+		Cron:        p.Cron,
+		Event:       p.Event,
+		EventDesc:   p.EventDesc,
+		Incr:        p.Incr,
+		Cursor:      p.Cursor,
+		Range:       p.Range,
+		Scope:       p.Scope,
+		Profile:     p.Profile,
+		DriftCheck:  p.DriftCheck,
+		OnFail:      p.OnFail,
+		RetryMax:    p.RetryMax,
+		NextRun:     computeNextRun(p.Mode, p.Cron, true),
+		LastRun:     "—",
 	}
 	item.SrcName = info.Name
 	item.SrcType = info.Type
@@ -145,13 +158,8 @@ func (s *Service) Create(ctx context.Context, p SchedulePayload) (ScheduleItem, 
 	if err := s.store.Save(ctx, item); err != nil {
 		return ScheduleItem{}, err
 	}
-	if err := s.syncToJobCenter(ctx, item); err != nil {
-		// 同步失败不阻断创建（调度仍可在本包读写），记录到 LastRun 不合适——只返回 item，错误上层日志。
-		// trigger 时若 job_type 未注册会再报错。
-		_ = err
-	}
-	if s.runner != nil {
-		_ = s.runner.Sync(item)
+	if err := s.activate(ctx, item); err != nil {
+		return ScheduleItem{}, err
 	}
 	return item, nil
 }
@@ -179,6 +187,7 @@ func (s *Service) Update(ctx context.Context, id string, p SchedulePayload) (Sch
 		existing.SrcID, existing.SrcName, existing.SrcType, existing.SrcCat = p.SrcID, info.Name, info.Type, info.Category
 		existing.Host, existing.DB, existing.SrcStatus = info.Host, info.DB, info.Status
 	}
+	existing.CollectorID = p.CollectorID
 	existing.TaskName = p.TaskName
 	existing.TaskType = p.TaskType
 	existing.Mode = p.Mode
@@ -197,9 +206,8 @@ func (s *Service) Update(ctx context.Context, id string, p SchedulePayload) (Sch
 	if err := s.store.Save(ctx, *existing); err != nil {
 		return ScheduleItem{}, err
 	}
-	_ = s.syncToJobCenter(ctx, *existing)
-	if s.runner != nil {
-		_ = s.runner.Sync(*existing)
+	if err := s.activate(ctx, *existing); err != nil {
+		return ScheduleItem{}, err
 	}
 	return *existing, nil
 }
@@ -218,28 +226,42 @@ func (s *Service) Toggle(ctx context.Context, id string, enabled bool) (Schedule
 	if err := s.store.Save(ctx, *existing); err != nil {
 		return ScheduleItem{}, err
 	}
-	_ = s.syncToJobCenter(ctx, *existing)
-	if s.runner != nil {
-		_ = s.runner.Sync(*existing)
+	if err := s.activate(ctx, *existing); err != nil {
+		return ScheduleItem{}, err
 	}
 	return *existing, nil
 }
 
-// Trigger 立即触发。委托 jobcenter.Center.RunSchedule（若已同步建 schedule）
-// 或 Trigger（event/manual 未建 schedule 时）。
+// Trigger 按已登记的计划执行，保留计划编号。
 func (s *Service) Trigger(ctx context.Context, id string) (jobcenter.Run, error) {
 	existing, err := s.store.Get(ctx, id)
 	if err != nil || existing == nil {
 		return jobcenter.Run{}, fmt.Errorf("schedule %s not found", id)
 	}
-	params := buildJobParams(*existing)
-	// 先尝试 RunSchedule（cron 同步过 schedule 的情况）
-	if _, gerr := s.jcStore.GetSchedule(ctx, id); gerr == nil {
-		return s.jc.RunSchedule(ctx, id, params)
+	if existing.Mode == ModeEvent || existing.Incr != IncrFull || existing.Profile || existing.DriftCheck || len(existing.Range) > 0 || existing.Scope != "" || existing.OnFail == OnFailHalt {
+		return jobcenter.Run{}, fmt.Errorf("该计划包含当前执行器不支持的选项，请重新配置")
 	}
-	// 否则直接 Trigger（event/manual）
-	triggerSource := "manual"
-	return s.jc.Trigger(ctx, string(existing.TaskType), params, triggerSource, existing.RetryMax, 0)
+	params := buildJobParams(*existing)
+	return s.jc.RunSchedule(ctx, id, params)
+}
+
+func retryLimit(it ScheduleItem) int {
+	if it.OnFail != OnFailRetry {
+		return 0
+	}
+	return it.RetryMax
+}
+
+func (s *Service) activate(ctx context.Context, item ScheduleItem) error {
+	if err := s.syncToJobCenter(ctx, item); err != nil {
+		return fmt.Errorf("配置已保存，注册调度失败: %w", err)
+	}
+	if s.runner != nil {
+		if err := s.runner.Sync(item); err != nil {
+			return fmt.Errorf("配置已保存，启动定时器失败: %w", err)
+		}
+	}
+	return nil
 }
 
 // Stats 调度统计。
@@ -262,13 +284,13 @@ func (s *Service) Stats(ctx context.Context) (Stats, error) {
 		srcSet[it.SrcID] = struct{}{}
 	}
 	st.Sources = len(srcSet)
-	st.Today = s.countTodayRuns(ctx, all)
-	return st, nil
+	st.Today, err = s.countTodayRuns(ctx, all)
+	return st, err
 }
 
 // countTodayRuns 统计今日有运行记录的调度数。
 // 遍历所有 run，按 ScheduleID 去重且 StartedAt 在今日。
-func (s *Service) countTodayRuns(ctx context.Context, items []ScheduleItem) int {
+func (s *Service) countTodayRuns(ctx context.Context, items []ScheduleItem) (int, error) {
 	today := s.now().Format("2006-01-02")
 	schedIDs := map[string]struct{}{}
 	for _, it := range items {
@@ -276,7 +298,7 @@ func (s *Service) countTodayRuns(ctx context.Context, items []ScheduleItem) int 
 	}
 	runs, err := s.jcStore.ListRuns(ctx, "", "")
 	if err != nil {
-		return 0
+		return 0, err
 	}
 	todaySchedules := map[string]struct{}{}
 	for _, r := range runs {
@@ -290,7 +312,7 @@ func (s *Service) countTodayRuns(ctx context.Context, items []ScheduleItem) int 
 			todaySchedules[r.ScheduleID] = struct{}{}
 		}
 	}
-	return len(todaySchedules)
+	return len(todaySchedules), nil
 }
 
 // Objects 数据源对象列表（采集范围勾选用）。
@@ -309,7 +331,14 @@ func validateSchedulePayload(p SchedulePayload) error {
 		return fmt.Errorf("schedule: task_name is required")
 	}
 	switch p.TaskType {
-	case TaskTypeMetadataHarvest, TaskTypeSourceProfile:
+	case TaskTypeMetadataHarvest:
+		if strings.TrimSpace(p.CollectorID) == "" {
+			return fmt.Errorf("请选择该数据源下的目录采集器")
+		}
+	case TaskTypeSourceProfile:
+		if p.CollectorID != "" {
+			return fmt.Errorf("来源画像不接受目录采集器")
+		}
 	default:
 		return fmt.Errorf("schedule: unsupported task_type %q", p.TaskType)
 	}
@@ -318,17 +347,22 @@ func validateSchedulePayload(p SchedulePayload) error {
 		if p.Cron == "" {
 			return fmt.Errorf("schedule: cron is required for cron mode")
 		}
-	case ModeEvent, ModeManual:
+		spec, err := normalizeQuartzCron(p.Cron)
+		if err != nil {
+			return err
+		}
+		if _, err = cron.NewParser(cron.Second | cron.Minute | cron.Hour | cron.Dom | cron.Month | cron.Dow).Parse(spec); err != nil {
+			return fmt.Errorf("无效的调度时间: %w", err)
+		}
+	case ModeManual:
 	default:
 		return fmt.Errorf("schedule: unsupported mode %q", p.Mode)
 	}
-	switch p.Incr {
-	case IncrFull, IncrIncremental:
-	default:
-		return fmt.Errorf("schedule: unsupported incr %q", p.Incr)
+	if p.Incr != IncrFull || p.DriftCheck || p.Profile || len(p.Range) > 0 || p.Scope != "" {
+		return fmt.Errorf("当前执行器仅支持按完整数据源或采集器目录执行，暂不支持增量、子范围或附加作业")
 	}
 	switch p.OnFail {
-	case OnFailRetry, OnFailSkip, OnFailHalt:
+	case OnFailRetry, OnFailSkip:
 	default:
 		return fmt.Errorf("schedule: unsupported on_fail %q", p.OnFail)
 	}
@@ -338,22 +372,20 @@ func validateSchedulePayload(p SchedulePayload) error {
 	return nil
 }
 
-// syncToJobCenter 同步调度到 jobcenter。
-// mode=cron 且 enabled → 建一条 jobcenter.Schedule 让 cron 引擎接管；
-// 否则不建（event/manual 触发时直接调 Center.Trigger）。
-// job_type 未注册时 CreateSchedule 返回错误，此处忽略（trigger 时再报）。
+// Manual schedules also need an ID on each job for status, counts and retries.
 func (s *Service) syncToJobCenter(ctx context.Context, item ScheduleItem) error {
-	if item.Mode != ModeCron || !item.Enabled {
-		return nil
+	mode := jobcenter.ModeOnce
+	if item.Mode == ModeCron {
+		mode = jobcenter.ModeCron
 	}
 	js := jobcenter.Schedule{
 		ID:      item.ID,
 		JobType: string(item.TaskType),
-		Mode:    jobcenter.ModeCron,
+		Mode:    mode,
 		Cron:    item.Cron,
 		Params:  buildJobParams(item),
 		Enabled: item.Enabled,
-		Retry:   item.RetryMax,
+		Retry:   retryLimit(item),
 		NextRun: item.NextRun,
 	}
 	_, err := s.jc.CreateSchedule(ctx, js)
@@ -364,16 +396,17 @@ func (s *Service) syncToJobCenter(ctx context.Context, item ScheduleItem) error 
 // job_type executor（如 collector）从 params 取 src_id/range 等。
 func buildJobParams(it ScheduleItem) map[string]any {
 	return map[string]any{
-		"src_id":      it.SrcID,
-		"task_name":   it.TaskName,
-		"incr":        string(it.Incr),
-		"cursor":      it.Cursor,
-		"range":       it.Range,
-		"scope":       it.Scope,
-		"profile":     it.Profile,
-		"drift_check": it.DriftCheck,
-		"on_fail":     string(it.OnFail),
-		"retry_max":   it.RetryMax,
+		"src_id":       it.SrcID,
+		"collector_id": it.CollectorID,
+		"task_name":    it.TaskName,
+		"incr":         string(it.Incr),
+		"cursor":       it.Cursor,
+		"range":        it.Range,
+		"scope":        it.Scope,
+		"profile":      it.Profile,
+		"drift_check":  it.DriftCheck,
+		"on_fail":      string(it.OnFail),
+		"retry_max":    it.RetryMax,
 	}
 }
 

@@ -45,8 +45,11 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 		fail(503, "unavailable", "全局助手服务未启用。")
 		return
 	}
-	if s.deps.LocalBrowserDemo {
+	if s.deps.LocalBrowserDemo && (!s.deps.LocalCopilot || realm != "demo") {
 		service = service.Offline()
+	} else if realm == "demo" && !localCopilotRequest(r) {
+		fail(403, "local_only", "请从本机的 Cognitive 页面使用助手。")
+		return
 	}
 	identity, _ := json.Marshal([]string{realm, tenant, org, user})
 	sum := sha256.Sum256(identity)
@@ -59,7 +62,13 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 		var items []copilot.Summary
 		items, err = service.List(ctx, owner)
 		if err == nil {
-			writeJSON(w, map[string]any{"model_available": service.ModelAvailable(), "scene_model_available": service.SceneModelAvailable(), "conversations": items})
+			writeJSON(w, map[string]any{
+				"model_available":       service.ModelAvailable(),
+				"model_name":            service.ModelName(),
+				"models":                service.Models(),
+				"scene_model_available": service.SceneModelAvailable(),
+				"conversations":         items,
+			})
 			return
 		}
 	case r.Method == http.MethodGet:
@@ -70,9 +79,23 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		var req copilot.Request
-		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 32<<10))
+		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, service.RequestLimit()))
 		decoder.DisallowUnknownFields()
-		if decoder.Decode(&req) != nil || decoder.Decode(new(any)) != io.EOF {
+		decodeErr := decoder.Decode(&req)
+		if decodeErr == nil {
+			decodeErr = decoder.Decode(new(any))
+			if decodeErr == io.EOF {
+				decodeErr = nil
+			} else if decodeErr == nil {
+				decodeErr = copilot.ErrInvalid
+			}
+		}
+		var tooLarge *http.MaxBytesError
+		if errors.As(decodeErr, &tooLarge) {
+			fail(413, "request_too_large", "提交的内容过大，请拆分后再发送。")
+			return
+		}
+		if decodeErr != nil {
 			fail(400, "invalid_request", "请检查消息和对象引用。")
 			return
 		}
@@ -129,7 +152,22 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 			}
 			req.Scene = copilot.InspectDetail(view, detail)
 		}
+		if req.Graph != nil {
+			if req.Context != nil || req.UseSceneModel || realm != "demo" && strings.HasPrefix(tenant, "local-demo:") {
+				fail(400, "invalid_graph", "关系探索不能与其他页面引用同时使用。")
+				return
+			}
+			scope := sceneview.Scope{Tenant: tenant, Org: org, User: user}
+			if realm == "demo" {
+				scope.DemoTenant = s.deps.OSDKDemoTenant
+			}
+			req.GraphScope = objectScope(scope)
+		}
 		convo, err = service.Send(ctx, owner, req)
+		if err != nil && req.Graph != nil && errors.Is(err, copilot.ErrGraphQuery) {
+			writeGraphResult(w, r, nil, err)
+			return
+		}
 	default:
 		allow := "GET"
 		if id == "" {
@@ -142,8 +180,10 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case err == nil:
 		writeJSON(w, convo)
+	case errors.Is(err, copilot.ErrPageChanged):
+		fail(409, "graph_changed", "关系探索的底稿、模型版本或可用技能已变化，请刷新页面后重新选择。")
 	case errors.Is(err, copilot.ErrInvalid):
-		fail(400, "invalid_request", "请输入 1 到 2000 个字符，并检查所选定义。")
+		fail(400, "invalid_request", "请检查问题长度和所选定义。本地查询和未配置上下文窗口的模型最多支持 2000 个字符。")
 	case errors.Is(err, copilot.ErrNotFound):
 		fail(404, "not_found", "会话不存在或不可访问。")
 	case errors.Is(err, copilot.ErrUnknownRef):
@@ -152,6 +192,10 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 		fail(409, "ambiguous_definition", "同一标识对应多条关系，无法唯一定位。请在本体管理中核对起点和终点。")
 	case errors.Is(err, copilot.ErrConflict):
 		fail(409, "conflict", "该会话有新回复，请重新打开后再提问。")
+	case errors.Is(err, copilot.ErrUnknownModel):
+		fail(400, "unknown_model", "所选模型未配置，请刷新会话后重新选择。")
+	case errors.Is(err, copilot.ErrTooLong):
+		fail(413, "context_limit", "问题、引用内容和预留回复合计超出模型上下文窗口，请缩短问题或新建对话。")
 	case errors.Is(err, copilot.ErrModel):
 		fail(502, "model_unavailable", "模型暂时无法回答，本轮未保存，请稍后重试。")
 	default:

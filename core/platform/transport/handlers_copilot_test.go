@@ -14,6 +14,7 @@ import (
 	_ "modernc.org/sqlite"
 
 	"dintal.io/harvest/aip/copilot"
+	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
@@ -195,4 +196,51 @@ func TestCopilotLocalBrowserIsolation(t *testing.T) {
 		t.Fatal("browser demo must remain offline")
 	}
 	copilotRequest(t, h, authn.Principal{}, "GET", conversationsPath, "", 401)
+}
+
+func TestLocalCopilotRequiresLocalBrowser(t *testing.T) {
+	model := &reasoning.OpenAIChatClient{Model: "Pangu_505B_ultra", BaseURL: "http://127.0.0.1:8787/v1"}
+	deps := copilotDeps(t, ":memory:", model)
+	deps.LocalBrowserDemo, deps.LocalCopilot = true, true
+	h := NewHandler(deps)
+	index := httptest.NewRequest("GET", "http://127.0.0.1:9902"+conversationsPath, nil)
+	index.RemoteAddr = "127.0.0.1:39876"
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, index)
+	if w.Code != 200 || !strings.Contains(w.Body.String(), `"model_name":"Pangu_505B_ultra"`) ||
+		!strings.Contains(w.Body.String(), `"model_available":true`) || strings.Contains(w.Body.String(), "8787") {
+		t.Fatalf("bad local model metadata: %d %s", w.Code, w.Body)
+	}
+	unknown := httptest.NewRequest("POST", index.URL.String(), strings.NewReader(`{"message":"测试","model_name":"http://other.invalid/v1"}`))
+	unknown.RemoteAddr = index.RemoteAddr
+	unknown.Header.Set("Content-Type", "application/json")
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, unknown)
+	if w.Code != 400 || !strings.Contains(w.Body.String(), "unknown_model") {
+		t.Fatal("unconfigured target was accepted")
+	}
+	for _, tc := range []struct {
+		origin, site string
+		status       int
+	}{
+		{"http://127.0.0.1:5176", "same-origin", 400}, // gets as far as JSON validation
+		{"http://127.0.0.1:5176", "same-site", 403},
+		{"https://example.invalid", "same-origin", 403},
+	} {
+		req := httptest.NewRequest("POST", index.URL.String(), strings.NewReader("{}"))
+		req.RemoteAddr = index.RemoteAddr
+		req.Header.Set("Origin", tc.origin)
+		req.Header.Set("Sec-Fetch-Site", tc.site)
+		req.Header.Set("Content-Type", "application/json")
+		got := httptest.NewRecorder()
+		h.ServeHTTP(got, req)
+		if got.Code != tc.status {
+			t.Fatalf("%s %s: %d", tc.origin, tc.site, got.Code)
+		}
+	}
+	p := authn.Principal{TenantID: "T", OrgID: "O", Subject: "S", Permissions: []string{"factory:read"}}
+	if w := copilotRequest(t, h, p, "GET", conversationsPath, "", 200); !strings.Contains(w.Body.String(), `"model_available":false`) ||
+		strings.Contains(w.Body.String(), "Pangu") {
+		t.Fatal("demo proxy exposed outside local cookie realm")
+	}
 }

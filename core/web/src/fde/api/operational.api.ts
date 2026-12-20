@@ -60,6 +60,7 @@ export interface OperationalSpecView {
   case_policy: {
     isolation_scope?: string
     require_sod_reviewer?: boolean
+    required_materials?: string[]
   }
   artifact_policy: {
     enforce_material_catalog?: boolean
@@ -377,6 +378,13 @@ export const operationalApi = {
       '/api/operational/artifacts',
       { method: 'POST', body: JSON.stringify(input) },
       persona
+    )
+  },
+
+  verifyArtifact(artifactId: string, caseId: string, contentHash: string) {
+    return requestJson<void>(
+      `/api/operational/artifacts/${encodeURIComponent(artifactId)}/verify`,
+      { method: 'POST', body: JSON.stringify({ case_id: caseId, content_hash: contentHash }) }
     )
   },
 

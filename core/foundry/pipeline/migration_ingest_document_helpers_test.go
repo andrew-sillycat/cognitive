@@ -76,3 +76,17 @@ func (c *recordingPipelineDocumentChat) Chat(_ context.Context, prompt string) (
 	c.prompt = prompt
 	return c.response, nil
 }
+
+func TestExtractorRejectsMissingCandidatesAndReservedProperties(t *testing.T) {
+	model := &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Finding": {}}}
+	for _, reply := range []string{`{}`, `{"candidates":[{"chunk_id":"c1","confidence":0.9,"properties":{"_source_page":100}}]}`} {
+		extractor := NewSchemaBoundChatDocumentExtractor(&recordingPipelineDocumentChat{response: reply}, foundrysnapshot.Static{Model: model})
+		rows, err := extractor.ExtractDocumentCandidates(context.Background(), DocumentExtractRequest{
+			Target: OntologyTarget{Kind: "entity", Ref: "Finding"},
+			Chunks: []Row{{"_chunk_id": "c1", "text": "业务内容"}},
+		})
+		if err == nil || len(rows) != 0 {
+			t.Errorf("invalid model response accepted: %s", reply)
+		}
+	}
+}

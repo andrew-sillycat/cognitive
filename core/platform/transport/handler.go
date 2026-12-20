@@ -49,6 +49,7 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
+	PilotTenant        string
 	OSDK               *osdk.Runtime
 	OSDKDemoTenant     string
 	LogicRuntime       *logicruntime.Runtime
@@ -62,6 +63,7 @@ type Deps struct {
 	Ask                *aipask.AskService
 	Copilot            *copilot.Service
 	LocalBrowserDemo   bool // Only for explicitly unauthenticated, loopback-only demos.
+	LocalCopilot       bool // Explicit opt-in for a separately configured loopback model.
 	Mapping            *foundrydatasupply.MappingService
 	SourceSupply       *foundrydatasupply.SourceSupplyService
 	MetaModel          *metamodel.Service
@@ -150,6 +152,9 @@ func NewHandler(deps Deps) http.Handler {
 		if s.deps.Functions != nil || s.deps.LogicRuntime != nil {
 			s.deps.GraphReasoning = s.deps.GraphReasoning.WithEvaluator(graphEvaluator{s})
 		}
+		if s.deps.Copilot != nil {
+			s.deps.Copilot = s.deps.Copilot.WithGraph(s.deps.GraphReasoning, s.deps.PilotTenant)
+		}
 	}
 	mux := http.NewServeMux()
 	if deps.OSDK != nil {
@@ -221,6 +226,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
 	mux.HandleFunc("POST /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/nodes", s.handleGraphNodeSearch)
+	mux.HandleFunc("GET /api/cognitive/graph-reasoning/neighborhood", s.handleGraphNeighborhood)
 	mux.HandleFunc("GET /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("POST /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
@@ -257,7 +263,6 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/operational/", s.handleOperational)
 	mux.HandleFunc("/api/ai-workbench/sessions", s.handleAIWorkbenchSessionsRoot)
 	mux.HandleFunc("/api/ai-workbench/sessions/", s.handleAIWorkbenchSessions)
-	mux.HandleFunc("/api/ai-workbench/proposals/", s.handleAIWorkbenchProposalConfirm)
 	mux.HandleFunc("/api/cognitive/lineage/fact-assets", s.handleLineageFactAssets)
 	mux.HandleFunc("/api/cognitive/lineage/design-assets", s.handleLineageDesignAssets)
 	mux.HandleFunc("/api/cognitive/lineage/reasoning-traces", s.handleLineageReasoningTraces)

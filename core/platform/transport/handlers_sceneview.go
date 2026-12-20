@@ -155,11 +155,12 @@ func (s *server) handlePublishedScene(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	canExecute := canExecuteScene(r, scope)
-	if r.Pattern == sceneApply && !canExecute {
+	pilot := s.deps.PilotTenant != "" && s.deps.PilotTenant == scope.Tenant
+	if (r.Pattern == sceneApply || pilot && (r.Pattern == sceneValidate || r.Pattern == sceneRequest)) && !canExecute {
 		fail(403, "当前账号无权提交行动。")
 		return
 	}
-	if (r.Pattern == sceneApply || r.Pattern == sceneRequest) && s.deps.Operational == nil {
+	if (r.Pattern == sceneApply || r.Pattern == sceneRequest || pilot && r.Pattern == sceneValidate) && s.deps.Operational == nil {
 		fail(503, "行动审批服务未启用。")
 		return
 	}
@@ -175,6 +176,9 @@ func (s *server) handlePublishedScene(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	pub.CanExecuteActions = canExecute && s.deps.Operational != nil && pub.View.Source == "instances"
+	if pilot {
+		pub.RequireExistingCase(s.deps.Operational)
+	}
 	recordID, actionID := r.PathValue("recordId"), r.PathValue("actionId")
 	var response any
 	status := 200

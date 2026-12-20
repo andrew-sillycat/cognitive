@@ -46,7 +46,7 @@ type KnowledgeAsset struct {
 	Description   string `json:"description"`
 	Status        string `json:"status"` // active | confirmed | review | draft
 	SourceCount   int    `json:"source_count"`
-	PipelineCount int    `json:"pipeline_count"`
+	PipelineCount *int   `json:"pipeline_count"`
 }
 
 type KnowledgeAssetList struct {
@@ -150,13 +150,12 @@ func (s *KnowledgeLineageService) ListAssets(ctx context.Context, params ListKno
 				}
 			}
 			assets = append(assets, KnowledgeAsset{
-				ID:            knowledgeObjectPrefix + name,
-				Type:          "object",
-				Name:          "对象 · " + firstNonEmpty(et.Alias, name),
-				Description:   firstNonEmpty(et.NLDefinition, et.Description),
-				Status:        objectAssetStatus(et, srcCount),
-				SourceCount:   srcCount,
-				PipelineCount: pipelineCountForObject(srcCount),
+				ID:          knowledgeObjectPrefix + name,
+				Type:        "object",
+				Name:        "对象 · " + firstNonEmpty(et.Alias, name),
+				Description: firstNonEmpty(et.NLDefinition, et.Description),
+				Status:      objectAssetStatus(et, srcCount),
+				SourceCount: srcCount,
 			})
 		}
 	}
@@ -165,13 +164,12 @@ func (s *KnowledgeLineageService) ListAssets(ctx context.Context, params ListKno
 	if typeMatches(params.Type, "relation") {
 		for _, r := range model.Relations {
 			assets = append(assets, KnowledgeAsset{
-				ID:            knowledgeRelationPrefix + r.Type,
-				Type:          "relation",
-				Name:          "关系 · " + firstNonEmpty(r.Alias, r.Type),
-				Description:   firstNonEmpty(r.Description, entityAliasOf(model, r.SourceEntity)+" → "+entityAliasOf(model, r.TargetEntity)),
-				Status:        relationAssetStatus(r),
-				SourceCount:   1,
-				PipelineCount: 0,
+				ID:          knowledgeRelationPrefix + r.Type,
+				Type:        "relation",
+				Name:        "关系 · " + firstNonEmpty(r.Alias, r.Type),
+				Description: firstNonEmpty(r.Description, entityAliasOf(model, r.SourceEntity)+" → "+entityAliasOf(model, r.TargetEntity)),
+				Status:      relationAssetStatus(r),
+				SourceCount: 1,
 			})
 		}
 	}
@@ -181,13 +179,12 @@ func (s *KnowledgeLineageService) ListAssets(ctx context.Context, params ListKno
 		for _, l := range model.Logic {
 			refs := logicSourceRefs(l, provIndex)
 			assets = append(assets, KnowledgeAsset{
-				ID:            knowledgeLogicPrefix + l.ID,
-				Type:          "logic",
-				Name:          "Logic · " + firstNonEmpty(l.Name, l.ID),
-				Description:   l.Intent,
-				Status:        logicAssetStatus(l),
-				SourceCount:   len(refs),
-				PipelineCount: 0,
+				ID:          knowledgeLogicPrefix + l.ID,
+				Type:        "logic",
+				Name:        "Logic · " + firstNonEmpty(l.Name, l.ID),
+				Description: l.Intent,
+				Status:      logicAssetStatus(l),
+				SourceCount: len(refs),
 			})
 		}
 	}
@@ -281,13 +278,12 @@ func (s *KnowledgeLineageService) objectDetail(ctx context.Context, model *schem
 
 	srcCount := len(bindings)
 	asset := KnowledgeAsset{
-		ID:            knowledgeObjectPrefix + entityType,
-		Type:          "object",
-		Name:          "对象 · " + firstNonEmpty(et.Alias, entityType),
-		Description:   firstNonEmpty(et.NLDefinition, et.Description),
-		Status:        objectAssetStatus(et, srcCount),
-		SourceCount:   srcCount,
-		PipelineCount: pipelineCountForObject(srcCount),
+		ID:          knowledgeObjectPrefix + entityType,
+		Type:        "object",
+		Name:        "对象 · " + firstNonEmpty(et.Alias, entityType),
+		Description: firstNonEmpty(et.NLDefinition, et.Description),
+		Status:      objectAssetStatus(et, srcCount),
+		SourceCount: srcCount,
 	}
 	return &KnowledgeAssetDetail{
 		Asset:      asset,
@@ -455,14 +451,6 @@ func relationConfidenceText(r schema.RelationDef) string {
 		return fmt.Sprintf("阈值 %.2f", r.Discovery.ConfidenceThreshold)
 	}
 	return "推断待确认"
-}
-
-// pipelineCountForObject Phase 1 占位：有 source 即认为经过 1 条入图 pipeline（Phase 2 接真实运行记录）。
-func pipelineCountForObject(srcCount int) int {
-	if srcCount > 0 {
-		return 1
-	}
-	return 0
 }
 
 func firstNonEmpty(values ...string) string {

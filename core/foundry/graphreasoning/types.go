@@ -316,7 +316,16 @@ type ActionSimulationSpec struct {
 	Parameters map[string]any `json:"parameters,omitempty"`
 }
 
+type FunctionRun struct {
+	ID           string `json:"id"`
+	Version      string `json:"version"`
+	RunID        string `json:"runId"`
+	RequestHash  string `json:"requestHash"`
+	Domain       string `json:"domain"`
+	ModelVersion string `json:"modelVersion"`
+}
 type QueryRequest struct {
+	AnchorID         string                `json:"anchorId,omitempty"`
 	Mode             string                `json:"mode"`
 	Preset           string                `json:"preset,omitempty"`
 	SeedIDs          []string              `json:"seedIds,omitempty"`
@@ -336,6 +345,7 @@ type QueryRequest struct {
 }
 
 type QueryResponse struct {
+	FunctionRun *FunctionRun       `json:"functionRun,omitempty"`
 	Mode        string             `json:"mode"`
 	Graph       Subgraph           `json:"graph"`
 	Paths       []PathResult       `json:"paths"`

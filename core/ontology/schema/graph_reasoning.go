@@ -20,6 +20,7 @@ type GraphReasoningPresentation struct {
 }
 
 type GraphReasoningPreset struct {
+	AllowCopilot     bool                        `yaml:"allow_copilot,omitempty" json:"allowCopilot,omitempty"`
 	Disabled         bool                        `yaml:"disabled,omitempty" json:"disabled,omitempty"`
 	Presentation     *GraphReasoningPresentation `yaml:"presentation,omitempty" json:"presentation,omitempty"`
 	LockedParameters []string                    `yaml:"locked_parameters,omitempty" json:"lockedParameters,omitempty"`

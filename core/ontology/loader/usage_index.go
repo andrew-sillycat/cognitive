@@ -197,11 +197,8 @@ func BuildUsageIndex(model *schema.OntologyModel) *schema.UsageIndex {
 	}
 
 	// 7. 扫描最终方案资产。这里使用统一的 asset kind/id 索引，
-	// 让分析、指标、方法、报告和可选 Workflow 都能做同一种影响分析。
+	// 让分析、方法、报告和可选 Workflow 都能做同一种影响分析。
 	for _, analysis := range model.AnalysisSpecs {
-		for _, metricID := range analysis.MetricRefs {
-			addSolutionReference(idx, "analysis_spec", analysis.ID, "metric_spec", metricID, "metric_refs", "分析输入")
-		}
 		for _, methodID := range analysis.MethodRefs {
 			addSolutionReference(idx, "analysis_spec", analysis.ID, "analysis_method_spec", methodID, "method_refs", "分析方法")
 		}
@@ -220,9 +217,6 @@ func BuildUsageIndex(model *schema.OntologyModel) *schema.UsageIndex {
 	for _, section := range model.ReportSections {
 		for _, analysisID := range section.AnalysisRefs {
 			addSolutionReference(idx, "report_section_spec", section.ID, "analysis_spec", analysisID, "analysis_refs", "章节内容")
-		}
-		for _, metricID := range section.MetricRefs {
-			addSolutionReference(idx, "report_section_spec", section.ID, "metric_spec", metricID, "metric_refs", "章节指标")
 		}
 		for _, methodID := range section.MethodRefs {
 			addSolutionReference(idx, "report_section_spec", section.ID, "analysis_method_spec", methodID, "method_refs", "章节方法")

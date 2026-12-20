@@ -2,6 +2,7 @@ package review_test
 
 import (
 	"context"
+	"dintal.io/harvest/fde/review/reviewtest"
 	"testing"
 
 	"dintal.io/harvest/fde/review"
@@ -52,7 +53,7 @@ func TestTrigger_AutoVerify(t *testing.T) {
 		{EntityType: "VehicleRecall", AutoVerify: []review.AutoVerifyCondition{{TrustLevel: "official", MinConfidence: 0.9}}, SkillTag: "recall-domain", SLAHours: 2, Priority: review.PriorityHigh},
 	}
 	queue := review.NewQueue()
-	identity := review.NewMockIdentityProvider()
+	identity := reviewtest.NewMockIdentityProvider()
 	assigner := review.NewAssigner(identity, queue)
 	trigger := review.NewTrigger(rules, queue, assigner)
 
@@ -72,7 +73,7 @@ func TestTrigger_Submit(t *testing.T) {
 		{EntityType: "VehicleRecall", AutoVerify: []review.AutoVerifyCondition{{TrustLevel: "official", MinConfidence: 0.9}}, SkillTag: "recall-domain", SLAHours: 2, Priority: review.PriorityHigh},
 	}
 	queue := review.NewQueue()
-	identity := review.NewMockIdentityProvider()
+	identity := reviewtest.NewMockIdentityProvider()
 	assigner := review.NewAssigner(identity, queue)
 	trigger := review.NewTrigger(rules, queue, assigner)
 
@@ -162,7 +163,7 @@ func TestVerdictProcessor_Correct(t *testing.T) {
 
 func TestAssigner_LoadBalance(t *testing.T) {
 	queue := review.NewQueue()
-	identity := review.NewMockIdentityProvider()
+	identity := reviewtest.NewMockIdentityProvider()
 	assigner := review.NewAssigner(identity, queue)
 
 	// 给 reviewer-001 先分配一个任务

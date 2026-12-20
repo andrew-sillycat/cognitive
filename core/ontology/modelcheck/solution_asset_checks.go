@@ -14,7 +14,6 @@ func checkSolutionAssets(m *schema.OntologyModel, r *ModelValidationReport) {
 	if len(m.Orchestrations) > 0 {
 		r.add(SeverityWarning, "legacy.orchestration_compat", "orchestrations", "%d 个 OrchestrationDef 仅按旧模型兼容读取，迁移目标是 Journey 或有真实消费者的 Workflow", len(m.Orchestrations))
 	}
-	metricIDs := make(map[string]struct{}, len(m.MetricSpecs))
 	methodIDs := make(map[string]struct{}, len(m.AnalysisMethods))
 	analysisIDs := make(map[string]struct{}, len(m.AnalysisSpecs))
 	sectionIDs := make(map[string]struct{}, len(m.ReportSections))
@@ -30,9 +29,6 @@ func checkSolutionAssets(m *schema.OntologyModel, r *ModelValidationReport) {
 	}
 	for _, action := range m.Actions {
 		actionIDs[action.ID] = struct{}{}
-	}
-	for i, item := range m.MetricSpecs {
-		registerSolutionID(metricIDs, item.ID, fmt.Sprintf("metric_specs[%d]", i), "metric", r)
 	}
 	for i, item := range m.AnalysisMethods {
 		registerSolutionID(methodIDs, item.ID, fmt.Sprintf("analysis_methods[%d]", i), "analysis method", r)
@@ -61,7 +57,6 @@ func checkSolutionAssets(m *schema.OntologyModel, r *ModelValidationReport) {
 
 	for _, item := range m.AnalysisSpecs {
 		loc := "analysis_spec." + item.ID
-		checkRefs(metricIDs, item.MetricRefs, loc+".metric_refs", "metric", r)
 		checkRefs(methodIDs, item.MethodRefs, loc+".method_refs", "analysis method", r)
 		checkRefs(sectionIDs, item.SectionRefs, loc+".section_refs", "report section", r)
 		checkRefsMap(m.Logic, item.LogicRefs, loc+".logic_refs", "logic", r)
@@ -69,7 +64,6 @@ func checkSolutionAssets(m *schema.OntologyModel, r *ModelValidationReport) {
 	}
 	for _, item := range m.ReportSections {
 		loc := "report_section." + item.ID
-		checkRefs(metricIDs, item.MetricRefs, loc+".metric_refs", "metric", r)
 		checkRefs(methodIDs, item.MethodRefs, loc+".method_refs", "analysis method", r)
 		checkRefs(analysisIDs, item.AnalysisRefs, loc+".analysis_refs", "analysis spec", r)
 	}

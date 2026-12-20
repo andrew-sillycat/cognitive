@@ -1,7 +1,7 @@
 <template>
   <main class="layout" :class="{ folded, open: drawer }" @keydown.esc="onEscape">
     <!-- Persistent Left Sidebar (Never unmounts across Home / List / 360° Profile) -->
-    <aside aria-label="对象浏览导航">
+    <aside class="object-nav" aria-label="对象探索导航">
       <template v-for="([navLabel, icon], i) in nav" :key="navLabel">
         <hr v-if="i === 3" />
         <button
@@ -39,7 +39,7 @@
       <div class="mobile-strip">
         <button type="button" class="mobile-btn" aria-label="打开侧栏" @click="drawer = true">
           <Icon name="panel" />
-          <span>对象浏览</span>
+          <span>对象探索</span>
         </button>
       </div>
 
@@ -90,7 +90,6 @@
           @open-neighbor="openProfile($event, true)"
           @pivot-type="onPivotFrom360"
           @open-graph="goToGraphReasoning(profileInstance)"
-          @open-scene="goToSceneViews(profileInstance.entity_type_key)"
           @save-as-set="openSetEditorWithKeys"
           @reload-timeline="emit('reloadTimeline')"
         />
@@ -115,7 +114,7 @@
       <template v-else-if="tab === 2">
         <div class="token-bar">
           <div class="token-left">
-            <span class="token-pill type-token">关系探索</span>
+            <span class="token-pill type-token">直接关联</span>
             <label class="inline-select-label">
               <span>起点对象</span>
               <select aria-label="选择起点对象" :value="previewNode ? nodeKey(previewNode) : ''" @change="changeTreeRoot">
@@ -126,7 +125,7 @@
             </label>
           </div>
           <div class="token-right">
-            <button type="button" class="btn" @click="goToGraphReasoning(previewNode)">在关联分析中打开 ↗</button>
+            <button type="button" class="btn" :disabled="!previewNode" @click="goToGraphReasoning(previewNode)">在关系探索中打开 →</button>
             <button v-if="previewNode" type="button" class="btn primary" @click="openProfile(previewNode)">
               360° 档案 ↗
             </button>
@@ -188,15 +187,14 @@
               ref="hubSearchInput"
               v-model="query"
               type="search"
-              aria-label="搜索对象、类型或对象集"
-              placeholder="搜索对象、类型或对象集…"
+              aria-label="按名称、编号、类型或属性搜索对象"
+              placeholder="按名称、编号、类型或属性搜索对象…"
             />
             <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
           </label>
           <div class="hub-utilities">
             <span v-if="sample" class="sample-pill">{{ sample }}</span>
             <router-link class="quiet-link" :to="{ name: 'CognitiveObjectSets', query: context }">对象集工作台 ↗</router-link>
-            <router-link class="quiet-link" :to="{ name: 'CognitiveGraphReasoning', query: context }">关联分析 ↗</router-link>
             <button type="button" class="btn" aria-label="刷新对象数据" @click="emit('refresh')">刷新</button>
           </div>
         </div>
@@ -406,7 +404,6 @@
                 </div>
               </div>
 
-              <button type="button" class="btn" @click="goToGraphReasoning(previewNode)">在图谱中打开</button>
               <button
                 v-if="tab === 4 && recent.length"
                 type="button"
@@ -532,11 +529,12 @@
                   >
                     {{ stars.has(nodeKey(previewNode)) ? '★' : '☆' }}
                   </button>
-                  <button type="button" class="btn compact" @click="openProfile(previewNode)">
-                    查看档案 ↗
-                  </button>
                 </div>
               </header>
+              <div class="preview-steps">
+                <button type="button" class="btn compact" @click="openProfile(previewNode)">查看档案</button>
+                <button type="button" class="btn compact primary" @click="goToGraphReasoning(previewNode)">在关系探索中打开 →</button>
+              </div>
 
               <div class="preview-section">
                 <div class="preview-sec-title">属性</div>
@@ -550,7 +548,7 @@
                     <dd>
                       <span class="status-text" :class="qualityToneClass(previewNode.quality)">
                         <i aria-hidden="true" />
-                        {{ qualityDisplayLabel(previewNode.quality) }}{{ previewNode.health != null ? ` · ${previewNode.health}%` : '' }}
+                        {{ qualityDisplayLabel(previewNode.quality) }}
                       </span>
                     </dd>
                   </div>
@@ -562,7 +560,7 @@
               </div>
 
               <div class="preview-section">
-                <div class="preview-sec-title">关联对象 ({{ previewNeighbors.mergedList.length }})</div>
+                <div class="preview-sec-title">直接关联 ({{ previewNeighbors.mergedList.length }})</div>
                 <div v-if="previewNeighbors.mergedList.length" class="preview-neighbors">
                   <button
                     v-for="nb in previewNeighbors.mergedList"
@@ -594,7 +592,7 @@
 
 <script setup lang="ts">
 import { onClickOutside, useEventListener } from '@vueuse/core'
-import { computed, h, ref, watch } from 'vue'
+import { computed, h, nextTick, ref, toRefs, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ServiceStateEnum } from '../types'
 import type {
@@ -604,6 +602,7 @@ import type {
   ServiceState,
 } from '../types'
 import { useExplorerLibrary, type PersonalSet } from '../composables/useExplorerLibrary'
+import { useExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ExplorerSetEditor from './ExplorerSetEditor.vue'
 import ObjectView360Panel from './ObjectView360Panel.vue'
@@ -658,17 +657,14 @@ const context = computed(() => ({
 const nav = [
   ['全部对象', 'list'],
   ['对象集', 'all'],
-  ['关系探索', 'tree'],
+  ['直接关联', 'tree'],
   ['我的收藏', 'star'],
   ['最近查看', 'clock'],
 ] as const
 
 const drawer = ref(false)
-const folded = ref(false)
-const group = ref('')
-const query = ref('')
-const localTypeFilter = ref('')
-const propFacets = ref<Record<string, string>>({})
+const exploration = useExploration()
+const { folded, group, query, localTypeFilter, propFacets, pivotScope, selectedPreviewKey } = toRefs(exploration.filters)
 const facetMenuOpen = ref(false)
 const pivotMenuOpen = ref(false)
 const facetMenuWrap = ref<HTMLElement>()
@@ -677,14 +673,6 @@ const hubSearchInput = ref<HTMLInputElement>()
 const listSearchInput = ref<HTMLInputElement>()
 const previewHeading = ref<HTMLElement>()
 const profileRef = ref<InstanceType<typeof ObjectView360Panel>>()
-
-interface PivotScope {
-  originLabel: string
-  targetTypeKey: string
-  allowedKeys: Set<string>
-}
-const pivotScope = ref<PivotScope | null>(null)
-const selectedPreviewKey = ref('')
 
 onClickOutside(facetMenuWrap, () => {
   facetMenuOpen.value = false
@@ -853,6 +841,17 @@ const showHomeHub = computed(
     Object.keys(propFacets.value).length === 0,
 )
 
+// The home search becomes an inline filter once the first character is entered.
+watch(showHomeHub, async home => {
+  const previous = home ? listSearchInput.value : hubSearchInput.value
+  if (!previous || previous !== document.activeElement) return
+  const caret = previous.selectionStart
+  await nextTick()
+  const input = home ? hubSearchInput.value : listSearchInput.value
+  input?.focus({ preventScroll: true })
+  if (caret != null) input?.setSelectionRange(caret, caret)
+})
+
 const tabScopedIds = computed(() => {
   if (missingSet.value) return []
   if (tab.value === 1) return Array.from(activeSet.value?.members ?? sets.value.get(setName.value) ?? [])
@@ -971,6 +970,18 @@ const profileInstance = computed(() => {
   if (!isProfileMode.value) return undefined
   return index.value.get(JSON.stringify([props.activeTypeKey, props.activeInstanceId]))
 })
+function graphQuery(node?: Node) {
+  return node?.instance_id && node.entity_type_key ? { focus: node.instance_id, focusType: node.entity_type_key } : {}
+}
+
+watchEffect(() => {
+  if (route.name !== 'CognitiveObjectExplorer') return
+  const preview = previewNode.value
+  // The first row is previewed automatically. Only carry it if the user picked it.
+  const chosen = !showHomeHub.value && preview && (tab.value === 2 || nodeKey(preview) === selectedPreviewKey.value)
+  exploration.graphQuery = graphQuery(isProfileMode.value ? profileInstance.value : chosen ? preview : undefined)
+})
+
 const profileTypeDef = computed(() => props.types.find((t) => t.name === props.activeTypeKey))
 const profileTypeLabel = computed(
   () => profileTypeDef.value?.alias || profileInstance.value?.entity_type || props.activeTypeKey,
@@ -985,9 +996,9 @@ const profileCohort = computed(() => {
 const profileBackLabel = computed(() => `${profileTypeLabel.value} (${profileCohort.value.length || 1})`)
 
 watch(
-  () => props.activeTypeKey,
-  (newType, oldType) => {
-    if (newType !== oldType) {
+  [() => props.activeTypeKey, isProfileMode],
+  ([newType, profile], [oldType, wasProfile]) => {
+    if (!profile && !wasProfile && newType !== oldType) {
       propFacets.value = {}
       localTypeFilter.value = ''
       facetMenuOpen.value = false
@@ -1140,10 +1151,7 @@ function returnFromProfile() {
   }
   void router.push({
     name: 'CognitiveObjectExplorer',
-    query: {
-      ...context.value,
-      ...(props.activeTypeKey ? { type: props.activeTypeKey } : {}),
-    },
+    query: { ...context.value, ...(exploration.listQuery ?? { type: props.activeTypeKey }) },
   })
 }
 
@@ -1251,17 +1259,7 @@ function goToGraphReasoning(focusNode?: Node) {
     name: 'CognitiveGraphReasoning',
     query: {
       ...workspaceQuery(route.query),
-      ...(focusNode?.instance_id ? { focus: focusNode.instance_id } : {}),
-    },
-  })
-}
-
-function goToSceneViews(entityKey?: string) {
-  void router.push({
-    name: 'CognitiveSceneViews',
-    query: {
-      ...workspaceQuery(route.query),
-      ...(entityKey ? { entity: entityKey } : {}),
+      ...graphQuery(focusNode),
     },
   })
 }
@@ -1329,7 +1327,7 @@ defineExpose({
   --danger: #b52e37;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  min-height: calc(100dvh - 48px);
+  min-height: var(--app-content-height);
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   background: var(--canvas);
@@ -1362,10 +1360,10 @@ html[data-theme='dark'] .layout {
 }
 
 /* Left Persistent Sidebar */
-aside {
+.object-nav {
   position: sticky;
-  top: 0;
-  height: calc(100dvh - 48px);
+  top: var(--app-header-height);
+  height: var(--app-content-height);
   display: flex;
   flex-direction: column;
   padding: 12px 8px;
@@ -1373,14 +1371,14 @@ aside {
   border-right: 1px solid var(--line);
 }
 
-aside hr {
+.object-nav hr {
   width: 100%;
   border: 0;
   border-top: 1px solid var(--line);
   margin: 8px 0;
 }
 
-aside button {
+.object-nav button {
   width: 100%;
   height: 36px;
   display: flex;
@@ -1398,18 +1396,18 @@ aside button {
   text-align: left;
 }
 
-aside button:hover {
+.object-nav button:hover {
   background: var(--soft);
   color: var(--ink);
 }
 
-aside button.active {
+.object-nav button.active {
   background: var(--wash);
   color: var(--blue);
   font-weight: 600;
 }
 
-aside button :deep(svg) {
+.object-nav button :deep(svg) {
   width: 16px;
   height: 16px;
   flex: none;
@@ -1428,7 +1426,7 @@ aside button :deep(svg) {
   color: var(--sub);
 }
 
-aside button.active .count {
+.object-nav button.active .count {
   color: var(--blue);
 }
 
@@ -1445,7 +1443,7 @@ aside button.active .count {
   display: none;
 }
 
-.layout.folded aside button {
+.layout.folded .object-nav button {
   justify-content: center;
   padding: 0;
 }
@@ -1557,7 +1555,7 @@ aside button.active .count {
 
 .spotlight-search {
   flex: 1;
-  min-width: 280px;
+  min-width: min(280px, 100%);
   height: 42px;
   display: flex;
   align-items: center;
@@ -2208,7 +2206,7 @@ aside button.active .count {
 /* Right Selection Preview Panel */
 .preview-panel {
   position: sticky;
-  top: 12px;
+  top: calc(var(--app-header-height) + 12px);
   display: grid;
   overflow: hidden;
 }
@@ -2253,6 +2251,13 @@ aside button.active .count {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--sub);
+}
+
+.preview-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px 0;
 }
 
 .preview-actions {
@@ -2538,10 +2543,10 @@ aside button.active .count {
   .layout.folded {
     grid-template-columns: minmax(0, 1fr);
   }
-  aside {
+  .object-nav {
     position: fixed;
     left: 0;
-    top: 48px;
+    top: var(--app-header-height);
     bottom: 0;
     z-index: 50;
     width: 220px;
@@ -2549,13 +2554,13 @@ aside button.active .count {
     transform: translateX(-102%);
     transition: transform 0.16s ease;
   }
-  .layout.open aside {
+  .layout.open .object-nav {
     transform: none;
   }
   .layout.open .scrim {
     display: block;
     position: fixed;
-    inset: 48px 0 0;
+    inset: var(--app-header-height) 0 0;
     z-index: 45;
     border: 0;
     background: rgba(15, 23, 42, 0.35);

@@ -111,7 +111,7 @@ func TestSourceCoverage_DerivedIsNotRequired(t *testing.T) {
 	}
 }
 
-func TestSourceCoverage_RelationPhase1Placeholder(t *testing.T) {
+func TestSourceCoverage_RelationWithoutSupplyEvidence(t *testing.T) {
 	svc, _ := newCoverageSvc()
 	view, err := svc.GetSourceCoverage(context.Background(), "SalesOpportunity")
 	if err != nil {
@@ -120,8 +120,8 @@ func TestSourceCoverage_RelationPhase1Placeholder(t *testing.T) {
 	if len(view.Relations) != 1 {
 		t.Fatalf("expected 1 relation, got %d", len(view.Relations))
 	}
-	if view.Relations[0].CoverageStatus != coverageNotRequired {
-		t.Fatalf("relation coverage Phase 1 must be not_required placeholder, got %q", view.Relations[0].CoverageStatus)
+	if view.Relations[0].CoverageStatus != "unmeasured" {
+		t.Fatalf("unverified relation coverage must be unmeasured, got %q", view.Relations[0].CoverageStatus)
 	}
 }
 

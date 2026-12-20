@@ -19,7 +19,7 @@
               <td><strong>{{ item.label }}</strong><small>{{ item.id }}</small></td>
               <td>{{ algorithmNames[item.algorithm as AnalysisAlgorithm] }}</td>
               <td>{{ item.targetTypes?.map(t => draft?.entities.find(e => e.key === t)?.label || t).join('、') || '全部' }}</td>
-              <td>{{ placements(item).map(k => placementNames[k]).join('、') || '—' }}</td>
+              <td>{{ placements(item).map(k => placementNames[k]).join('、') || '—' }}{{ item.allowCopilot ? '、全局助手' : '' }}</td>
               <td>
                 <span v-if="changed(item)" class="pending">{{ item.disabled ? '待下架' : '待发布' }}</span>
                 <span v-else :class="item.disabled ? 'offline' : 'live'">{{ item.disabled ? '已下架' : '已发布' }}</span>
@@ -116,6 +116,7 @@
           <legend>发布位置</legend>
           <div class="choices">
             <label v-for="k in availablePlaces" :key="k"><input type="checkbox" :checked="form.presentation.placements.includes(k)" @change="togglePlace(k)" />{{ placementNames[k] }}</label>
+            <label v-if="form.algorithm !== 'simulate'"><input type="checkbox" v-model="form.allowCopilot" />允许全局助手调用</label>
           </div>
           <div class="row"><label>排序<input class="number" type="number" min="0" max="999" v-model.number="form.presentation.order" /></label><small>数字越小越靠前。工具栏显示前两个模板，其余放入「更多分析」。</small></div>
         </fieldset>
@@ -231,7 +232,7 @@ function edit(item: GraphReasoningPreset, copy = false) {
   editKey.value++
   const p: GraphReasoningPreset = JSON.parse(JSON.stringify(item))
   form.value = {
-    ...p, id: copy ? '' : p.id, label: copy ? p.label + '副本' : p.label,
+    ...p, allowCopilot: copy ? false : p.allowCopilot, id: copy ? '' : p.id, label: copy ? p.label + '副本' : p.label,
     disabled: copy ? false : p.disabled, labels: p.labels ?? {}, targetTypes: p.targetTypes ?? [],
     relations: p.relations ?? p.variants?.[0]?.relations ?? [], lockedParameters: p.lockedParameters ?? [],
     direction: p.direction ?? (p.algorithm === 'penetrate' ? 'inbound' : 'outbound'),

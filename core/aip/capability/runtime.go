@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	"dintal.io/harvest/foundry/assets"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
@@ -41,6 +42,7 @@ type UndeclaredActionObserver interface {
 }
 
 type CapabilityEngine struct {
+	assets   *assets.AssetService
 	snapshot SnapshotProvider
 	oag      foundryoag.Client
 	runs     CapabilityRunStore
@@ -181,19 +183,15 @@ func (e *CapabilityEngine) evaluateCondition(ctx context.Context, cond schema.Ca
 
 	// property_match
 	for key, expected := range cond.PropertyMatch {
-		actual, ok := event.Properties[key]
-		if !ok {
-			return false
-		}
 		// 特殊表达式支持
 		if expected == "has_required_unfilled" {
 			// 检查该属性是否是 asset_set 且有未填充的 required sub_property
-			if !e.checkAssetGap(ctx, event.EntityType, event.EntityID, key, model) {
+			if !e.checkAssetGap(ctx, event.EntityType, event.EntityID, key) {
 				return false
 			}
 			continue
 		}
-		if fmt.Sprintf("%v", actual) != expected {
+		if actual, ok := event.Properties[key]; !ok || fmt.Sprintf("%v", actual) != expected {
 			return false
 		}
 	}
@@ -201,23 +199,18 @@ func (e *CapabilityEngine) evaluateCondition(ctx context.Context, cond schema.Ca
 	return true
 }
 
-// checkAssetGap 检查实体的某个 asset_set 属性是否有未填充的 required 子项。
-func (e *CapabilityEngine) checkAssetGap(_ context.Context, entityType, entityID, propertyName string, model *schema.OntologyModel) bool {
-	et, ok := model.EntityTypes[entityType]
-	if !ok {
+// WithAssets connects the same per-instance coverage used by the asset screen.
+func (e *CapabilityEngine) WithAssets(service *assets.AssetService) *CapabilityEngine {
+	e.assets = service
+	return e
+}
+
+func (e *CapabilityEngine) checkAssetGap(ctx context.Context, entityType, entityID, propertyName string) bool {
+	if e.assets == nil || entityID == "" {
 		return false
 	}
-	prop, ok := et.Properties[propertyName]
-	if !ok || prop.Type != "asset_set" || prop.AssetMeta == nil {
-		return false
-	}
-	// Phase 1: 只检查 ontology 定义有 required sub_property（实际填充状态需查 store）
-	for _, sp := range prop.AssetMeta.SubProperties {
-		if sp.Required {
-			return true // 有 required 子项 = 可能有缺口
-		}
-	}
-	return false
+	coverage, err := e.assets.GetCoverage(ctx, entityType, entityID, propertyName)
+	return err == nil && coverage.FilledRequired < coverage.RequiredSlots
 }
 
 // --- Context Projector: 投影受控 AI 视图 ---

@@ -1,5 +1,5 @@
 <template>
-  <section class="gr-page" :inert="Boolean(drawerState)" aria-label="关联分析工作台">
+  <section class="gr-page" :inert="Boolean(drawerState)" aria-label="关系探索工作台">
     <!-- 1. Integrated Subgraph Document & Mode Topbar (Stitch V2 Palantir Vertex Design) -->
     <header class="gr-topbar">
       <div class="gr-doc-cluster">
@@ -12,7 +12,7 @@
             <path d="M8.5 6h7M6 8.5v7M18 8.5v7M8.5 18h7" />
           </svg>
         </div>
-        <h1>关联分析</h1>
+        <h1>关系探索</h1>
         <span class="gr-divider" aria-hidden="true" />
 
         <!-- Active Subgraph Instance Selector & Document Status -->
@@ -109,7 +109,7 @@
           class="gr-action-btn handoff"
           :to="primaryHandoffLink"
         >
-          转办案台处置 →
+          打开场景视图 →
         </router-link>
         <button
           type="button"
@@ -350,8 +350,8 @@
     </div>
 
     <div v-else-if="overviewLoadFailed && !overview" class="gr-state-box error" role="alert">
-      <h2>无法加载关联分析工作台</h2>
-      <p>{{ errorMsg || '关联分析后端服务暂时不可用，请检查服务连接后重试。' }}</p>
+      <h2>无法加载关系探索工作台</h2>
+      <p>{{ errorMsg || '关系探索后端服务暂时不可用，请检查服务连接后重试。' }}</p>
       <button type="button" class="gr-primary-btn compact" @click="loadOverview">重新加载</button>
     </div>
 
@@ -1077,6 +1077,11 @@
             </div>
           </div>
 
+          <div v-if="copilotExpansion && activeMode === 'expand'" class="gr-pb-row" role="status">
+            助手展开预览 · {{ copilotExpansion.result.graph.nodes.length }} 个对象，{{ copilotExpansion.result.graph.edges.length }} 条关系
+            <button type="button" class="gr-pb-btn primary" @click="mergeCopilotExpansion(copilotExpansion)">并入画布</button>
+            <button type="button" class="gr-pb-btn" @click="copilotExpansion = undefined">取消预览</button>
+          </div>
           <p v-if="verifyHint" id="gr-verify-hint" class="gr-verify-hint" role="status">{{ verifyHint }}</p>
 
           <div
@@ -1804,7 +1809,7 @@
             <span class="gr-solid-danger-tag">高风险闭环</span>
           </div>
 
-          <div class="gr-results-body">
+          <div ref="resultsBody" class="gr-results-body">
             <!-- Mode: Paths -->
             <template v-if="activeMode === 'paths'">
               <header class="gr-results-head">
@@ -1815,6 +1820,9 @@
                 <div class="gr-head-actions">
                   <span class="gr-meta-pill scope-pill" data-testid="verify-scope-badge">{{ executedVerifyScopeLabel('paths') }}</span>
                   <span class="gr-meta-pill">{{ pathResults.length }} 条路径</span>
+                  <button v-if="shortestOnly" type="button" class="gr-action-btn compact" @click="shortestOnly = false">
+                    查看全部 {{ modeResponses.paths?.paths.length }} 条
+                  </button>
                   <button
                     v-if="pathUnmergedCount > 0"
                     type="button"
@@ -1848,7 +1856,7 @@
                         {{ nid }} ({{ nodeLabelById(nid) }})
                       </button>
                       <span v-if="nIdx < p.nodeIds.length - 1" class="gr-chain-arrow">
-                        —[{{ relationLabel(edgeRelationById(p.edgeIds?.[nIdx])) }}]→
+                        {{ chainArrow(nid, p.edgeIds?.[nIdx]) }}
                       </span>
                     </template>
                   </div>
@@ -1921,7 +1929,7 @@
                         {{ nid }} · {{ nodeLabelById(nid) }}
                       </button>
                       <span v-if="nIdx < closedCycleDisplayNodes(c.nodeIds).length - 1" class="gr-chain-arrow warn">
-                        —[{{ relationLabel(c.relations?.[nIdx] || edgeRelationById(c.edgeIds?.[nIdx])) }}]→
+                        {{ chainArrow(nid, c.edgeIds?.[nIdx], c.relations?.[nIdx]) }}
                       </span>
                     </template>
                   </div>
@@ -2132,7 +2140,7 @@
                       class="gr-action-btn compact"
                       :to="sceneLinkForEntity(prop.targetEntity, prop.targetId)!"
                     >
-                      前往办案台发起审批 →
+                      打开场景视图 →
                     </router-link>
                   </div>
                 </div>
@@ -2357,13 +2365,14 @@
             </div>
             <div class="gr-inspector-top-tools">
               <button
+                v-if="previewScene"
                 ref="drawerTriggerBtn"
                 type="button"
                 class="gr-evidence-btn"
                 :disabled="drawerLoading"
                 @click="openSceneDrawerForNode(selectedNode)"
               >
-                {{ drawerLoading ? '读取中…' : '查看原件证据' }}
+                {{ drawerLoading ? '读取中…' : '预览场景' }}
               </button>
               <button
                 type="button"
@@ -2377,7 +2386,12 @@
             </div>
           </div>
 
-          <h2 class="gr-inspector-title">{{ selectedNode.label }}</h2>
+          <div class="gr-inspector-heading">
+            <h2 class="gr-inspector-title">{{ selectedNode.label }}</h2>
+            <router-link :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: selectedNode.entityType, instance: selectedNode.id } }">
+              查看档案 →
+            </router-link>
+          </div>
 
           <div v-if="inspectorPresets.length" class="gr-inspector-presets">
             <button v-for="p in inspectorPresets" :key="p.id" class="gr-mini-btn accent" :disabled="runningQuery" @click="launchTemplate(p)">{{ p.label }}</button>
@@ -2400,7 +2414,7 @@
               class="gr-mini-btn accent"
               :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
             >
-              转办案台处置 →
+              打开场景视图 →
             </router-link>
           </div>
         </div>
@@ -2426,7 +2440,7 @@
             class="gr-sandbox-handoff-btn"
             :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
           >
-            转办案台处置 →
+            打开场景视图 →
           </router-link>
         </section>
 
@@ -2514,7 +2528,7 @@
             class="gr-handoff-outline-btn"
             :to="sceneLinkForEntity(selectedNode.entityType, selectedNode.id)!"
           >
-            {{ selectedNode.candidateActions?.[0]?.label ? `去办案台发起${selectedNode.candidateActions[0].label} →` : '去办案台发起处置 →' }}
+            打开场景视图 →
           </router-link>
         </section>
 
@@ -2658,8 +2672,8 @@
               :record="drawerState.record"
               :linked="drawerState.linked"
               :check-results="drawerState.checkResults"
-              source-kind="tenant_instances"
-              :sample="false"
+              :source-kind="overview?.sample ? 'synthetic_seed' : 'tenant_instances'"
+              :sample="overview?.sample"
               :can-execute-actions="false"
               mode="panel"
               :use-published="true"
@@ -2676,12 +2690,15 @@
 import { useEventListener } from '@vueuse/core'
 import type { ComponentPublicInstance } from 'vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute } from 'vue-router'
+import { bindGraphCopilot } from '../composables/graphCopilot'
+import type { GraphPreview } from '../api/copilot.api'
 import GraphTemplateManager from '../components/GraphTemplateManager.vue'
 import { algorithmNames, appliesTo, defaultHops, placements, type AnalysisAlgorithm } from '../composables/graphTemplates'
 import GraphObjectPicker from '../components/GraphObjectPicker.vue'
 import GraphRelationPicker from '../components/GraphRelationPicker.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
+import { publishedInstanceViews, sceneEntry } from '../composables/sceneNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { setsRequest, type Asset as ObjectSetAsset } from '../api/objectSets'
 import {
@@ -2692,7 +2709,6 @@ import {
   type LinkedSectionData,
   type SceneCatalog,
   type SceneEntityMeta,
-  type SceneField,
   type SceneRecord,
   type SceneView
 } from '../api/sceneViews.api'
@@ -2700,7 +2716,9 @@ import {
   formatBps,
   formatFenToWan,
   formatGraphValue,
+  GraphReasoningError,
   graphHydrate,
+  graphNeighborhood,
   graphOverview,
   graphQuery,
   graphSave,
@@ -2720,6 +2738,7 @@ import {
   type GraphPlacement,
   type GraphPenetrationHolder,
   type GraphPenetrationPath,
+  type GraphQueryRequest,
   type GraphQueryResponse,
   type GraphReasoningLabels,
   type GraphReasoningMode,
@@ -3426,8 +3445,10 @@ const currentModeResponse = computed<GraphQueryResponse | undefined>(
 const canvasNodeIdSet = computed<Set<string>>(() => new Set(canvasGraph.value.nodes.map(n => n.id)))
 const canvasEdgeIdSet = computed<Set<string>>(() => new Set(canvasGraph.value.edges.map(e => e.id)))
 
+const copilotExpansion = shallowRef<GraphPreview>()
 const activeOverlayGraph = computed<GraphData | undefined>(() => {
-  if (picking.value || activeMode.value === 'expand') return undefined
+  if (picking.value) return undefined
+  if (activeMode.value === 'expand') return copilotExpansion.value?.result.graph
   if (
     activeMode.value === 'paths' ||
     activeMode.value === 'cycles' ||
@@ -3618,10 +3639,7 @@ const linkedRouteSet = computed(() => {
   const setId = typeof route.query.setId === 'string' ? route.query.setId.trim() : ''
   if (!setId) return undefined
   const rev = Number(route.query.setRevision || route.query.revision || 0)
-  return (
-    availableSets.value.find(a => a.id === setId && (!rev || a.revision === rev)) ||
-    availableSets.value.find(a => a.id === setId)
-  )
+  return availableSets.value.find(a => a.id === setId && (rev === 0 || a.revision === rev))
 })
 
 const resultPanelTitle = computed(() => {
@@ -3637,11 +3655,16 @@ const resultPanelTitle = computed(() => {
     case 'expand':
       return '关系明细'
     default:
-      return '关联分析'
+      return '关系探索'
   }
 })
 
-const pathResults = computed<GraphPathResult[]>(() => modeResponses.paths?.paths ?? [])
+const resultsBody = ref<HTMLElement>()
+const shortestOnly = ref(false)
+const pathResults = computed<GraphPathResult[]>(() => {
+  const paths = modeResponses.paths?.paths ?? []
+  return shortestOnly.value ? paths.filter(p => p.hops === paths[0]?.hops) : paths
+})
 const cycleResults = computed<GraphCycleResult[]>(() => modeResponses.cycles?.cycles ?? [])
 const visibleCycleResults = computed<GraphCycleResult[]>(() => {
   if (cycleScope.value === 'anchor' && cycleAnchorId.value) {
@@ -3884,6 +3907,11 @@ const selectedNode = computed<GraphNode | undefined>(() =>
   canvasGraph.value.nodes.find(n => n.id === selectedNodeId.value) ||
   selectableNodes.value.find(n => n.id === selectedNodeId.value)
 )
+
+const previewScene = computed(() => {
+  const matches = publishedInstanceViews(scenes.value, selectedNode.value?.entityType || '')
+  return matches.length === 1 ? matches[0] : undefined
+})
 
 const primaryHandoffLink = computed(() => {
   if (!selectedNode.value) return undefined
@@ -5005,6 +5033,7 @@ function confirmDiscardDirty(actionLabel: string): boolean {
 }
 
 function clearModeResponses() {
+  copilotExpansion.value = undefined
   cancelPicking()
   previewPositions.value = {}
   presetResultCache.clear()
@@ -5788,7 +5817,11 @@ function cycleMergeGraph(): GraphData | undefined {
 
 function mergeableGraphForMode(mode: VerifyMode): GraphData | undefined {
   if (mode === 'cycles') return cycleMergeGraph()
-  return modeResponses[mode]?.graph
+  const graph = modeResponses[mode]?.graph
+  if (mode !== 'paths' || !shortestOnly.value || !graph) return graph
+  const nodes = new Set(pathResults.value.flatMap(p => p.nodeIds))
+  const edges = new Set(pathResults.value.flatMap(p => p.edgeIds))
+  return { nodes: graph.nodes.filter(n => nodes.has(n.id)), edges: graph.edges.filter(e => edges.has(e.id)), truncated: graph.truncated }
 }
 
 function mergeVerifyResultIntoCanvas(mode: VerifyMode) {
@@ -6049,8 +6082,7 @@ function removeSavedScenario(id: string) {
 }
 
 // Neighbor Probe (GET-only on initial page entry! Only probes from initialGraph on mount, and probes 1-hop on explicit user node click)
-function deriveLocalNeighborGraph(nodeId: string): GraphData | null {
-  const full = overview.value?.initialGraph
+function deriveLocalNeighborGraph(nodeId: string, full = overview.value?.initialGraph): GraphData | null {
   if (!full) return null
   const edges = full.edges.filter(e => e.from === nodeId || e.to === nodeId)
   const peerIds = new Set<string>([nodeId])
@@ -6058,8 +6090,8 @@ function deriveLocalNeighborGraph(nodeId: string): GraphData | null {
     peerIds.add(e.from)
     peerIds.add(e.to)
   })
-  const nodes = selectableNodes.value.filter(n => peerIds.has(n.id))
-  return { nodes, edges, truncated: false }
+  const nodes = full.nodes.filter(n => peerIds.has(n.id))
+  return { nodes, edges, truncated: full.truncated }
 }
 
 async function probeSelectedNodeNeighbors(nodeId: string, allowPost = true) {
@@ -6324,9 +6356,11 @@ function nodeTypeById(id: string): string {
   )
 }
 
-function edgeRelationById(edgeId?: string): string | undefined {
-  if (!edgeId) return undefined
-  return displayGraph.value.edges.find(e => e.id === edgeId)?.relationType
+function chainArrow(from: string, edgeId?: string, relation?: string) {
+  const edge = displayGraph.value.edges.find(e => e.id === edgeId)
+  const label = relationLabel(relation || edge?.relationType)
+  if (!edge) return `—[${label}]—`
+  return edge.from === from ? `—[${label}]→` : `←[${label}]—`
 }
 
 function edgeStroke(tone: PositionedEdge['tone']): string {
@@ -6446,33 +6480,13 @@ function ruleStateBadgeClass(state: string): string {
 }
 
 function sceneLinkForEntity(entityType: string, recordId: string) {
-  const match = matchingPublishedScenes(entityType)[0]
-  if (!match) return undefined
-  return {
-    name: 'CognitiveSceneViewPublished',
-    params: { viewId: match.id },
-    query: {
-      ...workspaceQuery(route.query),
-      base: scenes.value?.base || overview.value?.base,
-      revision: match.published_revision,
-      record: recordId
-    }
-  }
+  return sceneEntry(route.query, scenes.value, entityType, recordId)?.to
 }
 
 function sortedNodeProperties(node: GraphNode): [string, unknown][] {
   return Object.entries(node.properties || {})
     .filter(([k, v]) => k !== 'provenance' && k !== 'evidence' && v !== null && v !== undefined && v !== '' && typeof v !== 'object')
     .sort(([a], [b]) => a.localeCompare(b))
-}
-
-function matchingPublishedScenes(entityType: string): SceneView[] {
-  return (scenes.value?.views ?? []).filter(
-    v =>
-      v.published_revision > 0 &&
-      v.entity === entityType &&
-      (v.published_source || v.source) === 'instances'
-  )
 }
 
 function adjustZoom(delta: number) {
@@ -6657,7 +6671,7 @@ function resetSplitterHeight() {
   resultsPanelHeight.value = DEFAULT_RESULTS_HEIGHT
 }
 
-function applyNodeSelection(nextIds: string[]) {
+function applyNodeSelection(nextIds: string[], allowPost = true) {
   const prevPrimary = selectedNodeId.value
   selectionIds.value = nextIds
   aroundMenuMulti.value = false
@@ -6671,7 +6685,7 @@ function applyNodeSelection(nextIds: string[]) {
   }
   bulkBarDismissed.value = false
   syncAnnotationDraft()
-  if (primary) void probeSelectedNodeNeighbors(primary, true)
+  if (primary) void probeSelectedNodeNeighbors(primary, allowPost)
 }
 
 function selectNode(id: string) {
@@ -6772,18 +6786,49 @@ function hydrateDefaults(data: GraphOverview) {
     syncShockPropertyForEntity()
   }
   if (!shockContagionEntityId.value) shockContagionEntityId.value = orgs[1]?.id || orgs[0]?.id || nodes[0]?.id || ''
+}
 
-  applyRouteQuerySelection()
+const routeFocus = computed(() => {
+  const { seed, focus } = route.query
+  return (typeof seed === 'string' && seed.trim()) || (typeof focus === 'string' && focus.trim()) || ''
+})
+function matchesFocus(node: GraphNode) {
+  return node.id === routeFocus.value && (!route.query.focusType || node.entityType === route.query.focusType)
+}
+
+async function initialCanvas(ov: GraphOverview, signal: AbortSignal): Promise<GraphData> {
+  const empty = { nodes: [], edges: [], truncated: false }
+  if (!routeFocus.value) return ov.initialGraph
+  if (!ov.initialGraph.truncated && ov.initialGraph.nodes.some(matchesFocus)) {
+    return deriveLocalNeighborGraph(routeFocus.value, ov.initialGraph) ?? empty
+  }
+  try {
+    const entity = typeof route.query.focusType === 'string' ? route.query.focusType : ''
+    const direct = await graphNeighborhood(routeFocus.value, entity, signal)
+    return direct.nodes.some(matchesFocus) ? direct : empty
+  } catch (error) {
+    if (error instanceof GraphReasoningError && error.status === 404) return empty
+    throw error
+  }
 }
 
 function applyRouteQuerySelection() {
-  const seed = typeof route.query.seed === 'string' ? route.query.seed.trim() : ''
-  const focus = typeof route.query.focus === 'string' ? route.query.focus.trim() : ''
-  const targetId = seed || focus
-  if (targetId && selectableNodes.value.some(n => n.id === targetId)) {
-    primarySeedId.value = targetId
-    expandSeedIds.value = [targetId]
-    selectNode(targetId)
+  const target = canvasGraph.value.nodes.find(matchesFocus)
+  if (routeFocus.value && !target) {
+    errorTitle.value = '未找到指定对象'
+    errorMsg.value = '当前图谱中没有这个对象，请返回对象探索确认，或手动添加其他对象。'
+    clearNodeSelection()
+  } else if (target) {
+    primarySeedId.value = target.id
+    expandSeedIds.value = [target.id]
+    pathSourceId.value = target.id
+    if (pathTargetId.value === target.id) pathTargetId.value = ''
+    if (isPenetrateTarget(target)) penetrateTargetId.value = target.id
+    applyNodeSelection([target.id], false)
+  }
+  if (route.query.setId && !linkedRouteSet.value) {
+    errorTitle.value = '对象集不可用'
+    errorMsg.value = '找不到指定版本的对象集，请在对象集工作台重新选择。'
   }
   if (linkedRouteSet.value) {
     expandSourceKind.value = 'set'
@@ -6808,24 +6853,22 @@ async function loadOverview() {
       sceneCatalog(overviewAbort.signal).catch(() => undefined)
     ])
     if (seq !== overviewSeq) return
+    // An explicit object or set takes priority over the default workpaper.
+    const requestedGraphId = typeof route.query.graphId === 'string' ? route.query.graphId.trim() : ''
+    const firstInstance = routeFocus.value || route.query.setId
+      ? undefined
+      : ov.graphs?.find(g => requestedGraphId ? g.id === requestedGraphId : g.kind !== 'template')
+
+    const hydrated = firstInstance
+      ? await graphHydrate(firstInstance.id, undefined, overviewAbort.signal)
+      : undefined
+    const initial = hydrated ? hydrated.hydrated : await initialCanvas(ov, overviewAbort.signal)
+    if (seq !== overviewSeq) return
     overview.value = ov
-    if (sc) scenes.value = sc
+    scenes.value = sc
     clearModeResponses()
     hydrateDefaults(ov)
-
-    // Auto-open the first saved subgraph instance via GET-only hydration!
-    const requestedGraphId = typeof route.query.graphId === 'string' ? route.query.graphId.trim() : ''
-    const routeSeed = typeof route.query.seed === 'string' ? route.query.seed.trim() : ''
-    const routeFocus = typeof route.query.focus === 'string' ? route.query.focus.trim() : ''
-    const firstInstance = requestedGraphId
-      ? ov.graphs?.find(g => g.id === requestedGraphId)
-      : routeSeed || routeFocus
-        ? undefined
-        : ov.graphs?.find(g => g.kind !== 'template')
-
-    if (firstInstance && !linkedRouteSet.value) {
-      const hydrated = await graphHydrate(firstInstance.id, undefined, overviewAbort.signal)
-      if (seq !== overviewSeq) return
+    if (hydrated) {
       currentInstance.value = hydrated.instance
       instanceHistory.value = hydrated.history
       staleNodeIds.value = hydrated.staleNodeIds ?? []
@@ -6844,15 +6887,17 @@ async function loadOverview() {
       staleNodeIds.value = []
       staleEdgeIds.value = []
       staleScenarioIds.value = []
-      replaceCanvas(ov.initialGraph, [], [], true)
+      const focus = initial.nodes.find(matchesFocus)
+      draftGraphTitle.value = focus ? `${focus.label} · 直接关联` : '新建研判子图'
+      const invalidSet = route.query.setId && !linkedRouteSet.value
+      replaceCanvas(invalidSet ? { nodes: [], edges: [], truncated: false } : initial, [], [], true)
     }
-    if (selectedNodeId.value) {
-      probedNeighborGraph.value = deriveLocalNeighborGraph(selectedNodeId.value)
-    }
+    applyRouteQuerySelection()
+    if (!hydrated && routeFocus.value && selectedNodeId.value) probedNeighborGraph.value = initial
   } catch (err) {
     if (overviewAbort.signal.aborted || seq !== overviewSeq) return
     overviewLoadFailed.value = true
-    reportError('加载关联分析总览失败', err)
+    reportError('加载关系探索总览失败', err)
   } finally {
     if (seq === overviewSeq) loadingOverview.value = false
   }
@@ -6869,6 +6914,30 @@ async function refreshCurrentFacts() {
   await loadOverview()
 }
 
+function storeQueryResponse(req: GraphQueryRequest, resp: GraphQueryResponse) {
+  if (req.mode === 'paths') shortestOnly.value = false
+  modeResponses[req.mode] = resp
+  lastRequestKeys[req.mode] = requestSignature(req)
+  if (req.mode === 'paths' || req.mode === 'cycles' || req.mode === 'penetrate') {
+    executedScopeByMode[req.mode] = {
+      withinSubgraph: Boolean(req.scopeNodeIds?.length),
+      count: req.scopeNodeIds?.length ?? canvasGraph.value.nodes.length
+    }
+  }
+  if (req.preset) {
+    if (req.mode === 'simulate') {
+      activeSimulatePresetId.value = req.preset
+    } else {
+      activePresetId.value = req.preset
+    }
+    presetResultCache.set(req.preset, {
+      response: resp,
+      requestKey: lastRequestKeys[req.mode]!,
+      scope: executedScopeByMode[req.mode as VerifyMode]
+    })
+  }
+}
+
 async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix = '') {
   const seq = ++querySeq
   queryAbort?.abort()
@@ -6879,29 +6948,15 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
   const mergeExpandIntoCanvas = expandMergeIntoCanvas.value
 
   try {
+    if (queryWithinSubgraph.value && req.mode !== 'expand' && !canvasGraph.value.nodes.length) {
+      flashVerifyHint('画布为空，请先添加对象或明确选择全库')
+      return false
+    }
     const payload = buildPayload(req)
     const resp = await graphQuery(payload, queryAbort.signal)
     if (seq !== querySeq) return false
-    modeResponses[req.mode] = resp
-    lastRequestKeys[req.mode] = requestSignature(payload)
-    if (req.mode === 'paths' || req.mode === 'cycles' || req.mode === 'penetrate') {
-      executedScopeByMode[req.mode] = {
-        withinSubgraph: Boolean(payload.scopeNodeIds?.length),
-        count: payload.scopeNodeIds?.length ?? canvasGraph.value.nodes.length
-      }
-    }
-    if (req.preset) {
-      if (req.mode === 'simulate') {
-        activeSimulatePresetId.value = req.preset
-      } else {
-        activePresetId.value = req.preset
-      }
-      presetResultCache.set(req.preset, {
-        response: resp,
-        requestKey: lastRequestKeys[req.mode]!,
-        scope: executedScopeByMode[req.mode as VerifyMode]
-      })
-    }
+    copilotExpansion.value = undefined
+    storeQueryResponse(payload, resp)
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
       simulatedActionSpec.value = payload.actionSimulation ?? null
@@ -7074,7 +7129,7 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
 
 function buildPayload(req: Parameters<typeof graphQuery>[0]): Parameters<typeof graphQuery>[0] {
   const payload = { ...req }
-  if (req.mode !== 'expand' && queryWithinSubgraph.value && canvasGraph.value.nodes.length) {
+  if (req.mode !== 'expand' && queryWithinSubgraph.value) {
     payload.scopeNodeIds = canvasGraph.value.nodes.map(n => n.id)
   }
   return payload
@@ -7250,10 +7305,9 @@ function applyCycleAnchorView() {
       selectedCycleIndex.value = 0
       return
     }
-    cycleScope.value = 'all'
     selectedCycleIndex.value = 0
     const label = nodeDisplayLabel(cycleAnchorId.value) || cycleAnchorId.value
-    flashVerifyHint(`未发现包含「${label}」的闭环，已显示全部 ${cycleResults.value.length} 个`)
+    flashVerifyHint(`本次结果未发现包含「${label}」的闭环`)
     return
   }
   if (selectedCycleIndex.value >= visibleCycleResults.value.length) {
@@ -7724,7 +7778,7 @@ function openExportBar(
   } else if (scope === 'penetration') {
     exportSetName.value = [penetrateTargetId.value, reasoningPresetFor('penetrate')?.label, '关联对象集'].join(' · ')
   } else {
-    exportSetName.value = `关联分析${entityTypeLabel(exportEntityType.value)}子集`
+    exportSetName.value = `关系探索${entityTypeLabel(exportEntityType.value)}子集`
   }
 }
 
@@ -7758,94 +7812,34 @@ async function confirmSaveObjectSet() {
 
 // Slide-Over SceneViewPanel Drawer Bridge + Focus & Escape Management
 async function openSceneDrawerForNode(node: GraphNode) {
+  const targetView = previewScene.value
+  const base = scenes.value?.base
+  if (!targetView || !base) return
   const seq = ++drawerSeq
   drawerAbort?.abort()
   drawerAbort = new AbortController()
   drawerLoading.value = true
-
   try {
-    const pubMatches = matchingPublishedScenes(node.entityType)
-    const base = scenes.value?.base || overview.value?.base || ''
-    if (pubMatches.length && base) {
-      const targetView = pubMatches[0]!
-      const [envelope, detail] = await Promise.all([
-        scenePublishedView(drawerAbort.signal, targetView.id, base, targetView.published_revision),
-        sceneRecordDetail(
-          drawerAbort.signal,
-          base,
-          targetView.id,
-          targetView.published_revision,
-          node.id
-        )
-      ])
-      if (seq !== drawerSeq) return
-      const fullView = envelope.view
-      drawerState.value = {
-        title: `${node.label} (${node.id})`,
-        subtitle: `已发布场景视图 · ${fullView.published_name || fullView.name} v${fullView.published_revision || targetView.published_revision}`,
-        view: fullView,
-        entityMeta: envelope.entity || relatedSceneEntities.value[node.entityType],
-        record: detail.record,
-        linked: detail.linked,
-        checkResults: detail.check_results
-      }
-      await nextTick()
-      drawerCloseBtn.value?.focus()
-      return
-    }
-
-    const normalizedValues: Record<string, string | number | boolean | null> = {}
-    for (const [k, v] of sortedNodeProperties(node)) {
-      if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || v === null) {
-        normalizedValues[k] = v
-      } else {
-        normalizedValues[k] = formatGraphValue(k, v)
-      }
-    }
-    const fields: SceneField[] = sortedNodeProperties(node).map(([k, v]) => ({
-      path: k,
-      label: entityPropertyLabel(node.entityType, k),
-      type: entityPropertyMeta(node.entityType, k)?.type || (k.endsWith('_fen') ? 'money_fen' : k.endsWith('_bps') ? 'rate_bps' : typeof v === 'number' ? 'number' : 'string'),
-      required: false,
-      group: '本体实体属性契约'
-    }))
-    const fieldPaths = fields.map(f => f.path)
-    const syntheticView: SceneView = {
-      id: `graph-preview-${node.entityType}`,
-      name: `${entityTypeLabel(node.entityType)}实例事实`,
-      entity: node.entityType,
-      fields: fieldPaths,
-      published_fields: fieldPaths,
-      revision: 1,
-      published_revision: 1,
-      source: 'instances',
-      published_source: 'instances',
-      published_perspectives: [
-        {
-          id: 'facts',
-          name: '实例事实快照',
-          fields: fieldPaths
-        }
-      ]
-    }
-    const syntheticMeta: SceneEntityMeta = relatedSceneEntities.value[node.entityType] || {
-      key: node.entityType,
-      label: entityTypeLabel(node.entityType),
-      fields
-    }
-    const syntheticRecord: SceneRecord = {
-      id: node.id,
-      label: node.label,
-      values: normalizedValues,
-      evidence: {}
-    }
-    if (seq !== drawerSeq) return
+    const [envelope, detail] = await Promise.all([
+      scenePublishedView(drawerAbort.signal, targetView.id, base, targetView.published_revision),
+      sceneRecordDetail(
+        drawerAbort.signal,
+        base,
+        targetView.id,
+        targetView.published_revision,
+        node.id
+      )
+    ])
+    if (seq !== drawerSeq || selectedNodeId.value !== node.id) return
+    const fullView = envelope.view
     drawerState.value = {
       title: `${node.label} (${node.id})`,
-      subtitle: '实例事实检视抽屉',
-      view: syntheticView,
-      entityMeta: syntheticMeta,
-      record: syntheticRecord
+      subtitle: `已发布场景视图 · ${fullView.published_name || fullView.name} v${fullView.published_revision || targetView.published_revision}`,
+      view: fullView,
+      entityMeta: envelope.entity || relatedSceneEntities.value[node.entityType],
+      record: detail.record,
+      linked: detail.linked,
+      checkResults: detail.check_results
     }
     await nextTick()
     drawerCloseBtn.value?.focus()
@@ -7938,6 +7932,7 @@ watch(
 )
 
 watch(activeMode, mode => {
+  if (mode !== 'expand') copilotExpansion.value = undefined
   if (picking.value && mode !== picking.value.mode) {
     resetPickingState()
   }
@@ -7962,6 +7957,86 @@ watch(hasAnyUnmergedVerifyResults, has => {
   if (!has) saveConfirmOpen.value = false
 })
 
+function mergeCopilotExpansion(preview: GraphPreview) {
+  if (preview !== copilotExpansion.value || activeMode.value !== 'expand') return
+  const { addedNodes, addedEdges } = mergeIntoCanvas(preview.result.graph)
+  copilotExpansion.value = undefined
+  statusNotice.value = `已并入 ${addedNodes} 个对象、${addedEdges} 条关系，尚未保存`
+}
+
+function showCopilotPreview(preview: GraphPreview, index = 0, shortest = false) {
+  const { request: q, result } = preview
+  if (q.mode === 'simulate' || q.mode !== result.mode || isSandboxMode.value || runningQuery.value) return
+  resetPickingState()
+  expandParamOpen.value = false
+  stageView.value = 'canvas'
+  errorMsg.value = ''
+  activeMode.value = q.mode
+  if (q.mode === 'expand') {
+    copilotExpansion.value = preview
+    resultsCollapsed.value = true
+    return
+  }
+  applyReasoningPreset(q.mode, q.preset ?? '')
+  if (q.mode === 'paths') {
+    pathSourceId.value = q.sourceId ?? ''
+    pathTargetId.value = q.targetId ?? ''
+    pathMaxHops.value = q.maxHops ?? 3
+    pathDirection.value = q.direction ?? 'both'
+    pathRelations.value = q.relations ?? []
+    selectedPathIndex.value = index
+  } else if (q.mode === 'cycles') {
+    cycleMaxLen.value = q.maxHops ?? 5
+    cycleRelations.value = q.relations ?? cycleDefaultRelations.value.slice()
+    cycleRelationsTouched.value = !!q.relations?.length
+    cycleAnchorId.value = preview.anchor ?? ''
+    cycleScope.value = preview.anchor ? 'anchor' : 'all'
+    selectedCycleIndex.value = index
+  } else {
+    penetrateTargetId.value = q.targetId ?? ''
+    penetrateMaxHops.value = q.maxHops ?? 4
+    penetrateThresholdPct.value = (q.thresholdBps ?? 5000) / 100
+  }
+  storeQueryResponse(q, result)
+  if (q.mode === 'paths') shortestOnly.value = shortest
+  syncComboQueriesFromEndpoints()
+  resultsCollapsed.value = false
+  void nextTick(() => resultsBody.value?.querySelector('.gr-result-card.active')?.scrollIntoView({ block: 'nearest' }))
+}
+
+bindGraphCopilot({
+  get documentKey() {
+    return JSON.stringify([overview.value?.domain, overview.value?.modelVersion, currentInstance.value?.id,
+      currentInstance.value?.revision, isSandboxMode.value, hydratingGraph.value, loadingOverview.value])
+  },
+  get skills() { return isSandboxMode.value ? [] : overview.value?.skills ?? [] },
+  get nodes() { return queryWithinSubgraph.value ? canvasGraph.value.nodes : displayGraph.value.nodes },
+  get blocked() {
+    if (isSandboxMode.value) return '情景推演中，退出后可用事实查询技能'
+    if (!overview.value || loadingOverview.value || hydratingGraph.value || runningQuery.value) return '正在更新画布，请稍候'
+    return ''
+  },
+  snapshot() {
+    const analysis = activeMode.value === 'cycles' || activeMode.value === 'penetrate'
+      ? buildRequest(activeMode.value) : null
+    const set = expandSourceKind.value === 'set' ? selectedSetAsset.value : undefined
+    return {
+      domain: overview.value?.domain ?? '', version: overview.value?.modelVersion ?? '',
+      graphId: currentInstance.value?.id, revision: currentInstance.value?.revision,
+      selected: selectionIds.value.slice(), canvasOnly: queryWithinSubgraph.value,
+      canvas: queryWithinSubgraph.value ? canvasGraph.value.nodes.map(n => n.id) : undefined,
+      paths: { sourceId: activeMode.value === 'paths' ? pathSourceId.value : undefined,
+        targetId: activeMode.value === 'paths' ? pathTargetId.value : undefined, maxHops: pathMaxHops.value,
+        direction: pathDirection.value, relations: pathRelations.value.slice() },
+      expand: { maxHops: maxHops.value, direction: direction.value, relations: selectedRelations.value.slice() },
+      analysis: analysis ? { preset: analysis.preset, maxHops: analysis.maxHops, thresholdBps: analysis.thresholdBps,
+        targetId: analysis.targetId, relations: analysis.relations?.slice() } : {},
+      objectSet: set && { id: set.id, revision: set.revision }
+    }
+  },
+  show: showCopilotPreview
+})
+
 onBeforeRouteLeave(() => {
   return confirmDiscardDirty('离开当前页面')
 })
@@ -7979,13 +8054,7 @@ watch(penetrateTargetId, value => {
   searchFields.penTarget.query = nodeDisplayLabel(value)
 })
 
-watch(
-  [() => route.query.setId, () => route.query.setRevision, () => route.query.seed, () => route.query.focus],
-  () => {
-    handoffDismissed.value = false
-    if (overview.value) applyRouteQuerySelection()
-  }
-)
+onBeforeRouteUpdate(() => confirmDiscardDirty('切换探索对象'))
 
 onMounted(() => {
   void loadOverview()
@@ -11241,6 +11310,15 @@ onBeforeUnmount(() => {
   color: var(--gr-emerald);
   font-size: 11px;
   font-weight: 650;
+}
+
+.gr-inspector-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  a { flex: none; color: var(--gr-primary-deep); text-decoration: none; font-size: 12px; }
+  a:hover { text-decoration: underline; }
 }
 
 .gr-inspector-title {

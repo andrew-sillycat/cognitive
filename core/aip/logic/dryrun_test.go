@@ -83,8 +83,8 @@ func TestDryRunDeterministicMatched(t *testing.T) {
 	if len(resp.EvidenceRefs) == 0 {
 		t.Error("expected evidence refs")
 	}
-	if _, ok := resp.Result["DraftingOpinion.deadline"]; !ok {
-		t.Error("expected DraftingOpinion.deadline in result")
+	if _, ok := resp.Result["DraftingOpinion.deadline"]; ok {
+		t.Error("predicate supplied no deadline value")
 	}
 }
 
@@ -194,8 +194,8 @@ func TestDryRunReasoningWithLLM(t *testing.T) {
 	if resp.Resolution != "reasoning" {
 		t.Errorf("Resolution = %q", resp.Resolution)
 	}
-	if resp.Confidence != 0.8 {
-		t.Errorf("Confidence = %f, want 0.8", resp.Confidence)
+	if resp.Confidence != 0 || len(resp.Result) != 0 {
+		t.Errorf("reasoning must not invent writes or confidence, got %f", resp.Confidence)
 	}
 	assertIntentRevision(t, resp, intent)
 	assertReasoningPromptUsesIntent(t, chat, intent, legacyDescription)

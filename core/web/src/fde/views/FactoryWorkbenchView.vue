@@ -213,7 +213,7 @@
           <section v-if="activeProjectTab === 'version'" class="control-card summary-card">
             <div class="control-card-head"><span class="section-eyebrow">工程快照</span><span class="revision">{{ revision }}</span></div>
             <div class="snapshot-grid"><div><strong>{{ snapshot.object }}</strong><small>对象</small></div><div><strong>{{ snapshot.relation }}</strong><small>关系</small></div><div><strong>{{ snapshot.logic }}</strong><small>逻辑</small></div><div><strong>{{ snapshot.journey }}</strong><small>Journey</small></div></div>
-            <div class="solution-asset-strip"><span><b>{{ candidateKindCount('Metric') }}</b>指标</span><span><b>{{ candidateKindCount('AnalysisSpec') }}</b>分析方案</span><span><b>{{ candidateKindCount('Policy') }}</b>规则</span></div>
+            <div class="solution-asset-strip"><span><b>{{ candidateKindCount('AnalysisSpec') }}</b>分析方案</span><span><b>{{ candidateKindCount('Policy') }}</b>规则</span></div>
             <button class="text-button" type="button" @click="openDefinitions">进入原语目录 →</button>
           </section>
         </aside>
@@ -246,9 +246,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { createAiForgeSession, generateAiForgeCards, postAiForgeMessage } from '../api/aiWorkbench.api'
 import { actFactoryWorkspaceReview, addFactoryWorkspaceEvidence, addFactoryWorkspaceSource, commitFactoryWorkspaceDraft, createFactoryWorkspace, extractFactoryWorkspaceEvidence, generateFactoryWorkspaceCandidates, getFactoryWorkspaceCognition, getFactoryWorkspaceDiff, getFactoryWorkspaceDraft, getFactoryWorkspaceJourney, getFactoryWorkspaceReview, getFactoryWorkspaceSemantic, importFactoryWorkspacePack, listFactoryDatasets, listFactoryWorkspaceBuildTasks, listFactoryWorkspaceEvidence, listFactoryWorkspaceSources, listFactoryWorkspaces, parseFactoryWorkspaceEvidence, publishFactoryWorkspace, removeFactoryWorkspaceSource, saveFactoryWorkspaceDraft, validateFactoryWorkspace, type FactoryBuildTask, type FactoryDatasetCatalogItem, type FactoryDiffResponse, type FactoryReviewState, type FactorySemanticBuilderEvidence, type FactorySemanticProjection, type FactorySourceEvidence, type FactoryWorkspaceJourney, type FactoryWorkspaceRecord } from '../api/factoryWorkspace.api'
-import { getActivePack, verifyActivePack } from '../api/modelPack.api'
+import { getActivePack } from '../api/modelPack.api'
 import { ServiceStateEnum } from '../types'
 import FactoryCopilotDrawer from '../components/FactoryCopilotDrawer.vue'
 
@@ -308,7 +307,6 @@ const availableDatasets = ref<FactoryDatasetCatalogItem[]>([])
 const editorCandidate = ref<Candidate | null>(null)
 const editorNote = ref('')
 const revision = ref('draft·7f3a')
-const forgeSessionId = ref('')
 const copilotOpen = ref(false)
 const feedback = ref('')
 let feedbackTimer: number | undefined
@@ -388,7 +386,7 @@ const lastPublishedAtLabel = computed(() => publishedAt.value ? new Date(publish
 const validationMessage = computed(() => validationState.value === 'passed' ? '所有引用和运行契约均已通过，可以生成新的 staging 版本。' : candidates.value.length ? '接受或跳过全部候选后运行检查，系统会把问题定位到具体变更。' : '先生成一组候选变更，再运行结构与引用检查。')
 const journeyStageLabel = computed(() => journey.value?.stage_label || '立项')
 
-function kindMark(kind: string) { return ({ Object: 'O', Property: 'P', Relation: 'R', Event: 'E', Function: 'ƒ', Logic: 'L', Policy: 'P', Action: 'A', Evidence: '◇', Journey: 'J', Metric: 'M', AnalysisSpec: 'Σ' } as Record<string, string>)[kind] || '·' }
+function kindMark(kind: string) { return ({ Object: 'O', Property: 'P', Relation: 'R', Event: 'E', Function: 'ƒ', Logic: 'L', Policy: 'P', Action: 'A', Evidence: '◇', Journey: 'J', AnalysisSpec: 'Σ' } as Record<string, string>)[kind] || '·' }
 function candidateKindCount(kind: string) { return candidates.value.filter(item => item.kind === kind).length }
 async function generateCandidates() {
   if (!hasWorkspace.value || !goal.value.trim() || generating.value) return
@@ -410,7 +408,7 @@ async function generateCandidates() {
     const directCandidates = factoryResult.data.candidates.map(candidate => ({
       id: candidate.id,
       title: candidate.title,
-      kind: ({ object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', metric: 'Metric', analysis_spec: 'AnalysisSpec' } as Record<string, string>)[candidate.kind.toLowerCase()] || candidate.kind,
+      kind: ({ object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', analysis_spec: 'AnalysisSpec' } as Record<string, string>)[candidate.kind.toLowerCase()] || candidate.kind,
       reason: candidate.reason || '由 CognitiveFactory 语义构建器根据当前目标提出。',
       source: candidate.source,
       confidence: candidate.confidence,
@@ -446,74 +444,9 @@ async function generateCandidates() {
       : '当前目标没有生成可接受的语义候选，请补充材料或调整目标')
     return
   }
-  let generatedFromService = false
-  let serviceAnswered = false
-  try {
-    const session = await createAiForgeSession({ scenario: 'ontology_modeling', title: goal.value.slice(0, 80), model_pack_id: 'futian-pca' })
-    if (session.state === ServiceStateEnum.Ready && session.data?.session_id) {
-      serviceAnswered = true
-      forgeSessionId.value = session.data.session_id
-      const response = await postAiForgeMessage(forgeSessionId.value, { content: goal.value, attachments: materials.value })
-      if (response.state === ServiceStateEnum.Ready) serviceAnswered = true
-      let cards = response.state === ServiceStateEnum.Ready ? (response.data?.cards || []) : []
-      if (!cards.length) {
-        const generated = await generateAiForgeCards(forgeSessionId.value, {
-          description: goal.value,
-          context: { source: materials.value[0] || '业务目标' }
-        })
-        if (generated.state === ServiceStateEnum.Ready) serviceAnswered = true
-        cards = generated.state === ServiceStateEnum.Ready ? (generated.data?.cards || []) : []
-      }
-      if (cards.length) {
-        const serviceCandidates = cards.map((card, index) => {
-          const payload = card.payload || {}
-          const rawKind = String(payload.primitive_kind || payload.kind || card.type || 'Object')
-          const kindAliases: Record<string, string> = { object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', metric: 'Metric', analysis_spec: 'AnalysisSpec', analysisspec: 'AnalysisSpec' }
-          const kind = kindAliases[rawKind.trim().toLowerCase()] || 'Object'
-          return {
-            id: card.id || `service-${index}`,
-            title: card.title || 'AI 原语候选',
-            kind,
-            reason: card.summary || String(payload.reason || '由 AI Workbench 根据当前目标提出。'),
-            source: String(payload.source_ref || payload.source || materials.value[0] || '业务目标'),
-            confidence: Math.round(Number(payload.confidence || 0.8) * 100),
-            impact: String(payload.impact || kind),
-            state: 'pending' as CandidateState,
-            origin: 'ai' as const,
-            serviceCardId: card.id,
-            payload
-          }
-        })
-        candidates.value = serviceCandidates
-        candidateKindFilter.value = 'all'
-        void persistDraft()
-        generatedFromService = true
-      }
-    }
-  } catch {
-    // The local candidate path keeps the workbench usable when the optional
-    // Optional service route is unavailable during local development.
-  }
-  if (generatedFromService) {
-    revision.value = 'draft·' + Math.random().toString(16).slice(2, 6)
-    activeStep.value = 'candidates'
-    generating.value = false
-    validationState.value = 'idle'
-    checks.value = checks.value.map(check => ({ ...check, state: 'pending', detail: check.label === '引用完整' ? 'AI 变更需要来源' : check.detail }))
-    void persistDraft()
-    return
-  }
-  candidates.value = []
-  candidateKindFilter.value = 'all'
-  revision.value = 'draft·' + Math.random().toString(16).slice(2, 6)
-  activeStep.value = 'candidates'
   generating.value = false
   validationState.value = 'idle'
-  checks.value = checks.value.map(check => ({ ...check, state: 'pending', detail: check.label === '引用完整' ? '等待真实候选来源' : check.detail }))
-  void persistDraft()
-  flash(serviceAnswered
-    ? '当前材料未匹配到已发布能力，请补充上下文或先定义能力'
-    : 'AI 建模服务暂不可用，未生成演示候选；请检查后端连接')
+  flash(factoryResult.message || '语义构建服务不可用，当前草稿已保留')
 }
 function acceptCandidate(id: string) { const row = candidates.value.find(item => item.id === id); if (row) { row.state = 'accepted'; validationState.value = 'idle'; void persistDraft() } }
 function rejectCandidate(id: string) { const row = candidates.value.find(item => item.id === id); if (row) { row.state = 'rejected'; validationState.value = 'idle'; void persistDraft() } }
@@ -536,9 +469,6 @@ async function validateWorkspace() {
   validating.value = true
   await persistDraft()
 
-  // The browser check is a fallback for an offline builder. When the API is
-  // available, persist the authoritative server-side validation record so a
-  // later release, review, or audit can use the exact same draft revision.
   const dataset = datasetBindings.value[0]
   const serverResult = await validateFactoryWorkspace(activeWorkspace.value.id, 'eval', {
     revision: revision.value,
@@ -561,31 +491,12 @@ async function validateWorkspace() {
     return
   }
 
-  await new Promise(resolve => window.setTimeout(resolve, 360))
-  const runtimeCheck = await verifyActivePack()
-  const runtimeReady = runtimeCheck.state === ServiceStateEnum.Ready
-  const accepted = candidates.value.filter(item => item.state === 'accepted')
-  const structureValid = accepted.length > 0 && accepted.every(item => item.id.trim() && item.title.trim() && item.kind.trim())
-  const sourcesValid = accepted.length > 0 && accepted.every(item => item.source.trim())
-  const relationCandidates = accepted.filter(item => item.kind.toLowerCase() === 'relation')
-  const relationsValid = relationCandidates.length === 0 || relationCandidates.every(item => {
-    const sourceRef = String(item.payload?.source_ref || '').trim()
-    const targetRef = String(item.payload?.target_ref || '').trim()
-    return sourceRef.length > 0 && targetRef.length > 0
-  })
-  checks.value = checks.value.map(check => {
-    if (check.label === '原语结构') return { ...check, state: structureValid ? 'passed' : 'warning', detail: structureValid ? `${accepted.length} 项已接受变更结构有效` : '至少接受一项，并补齐 id、名称和类型' }
-    if (check.label === '引用完整') return { ...check, state: sourcesValid ? 'passed' : 'warning', detail: sourcesValid ? '所有已接受候选都有来源' : '仍有已接受候选缺少来源' }
-    if (check.label === '关系端点') return { ...check, state: relationsValid ? 'passed' : 'warning', detail: relationCandidates.length === 0 ? '本次没有关系变更' : relationsValid ? '关系端点均已声明' : '关系必须声明 source_ref 和 target_ref' }
-    return runtimeReady
-      ? { ...check, state: 'passed', detail: '当前运行包核对通过' }
-      : { ...check, state: 'warning', detail: '运行包接口暂不可用，已完成本地结构检查' }
-  })
-  validationState.value = structureValid && sourcesValid && relationsValid && runtimeReady ? 'passed' : 'warning'
-  activeStep.value = 'verify'
+  validationState.value = 'warning'
+  checks.value = checks.value.map(check => ({ ...check, state: 'warning', detail: '服务端未返回验证结果' }))
   validating.value = false
-  flash(runtimeReady ? '结构、引用与运行契约检查通过' : '本地检查通过，运行包校验待后端恢复')
+  flash(serverResult.message || '验证服务不可用，请重试')
 }
+
 async function publishWorkspace() {
   if (!hasWorkspace.value || !canPublish.value) return
   // Persist the release metadata immediately before the server-side gate so

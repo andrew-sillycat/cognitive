@@ -4,7 +4,7 @@ package schema
 // 在加载期扫描所有引用关系构建，运行时只读查询。
 type UsageIndex struct {
 	// SolutionAssetUsage 是最终方案资产的统一反向引用索引。
-	// Kind 使用 analysis_spec/function/evidence_type/metric_spec/
+	// Kind 使用 analysis_spec/function/evidence_type/
 	// analysis_method_spec/report_section_spec/workflow 等稳定类型名。
 	SolutionAssetUsage map[string]*SolutionAssetUsageInfo
 

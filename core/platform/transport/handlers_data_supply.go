@@ -237,27 +237,16 @@ func (s *server) handleDatasourcesDetail(w http.ResponseWriter, r *http.Request)
 		result, err := s.deps.DataSupply.GetPermissions(r.Context(), id)
 		writeEWResponse(w, result, err)
 
-	case "test-connection":
+	case "test-connection", "refresh-schema":
 		if r.Method != http.MethodPost {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		result, err := s.deps.DataSupply.TestConnection(r.Context(), id)
-		writeEWResponse(w, result, err)
-
-	case "refresh-schema":
-		if r.Method != http.MethodPost {
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-			return
-		}
-		result, err := s.deps.DataSupply.RefreshSchema(r.Context(), id)
-		if err != nil {
+		if _, err := s.deps.DataSupply.GetDetail(r.Context(), id); err != nil {
 			writeEWResponse(w, nil, err)
 			return
 		}
-		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		w.WriteHeader(http.StatusAccepted)
-		json.NewEncoder(w).Encode(result)
+		http.Error(w, "数据源尚未接入连接探测和表结构发现服务", http.StatusNotImplemented)
 
 	case "field-mapping":
 		switch r.Method {

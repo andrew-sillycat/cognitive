@@ -40,7 +40,6 @@ type Manifest struct {
 	CapabilitiesFile      string               `yaml:"capabilities_file,omitempty"`
 	OrchestrationsFile    string               `yaml:"orchestrations_file,omitempty"`
 	AnalysisSpecsFile     string               `yaml:"analysis_specs_file,omitempty"`
-	MetricsFile           string               `yaml:"metrics_file,omitempty"`
 	AnalysisMethodsFile   string               `yaml:"analysis_methods_file,omitempty"`
 	ReportSectionsFile    string               `yaml:"report_sections_file,omitempty"`
 	ReportTemplatesFile   string               `yaml:"report_templates_file,omitempty"`

@@ -6,47 +6,29 @@ import (
 	platformcard "dintal.io/harvest/platform/card"
 )
 
-// MemAIWorkbenchStore 是熔炉坊的内存会话存储（FDE 设计态演示，无持久化需求）。
-//
-// 只保存会话骨架、卡片流、上传文档、候选提案与上下文加载项——确认提案只在内存改状态，
-// 绝不触达本体主线（契约 Acceptance A12）。中大规格的持久化由 owning context 在 Phase 2 落地。
+// MemAIWorkbenchStore 仅保存进程内的会话、卡片、材料和上下文。
 type MemAIWorkbenchStore struct {
-	mu        sync.Mutex
-	sessions  map[string]*workbenchSessionState
-	proposals map[string]*workbenchProposal // proposalID → 候选 + 状态（全局索引）
+	mu       sync.Mutex
+	sessions map[string]*workbenchSessionState
 }
 
 // workbenchSessionState 单会话内存状态。
 type workbenchSessionState struct {
-	session     *WorkbenchSession
-	cards       []platformcard.Card
-	docs        map[string]*WorkbenchDocument
-	context     map[string][]ContextLoadItem // category → items
-	loadedID    map[string]string            // ref_id → category（卸载时定位分类）
-	proposalIDs []string                     // 本会话产出的 proposal id（统计 pending 数用）
+	session  *WorkbenchSession
+	cards    []platformcard.Card
+	docs     map[string]*WorkbenchDocument
+	context  map[string][]ContextLoadItem // category → items
+	loadedID map[string]string            // ref_id → category（卸载时定位分类）
 }
 
-// workbenchProposal proposal 状态与候选——以全局 id 索引（confirm 接口只给 proposal_id）。
-type workbenchProposal struct {
-	candidates []MetricCandidate
-	status     string // pending | confirmed | rejected
-}
-
-// NewMemAIWorkbenchStore 构造并 seed 一个 default 会话（兼容历史 GetCards 五卡视图）。
 func NewMemAIWorkbenchStore() *MemAIWorkbenchStore {
-	s := &MemAIWorkbenchStore{
-		sessions:  map[string]*workbenchSessionState{},
-		proposals: map[string]*workbenchProposal{},
-	}
-	seed := seedDefaultSession()
-	st := &workbenchSessionState{
-		session:  seed,
-		cards:    seedDefaultCards(),
-		docs:     map[string]*WorkbenchDocument{},
-		context:  map[string][]ContextLoadItem{},
-		loadedID: map[string]string{},
-	}
-	s.sessions[seed.SessionID] = st
+	s := &MemAIWorkbenchStore{sessions: map[string]*workbenchSessionState{}}
+	// 旧客户端使用 default 读取当前模型，初始会话没有任何运行记录。
+	s.PutSession(&WorkbenchSession{
+		SessionID: "default", Scenario: ScenarioOntologyModeling, Title: "默认建模会话", Status: "active",
+		OpeningMessage: scenarioOpening(ScenarioOntologyModeling), ToolScope: scenarioToolScope(ScenarioOntologyModeling),
+		Context: WorkbenchSessionCtx{Loaded: []WorkbenchCtxSummary{}}, CreatedAt: nowRFC3339(),
+	})
 	return s
 }
 
@@ -136,58 +118,6 @@ func (s *MemAIWorkbenchStore) GetDocument(sessionID, docID string) (*WorkbenchDo
 	return doc, ok
 }
 
-// PutProposal 打包候选成 proposal（pending）。
-func (s *MemAIWorkbenchStore) PutProposal(sessionID, proposalID string, candidates []MetricCandidate) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.proposals[proposalID] = &workbenchProposal{candidates: candidates, status: "pending"}
-	if st, ok := s.sessions[sessionID]; ok {
-		st.proposalIDs = append(st.proposalIDs, proposalID)
-	}
-}
-
-// GetProposal 返回候选 + 状态；ok=false 表示不存在。
-func (s *MemAIWorkbenchStore) GetProposal(proposalID string) ([]MetricCandidate, string, bool) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	p, ok := s.proposals[proposalID]
-	if !ok {
-		return nil, "", false
-	}
-	out := make([]MetricCandidate, len(p.candidates))
-	copy(out, p.candidates)
-	return out, p.status, true
-}
-
-// SetProposalStatus 翻转提案状态。
-func (s *MemAIWorkbenchStore) SetProposalStatus(proposalID, status string) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	p, ok := s.proposals[proposalID]
-	if !ok {
-		return ErrWorkbenchNotFound
-	}
-	p.status = status
-	return nil
-}
-
-// PendingProposalCount 返回会话内仍 pending 的提案数。
-func (s *MemAIWorkbenchStore) PendingProposalCount(sessionID string) int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st, ok := s.sessions[sessionID]
-	if !ok {
-		return 0
-	}
-	n := 0
-	for _, pid := range st.proposalIDs {
-		if p, ok := s.proposals[pid]; ok && p.status == "pending" {
-			n++
-		}
-	}
-	return n
-}
-
 // LoadContext 加载一个上下文项到指定分类。
 func (s *MemAIWorkbenchStore) LoadContext(sessionID, category, refID string) {
 	s.mu.Lock()
@@ -244,30 +174,4 @@ func (s *MemAIWorkbenchStore) ContextItems(sessionID string) map[string][]Contex
 		out[k] = cp
 	}
 	return out
-}
-
-// seedDefaultSession 构造演示会话（契约形态，scenario=ontology_modeling）。
-func seedDefaultSession() *WorkbenchSession {
-	return &WorkbenchSession{
-		SessionID:      "default",
-		Scenario:       ScenarioOntologyModeling,
-		Title:          "默认建模会话",
-		Status:         "active",
-		OpeningMessage: scenarioOpening(ScenarioOntologyModeling),
-		ToolScope:      scenarioToolScope(ScenarioOntologyModeling),
-		Context:        WorkbenchSessionCtx{Loaded: []WorkbenchCtxSummary{}},
-		Stats:          WorkbenchStats{Cards: 5, Tokens: 1800},
-		CreatedAt:      nowRFC3339(),
-	}
-}
-
-// seedDefaultCards 默认会话的五类能力卡（兼容历史 Data Binding 五卡视图）。
-func seedDefaultCards() []platformcard.Card {
-	return []platformcard.Card{
-		dataAccessCard(),
-		scanResultCard(),
-		changeProposalCard(),
-		dryRunCard(nil),
-		publishCheckCard(),
-	}
 }

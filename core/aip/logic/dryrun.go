@@ -48,7 +48,7 @@ type DryRunResponse struct {
 	Result         map[string]string `json:"result"`                  // writes 对应的输出值
 	EvidenceRefs   []string          `json:"evidence_refs"`           // 命中的证据片段
 	ReviewFlags    []string          `json:"review_flags"`            // 复核标记
-	Confidence     float64           `json:"confidence"`              // 置信度（reasoning 时由 LLM 给出）
+	Confidence     float64           `json:"confidence,omitempty"`    // 未取得置信度时省略
 	Explanation    string            `json:"explanation"`             // 命中/未命中的解释
 }
 
@@ -312,10 +312,7 @@ func (s *LogicDryRunService) evalDeterministic(logic *schema.LogicDef, req DryRu
 		if logic.Evidence != nil && logic.Evidence.SourceSpanRequired && req.Input != "" {
 			resp.EvidenceRefs = append(resp.EvidenceRefs, truncate(req.Input, 200))
 		}
-		// 写入 writes 占位
-		for _, w := range logic.Writes {
-			resp.Result[w] = "(由运行时计算)"
-		}
+		// 判定只提供命中结果，不能将目标字段当作已计算的写入值。
 	} else {
 		resp.Confidence = 1.0
 		parts := append(failedPredicates, matchedPredicates...)
@@ -453,7 +450,6 @@ func (s *LogicDryRunService) evalReasoning(ctx context.Context, logic *schema.Lo
 	// 解析 LLM 输出的三态判定。
 	// 关键:转人工优先;否定("未命中"含"命中"子串)必须先于肯定判断。
 	status := parseReasoningStatus(answer)
-	resp.Confidence = 0.8 // reasoning 默认 0.8 置信度
 	resp.Explanation = answer
 	if status == DryRunStatusReview {
 		resp.markReview("reasoning_review", "智能裁决判定证据不足或触及转人工条件")
@@ -471,11 +467,7 @@ func (s *LogicDryRunService) evalReasoning(ctx context.Context, logic *schema.Lo
 	if resp.Matched && logic.Evidence != nil && logic.Evidence.SourceSpanRequired && req.Input != "" {
 		resp.EvidenceRefs = append(resp.EvidenceRefs, truncate(req.Input, 200))
 	}
-	if resp.Matched {
-		for _, w := range logic.Writes {
-			resp.Result[w] = "(由 reasoning 推导)"
-		}
-	}
+
 }
 
 // --- helpers ---

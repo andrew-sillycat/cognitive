@@ -61,6 +61,7 @@ export default defineConfig(({ command, mode }) => {
       '/api/workspace': localServiceProxy,
       '/api/source': localServiceProxy,
       '/api/harvest': localServiceProxy,
+      '/api/collectors': localServiceProxy,
       '/api/ai-workbench': localServiceProxy,
       '/api/knowledge-evolution': localServiceProxy,
       '/api/ask': localServiceProxy,

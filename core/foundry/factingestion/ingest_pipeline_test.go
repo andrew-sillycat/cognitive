@@ -22,7 +22,7 @@ func TestIngestPipelineDefinition_EditSaveValidate(t *testing.T) {
 		t.Fatal(err)
 	}
 	sampleStore := pipeline.NewMemPipelineSampleRunStore()
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, "").
 		WithPipelineSampleRunStore(sampleStore)
 
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
@@ -98,7 +98,7 @@ func TestIngestPipelineSampleRun_ReadsRealCSVAndDoesNotWrite(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -132,7 +132,7 @@ func TestIngestPipelineDefinition_DocumentProfileIncludesOCRAndExtraction(t *tes
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -171,7 +171,7 @@ func TestIngestPipelineDefinition_DocumentProfileBuildsParallelTargetExtractors(
 	model := &schema.OntologyModel{Domain: "economic_analysis", Version: "0.3.0", EntityTypes: map[string]schema.EntityTypeDef{
 		"indicator-fact": {}, "industry-performance": {}, "analysis-claim": {}, "evidence": {},
 	}}
-	svc := NewIngestService(foundrysnapshot.Static{Model: model}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: model}, tasks, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -226,7 +226,7 @@ func TestIngestPipelineDefinition_InjectedRegistryIsUsedAndLockedOnPublish(t *te
 		t.Fatal(err)
 	}
 	sampleStore := pipeline.NewMemPipelineSampleRunStore()
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, "").
 		WithPipelineOperatorRegistry(registry).
 		WithPipelineSampleRunStore(sampleStore)
 	if _, ok := findPipelineOperator(svc.ListPipelineOperators(), extension.Ref); !ok {
@@ -274,7 +274,7 @@ func TestIngestPipelineDefinition_DeleteNodePersistsAsDraft(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", Relations: []schema.RelationDef{{Type: "responsible_for"}}}}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", Relations: []schema.RelationDef{{Type: "responsible_for"}}}}, tasks, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -323,7 +323,7 @@ func TestIngestPipelineProductionRun_UsesPublishedVersionWriteGrantAndResume(t *
 	calls := map[string]int{}
 	registry := pipeline.BuiltinOperatorRegistry()
 	sampleStore := pipeline.NewMemPipelineSampleRunStore()
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, "").
 		WithPipelineRuntimeAdapters(productionRuntimeAdapters(registry, calls)).
 		WithPipelineSampleRunStore(sampleStore)
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
@@ -378,7 +378,7 @@ func TestRecoverPipelineProductionRuns_ResumesFromPersistedCheckpoint(t *testing
 	registry := pipeline.BuiltinOperatorRegistry()
 	sampleStore := pipeline.NewMemPipelineSampleRunStore()
 	runStore := pipeline.NewMemPipelineProductionRunStore()
-	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, "").
 		WithPipelineRuntimeAdapters(productionRuntimeAdapters(registry, calls)).
 		WithPipelineSampleRunStore(sampleStore).
 		WithPipelineProductionRunStore(runStore)

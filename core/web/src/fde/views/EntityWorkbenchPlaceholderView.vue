@@ -66,8 +66,6 @@
                 <button class="plain-button primary" type="button" @click="openDesign('property')">＋ 新增属性</button>
               </template>
               <button v-if="activeSection === 'relations'" class="plain-button primary" type="button" @click="openDesign('relation')">＋ 新建关系</button>
-              <button v-if="activeSection === 'bindings' || activeSection === 'views'" class="plain-button" type="button" @click="message.info('已创建本地草稿，正式保存需要对应 Repository 接口')">＋ 新增{{ activeSection === 'bindings' ? '绑定' : '视图' }}</button>
-              <button v-if="activeSection === 'release'" class="plain-button" type="button" @click="runChecks">重新检查</button>
               <button v-if="nextSection" class="plain-button primary" type="button" @click="setSection(nextSection)">下一步</button>
             </div>
           </header>
@@ -106,7 +104,7 @@
 
           <section v-else-if="activeSection === 'identity'" class="stage-body">
             <div class="section-block" data-contract="EntityTypeDef.identity_fields[]">
-              <div class="section-title"><div><h3>身份字段集合</h3><p>主身份负责规范引用，来源身份负责跨系统归并；错误合并必须可追溯、可撤销。</p></div><button class="text-button" type="button" @click="message.info('来源身份草稿已创建')">＋ 来源身份</button></div>
+              <div class="section-title"><div><h3>身份字段集合</h3><p>主身份负责规范引用，来源身份负责跨系统归并；错误合并必须可追溯、可撤销。</p></div><button class="text-button" type="button" disabled title="暂未接入来源身份编辑">＋ 来源身份</button></div>
               <div class="table-scroll"><table class="contract-table"><thead><tr><th>身份</th><th>字段组合</th><th>作用域</th><th>解析方式</th><th>稳定性</th><th>状态</th></tr></thead><tbody>
                 <tr v-for="identity in identityPage.items" :key="identity.name + identity.fields"><td><b>{{ identity.name }}</b><span v-if="identity.primary" class="status-tag good compact">Primary</span></td><td><code>{{ identity.fields }}</code></td><td>{{ identity.scope }}</td><td>{{ identity.resolution }}</td><td>{{ identity.stability }}</td><td><span class="status-tag good">有效</span></td></tr>
                 <tr v-if="!identityRows.length"><td colspan="6" class="empty-cell">Repository 尚未返回 identity_fields</td></tr>
@@ -114,7 +112,7 @@
               <ListPagination v-bind="identityPage.controls" label="身份字段分页" />
             </div>
             <div class="section-block"><div class="section-title"><div><h3>实体解析策略</h3><p>低置信度记录保持未合并，人工裁决不会覆盖原始来源标识。</p></div></div><div class="policy-grid"><div><span>默认冲突策略</span><b>人工复核 <code>human_review</code></b></div><div><span>自动合并条件</span><b>精确身份一致且来源可信</b></div><div><span>消歧记录</span><b>依据、置信度、操作者、时间</b></div></div></div>
-            <div class="section-block"><div class="decision"><span>✓</span><p><b>身份门禁通过：</b>主身份属性必须为 <code>inline + one + static</code>；外部绑定只能通过 <code>object_id_field</code> 对齐。</p></div></div>
+            <div class="section-block"><div class="decision"><p><b>身份字段要求</b> 主身份属性必须为 <code>inline + one + static</code>；外部绑定只能通过 <code>object_id_field</code> 对齐。</p></div></div>
           </section>
 
           <section v-else-if="activeSection === 'features'" class="stage-body">
@@ -136,7 +134,6 @@
                 <ListPagination v-bind="bindingPage.controls" label="联邦绑定分页" />
               </div>
               <aside class="binding-inspector"><h3>{{ selectedBinding?.label || '选择联邦绑定' }}</h3><p>{{ selectedBinding?.description || '绑定回答“去哪里、怎样取”；真实地址和密钥由运行环境解析。' }}</p><dl><div><dt>Binding Ref</dt><dd><code>{{ selectedBinding?.key || '—' }}</code></dd></div><div><dt>Connector Ref</dt><dd><code>{{ selectedBinding?.connector || '—' }}</code></dd></div><div><dt>逻辑定位</dt><dd><code>{{ selectedBinding?.locator || '未声明' }}</code></dd></div><div><dt>查询能力</dt><dd><span v-for="capability in (selectedBinding?.capabilities || [])" :key="capability" class="status-tag info compact">{{ capability }}</span><span v-if="!(selectedBinding?.capabilities || []).length" class="empty-copy">未声明</span></dd></div><div><dt>凭据</dt><dd>由运行环境解析 · 不进入 Schema</dd></div></dl></aside></div>
-            <div class="query-plan"><div class="section-title"><div><h3>查询计划演练</h3><p>本体声明身份、时间、权限和源端能力，查询引擎据此下推过滤与聚合。</p></div><button class="text-button" type="button" @click="message.success('联邦查询计划已重新生成')">重新生成</button></div><div class="question">跨源问题：窗口内进度异常且当前风险较高的对象，并返回相关证据。</div><div class="plan-steps"><div v-for="(step, index) in querySteps" :key="step.title"><span>0{{ index + 1 }}</span><b>{{ step.title }}</b><small>{{ step.description }}</small></div></div></div>
           </section>
 
           <section v-else-if="activeSection === 'views'" class="stage-body"><div class="section-block"><div class="view-list"><div class="view-row header"><span>视图</span><span>角色与任务</span><span>属性集合</span><span>完整性</span><span>状态</span></div><div v-for="view in viewPage.items" :key="view.key" class="view-row"><span><b>{{ view.label }}</b><code>{{ view.key }}</code><small v-if="view.description">{{ view.description }}</small></span><span>{{ view.audience }}</span><div class="chips"><span v-for="key in view.features" :key="key">{{ key }}</span><span v-if="!view.features.length">未声明</span></div><span>{{ view.completeness }}</span><span class="status-tag" :class="view.status === '已声明' ? 'good' : 'warn'">{{ view.status }}</span></div><div v-if="!objectViews.length" class="empty-cell">本体尚未声明 ObjectViewDef</div></div>
@@ -147,7 +144,7 @@
             <ListPagination v-bind="projectionPage.controls" label="消费投影分页" />
           </div><div class="section-block"><div class="graph-policy"><div><h3>图谱准入策略</h3><p>只进入稳定身份、关系、当前摘要和经确认的物化事实；原始事件点、正文、媒体和向量不直接入图。</p><ul><li>源端先过滤，图谱只保留导航与判断所需路标。</li><li>摘要携带时间、来源与证据引用。</li><li>外部属性必须先派生或物化，再进入图投影。</li></ul></div><code class="graph-sample">{{ graphProjection }}</code></div></div></section>
 
-          <section v-else class="stage-body"><div class="release-grid"><div class="check-list"><div v-for="check in releaseChecks" :key="check.label" class="check-row"><span :class="['check-icon', { warn: check.warn }]">{{ check.warn ? '!' : '✓' }}</span><div><b>{{ check.label }}</b><small>{{ check.detail }}</small></div><span :class="['status-tag', check.warn ? 'warn' : 'good']">{{ check.warn ? '待处理' : '通过' }}</span></div></div><aside class="release-summary"><div class="score"><b>{{ readinessScore }}</b><span>/ 100</span></div><p>当前修订可保存和评审；授权门禁闭合后才能发布。</p><dl><div><dt>草稿</dt><dd>{{ revisionLabel }}</dd></div><div><dt>线上版本</dt><dd>上一已发布版本</dd></div><div><dt>兼容性</dt><dd>向后兼容</dd></div><div><dt>阻断项</dt><dd class="warn-text">{{ releaseChecks.filter(check => check.warn).length }} 项</dd></div></dl><button class="plain-button" type="button" @click="submitRelease">提交审核</button></aside></div><div class="section-block"><div class="section-title"><div><h3>外部定义引用</h3><p>关系、逻辑与行动在各自定义功能中维护；这里仅展示不可变引用和影响。</p></div></div><div class="dependency-links"><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'relations' } })">关系定义 · {{ relationCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'logic' } })">逻辑定义 · {{ logicCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'actions' } })">行动定义 · {{ actionCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitivePermissionGovernance', query: { object_type: entityType } })">权限治理 · 1 项待办 ↗</button></div></div></section>
+          <section v-else class="stage-body"><div class="release-grid"><div class="check-list"><div v-for="check in releaseChecks" :key="check.label" class="check-row"><span :class="['check-icon', { warn: check.warn }]">{{ check.warn ? '!' : '✓' }}</span><div><b>{{ check.label }}</b><small>{{ check.detail }}</small></div><span :class="['status-tag', check.warn ? 'warn' : 'good']">{{ check.warn ? '待处理' : '通过' }}</span></div></div><aside class="release-summary"><p>当前页面只检查已加载的定义。服务端发布检查尚未接入。</p><dl><div><dt>草稿</dt><dd>{{ revisionLabel }}</dd></div><div><dt>线上版本</dt><dd>未读取</dd></div><div><dt>兼容性</dt><dd>未检查</dd></div><div><dt>阻断项</dt><dd class="warn-text">{{ releaseChecks.filter(check => check.warn).length }} 项</dd></div></dl><button class="plain-button" type="button" disabled title="暂未接入审核服务">提交审核</button></aside></div><div class="section-block"><div class="section-title"><div><h3>外部定义引用</h3><p>关系、逻辑与行动在各自定义功能中维护；这里仅展示不可变引用和影响。</p></div></div><div class="dependency-links"><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'relations' } })">关系定义 · {{ relationCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'logic' } })">逻辑定义 · {{ logicCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'actions' } })">行动定义 · {{ actionCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitivePermissionGovernance', query: { object_type: entityType } })">权限治理 ↗</button></div></div></section>
         </section>
       </div>
       </div>
@@ -254,13 +251,6 @@ const graphProjection = computed(() => {
   const lines = graphFeatures.map(({ feature, projection }) => `  ${feature.key}: ${projection.mode || '已声明'}`)
   return `${entityType.value} {\n${lines.join('\n')}\n}`
 })
-const querySteps = [
-  { title: '权限裁剪', description: '确定当前角色可访问的对象和属性。' },
-  { title: '身份注册表', description: '取得主身份与当前摘要。' },
-  { title: '源端过滤', description: '把窗口和聚合下推到专用源。' },
-  { title: '身份求交', description: '只为命中对象解析证据引用。' },
-  { title: '合并返回', description: '附来源、更新时间和完整性状态。' }
-]
 const identityRows = ref<IdentityRow[]>([])
 const workbenchContext = () => [entityType.value, route.query.scope, route.query.workspace_id]
 const identityPage = useLocalList(() => identityRows.value, workbenchContext)
@@ -292,7 +282,6 @@ const releaseChecks = computed(() => {
     { label: '属性级权限', detail: '权限治理尚未返回本对象的 Authorization Snapshot。', warn: true }
   ]
 })
-const readinessScore = computed(() => Math.max(0, 100 - releaseChecks.value.filter(check => check.warn).length * 14))
 const graphProjectionReady = computed(() => !releaseChecks.value.find(check => check.label === '图谱投影合规')?.warn)
 const relationCount = ref(0)
 const logicCount = ref(0)
@@ -321,8 +310,6 @@ function openDesign(action?: 'edit' | 'property' | 'relation') {
     edit: action === 'edit' ? 'entity' : undefined, add: action === 'edit' ? undefined : action
   } })
 }
-function runChecks() { message.success(`发布检查完成：${releaseChecks.value.filter(check => !check.warn).length} 项通过，${releaseChecks.value.filter(check => check.warn).length} 项待处理`) }
-function submitRelease() { message.warning('证据审阅视图仍缺少属性级授权，暂不能提交审核') }
 function startSynonyms() { synonymSnapshot.value = [...entitySynonyms.value]; editingSynonyms.value = true }
 function cancelSynonyms() { entitySynonyms.value = [...synonymSnapshot.value]; synonymDraft.value = ''; editingSynonyms.value = false }
 function addSynonym() { const value = synonymDraft.value.trim(); if (value && !entitySynonyms.value.includes(value)) entitySynonyms.value.push(value); synonymDraft.value = '' }

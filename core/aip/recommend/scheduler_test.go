@@ -16,7 +16,7 @@ func TestSchedulerComputesBatchIntoStore(t *testing.T) {
 		CapabilityID: "x",
 		Probes: []Probe{
 			&stubProbe{id: "batch1", kind: ProbeBatch, by: ResolvedByData, ranLog: &ranBatch,
-				cands: []Candidate{metricCand("画像指标", 0.7, ResolvedByData)}},
+				cands: []Candidate{testCandidate("画像候选", 0.7, ResolvedByData)}},
 		},
 	})
 
@@ -49,7 +49,7 @@ func TestSchedulerComputesBatchIntoStore(t *testing.T) {
 	if ranBatch != 1 {
 		t.Errorf("realtime Recommend must NOT re-run batch probe, ran=%d", ranBatch)
 	}
-	if len(res.Candidates) != 1 || candidateName(res.Candidates[0]) != "画像指标" {
+	if len(res.Candidates) != 1 || candidateName(res.Candidates[0]) != "画像候选" {
 		t.Errorf("realtime should read cached batch result, got %+v", res.Candidates)
 	}
 }
@@ -63,7 +63,7 @@ func TestSchedulerSkipsRealtimeProbes(t *testing.T) {
 		CapabilityID: "x",
 		Probes: []Probe{
 			&stubProbe{id: "rt", kind: ProbeRealtime, ranLog: &ranRealtime,
-				cands: []Candidate{metricCand("rt", 0.6, ResolvedByStructural)}},
+				cands: []Candidate{testCandidate("rt", 0.6, ResolvedByStructural)}},
 		},
 	})
 	sched := NewScheduler(eng, store, nil)

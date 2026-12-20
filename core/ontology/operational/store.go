@@ -1019,6 +1019,13 @@ func (s *SQLStore) InsertProposal(ctx context.Context, p *ChangeProposal) error 
 	if err := s.lockUnsealedCaseForChildWrite(ctx, tx, p.TenantID, p.CaseID); err != nil {
 		return err
 	}
+	if err := insertProposalTx(ctx, tx, p); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+func insertProposalTx(ctx context.Context, tx *sqlutil.Tx, p *ChangeProposal) error {
 	idJSON, _ := json.Marshal(p.IdentityFields)
 	patchJSON, _ := json.Marshal(p.PatchProps)
 	anchorsJSON, _ := json.Marshal(p.SourceAnchors)
@@ -1045,7 +1052,7 @@ func (s *SQLStore) InsertProposal(ctx context.Context, p *ChangeProposal) error 
 	if affected == 0 {
 		return fmt.Errorf("%w: proposal %s/%s", ErrAlreadyExists, p.TenantID, p.ID)
 	}
-	return tx.Commit()
+	return nil
 }
 
 func (s *SQLStore) ClaimOrResumeProposal(ctx context.Context, tenantID, proposalID, nextStatus, actorKind, actorID, note string, at time.Time) (bool, error) {

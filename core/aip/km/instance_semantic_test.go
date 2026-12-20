@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	kmclient "dintal.io/harvest/aip/kmclient"
+	kmclient "dintal.io/harvest/aip/kmclient/kmtest"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )

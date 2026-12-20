@@ -17,32 +17,12 @@ type SQLiteSourceTermStore struct {
 }
 
 // NewSQLiteSourceTermStore 构造并确保表存在（自包含 DDL，不依赖 ontology migrate）。
-// 首次空库自动写入种子数据，方便本地开发无需手动导入。
 func NewSQLiteSourceTermStore(ctx context.Context, db *sql.DB) (*SQLiteSourceTermStore, error) {
 	s := &SQLiteSourceTermStore{db: db}
 	if err := s.ensureSchema(ctx); err != nil {
 		return nil, err
 	}
-	if err := s.seedIfEmpty(ctx); err != nil {
-		// 种子失败不致命，只告警
-		_ = err
-	}
 	return s, nil
-}
-
-func (s *SQLiteSourceTermStore) seedIfEmpty(ctx context.Context) error {
-	n, err := s.Count(ctx)
-	if err != nil || n > 0 {
-		return err
-	}
-	mem := NewMemSourceTermStore()
-	items, _ := mem.List(ctx, SourceTermFilter{})
-	for i := range items {
-		if e := s.Create(ctx, &items[i]); e != nil {
-			return e
-		}
-	}
-	return nil
 }
 
 func (s *SQLiteSourceTermStore) ensureSchema(ctx context.Context) error {

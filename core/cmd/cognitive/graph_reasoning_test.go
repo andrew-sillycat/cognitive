@@ -10,6 +10,7 @@ import (
 	"strings"
 	"testing"
 
+	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
@@ -56,8 +57,12 @@ func TestGraphReasoningCredit(t *testing.T) {
 	logicRT := &logicruntime.Runtime{Store: logicStore}
 	const tenant = "synthetic-credit"
 	service := graphreasoning.New(db, snap, sets)
+	assistant, err := copilot.New(ctx, db, snap, nil)
+	must(err)
 	handler := transport.NewHandler(transport.Deps{
+		PilotTenant:      tenant,
 		GraphReasoning:   service,
+		Copilot:          assistant,
 		ObjectSets:       sets,
 		Functions:        fnSvc,
 		LogicAssets:      logicStore,
@@ -176,6 +181,9 @@ func TestGraphReasoningCredit(t *testing.T) {
 	send(spoofedDemo, "", "", 401, nil)
 	const media = "application/json"
 	send(alice, `{"mode":"cycles"}`, "text/plain", 415, nil)
+	for _, bad := range []string{`{"mode":"cycles","scopeNodeIds":[]}`, `{"mode":"paths","sourceId":"PER-A","targetId":"ASSET-A","thresholdBps":100}`, `{"mode":"cycles","disabledEdgeIds":["r1"]}`, `{"mode":"expand","seedIds":["ORG-A"],"objectSet":{"id":"foreign","revision":1}}`} {
+		send(alice, bad, media, 400, nil)
+	}
 	for _, body := range []string{`{"mode":"cycles","tenant":"other"}`, `{"mode":"cycles"} {}`, `{"mode":"paths","targetId":"ORG-A"}`, `{"mode":"expand","seedIds":["ORG-A"],"maxHops":5}`, `{"mode":"cycles","maxHops":7}`, `{"mode":"penetrate","targetId":"ORG-A","preset":"guarantee_cycles"}`, `{"mode":"cycles","preset":"missing"}`, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-10001}}`} {
 		send(alice, body, media, 400, nil)
 	}
@@ -257,6 +265,9 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if original != 6000000000 || changes() != before {
 		t.Fatal("read-only queries mutated the database")
 	}
+	t.Run("page skills", func(t *testing.T) {
+		checkGraphSkills(t, handler, bob, other, first, run)
+	})
 	scope := objectset.Scope{Tenant: tenant, DataTenant: tenant, Org: "demo", User: "alice"}
 	asset, err := sets.Save(ctx, scope, objectset.Asset{Name: "私有风险源", Definition: query.ObjectSet{EntityType: "Organization", IDs: []string{"ORG-B"}}}, false)
 	must(err)
@@ -330,6 +341,27 @@ func TestGraphReasoningCredit(t *testing.T) {
 		}
 		return recorder.Body.String()
 	}
+
+	// Select a row beyond the 40-item overview without widening the tenant scope.
+	const neighbors = "/api/cognitive/graph-reasoning/neighborhood?id="
+	var direct graphreasoning.Subgraph
+	sendCustom(bob, "GET", neighbors+"ORG-extra-99&entityType=Organization", "", 200, &direct)
+	if len(direct.Nodes) != 1 || direct.Nodes[0].ID != "ORG-extra-99" {
+		t.Fatalf("missing focused object outside overview: %+v", direct.Nodes)
+	}
+	sendCustom(bob, "GET", neighbors+"ORG-A&entityType=Organization", "", 200, &direct)
+	if len(direct.Edges) == 0 || !direct.Truncated {
+		t.Fatal("expected a bounded, nonempty direct neighborhood")
+	}
+	for _, edge := range direct.Edges {
+		if edge.From != "ORG-A" && edge.To != "ORG-A" {
+			t.Fatalf("unrelated edge %v", edge)
+		}
+	}
+	sendCustom(bob, "GET", neighbors+"ORG-B&entityType=NaturalPerson", "", 404, nil)
+	sendCustom(other, "GET", neighbors+"ORG-B", "", 404, nil)
+	sendCustom(bob, "GET", neighbors+"ORG-C", "", 404, nil)
+	sendCustom(bob, "GET", neighbors, "", 400, nil)
 
 	// 1. Live hydration of seeded graph reflects archived ORG-C in staleNodeIds!
 	var hydratedSeed graphreasoning.HydratedGraphResponse

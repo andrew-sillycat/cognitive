@@ -106,7 +106,7 @@ func TestSQLGovernanceClassificationStorePersistsRunAndDecision(t *testing.T) {
 	}
 }
 
-func TestClassificationReportDoesNotMixMetricGovernanceDecisions(t *testing.T) {
+func TestClassificationReportLeavesUnknownCardsUndecided(t *testing.T) {
 	ctx := context.Background()
 	store := NewMemGovernanceClassificationStore()
 	if err := store.SaveRun(ctx, &GovernanceClassificationRun{
@@ -116,13 +116,12 @@ func TestClassificationReportDoesNotMixMetricGovernanceDecisions(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := NewGovernanceProjectionService(snapshot.NewLive(&schema.OntologyModel{}), nil, nil).WithClassificationStore(store)
-	svc.metricDecisions = map[string]string{"unrelated-metric": "confirm"}
 
 	report, err := svc.ClassifyReport(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if report.Stats.Confirmed != 0 || report.Stats.Rejected != 0 {
-		t.Fatalf("classification stats include metric decisions: %+v", report.Stats)
+		t.Fatalf("classification stats included decisions for unknown cards: %+v", report.Stats)
 	}
 }

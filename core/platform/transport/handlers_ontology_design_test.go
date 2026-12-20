@@ -227,7 +227,8 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := NewHandler(Deps{OntologyDesign: design, Snapshot: live})
+	deps := Deps{OntologyDesign: design, Snapshot: live}
+	h := NewHandler(deps)
 	principal := authn.Principal{
 		TenantID:    "T1",
 		OrgID:       "O1",
@@ -279,6 +280,16 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	req("POST", designRoot+"/journeys",
 		`{"base":"`+draft.Base+`","revision":4,"key":"company_onboarding","label":"企业准入核验旅程","tracked_object_type":"Company","objective":"核验企业商事主体资格并落库信用代码","reads":["Company.name","Company.credit_code"],"requires_approval":true,"success_field":"credit_code","stages":[{"id":"check","name":"资格核验","action_refs":["verify_registration"]}]}`, 201)
 
+	// Pilot write protection rejects old clients before replacing a partial projection.
+	deps.PilotTenant = "T1"
+	h = NewHandler(deps)
+	for _, method := range []string{"PATCH", "DELETE"} {
+		req(method, designRoot+"/journeys/company_onboarding", `{"base":"`+draft.Base+`","revision":5,"key":"company_onboarding"}`, 409)
+	}
+	req("POST", designRoot+"/journeys", `{"base":"`+draft.Base+`","revision":5,"key":"new"}`, 409)
+	if raw := req("GET", designRoot+"/export?base="+draft.Base+"&revision=5", "", 200); !strings.Contains(string(raw), "company_onboarding") {
+		t.Fatal("read-only journey missing from export")
+	}
 	// Publish to active runtime snapshot and verify schema-graph projects both term_refs and interfaces.
 	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":5,"version":"1.1.0"}`, 200)
 	if len(live.CurrentModel().Actions) != 1 || len(live.CurrentModel().Journeys) != 1 {

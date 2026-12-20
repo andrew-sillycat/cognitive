@@ -2,6 +2,7 @@ package collector
 
 import (
 	"context"
+	"fmt"
 
 	"dintal.io/harvest/platform/jobcenter"
 )
@@ -23,9 +24,15 @@ func RegisterAsJob(jc *jobcenter.Center, svc *Service, getCollector func(ctx con
 	}
 	exec := func(ctx context.Context, params map[string]any) (jobcenter.ExecResult, error) {
 		cid, _ := params["collector_id"].(string)
+		if cid == "" {
+			return jobcenter.ExecResult{}, fmt.Errorf("collector_id required")
+		}
 		col, err := getCollector(ctx, cid)
 		if err != nil {
 			return jobcenter.ExecResult{}, err
+		}
+		if src, _ := params["src_id"].(string); src != "" && src != col.SourceID {
+			return jobcenter.ExecResult{}, fmt.Errorf("采集器不属于当前数据源")
 		}
 		items, err := svc.Profile(ctx, col)
 		if err != nil {
@@ -40,6 +47,9 @@ func RegisterAsJob(jc *jobcenter.Center, svc *Service, getCollector func(ctx con
 		m["done"] = counts[FileDone]
 		m["failed"] = counts[FileFailed]
 		m["pending"] = counts[FilePending]
+		if counts[FileFailed] > 0 {
+			return jobcenter.ExecResult{}, fmt.Errorf("采集失败 %d 个文件，共 %d 个", counts[FileFailed], len(items))
+		}
 		return jobcenter.ExecResult{Metrics: m, ProvenanceRef: "collector:" + cid}, nil
 	}
 	return jc.RegisterType(desc, exec)

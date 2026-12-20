@@ -69,6 +69,10 @@ func (c *Center) Types() []JobTypeDescriptor {
 // 同步执行 executor，按 Schedule.Retry 重试，记录统一信封。
 // triggerSource: manual | schedule:<id> | chain:<upstream_job_type>
 func (c *Center) Trigger(ctx context.Context, jobType string, params map[string]any, triggerSource string, retry int, backoff time.Duration) (Run, error) {
+	return c.trigger(ctx, jobType, params, triggerSource, "", retry, backoff)
+}
+
+func (c *Center) trigger(ctx context.Context, jobType string, params map[string]any, triggerSource, scheduleID string, retry int, backoff time.Duration) (Run, error) {
 	c.mu.RLock()
 	exec, ok := c.execs[jobType]
 	c.mu.RUnlock()
@@ -81,9 +85,12 @@ func (c *Center) Trigger(ctx context.Context, jobType string, params map[string]
 		JobType:       jobType,
 		Status:        RunRunning,
 		TriggerSource: triggerSource,
+		ScheduleID:    scheduleID,
 		StartedAt:     c.now(),
 	}
-	_ = c.store.SaveRun(ctx, run)
+	if err := c.store.SaveRun(ctx, run); err != nil {
+		return Run{}, fmt.Errorf("record job start: %w", err)
+	}
 
 	var res ExecResult
 	var err error
@@ -115,7 +122,9 @@ func (c *Center) Trigger(ctx context.Context, jobType string, params map[string]
 		run.Artifacts = res.Artifacts
 		run.ProvenanceRef = res.ProvenanceRef
 	}
-	_ = c.store.SaveRun(ctx, run)
+	if saveErr := c.store.SaveRun(ctx, run); saveErr != nil {
+		return run, fmt.Errorf("record job outcome %s: %w", run.Status, saveErr)
+	}
 
 	// 线性触发链：成功后触发以本 job_type 为 trigger_on 的 triggered 调度（Phase 1 只线性）。
 	if run.Status == RunDone {
@@ -168,5 +177,5 @@ func (c *Center) RunSchedule(ctx context.Context, scheduleID string, overridePar
 	if overrideParams != nil {
 		params = overrideParams
 	}
-	return c.Trigger(ctx, s.JobType, params, "schedule:"+scheduleID, s.Retry, s.Backoff)
+	return c.trigger(ctx, s.JobType, params, "schedule:"+scheduleID, scheduleID, s.Retry, s.Backoff)
 }

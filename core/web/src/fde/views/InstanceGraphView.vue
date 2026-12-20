@@ -46,7 +46,7 @@
           <!-- Instance detail -->
           <template v-else-if="selectedNode.type === 'inst'">
             <div class="nd-header"><span class="nd-type inst">实体实例</span><h3>{{ selectedNode.label }}</h3><div class="nd-sub">{{ selectedNode.full_name }}</div>
-              <div class="nd-sub node-meta"><span :class="['health-dot', healthDotClass(selectedNode.health)]"></span>{{ selectedNode.quality }} · {{ selectedNode.entity_type }} · 健康度 {{ selectedNode.health }}%</div>
+              <div class="nd-sub node-meta">{{ instanceMeta(selectedNode) }}</div>
             </div>
             <div class="nd-section"><h4>实例标识</h4>
               <div class="nd-prop"><span class="pk">instance_id</span><span class="pv">{{ selectedNode.instance_id || '—' }}</span></div>
@@ -55,7 +55,7 @@
             <div v-if="selectedNode.relations?.length" class="nd-section"><h4>当前有效关系 ({{ selectedNode.relations.length }})</h4>
               <ul class="nd-rels"><li v-for="r in selectedNode.relations" :key="`${r.direction}-${r.targetType}-${r.targetId || r.target}-${r.name}`"><span class="dir">{{ r.direction === 'incoming' ? '←' : r.direction === 'bidirectional' ? '↔' : '→' }}</span><button v-if="r.targetId && r.targetType" @click="selectNeighbor(r.targetType, r.targetId)">{{ r.target }}</button><span v-else>{{ r.target }}</span><span class="rname">{{ r.name }}</span></li></ul>
             </div>
-            <button class="nd-cta" @click="goToObject(selectedNode)">在对象浏览中查看完整对象 →</button>
+            <button class="nd-cta" @click="goToObject(selectedNode)">在对象探索中查看完整对象 →</button>
           </template>
       </aside>
 
@@ -90,6 +90,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { withVisibleRelations } from '../view-model/visibleRelations'
+import { qualityDisplayLabel } from '../view-model/objectExplorerViewModel'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { useRoute, useRouter } from 'vue-router'
 import { t } from '@dintal/i18n'
@@ -136,7 +137,7 @@ const truncationCopy = computed(() => {
     .filter(([, count]) => Number(count) > 0)
     .map(([label, count]) => `${label} ${count}`)
   const hiddenCopy = parts.length ? `服务端隐藏：${parts.join('、')}` : ''
-  const omittedCopy = omittedFeatureNodes.value ? `属性与媒体节点 ${omittedFeatureNodes.value} 个已归入对象浏览` : ''
+  const omittedCopy = omittedFeatureNodes.value ? `属性与媒体节点 ${omittedFeatureNodes.value} 个已归入对象探索` : ''
   const detail = [hiddenCopy, omittedCopy].filter(Boolean).join('；')
   return `当前展示 ${visibleNodes.value} 个对象节点、${visibleLinks.value} 条连线（含类型归属）；${detail}。`
 })
@@ -363,7 +364,7 @@ function showTooltip(node: GN, ev: PointerEvent) {
   const r = box.getBoundingClientRect()
   let meta = ''
   if (node.type === 'onto') meta = `${node.description || ''} · ${node.instance_count ?? 0} 实例`
-  else meta = `${node.entity_type || ''} · ${node.quality || ''} · 健康 ${node.health ?? 0}%`
+  else meta = instanceMeta(node)
   tooltip.value = { visible: true, x: ev.clientX - r.left + 14, y: ev.clientY - r.top + 12, label: node.label, meta }
 }
 
@@ -431,11 +432,8 @@ async function loadOntologyRelations() {
   return res.data.items
 }
 
-function healthDotClass(health?: number) {
-  if (!health) return 'miss'
-  if (health >= 80) return 'good'
-  if (health >= 60) return 'warn'
-  return 'miss'
+function instanceMeta(node: InstanceGraphNode) {
+  return [node.entity_type, node.quality && qualityDisplayLabel(node.quality)].filter(Boolean).join(' · ')
 }
 
 function goToWorkbench(entityType: string) { router.push({ name: 'CognitiveEntityWorkbench', params: { entityType }, query: workspaceQuery(route.query) }) }
@@ -550,7 +548,6 @@ onBeforeUnmount(() => { if (rafId) cancelAnimationFrame(rafId) })
 .nd-cta { display: block; width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 9px; background: var(--graph); color: #F3F4F6; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; &:hover { opacity: 0.9; } &:disabled { background: var(--color-bg-layout); color: var(--color-text-disabled); cursor: not-allowed; opacity: 1; } }
 .nd-gap { margin-top: var(--spacing-8); color: var(--color-text-tertiary); font-size: var(--font-size-12); line-height: 1.6; }
 .node-meta { margin-top: var(--spacing-4); }
-.health-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; &.good { background: var(--good); } &.warn { background: var(--gap); } &.miss { background: var(--faint); } }
 .asset-preview { display: grid; gap: 6px; }
 .asset-item { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: center; padding: 7px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.55); font-size: 11px; }
 .asset-thumb { width: 28px; height: 28px; border-radius: 7px; background: rgba(124, 58, 237, 0.1); display: flex; align-items: center; justify-content: center; color: #7c3aed; }

@@ -51,6 +51,20 @@ func (e *Engine) RegisterNativeHandler(name string, handler NativeHandler) error
 	return nil
 }
 
+// RegisterExplicit binds a compiled, page-only Skill to its native handler.
+// These bindings never participate in the general keyword matcher.
+func (e *Engine) RegisterExplicit(pack SkillPack, handler NativeHandler) error {
+	if pack.ID == "" || pack.Name == "" || e.packs[pack.ID] != nil {
+		return fmt.Errorf("invalid or duplicate skill %q", pack.ID)
+	}
+	pack.Runtime = SkillRuntime{Handler: pack.ID, Invocation: "explicit"}
+	if err := e.RegisterNativeHandler(pack.ID, handler); err != nil {
+		return err
+	}
+	e.packs[pack.ID] = &pack
+	return nil
+}
+
 // Load 从目录加载技能包。
 func (e *Engine) Load(dir string) error {
 	packs, err := LoadPacks(dir)

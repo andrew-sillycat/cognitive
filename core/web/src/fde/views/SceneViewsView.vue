@@ -7,7 +7,7 @@
       </span>
       <div class="grow"></div>
       <button
-        v-if="catalog?.solution_views?.length"
+        v-if="!recordTarget && catalog?.solution_views?.length"
         type="button"
         :aria-expanded="showSolutions"
         @click="showSolutions = !showSolutions"
@@ -15,7 +15,7 @@
         方案视图诊断 ({{ catalog.solution_views.length }})
       </button>
       <button type="button" :disabled="busy" @click="reload">刷新</button>
-      <button v-if="catalog?.can_write && !draft" type="button" class="primary" :disabled="busy || !catalog.entities.length" @click="create">
+      <button v-if="!recordTarget && catalog?.can_write && !draft" type="button" class="primary" :disabled="busy || !catalog.entities.length" @click="create">
         ＋ 新建视图
       </button>
     </header>
@@ -44,7 +44,20 @@
       </div>
     </section>
 
-    <div v-if="catalog" class="split">
+    <section v-if="catalog && recordTarget" class="record-views" aria-label="适用的场景视图">
+      <h2>{{ entityName(recordTarget.entity) }} · {{ recordTarget.record }}</h2>
+      <p v-if="recordViews.length">选择一个已发布的场景视图，继续核查当前对象。</p>
+      <p v-else role="status">当前对象类型暂无可用的已发布场景视图。</p>
+      <router-link v-for="view in recordViews" :key="view.id" class="open-published-link"
+        :to="sceneForRecord(route.query, catalog.base, view, recordTarget.record)">
+        {{ view.published_name || view.name }} · v{{ view.published_revision }} →
+      </router-link>
+      <router-link :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: recordTarget.entity, instance: recordTarget.record } }">
+        查看对象档案
+      </router-link>
+    </section>
+
+    <div v-else-if="catalog" class="split">
       <aside aria-label="视图目录">
         <div class="row"><h3>视图目录</h3><small>{{ catalog.views.length }}</small></div>
         <div class="entries">
@@ -427,10 +440,11 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import ScenePublicationSummary from '../components/ScenePublicationSummary.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
+import { publishedInstanceViews, sceneForRecord } from '../composables/sceneNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import {
   effectivePerspectives,
@@ -454,8 +468,14 @@ import {
 } from '../api/sceneViews.api'
 
 const route = useRoute()
+const router = useRouter()
+const recordTarget = computed(() => {
+  const { entity, record } = route.query
+  return typeof entity === 'string' && entity && typeof record === 'string' && record ? { entity, record } : undefined
+})
 const message = useMessage()
 const catalog = shallowRef<SceneCatalog>()
+const recordViews = computed(() => publishedInstanceViews(catalog.value, recordTarget.value?.entity || ''))
 const current = shallowRef<SceneView>()
 const draft = ref<ViewDraft>()
 const preview = ref(false)
@@ -934,6 +954,13 @@ async function sync(command?: Parameters<typeof sceneCatalog>[1]) {
     const next = data.views.find(v => v.id === id)
     catalog.value = data
     draft.value = undefined
+    if (recordTarget.value) {
+      const [view] = recordViews.value
+      if (view && recordViews.value.length === 1) {
+        void router.replace(sceneForRecord(route.query, data.base, view, recordTarget.value.record))
+      }
+      return
+    }
     if (previous && previous.base !== data.base) {
       lastRecord = undefined
       current.value = undefined
@@ -962,6 +989,7 @@ onMounted(() => {
   window.addEventListener('cognitive:view-invalidated', invalidateView)
   void reload()
 })
+onBeforeRouteUpdate(() => !busy.value && canDiscard())
 onBeforeRouteLeave(() => !busy.value && canDiscard())
 onBeforeUnmount(() => {
   window.removeEventListener('cognitive:view-invalidated', invalidateView)
@@ -983,6 +1011,8 @@ onBeforeUnmount(() => {
   --sv-ink:#f0f4fa; --sv-body:#d4dde9; --sv-sub:#a4b2c7; --sv-blue:#92b7ff;
   --sv-selected:#213758; --sv-on:#102342; --sv-danger:#ff9d9f; color-scheme:dark;
 }
+.record-views { display:grid; justify-items:start; gap:14px; padding:var(--sv-pad); }
+.record-views a { color:var(--sv-blue); }
 .scenes * { box-sizing:border-box; min-width:0 }
 h1,h2,h3,h4,p { margin:0; overflow-wrap:anywhere }
 h1,h2,h3,h4 { font-weight:600; color:var(--sv-ink) }

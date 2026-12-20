@@ -765,8 +765,7 @@ function jumpToReasoning() {
   line-height: 1.4;
 }
 
-.chip,
-.mock-tag {
+.chip {
   display: inline-flex;
   align-items: center;
   width: max-content;
@@ -793,13 +792,6 @@ function jumpToReasoning() {
 .chip.gray {
   background: rgba(100, 116, 139, 0.16);
   color: var(--missing);
-}
-
-.mock-tag {
-  margin-left: var(--spacing-6);
-  background: color-mix(in srgb, var(--orange-8), transparent 88%);
-  color: var(--orange-8);
-  font-weight: var(--font-weight-regular);
 }
 
 .detail {

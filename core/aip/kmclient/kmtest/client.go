@@ -1,13 +1,15 @@
-package km
+package kmtest
 
 import (
 	"fmt"
 	"strings"
 	"sync"
 	"sync/atomic"
+
+	km "dintal.io/harvest/aip/kmclient"
 )
 
-// MockClient 内存 mock — dintal-km 不可达时使用
+// MockClient 仅供知识库用例使用
 type MockClient struct {
 	seq  atomic.Int64
 	mu   sync.RWMutex
@@ -30,13 +32,13 @@ func (m *MockClient) GetParseStatus(docID string) (int, int, error) {
 	return 3, 100, nil
 }
 
-func (m *MockClient) Retrieval(question, kbID string, topK int) ([]RetrievalChunk, error) {
+func (m *MockClient) Retrieval(question, kbID string, topK int) ([]km.RetrievalChunk, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
-	var results []RetrievalChunk
+	var results []km.RetrievalChunk
 	for docID, content := range m.docs {
 		if strings.Contains(content, question) || containsAny(content, question) {
-			results = append(results, RetrievalChunk{Content: content, DocName: docID, DocID: docID, Score: 0.8})
+			results = append(results, km.RetrievalChunk{Content: content, DocName: docID, DocID: docID, Score: 0.8})
 		}
 	}
 	if len(results) > topK {

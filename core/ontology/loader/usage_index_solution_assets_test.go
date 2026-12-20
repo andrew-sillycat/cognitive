@@ -8,8 +8,7 @@ import (
 
 func TestBuildUsageIndexTracksFinalSolutionAssets(t *testing.T) {
 	model := &schema.OntologyModel{
-		AnalysisSpecs:   []schema.AnalysisSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "analysis"}, MetricRefs: []string{"metric"}, MethodRefs: []string{"method"}, SectionRefs: []string{"section"}, FunctionRefs: []string{"function"}}},
-		MetricSpecs:     []schema.MetricSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "metric"}}},
+		AnalysisSpecs:   []schema.AnalysisSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "analysis"}, MethodRefs: []string{"method"}, SectionRefs: []string{"section"}, FunctionRefs: []string{"function"}}},
 		AnalysisMethods: []schema.AnalysisMethodSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "method"}, FunctionRef: "function"}},
 		Functions:       []schema.FunctionSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "function"}}},
 		ReportSections:  []schema.ReportSectionSpec{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "section"}, AnalysisRefs: []string{"analysis"}}},
@@ -18,9 +17,9 @@ func TestBuildUsageIndexTracksFinalSolutionAssets(t *testing.T) {
 	}
 
 	idx := BuildUsageIndex(model)
-	metric := idx.SolutionAssetUsage["metric_spec:metric"]
-	if metric == nil || len(metric.UsedBy) != 1 || metric.UsedBy[0].RefererID != "analysis" {
-		t.Fatalf("metric usage = %+v", metric)
+	method := idx.SolutionAssetUsage["analysis_method_spec:method"]
+	if method == nil || len(method.UsedBy) != 1 || method.UsedBy[0].RefererID != "analysis" {
+		t.Fatalf("method usage = %+v", method)
 	}
 	section := idx.SolutionAssetUsage["report_section_spec:section"]
 	if section == nil || len(section.UsedBy) != 2 {

@@ -30,7 +30,7 @@ func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 		t.Fatal(err)
 	}
 	snap := snapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}
-	ingest := factingestion.NewIngestService(snap, tasks, nil, "").WithPipelineRuntimeAdapters(transportRuntimeAdapters())
+	ingest := factingestion.NewIngestService(snap, tasks, "").WithPipelineRuntimeAdapters(transportRuntimeAdapters())
 	handler := NewHandler(Deps{Ingest: ingest})
 
 	registryResp := httptest.NewRecorder()
@@ -170,7 +170,7 @@ func TestIngestPipelineHTTP_CreateTaskFromInboxAndOpenEditableDefinition(t *test
 	}
 	tasks := factingestion.NewMemIngestTaskStore()
 	snap := snapshot.Static{Model: &schema.OntologyModel{Domain: "enterprise-knowledge", Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {Alias: "组织"}}}}
-	handler := NewHandler(Deps{Ingest: factingestion.NewIngestService(snap, tasks, nil, dir), Snapshot: snap})
+	handler := NewHandler(Deps{Ingest: factingestion.NewIngestService(snap, tasks, dir), Snapshot: snap})
 
 	typesResp := httptest.NewRecorder()
 	handler.ServeHTTP(typesResp, httptest.NewRequest(http.MethodGet, "/api/ontology/model-pack/active/types", nil))
@@ -247,7 +247,7 @@ func TestIngestBackfillHTTP_CreatesOrderedTenantScopedPeriodTasks(t *testing.T) 
 			"Fact": {IdentityFields: []string{"code"}, Properties: map[string]schema.PropertyDef{"code": {Type: "string", Required: true}}},
 		},
 	}}
-	handler := NewHandler(Deps{Ingest: factingestion.NewIngestService(snap, factingestion.NewMemIngestTaskStore(), nil, ""), Snapshot: snap})
+	handler := NewHandler(Deps{Ingest: factingestion.NewIngestService(snap, factingestion.NewMemIngestTaskStore(), ""), Snapshot: snap})
 	body, _ := json.Marshal(map[string]any{
 		"name": "2025 月度历史回填", "target_types": []string{"Fact"},
 		"ontology_domain": "economic", "ontology_version": "1.0.0",

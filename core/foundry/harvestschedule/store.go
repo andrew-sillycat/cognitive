@@ -62,10 +62,6 @@ func (s *MemScheduleStore) Delete(_ context.Context, id string) error {
 // DataSourceInfoProvider 数据源信息提供者。
 // 给 ScheduleItem 补 src_name/host/src_type/src_cat 等衍生字段，
 // 以及为新建调度弹窗提供对象列表（表/端点/路径）。
-//
-// 现状（Gap）：cognitive.DataSourceService 只暴露 ListDataSources（仅 Key/Name/FieldCount/Status）
-// 与 GetDataSourceSchema（字段列表）。host/src_type/src_cat 暂无来源，先用桩实现返回空串，
-// Objects 先返回空 items。后续补真实数据源元信息后替换实现。
 type DataSourceInfoProvider interface {
 	// Info 按 src_id 返回数据源基本信息（name/type/category/host/db/status）。
 	Info(ctx context.Context, srcID string) (DataSourceInfo, error)
@@ -81,16 +77,4 @@ type DataSourceInfo struct {
 	Host     string
 	DB       string
 	Status   string // ok | err | pending
-}
-
-// NoopDataSourceInfoProvider 桩实现，返回空信息与空对象列表。
-// 用于数据源元信息接口未就绪前的装配占位。
-type NoopDataSourceInfoProvider struct{}
-
-func (NoopDataSourceInfoProvider) Info(_ context.Context, _ string) (DataSourceInfo, error) {
-	return DataSourceInfo{Status: "pending"}, nil
-}
-
-func (NoopDataSourceInfoProvider) Objects(_ context.Context, _ string) ([]string, error) {
-	return []string{}, nil
 }

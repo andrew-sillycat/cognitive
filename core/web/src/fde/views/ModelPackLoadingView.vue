@@ -24,7 +24,6 @@
             orchestrations: dashIfNull(activeResult.data.stats.orchestrations),
             journeys: dashIfNull(activeResult.data.stats.journeys),
             analysis_specs: dashIfNull(activeResult.data.stats.analysis_specs),
-            metric_specs: dashIfNull(activeResult.data.stats.metric_specs),
             workflows: dashIfNull(activeResult.data.stats.workflows)
           }) }}
         </div>
@@ -139,7 +138,7 @@
               </span>
             </span>
             <span class="st-col st-col-stats">
-              {{ dashIfNull(pack.stats.entities) }} / {{ dashIfNull(pack.stats.journeys) }} / {{ dashIfNull(pack.stats.analysis_specs) }} / {{ dashIfNull(pack.stats.metric_specs) }} / {{ dashIfNull(pack.stats.workflows) }}
+              {{ dashIfNull(pack.stats.entities) }} / {{ dashIfNull(pack.stats.journeys) }} / {{ dashIfNull(pack.stats.analysis_specs) }} / {{ dashIfNull(pack.stats.workflows) }}
             </span>
             <span class="st-col st-col-ops">
               <NButton

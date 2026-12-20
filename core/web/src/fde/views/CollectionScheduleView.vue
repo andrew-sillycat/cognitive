@@ -134,7 +134,6 @@
           <div class="field-label">{{ t('cognitive.harvestSchedule.fMode') }}</div>
           <div class="seg">
             <div :class="['seg-opt', { active: draft.mode === 'cron' }]" @click="draft.mode = 'cron'">{{ t('cognitive.harvestSchedule.modeCron') }}</div>
-            <div :class="['seg-opt', { active: draft.mode === 'event' }]" @click="draft.mode = 'event'">{{ t('cognitive.harvestSchedule.modeEvent') }}</div>
             <div :class="['seg-opt', { active: draft.mode === 'manual' }]" @click="draft.mode = 'manual'">{{ t('cognitive.harvestSchedule.modeManual') }}</div>
           </div>
         </div>
@@ -149,47 +148,24 @@
               @click="draft.cron = p[2]">{{ p[1] }}</span>
           </div>
         </div>
-        <div v-if="draft.mode === 'event'" class="field">
-          <div class="field-label">{{ t('cognitive.harvestSchedule.fEventDesc') }} <span class="hint">{{ t('cognitive.harvestSchedule.fEventHint') }}</span></div>
-          <input v-model="draft.event_desc" class="field-input" :placeholder="t('cognitive.harvestSchedule.fEventHint')">
+        <div v-if="draft.task_type === 'metadata_harvest'" class="field">
+          <div class="field-label">采集目录</div>
+          <select class="field-select" v-model="draft.collector_id">
+            <option value="" disabled>选择当前数据源下的采集器</option>
+            <option v-for="c in availableCollectors" :key="c.id" :value="c.id">{{ c.bucket }}/{{ c.prefix }} · {{ c.id }}</option>
+          </select>
+          <p v-if="collectorError" role="alert">{{ collectorError }}</p>
+          <p v-else-if="draft.src_id && !availableCollectors.length">当前数据源没有已登记的采集器。</p>
+          <p class="hint">按该采集器的目录和排除规则全量执行。保存计划不会执行采集。</p>
         </div>
-        <div v-if="draft.mode === 'manual'" class="manual-hint">{{ t('cognitive.harvestSchedule.fManualHint') }}</div>
+        <p v-else class="hint">对所选数据源的全部登记对象生成来源画像。</p>
+        <p v-if="legacyOptions" role="alert">原计划含当前无法执行的选项。保存将改为全量执行，无附加作业。</p>
         <div class="field">
-          <div class="field-label">{{ t('cognitive.harvestSchedule.fIncr') }}</div>
-          <div class="seg">
-            <div :class="['seg-opt', { active: draft.incr === 'full' }]" @click="draft.incr = 'full'">{{ t('cognitive.harvestSchedule.incrFull') }}</div>
-            <div :class="['seg-opt', { active: draft.incr === 'incremental' }]" @click="draft.incr = 'incremental'">{{ t('cognitive.harvestSchedule.incrIncremental') }}</div>
-          </div>
-        </div>
-        <div v-if="draft.incr === 'incremental'" class="field">
-          <div class="field-label">{{ t('cognitive.harvestSchedule.fCursor') }}</div>
-          <input v-model="draft.cursor" class="field-input mono" placeholder="updated_at / file_mtime">
-        </div>
-        <div v-if="selectedSourceObjects.length" class="field">
-          <div class="field-label">{{ t('cognitive.harvestSchedule.fRange') }} <span class="hint">{{ t('cognitive.harvestSchedule.fRangeHint') }}</span></div>
-          <div class="range-grid">
-            <label v-for="o in selectedSourceObjects" :key="o" :class="['range-item', { checked: draft.range.includes(o) }]">
-              <input type="checkbox" :checked="draft.range.includes(o)" @change="toggleRange(o, ($event.target as HTMLInputElement).checked)">
-              <span>{{ o }}</span>
-            </label>
-          </div>
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <div class="field-label">{{ t('cognitive.harvestSchedule.fOptions') }}</div>
-          <div class="toggle-row">
-            <div class="toggle-label">{{ t('cognitive.harvestSchedule.optProfile') }}<span class="sub">{{ t('cognitive.harvestSchedule.optProfileSub') }}</span></div>
-            <button :class="['switch', { on: draft.profile }]" @click="draft.profile = !draft.profile"></button>
-          </div>
-          <div class="toggle-row">
-            <div class="toggle-label">{{ t('cognitive.harvestSchedule.optDrift') }}<span class="sub">{{ t('cognitive.harvestSchedule.optDriftSub') }}</span></div>
-            <button :class="['switch', { on: draft.drift_check }]" @click="draft.drift_check = !draft.drift_check"></button>
-          </div>
           <div class="toggle-row">
             <div class="toggle-label">{{ t('cognitive.harvestSchedule.optOnFail') }}</div>
             <select v-model="draft.on_fail" class="field-select" style="width:120px">
               <option value="retry">{{ t('cognitive.harvestSchedule.onFailRetry') }}</option>
               <option value="skip">{{ t('cognitive.harvestSchedule.onFailSkip') }}</option>
-              <option value="halt">{{ t('cognitive.harvestSchedule.onFailHalt') }}</option>
             </select>
           </div>
           <div v-if="draft.on_fail === 'retry'" class="toggle-row">
@@ -214,6 +190,8 @@ import { NModal, useMessage } from 'naive-ui'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { getDatasourcesList } from '../api/businessMap.api'
 import {
+  getDirectoryCollectors,
+  type DirectoryCollector,
   getHarvestScheduleStats,
   getHarvestSchedules,
   saveHarvestSchedule,
@@ -292,51 +270,50 @@ watch(searchQ, () => { schedOffset.value = 0; void loadSchedules() })
 watch(runView, () => { schedOffset.value = 0; void loadSchedules() })
 watch([schedOffset, schedLimit], () => { void loadSchedules() })
 
-// 数据源对象列表（用于采集范围勾选）。后端 DatasourceItemContract 没有对象列表字段，
-// 用 type/name 作为可选项占位；真实对象需后端补 objects 字段。
-const selectedSourceObjects = computed<string[]>(() => {
-  const src = sourceOptions.value.find(o => o.id === draft.src_id)
-  if (!src) return []
-  // DatasourceItemContract 无 objects 字段，暂以 host/type 生成占位项
-  return [src.type, src.host].filter(Boolean)
-})
+const collectors = ref<DirectoryCollector[]>([])
+const collectorError = ref('')
+const legacyOptions = ref(false)
+const availableCollectors = computed(() => collectors.value.filter(c => c.source_id === draft.src_id))
 
 // ── modal draft ──
 const modalVisible = ref(false)
 const editingId = ref<string | null>(null)
 const modalTitle = computed(() => editingId.value ? t('cognitive.harvestSchedule.modalTitleEdit') : t('cognitive.harvestSchedule.modalTitleNew'))
 const draft = reactive<HarvestSchedulePayload>({
-  src_id: '',
+  src_id: '', collector_id: '',
   task_name: '元数据采集',
   task_type: 'metadata_harvest',
   mode: 'cron',
   cron: '0 0 2 * * ?',
   event: 'object_created',
   event_desc: '',
-  incr: 'incremental',
-  cursor: 'updated_at',
+  incr: 'full',
+  cursor: '',
   range: [],
-  profile: true,
-  drift_check: true,
+  profile: false,
+  drift_check: false,
   on_fail: 'retry',
   retry_max: 3
 })
 
 function resetDraft(): void {
   Object.assign(draft, {
-    src_id: '', task_name: '元数据采集', task_type: 'metadata_harvest', mode: 'cron',
-    cron: '0 0 2 * * ?', event: 'object_created', event_desc: '', incr: 'incremental',
-    cursor: 'updated_at', range: [], profile: true, drift_check: true, on_fail: 'retry', retry_max: 3
+    src_id: '', collector_id: '', task_name: '元数据采集', task_type: 'metadata_harvest', mode: 'cron',
+    cron: '0 0 2 * * ?', event: 'object_created', event_desc: '', incr: 'full',
+    cursor: '', range: [], profile: false, drift_check: false, on_fail: 'retry', retry_max: 3
   })
 }
 
-function onSourceChange(): void {
-  draft.range = []
-}
-
-function toggleRange(obj: string, checked: boolean): void {
-  if (checked) { if (!draft.range.includes(obj)) draft.range.push(obj) }
-  else { draft.range = draft.range.filter(x => x !== obj) }
+watch(modalVisible, async visible => {
+  if (!visible) return
+  collectors.value = []
+  collectorError.value = ''
+  const result = await getDirectoryCollectors()
+  if (result.data) collectors.value = result.data.collectors
+  else collectorError.value = result.message || '无法读取采集器列表'
+})
+function onSourceChange() {
+  draft.collector_id = ''
 }
 
 function openNewModal(): void {
@@ -344,6 +321,7 @@ function openNewModal(): void {
     message.warning(t('cognitive.harvestSchedule.noSourceForNew'))
     return
   }
+  legacyOptions.value = false
   editingId.value = null
   resetDraft()
   modalVisible.value = true
@@ -351,11 +329,12 @@ function openNewModal(): void {
 
 function openEditModal(s: HarvestScheduleItem): void {
   editingId.value = s.id
+  legacyOptions.value = !!(s.range?.length || s.scope || s.incr !== 'full' || s.profile || s.drift_check || s.mode === 'event' || s.on_fail === 'halt')
   Object.assign(draft, {
-    src_id: s.src_id, task_name: s.task_name, task_type: s.task_type, mode: s.mode,
-    cron: s.cron ?? '0 0 2 * * ?', event: s.event ?? 'object_created', event_desc: s.event_desc ?? '',
-    incr: (s.incr || 'incremental') as 'full' | 'incremental', cursor: s.cursor ?? 'updated_at',
-    range: [...s.range], profile: s.profile, drift_check: s.drift_check, on_fail: s.on_fail, retry_max: s.retry_max
+    src_id: s.src_id, collector_id: s.collector_id || '', task_name: s.task_name, task_type: s.task_type,
+    mode: s.mode === 'event' ? 'manual' : s.mode, cron: s.cron ?? '0 0 2 * * ?', event: '', event_desc: '',
+    incr: 'full', cursor: '', range: [], profile: false, drift_check: false,
+    on_fail: s.on_fail === 'retry' ? 'retry' : 'skip', retry_max: s.retry_max
   })
   modalVisible.value = true
 }
@@ -363,8 +342,12 @@ function openEditModal(s: HarvestScheduleItem): void {
 async function saveSchedule(): Promise<void> {
   if (!draft.src_id) { message.warning(t('cognitive.harvestSchedule.selectSourceFirst')); return }
   if (draft.mode === 'cron' && !draft.cron) { message.warning(t('cognitive.harvestSchedule.fillCron')); return }
+  if (draft.task_type === 'metadata_harvest' && !availableCollectors.value.some(c => c.id === draft.collector_id)) {
+    message.warning('请选择与数据源匹配的采集器')
+    return
+  }
   saving.value = true
-  const res = await saveHarvestSchedule({ ...draft }, editingId.value ?? undefined)
+  const res = await saveHarvestSchedule({ ...draft, collector_id: draft.task_type === 'metadata_harvest' ? draft.collector_id : undefined }, editingId.value ?? undefined)
   saving.value = false
   if (res.state === ServiceStateEnum.Ready) {
     message.success(editingId.value ? '调度已更新' : '调度已创建')
@@ -389,6 +372,7 @@ async function runNow(s: HarvestScheduleItem): Promise<void> {
   } else {
     message.error(res.message || '触发失败')
   }
+  await Promise.all([loadSchedules(), loadStats()])
 }
 
 async function toggleEnable(s: HarvestScheduleItem): Promise<void> {
@@ -430,7 +414,7 @@ function modeLabel(mode: 'cron' | 'event' | 'manual'): string {
 function scheduleRunState(schedule: HarvestScheduleItem): 'running' | 'failed' | 'scheduled' | 'paused' {
   const lastRun = schedule.last_run || ''
   const nextRun = schedule.next_run || ''
-  if (schedule.src_status === 'err' || /失败|failed|error|✗/i.test(lastRun)) return 'failed'
+  if (/失败|failed|error|✗/i.test(lastRun)) return 'failed'
   if (/运行中|排队中|running|queued/i.test(`${lastRun} ${nextRun}`)) return 'running'
   return schedule.enabled ? 'scheduled' : 'paused'
 }

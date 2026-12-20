@@ -4,6 +4,23 @@ package provider
 type Config struct {
 	Embedding EmbeddingConfig `yaml:"embedding"`
 	LLM       LLMConfig       `yaml:"llm"`
+	Copilot   *CopilotConfig  `yaml:"copilot"`
+}
+
+// Copilot is a complete override. Never inherit a key from another provider.
+type CopilotConfig struct {
+	CopilotEndpoint `yaml:",inline"`
+	AllowLocalDemo  bool              `yaml:"allow_local_demo"`
+	Alternatives    []CopilotEndpoint `yaml:"alternatives"`
+}
+
+type CopilotEndpoint struct {
+	LLMConfig           `yaml:",inline"`
+	AllowPrivateNetwork bool   `yaml:"allow_private_network"`
+	EnableThinking      *bool  `yaml:"enable_thinking"`
+	TimeoutSeconds      int    `yaml:"timeout_seconds"`
+	ContextWindow       int    `yaml:"context_window"`
+	Tokenizer           string `yaml:"tokenizer"`
 }
 
 type EmbeddingConfig struct {

@@ -198,6 +198,12 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 				return
 			}
 			tenantID := resolveAuthenticatedTenant(r, body.TenantID)
+			if tenantID != "" && tenantID == s.deps.PilotTenant {
+				if _, ok := authn.PrincipalFromContext(r.Context()); !ok || !hasFactoryPermission(r, "factory:read") {
+					writeJSONStatus(w, 403, map[string]string{"error": "authenticated reviewer required"})
+					return
+				}
+			}
 			actorID := resolveAuthenticatedActorID(r, body.SealingActorID)
 			res, err := s.deps.Operational.SealCase(r.Context(), tenantID, caseID, actorID)
 			if err != nil {
@@ -225,6 +231,26 @@ func (s *server) handleOperationalArtifacts(w http.ResponseWriter, r *http.Reque
 			return
 		}
 		writeJSONStatus(w, http.StatusCreated, res)
+		return
+	}
+	if len(tail) == 2 && tail[1] == "verify" && r.Method == http.MethodPost {
+		principal, ok := authn.PrincipalFromContext(r.Context())
+		if !ok || principal.Subject == "" || principal.OrgID == "" || principal.TenantID == "" || !hasFactoryPermission(r, "factory:read") {
+			writeJSONStatus(w, 403, map[string]string{"error": "authenticated reviewer required"})
+			return
+		}
+		var body struct {
+			CaseID      string `json:"case_id"`
+			ContentHash string `json:"content_hash"`
+		}
+		if !decodeStrictJSON(w, r, &body) {
+			return
+		}
+		if err := s.deps.Operational.VerifyArtifact(r.Context(), principal.TenantID, body.CaseID, tail[0], body.ContentHash, principal.Subject); err != nil {
+			writeOperationalError(w, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
 		return
 	}
 	if len(tail) == 2 && tail[1] == "authorize-reuse" && r.Method == http.MethodPost {
@@ -507,6 +533,11 @@ func (s *server) handleOperationalProposals(w http.ResponseWriter, r *http.Reque
 			return
 		}
 		req.TenantID = resolveAuthenticatedTenant(r, req.TenantID)
+		// Unstructured patches have no action, rule runs or signed preflight.
+		if req.TenantID != "" && req.TenantID == s.deps.PilotTenant {
+			writeJSONStatus(w, 403, map[string]string{"error": "试点租户的变更请从案卷场景预检并提交"})
+			return
+		}
 		req.ProposedByKind, req.ProposedByID = resolveAuthenticatedActor(r, req.ProposedByKind, req.ProposedByID)
 		res, err := s.deps.Operational.SubmitProposal(r.Context(), &req)
 		if err != nil {

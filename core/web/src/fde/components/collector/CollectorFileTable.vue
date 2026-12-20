@@ -10,10 +10,7 @@
       </select>
       <select v-model="filterType" class="inp inp-sm">
         <option value="">全部类型</option>
-        <option value="pdf">pdf</option>
-        <option value="docx">docx</option>
-        <option value="xlsx">xlsx</option>
-        <option value="ofd">ofd</option>
+        <option v-for="ext in new Set(files.map(f => f.ext))" :key="ext" :value="ext">{{ ext }}</option>
       </select>
       <input v-model="searchQuery" class="inp inp-sm inp-search" placeholder="搜文件名/标签…">
       <span class="fcnt">匹配 {{ filteredFiles.length }} / {{ files.length }}</span>

@@ -6,7 +6,6 @@ import (
 )
 
 // Recommender 是一类推荐能力 = 一组探针 + 候选 kind + 落库目标（规格 §1）。
-// 指标探查 = 度量/维度探针集 → term_registry。
 type Recommender struct {
 	CapabilityID string
 	Probes       []Probe
@@ -27,15 +26,6 @@ func NewEngine(refiner Refiner) *Engine {
 		recommenders: map[string]*Recommender{},
 		refiner:      refiner,
 	}
-}
-
-// NewDefaultEngine 构造并注册平台内置推荐能力（当前：指标探查 L0）。
-// refiner 可为 nil（L3 LLM 归框架，未接时退化到确定性结果）。
-// 供 cmd/服务装配处共享：熔炉坊与平台能力清单看同一引擎。
-func NewDefaultEngine(refiner Refiner) *Engine {
-	e := NewEngine(refiner)
-	e.Register(NewMetricRecommender())
-	return e
 }
 
 // Register 注册一个推荐能力。重复 CapabilityID 覆盖。

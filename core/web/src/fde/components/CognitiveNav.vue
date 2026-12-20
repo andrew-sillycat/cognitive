@@ -43,6 +43,7 @@
 import { onClickOutside, useEventListener } from '@vueuse/core'
 import { computed, nextTick, ref, watch } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRoute, type NavigationFailure } from 'vue-router'
+import { graphPage, objectPages } from '../composables/explorationNavigation'
 import { ontologyRoutes } from '../composables/ontologyNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
@@ -60,16 +61,12 @@ const items = [
     related: ontologyRoutes
   },
   {
-    name: 'CognitiveObjectExplorer', label: '对象浏览', description: '查看对象实例、对象集、事实图谱与语义溯源',
-    icon: 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0Zm0 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
-    related: ['CognitiveObjectSets', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveExperienceCenter']
+    name: 'CognitiveObjectExplorer', label: '业务探索', description: '查找对象、查看档案，追踪对象之间的关系',
+    icon: 'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5',
+    related: [...objectPages, graphPage]
   },
   {
-    name: 'CognitiveGraphReasoning', label: '关联分析', description: '邻域展开、多跳寻径、互保闭环、股权穿透与情景推演',
-    icon: 'M6 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8 7h8M6 9v6m12-6v6M8 17h8'
-  },
-  {
-    name: 'CognitiveSceneViews', label: '场景视图', description: '配置、发布和使用多视角场景办案工作台',
+    name: 'CognitiveSceneViews', label: '场景视图', description: '按业务场景核对证据、查看风险、提交处理意见',
     icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M10 9v12',
     related: ['CognitiveSceneViewPublished']
   },
@@ -84,7 +81,7 @@ const items = [
   {
     name: 'CognitiveAiOrchestration', label: 'AI 编排', description: '配置智能体、AI Logic 与工具',
     icon: 'M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6',
-    related: ['CognitiveAiWorkbench', 'CognitiveAgentChat']
+    related: ['CognitiveAiWorkbench']
   },
   {
     name: 'CognitiveDeveloperConsole', label: '开发者控制台', description: '管理 OSDK 应用范围、实时 SDK 文档与 Ontology MCP',

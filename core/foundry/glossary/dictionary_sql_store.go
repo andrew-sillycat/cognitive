@@ -16,14 +16,11 @@ type SQLDictionaryStore struct {
 	db  *sqlutil.DB
 }
 
-// NewSQLDictionaryStore 初始化表结构并在首次空库时写入默认工作区种子码表（记录 seeded 标记，删除后重启不复活）。
+// NewSQLDictionaryStore 初始化工作区编码字典存储。
 func NewSQLDictionaryStore(ctx context.Context, db *sql.DB) (*SQLDictionaryStore, error) {
 	s := &SQLDictionaryStore{raw: db, db: sqlutil.Wrap(db)}
 	if err := s.ensureSchema(ctx); err != nil {
 		return nil, err
-	}
-	if err := s.seedOnce(ctx); err != nil {
-		_ = err
 	}
 	return s, nil
 }
@@ -43,42 +40,12 @@ func (s *SQLDictionaryStore) ensureSchema(ctx context.Context) error {
 			seq      INT NOT NULL,
 			PRIMARY KEY (dict_key, code)
 		)`,
-		`CREATE TABLE IF NOT EXISTS source_dictionary_meta (
-			meta_key VARCHAR(64) PRIMARY KEY,
-			meta_val VARCHAR(64) NOT NULL
-		)`,
 	} {
 		if _, err := s.raw.ExecContext(ctx, ddl); err != nil {
 			return fmt.Errorf("source_dictionary_store: ensure schema: %w", err)
 		}
 	}
 	return nil
-}
-
-func (s *SQLDictionaryStore) seedOnce(ctx context.Context) error {
-	var marker string
-	err := s.db.QueryRowContext(ctx, `SELECT meta_val FROM source_dictionary_meta WHERE meta_key = ?`, "seeded").Scan(&marker)
-	if err == nil && marker == "1" {
-		return nil
-	}
-	if err != nil && !errors.Is(err, sql.ErrNoRows) {
-		return err
-	}
-	var count int
-	if err := s.raw.QueryRowContext(ctx, `SELECT COUNT(*) FROM source_dictionary`).Scan(&count); err != nil {
-		return err
-	}
-	if count == 0 {
-		mem := NewMemDictionaryStore()
-		seeds, _ := mem.List(ctx)
-		for i := range seeds {
-			if err := s.Save(ctx, &seeds[i]); err != nil {
-				return err
-			}
-		}
-	}
-	_, err = s.db.ExecContext(ctx, `INSERT INTO source_dictionary_meta (meta_key, meta_val) VALUES (?, ?)`, "seeded", "1")
-	return err
 }
 
 func (s *SQLDictionaryStore) List(ctx context.Context) ([]Dictionary, error) {

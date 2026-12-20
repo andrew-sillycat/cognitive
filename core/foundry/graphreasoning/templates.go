@@ -65,6 +65,9 @@ func ValidateTemplate(m *schema.OntologyModel, p schema.GraphReasoningPreset) er
 			}
 		}
 	}
+	if p.AllowCopilot && p.Algorithm == "simulate" {
+		return fmt.Errorf("情景推演不支持发布到全局助手")
+	}
 	for _, key := range p.LockedParameters {
 		if key != "max_hops" && !(key == "threshold_bps" && p.Algorithm == "penetrate") && !(key == "relations" && p.Algorithm == "cycles") {
 			return fmt.Errorf("无法固定参数 %q", key)

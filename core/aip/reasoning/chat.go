@@ -4,8 +4,11 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -16,13 +19,19 @@ type ChatClient interface {
 
 // OpenAIChatClient 调用 OpenAI 兼容 /v1/chat/completions
 type OpenAIChatClient struct {
-	BaseURL      string
-	APIKey       string
-	Model        string
-	MaxTokens    int
-	SystemPrompt string
-	Client       *http.Client
+	BaseURL            string
+	APIKey             string
+	Model              string
+	MaxTokens          int
+	EnableThinking     *bool
+	LlamaContextWindow int
+	SystemPrompt       string
+	Client             *http.Client
 }
+
+func (c *OpenAIChatClient) ModelName() string { return c.Model }
+
+var ErrContextWindow = errors.New("chat context limit exceeded")
 
 const chatSystemPrompt = `你是 Cognitive 的智能助手。你的职责：
 1. 友好地回答用户的问候和闲聊
@@ -50,27 +59,19 @@ func (c *OpenAIChatClient) Chat(ctx context.Context, query string) (string, erro
 		{"role": "system", "content": system},
 		{"role": "user", "content": query},
 	}
-	body, _ := json.Marshal(map[string]any{
+	payload := map[string]any{
 		"model":      c.Model,
 		"messages":   messages,
 		"max_tokens": maxTokens,
-	})
-
-	req, err := http.NewRequestWithContext(ctx, "POST", c.BaseURL+"/chat/completions", bytes.NewReader(body))
-	if err != nil {
-		return "", fmt.Errorf("chat: build request: %w", err)
 	}
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Authorization", "Bearer "+c.APIKey)
-
-	resp, err := client.Do(req)
-	if err != nil {
-		return "", fmt.Errorf("chat: request: %w", err)
+	if c.EnableThinking != nil {
+		payload["chat_template_kwargs"] = map[string]bool{"enable_thinking": *c.EnableThinking}
 	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != 200 {
-		return "", fmt.Errorf("chat: status %d", resp.StatusCode)
+	body, _ := json.Marshal(payload)
+	if c.LlamaContextWindow > 0 {
+		if err := c.checkLlamaContext(ctx, client, body, maxTokens); err != nil {
+			return "", err
+		}
 	}
 
 	var result struct {
@@ -80,15 +81,67 @@ func (c *OpenAIChatClient) Chat(ctx context.Context, query string) (string, erro
 			} `json:"message"`
 		} `json:"choices"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
-		return "", fmt.Errorf("chat: decode: %w", err)
+	if err := c.post(ctx, client, c.BaseURL+"/chat/completions", body, &result); err != nil {
+		return "", err
 	}
 	if len(result.Choices) == 0 {
 		return "", fmt.Errorf("chat: no choices returned")
 	}
 	content := result.Choices[0].Message.Content
-	if content == "" {
+	if strings.TrimSpace(content) == "" {
 		return "", fmt.Errorf("chat: empty answer")
 	}
 	return content, nil
+}
+
+// llama.cpp applies the model's own chat template and tokenizer, including
+// special tokens. Count the complete prompt before starting generation.
+func (c *OpenAIChatClient) checkLlamaContext(ctx context.Context, client *http.Client, body []byte, reserve int) error {
+	root := strings.TrimSuffix(c.BaseURL, "/v1")
+	var rendered struct {
+		Prompt string `json:"prompt"`
+	}
+	if err := c.post(ctx, client, root+"/apply-template", body, &rendered); err != nil {
+		return err
+	}
+	if rendered.Prompt == "" {
+		return errors.New("chat: missing rendered prompt")
+	}
+	input, _ := json.Marshal(map[string]any{"content": rendered.Prompt, "add_special": false, "parse_special": true})
+	var result struct {
+		Tokens []int `json:"tokens"`
+	}
+	if err := c.post(ctx, client, root+"/tokenize", input, &result); err != nil {
+		return err
+	}
+	if len(result.Tokens) == 0 {
+		return errors.New("chat: missing token count")
+	}
+	if len(result.Tokens) > c.LlamaContextWindow-reserve {
+		return ErrContextWindow
+	}
+	return nil
+}
+
+func (c *OpenAIChatClient) post(ctx context.Context, client *http.Client, endpoint string, body []byte, target any) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(body))
+	if err != nil {
+		return fmt.Errorf("chat: build request: %w", err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	if key := strings.TrimSpace(c.APIKey); key != "" {
+		req.Header.Set("Authorization", "Bearer "+key)
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("chat: request: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("chat: status %d", resp.StatusCode)
+	}
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 32<<20)).Decode(target); err != nil {
+		return fmt.Errorf("chat: decode: %w", err)
+	}
+	return nil
 }

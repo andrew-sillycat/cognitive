@@ -16,6 +16,13 @@ func newTestHandler(t *testing.T) (*Handler, *jobcenter.Center, jobcenter.Store)
 	t.Helper()
 	jcStore := jobcenter.NewMemStore()
 	jc := jobcenter.NewCenter(jcStore, func() string { return "run-x" })
+	for _, kind := range []TaskType{TaskTypeMetadataHarvest, TaskTypeSourceProfile} {
+		if err := jc.RegisterType(jobcenter.JobTypeDescriptor{JobType: string(kind)}, func(context.Context, map[string]any) (jobcenter.ExecResult, error) {
+			return jobcenter.ExecResult{}, nil
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
 	store := NewMemScheduleStore()
 	var seq int
 	idGen := func() string {
@@ -51,11 +58,11 @@ func TestCreateListPagination(t *testing.T) {
 		rec := doJSON(t, mux, http.MethodPost, "/api/harvest/schedules", SchedulePayload{
 			SrcID:    "src-1",
 			TaskName: "元数据采集",
-			TaskType: TaskTypeMetadataHarvest,
+			TaskType: TaskTypeMetadataHarvest, CollectorID: "c1",
 			Mode:     ModeCron,
 			Cron:     "0 0 2 * * ?",
 			Incr:     IncrFull,
-			Range:    []string{"t1"},
+			Range:    []string{},
 			OnFail:   OnFailRetry,
 			RetryMax: 3,
 		})
@@ -102,7 +109,7 @@ func TestFilterByModeAndQuery(t *testing.T) {
 	h.Routes(mux)
 
 	payloads := []SchedulePayload{
-		{SrcID: "s1", TaskName: "元数据采集", TaskType: TaskTypeMetadataHarvest, Mode: ModeCron, Cron: "0 0 2 * * ?", Incr: IncrFull, Range: []string{}, OnFail: OnFailRetry, RetryMax: 1},
+		{SrcID: "s1", TaskName: "元数据采集", TaskType: TaskTypeMetadataHarvest, CollectorID: "c1", Mode: ModeCron, Cron: "0 0 2 * * ?", Incr: IncrFull, Range: []string{}, OnFail: OnFailRetry, RetryMax: 1},
 		{SrcID: "s2", TaskName: "数据画像", TaskType: TaskTypeSourceProfile, Mode: ModeManual, Incr: IncrFull, Range: []string{}, OnFail: OnFailSkip, RetryMax: 1},
 	}
 	for _, p := range payloads {
@@ -141,7 +148,7 @@ func TestToggle(t *testing.T) {
 	h.Routes(mux)
 
 	rec := doJSON(t, mux, http.MethodPost, "/api/harvest/schedules", SchedulePayload{
-		SrcID: "s1", TaskName: "t", TaskType: TaskTypeMetadataHarvest, Mode: ModeCron, Cron: "0 0 2 * * ?",
+		SrcID: "s1", TaskName: "t", TaskType: TaskTypeMetadataHarvest, CollectorID: "c1", Mode: ModeCron, Cron: "0 0 2 * * ?",
 		Incr: IncrFull, Range: []string{}, OnFail: OnFailRetry, RetryMax: 1,
 	})
 	var item ScheduleItem
@@ -170,12 +177,12 @@ func TestStats(t *testing.T) {
 	// 2 cron + 1 manual
 	for i := 0; i < 2; i++ {
 		_ = doJSON(t, mux, http.MethodPost, "/api/harvest/schedules", SchedulePayload{
-			SrcID: "s1", TaskName: "c", TaskType: TaskTypeMetadataHarvest, Mode: ModeCron, Cron: "0 0 2 * * ?",
+			SrcID: "s1", TaskName: "c", TaskType: TaskTypeMetadataHarvest, CollectorID: "c1", Mode: ModeCron, Cron: "0 0 2 * * ?",
 			Incr: IncrFull, Range: []string{}, OnFail: OnFailRetry, RetryMax: 1,
 		})
 	}
 	_ = doJSON(t, mux, http.MethodPost, "/api/harvest/schedules", SchedulePayload{
-		SrcID: "s2", TaskName: "m", TaskType: TaskTypeMetadataHarvest, Mode: ModeManual,
+		SrcID: "s2", TaskName: "m", TaskType: TaskTypeMetadataHarvest, CollectorID: "c1", Mode: ModeManual,
 		Incr: IncrFull, Range: []string{}, OnFail: OnFailRetry, RetryMax: 1,
 	})
 
@@ -222,22 +229,22 @@ func TestUpdate(t *testing.T) {
 	h.Routes(mux)
 
 	rec := doJSON(t, mux, http.MethodPost, "/api/harvest/schedules", SchedulePayload{
-		SrcID: "s1", TaskName: "old", TaskType: TaskTypeMetadataHarvest, Mode: ModeCron, Cron: "0 0 2 * * ?",
+		SrcID: "s1", TaskName: "old", TaskType: TaskTypeMetadataHarvest, CollectorID: "c1", Mode: ModeCron, Cron: "0 0 2 * * ?",
 		Incr: IncrFull, Range: []string{}, OnFail: OnFailRetry, RetryMax: 1,
 	})
 	var item ScheduleItem
 	_ = json.Unmarshal(rec.Body.Bytes(), &item)
 
 	rec = doJSON(t, mux, http.MethodPost, "/api/harvest/schedules/"+item.ID, SchedulePayload{
-		SrcID: "s1", TaskName: "new", TaskType: TaskTypeMetadataHarvest, Mode: ModeCron, Cron: "0 0 3 * * ?",
-		Incr: IncrIncremental, Cursor: "updated_at", Range: []string{}, OnFail: OnFailSkip, RetryMax: 2,
+		SrcID: "s1", TaskName: "new", TaskType: TaskTypeMetadataHarvest, CollectorID: "c1", Mode: ModeCron, Cron: "0 0 3 * * ?",
+		Incr: IncrFull, Range: []string{}, OnFail: OnFailSkip, RetryMax: 2,
 	})
 	if rec.Code != http.StatusOK {
 		t.Fatalf("update: %d %s", rec.Code, rec.Body.String())
 	}
 	var updated ScheduleItem
 	_ = json.Unmarshal(rec.Body.Bytes(), &updated)
-	if updated.TaskName != "new" || updated.Incr != IncrIncremental || updated.RetryMax != 2 {
+	if updated.TaskName != "new" || updated.CollectorID != "c1" || updated.RetryMax != 2 {
 		t.Fatalf("update not applied: %+v", updated)
 	}
 	if updated.ID != item.ID {
@@ -262,5 +269,53 @@ func TestMemStoreCRUD(t *testing.T) {
 	got2, _ := s.Get(ctx, "x")
 	if got2 != nil {
 		t.Fatalf("delete failed")
+	}
+}
+
+func TestScheduleMustTargetCollector(t *testing.T) {
+	p := SchedulePayload{SrcID: "s", TaskType: TaskTypeMetadataHarvest, TaskName: "采集", Mode: ModeManual, Incr: IncrFull, OnFail: OnFailSkip}
+	if validateSchedulePayload(p) == nil {
+		t.Fatal("missing collector accepted")
+	}
+	p.CollectorID = "c"
+	if err := validateSchedulePayload(p); err != nil {
+		t.Fatal(err)
+	}
+	params := buildJobParams(ScheduleItem{SrcID: p.SrcID, CollectorID: p.CollectorID})
+	if params["collector_id"] != "c" || params["src_id"] != "s" {
+		t.Fatal(params)
+	}
+	p.Range = []string{"host"}
+	if validateSchedulePayload(p) == nil {
+		t.Fatal("unsupported partial range accepted")
+	}
+}
+
+// NoopDataSourceInfoProvider 桩实现，返回空信息与空对象列表。
+// 用于数据源元信息接口未就绪前的装配占位。
+type NoopDataSourceInfoProvider struct{}
+
+func (NoopDataSourceInfoProvider) Info(_ context.Context, _ string) (DataSourceInfo, error) {
+	return DataSourceInfo{Status: "pending"}, nil
+}
+
+func (NoopDataSourceInfoProvider) Objects(_ context.Context, _ string) ([]string, error) {
+	return []string{}, nil
+}
+
+func TestManualScheduleCarriesRunIDIntoReport(t *testing.T) {
+	h, _, _ := newTestHandler(t)
+	ctx := context.Background()
+	item, err := h.svc.Create(ctx, SchedulePayload{SrcID: "src", TaskName: "来源画像", TaskType: TaskTypeSourceProfile, Incr: IncrFull, Mode: ModeManual, OnFail: OnFailSkip})
+	if err != nil {
+		t.Fatal(err)
+	}
+	run, err := h.svc.Trigger(ctx, item.ID)
+	if err != nil || run.ScheduleID != item.ID {
+		t.Fatalf("run: %+v %v", run, err)
+	}
+	stats, err := h.svc.Stats(ctx)
+	if err != nil || stats.Today != 1 {
+		t.Fatalf("stats: %+v %v", stats, err)
 	}
 }

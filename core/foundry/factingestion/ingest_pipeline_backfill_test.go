@@ -26,7 +26,7 @@ func TestPipelineBackfill_CreateSortsMaterializesAndIsTenantScoped(t *testing.T)
 	}
 	snapshot := foundrysnapshot.NewLive(backfillTestModel())
 	tasks := NewMemIngestTaskStore()
-	svc := NewIngestService(snapshot, tasks, nil, "")
+	svc := NewIngestService(snapshot, tasks, "")
 	created, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{
 		Name: "2025 月度回填",
 		Sources: []pipeline.PipelineBackfillSourceInput{
@@ -97,7 +97,7 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 	}
 	versionStore := pipeline.NewMemPipelineVersionStore()
 	runStore := pipeline.NewMemPipelineProductionRunStore()
-	svc := NewIngestService(foundrysnapshot.NewLive(backfillTestModel()), NewMemIngestTaskStore(), nil, "").
+	svc := NewIngestService(foundrysnapshot.NewLive(backfillTestModel()), NewMemIngestTaskStore(), "").
 		WithPipelineVersionStore(versionStore).
 		WithPipelineProductionRunStore(runStore)
 	created, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{Name: "顺序回填", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
@@ -173,7 +173,7 @@ func TestPipelineBackfill_EndToEndSerializesTwoPublishedPeriodRuns(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(snapshot, tasks, nil, "").
+	svc := NewIngestService(snapshot, tasks, "").
 		WithPipelineRuntimeAdapters(runtimeAdapters).
 		WithPipelineArtifactStore(artifactStore)
 	backfill, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{Name: "双期运行", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
@@ -245,7 +245,7 @@ func TestPipelineBackfill_ReusesPublishedDesignAsIndependentPeriodDraft(t *testi
 		}
 		sources[index] = pipeline.PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
 	}
-	svc := NewIngestService(foundrysnapshot.NewLive(backfillTestModel()), NewMemIngestTaskStore(), nil, "")
+	svc := NewIngestService(foundrysnapshot.NewLive(backfillTestModel()), NewMemIngestTaskStore(), "")
 	backfill, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{
 		Name: "月报设计复用", Sources: sources, TargetTypes: []string{"Fact"},
 	}, "fde", "tenant-a")

@@ -52,7 +52,7 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 	structured, _ := pipeline.NewStructuredPipelineRuntimeAdapters(artifactStore, PipelineSourceTaskStore(tasks), snapshot, gateway, 100)
 	extractor := fixedPipelineDocumentExtractor{}
 	document, _ := pipeline.NewDocumentPipelineRuntimeAdapters(artifactStore, PipelineSourceTaskStore(tasks), nil, nil, extractor, 4*1024*1024)
-	svc := NewIngestService(snapshot, tasks, nil, "").
+	svc := NewIngestService(snapshot, tasks, "").
 		WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(structured, document)).
 		WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, extractor)).
 		WithPipelineArtifactStore(artifactStore)
@@ -190,7 +190,7 @@ func TestDocumentPipelineSample_FailsClosedForPDFWithoutParser(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(foundrysnapshot.Static{Model: model}, tasks, nil, "").WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, fixedPipelineDocumentExtractor{}))
+	svc := NewIngestService(foundrysnapshot.Static{Model: model}, tasks, "").WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, fixedPipelineDocumentExtractor{}))
 	definition, _ := svc.GetPipelineDefinition(ctx, task.ID)
 	response, err := svc.RunPipelineSample(ctx, task.ID, definition.Metadata.Revision, 10)
 	if err != nil || response.Run == nil || response.Run.Result.Status != "failed" || !strings.Contains(response.Run.Result.Issues[0], "parser for \"pdf\" is not configured") {
@@ -207,7 +207,7 @@ func TestPipelineOperatorAvailability_SeparatesPublishedContractFromRuntime(t *t
 	gateway := foundrygateway.NewObjectGateway(snapshot, newPipelineRuntimeGatewayStore())
 	structured, _ := pipeline.NewStructuredPipelineRuntimeAdapters(store, PipelineSourceTaskStore(tasks), snapshot, gateway, 10)
 	document, _ := pipeline.NewDocumentPipelineRuntimeAdapters(store, PipelineSourceTaskStore(tasks), nil, nil, nil, 1024)
-	svc := NewIngestService(snapshot, tasks, nil, "").
+	svc := NewIngestService(snapshot, tasks, "").
 		WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(structured, document)).
 		WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, nil))
 	availability := svc.PipelineOperatorAvailabilities()

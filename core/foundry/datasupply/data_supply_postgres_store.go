@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"time"
 
 	"dintal.io/ontology/store/sqlutil"
 )
@@ -306,22 +305,4 @@ func dsNullableJSON(b []byte) any {
 		return nil
 	}
 	return string(b)
-}
-
-func (s *PostgresDataSupplyStore) SeedDucha(ctx context.Context) error {
-	var count int
-	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM data_source`).Scan(&count); err != nil {
-		return err
-	}
-	if count > 0 {
-		return nil
-	}
-	now := time.Now()
-	m := func(v string) *string { return &v }
-	for _, rec := range buildDuchaSeeds(now, m) {
-		if err := s.Create(ctx, rec); err != nil {
-			return fmt.Errorf("seed ducha datasource %s: %w", rec.ID, err)
-		}
-	}
-	return seedDuchaPermissions(ctx, s.db)
 }

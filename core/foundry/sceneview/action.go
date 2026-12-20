@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"dintal.io/ontology/schema"
 )
@@ -34,10 +35,37 @@ func (entity Entity) actionDefinition(model *schema.OntologyModel, view View, id
 		return plan, fmt.Errorf("%w：对象不支持行动 %s", ErrInvalid, id)
 	}
 	action := model.Actions[index]
+	if err := action.ValidateStateChanges(); err != nil {
+		return plan, fmt.Errorf("%w：%s", ErrInvalid, err)
+	}
 	plan.definition = action
 	applied := map[string]bool{}
 	for _, ref := range action.AppliedLogics {
 		applied[ref.LogicID] = true
+	}
+	now := time.Now().UTC()
+	governed := map[string]bool{}
+	for _, rule := range model.Logic {
+		if !slices.Contains(rule.Governs, action.ID) {
+			continue
+		}
+		if slices.ContainsFunc(model.Journeys, func(j schema.JourneyDef) bool { return j.ID == action.ID }) {
+			return plan, fmt.Errorf("%w：治理目标重名 %s", ErrInvalid, id)
+		}
+		active, err := inRuleWindow(rule, now)
+		if err != nil {
+			return plan, err
+		}
+		if !active {
+			delete(applied, rule.ID)
+			continue
+		}
+		// Unsupported scopes and exemptions cannot safely become unconditional gates.
+		if rule.Scope != nil || rule.AppliesTo != "" && rule.AppliesTo != view.Entity || rule.Strength != "" && rule.Strength != schema.StrengthHard || rule.ApproverRole != "" {
+			return plan, fmt.Errorf("%w：规则 %s 需要核对适用范围和审批条件", ErrInvalid, rule.ID)
+		}
+		governed[rule.ID] = true
+		applied[rule.ID] = true
 	}
 	for _, text := range action.Preconditions {
 		parts := conditionPattern.FindStringSubmatch(strings.TrimSpace(text))
@@ -50,7 +78,17 @@ func (entity Entity) actionDefinition(model *schema.OntologyModel, view View, id
 			if parts[3] != "" && !(parts[3] == "==" && (parts[4] == "true" || parts[4] == "false")) {
 				return plan, fmt.Errorf("%w：无效规则条件 %s", ErrInvalid, text)
 			}
-			plan.gates = append(plan.gates, gate{Option: CheckOption{Ref: name}, Expect: parts[1] == "" && parts[4] != "false"})
+			expect := parts[1] == "" && parts[4] != "false"
+			if governed[name] && !expect {
+				return plan, fmt.Errorf("%w：规则 %s 的治理要求与前置条件冲突", ErrInvalid, name)
+			}
+			if idx := slices.IndexFunc(plan.gates, func(g gate) bool { return g.Option.Ref == name }); idx >= 0 {
+				if plan.gates[idx].Expect != expect {
+					return plan, fmt.Errorf("%w：前置条件冲突 %s", ErrInvalid, name)
+				}
+				continue
+			}
+			plan.gates = append(plan.gates, gate{Option: CheckOption{Ref: name}, Expect: expect})
 			delete(applied, name)
 		} else {
 			if !slices.Contains(view.Fields, name) {
@@ -178,10 +216,12 @@ func validParameter(kind string, value any) bool {
 }
 
 type ActionInput struct {
+	CaseID         string         `json:"caseId,omitempty"`
 	Parameters     map[string]any `json:"parameters"`
 	PreflightToken string         `json:"preflightToken"`
 }
 type ActionResult struct {
+	CaseID           string    `json:"caseId,omitempty"`
 	ActionID         string    `json:"actionId"`
 	Valid            bool      `json:"valid"`
 	Violations       []string  `json:"violations"`
@@ -251,12 +291,22 @@ func (pub *Published) validate(ctx context.Context, detail Detail, plan actionPl
 			result.PlannedEdits = append(result.PlannedEdits, Edit{Property: prop, Before: detail.Record.Values[prop], Value: value})
 		}
 	}
+	matched := map[string]bool{}
 	for _, transition := range action.StateTransitions {
-		if detail.Record.Values[transition.Property] != transition.From {
-			fail("状态不匹配: " + transition.Property)
+		prop := transition.Property
+		if detail.Record.Values[prop] != transition.From {
+			if _, exists := matched[prop]; !exists {
+				matched[prop] = false
+			}
 			continue
 		}
-		result.PlannedEdits = append(result.PlannedEdits, Edit{Property: transition.Property, Before: transition.From, Value: transition.To})
+		matched[prop] = true
+		result.PlannedEdits = append(result.PlannedEdits, Edit{Property: prop, Before: transition.From, Value: transition.To})
+	}
+	for _, prop := range slices.Sorted(maps.Keys(matched)) {
+		if !matched[prop] {
+			fail("状态不匹配: " + prop)
+		}
 	}
 	if len(result.PlannedEdits) == 0 {
 		fail("行动没有可提交的变更")
@@ -267,4 +317,25 @@ func (pub *Published) validate(ctx context.Context, detail Detail, plan actionPl
 
 func (plan actionPlan) name() string {
 	return cmp.Or(plan.definition.Alias, plan.definition.Name, plan.definition.ID)
+}
+
+func inRuleWindow(rule schema.LogicDef, now time.Time) (bool, error) {
+	var bounds [2]time.Time
+	for i, raw := range []string{rule.EffectiveFrom, rule.EffectiveUntil} {
+		if raw == "" {
+			continue
+		}
+		at, err := time.Parse(time.RFC3339, raw)
+		if err != nil {
+			at, err = time.Parse(time.DateOnly, raw)
+		}
+		if err != nil {
+			return false, fmt.Errorf("%w：规则 %s 生效时间无效", ErrInvalid, rule.ID)
+		}
+		bounds[i] = at
+	}
+	if !bounds[1].IsZero() && !bounds[0].Before(bounds[1]) {
+		return false, fmt.Errorf("%w：规则 %s 生效区间无效", ErrInvalid, rule.ID)
+	}
+	return !now.Before(bounds[0]) && (bounds[1].IsZero() || now.Before(bounds[1])), nil
 }

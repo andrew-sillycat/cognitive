@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/harvest/aip/kmclient"
+	"dintal.io/harvest/aip/kmclient/kmtest"
 )
 
 // stubArbiter L3 仲裁桩：保留第一个候选并标 llm（模拟"在候选中挑一个"）。
@@ -21,7 +21,7 @@ func (a *stubArbiter) Arbitrate(_ context.Context, _ string, cands []RecallCandi
 }
 
 func TestRecallLexicalSingleHitWins(t *testing.T) {
-	svc := NewHybridRecallService(km.NewMockClient(), nil)
+	svc := NewHybridRecallService(kmtest.NewMockClient(), nil)
 	req := RecallRequest{
 		Query:      "请处理一网通办平台的审批优化",
 		EntityType: "ResponsibilityItem",
@@ -47,7 +47,7 @@ func TestRecallLexicalSingleHitWins(t *testing.T) {
 
 func TestRecallMultiLexicalGoesToArbiter(t *testing.T) {
 	arb := &stubArbiter{}
-	svc := NewHybridRecallService(km.NewMockClient(), arb)
+	svc := NewHybridRecallService(kmtest.NewMockClient(), arb)
 	req := RecallRequest{
 		Query:      "一网通办 和 政务公开 都要处理",
 		EntityType: "ResponsibilityItem",
@@ -69,7 +69,7 @@ func TestRecallMultiLexicalGoesToArbiter(t *testing.T) {
 }
 
 func TestRecallFallsBackToSemantic(t *testing.T) {
-	mock := km.NewMockClient()
+	mock := kmtest.NewMockClient()
 	// 预置一篇文档供 Retrieval 命中
 	mock.UploadDocument("ResponsibilityItem", "dept-gov.business_content", []byte("数据要素流通与公共数据运营"), "f.txt")
 	svc := NewHybridRecallService(mock, nil)
@@ -94,7 +94,7 @@ func TestRecallFallsBackToSemantic(t *testing.T) {
 }
 
 func TestRecallEmptyWhenNoHits(t *testing.T) {
-	svc := NewHybridRecallService(km.NewMockClient(), nil)
+	svc := NewHybridRecallService(kmtest.NewMockClient(), nil)
 	req := RecallRequest{
 		Query:      "完全无关的查询内容xyz",
 		EntityType: "ResponsibilityItem",

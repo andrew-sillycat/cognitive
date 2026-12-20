@@ -9,6 +9,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
+	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
@@ -118,8 +119,92 @@ func TestConcurrentTurnAndCancelledReply(t *testing.T) {
 
 func TestBoundedRecentTurns(t *testing.T) {
 	questions := []Turn{{Source: "model", Message: "first"}, {Source: "model", Message: "second"}, {Source: "model"}, {Source: "model"}, {Source: "model"}}
-	got := modelInput(Turn{Message: "latest"}, questions, "")
+	got := modelInput(Turn{Message: "latest"}, questions, "", false)
 	if strings.Contains(got, "first") || !strings.Contains(got, "second") {
 		t.Fatalf("history not bounded: %s", got)
+	}
+}
+
+func TestHistoryDoesNotCrossModelNames(t *testing.T) {
+	history := []Turn{
+		{Source: "model", Message: "unattributed"},
+		{Source: "model", ModelName: "other", Message: "unrelated"},
+		{Source: "model", ModelName: "Pangu_505B_ultra", Message: "relevant"},
+	}
+	got := modelInput(Turn{ModelName: "Pangu_505B_ultra"}, history, "", true)
+	if strings.Contains(got, "unattributed") || strings.Contains(got, "unrelated") || !strings.Contains(got, "relevant") {
+		t.Fatalf("incorrect history selection: %s", got)
+	}
+}
+
+type labeledChat struct {
+	chatFunc
+	name string
+}
+
+func (c labeledChat) ModelName() string { return c.name }
+
+func TestSelectedModelIsPerRequestAndRetainsFullQuestion(t *testing.T) {
+	s, _ := openCopilot(t, nil)
+	question := strings.Repeat("输入", 9000) + "末尾"
+	s.models = []ModelPair{
+		{Chat: labeledChat{func(ctx context.Context, input string) (string, error) {
+			if !strings.Contains(input, question) {
+				t.Fatal("long question truncated")
+			}
+			return "first provider", nil
+		}, "long"}, ContextWindow: 262144},
+		{Chat: labeledChat{func(ctx context.Context, input string) (string, error) {
+			if strings.Contains(input, "first provider") || strings.Contains(input, "输入") {
+				t.Fatal("model switch forwarded private history")
+			}
+			return "second provider", nil
+		}, "short"}},
+	}
+	if s.RequestLimit() < int64(len(question)) || s.Offline().RequestLimit() != 32<<10 || len(s.Offline().Models()) != 0 {
+		t.Fatal("request limits do not follow model access")
+	}
+	first, err := s.Send(t.Context(), "owner", Request{Message: question})
+	if err != nil || first.Turns[0].ModelName != "long" || first.Turns[0].Message != question {
+		t.Fatalf("long message failed: %v", err)
+	}
+	if _, err := s.Send(t.Context(), "owner", Request{ModelName: "short", Message: question}); !errors.Is(err, ErrInvalid) {
+		t.Fatal("ordinary model inherited relaxed input limit")
+	}
+	second, err := s.Send(t.Context(), "owner", Request{ConversationID: first.ID, ModelName: "short", Message: "询问"})
+	if err != nil || len(second.Turns) != 2 || second.Turns[1].ModelName != "short" || s.ModelName() != "long" {
+		t.Fatalf("model selection changed default or history: %v", err)
+	}
+	if _, err := s.Offline().Send(t.Context(), "owner", Request{Message: "test", ModelName: "long"}); !errors.Is(err, ErrUnknownModel) {
+		t.Fatal("an offline request selected a model")
+	}
+}
+
+func TestLongHistoryDropsOldestOnlyWhenNeeded(t *testing.T) {
+	s, _ := openCopilot(t, nil)
+	first := strings.Repeat("长文", 2000) + "末尾编号"
+	calls := 0
+	s.models = []ModelPair{{ContextWindow: 262144, Chat: chatFunc(func(ctx context.Context, input string) (string, error) {
+		calls++
+		switch calls {
+		case 2:
+			if !strings.Contains(input, "末尾编号") || !strings.Contains(input, "追问") {
+				t.Fatal("prior long message was clipped")
+			}
+			return "", reasoning.ErrContextWindow
+		case 3:
+			if strings.Contains(input, "末尾编号") || !strings.Contains(input, "追问") {
+				t.Fatal("incorrect turn removed to fit budget")
+			}
+		}
+		return "完成", nil
+	})}}
+	c, err := s.Send(t.Context(), "owner", Request{Message: first})
+	if err != nil {
+		t.Fatal(err)
+	}
+	next, err := s.Send(t.Context(), "owner", Request{Message: "追问", ConversationID: c.ID})
+	if err != nil || calls != 3 || len(next.Turns) != 2 || next.Turns[0].Message != first {
+		t.Fatalf("unexpected persisted history or request count: %v", err)
 	}
 }

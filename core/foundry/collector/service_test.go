@@ -72,6 +72,14 @@ func TestProfile_EndToEnd(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if got, e := svc.Latest(col); e != nil || len(got) != len(items) || got[0].DatasetID != items[0].DatasetID {
+		t.Fatal("result missing")
+	}
+	changed := col
+	changed.ConfigRev++
+	if _, err := svc.Latest(changed); err != ErrNoProfile {
+		t.Fatal("stale result after configuration change")
+	}
 	// .tmp 被排除 → 只剩 2 个
 	if len(items) != 2 {
 		t.Fatalf("want 2 items (.tmp excluded), got %d", len(items))

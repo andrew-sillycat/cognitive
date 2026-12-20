@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/instances"
+	"dintal.io/ontology/operational"
 	sets "dintal.io/ontology/query"
 	"dintal.io/ontology/schema"
 )
@@ -21,6 +22,7 @@ import (
 var ErrQuery = errors.New("筛选条件或分页凭证无效")
 
 type Published struct {
+	caseOps           *operational.Coordinator
 	Base              string   `json:"base"`
 	View              View     `json:"view"`
 	Entity            Entity   `json:"entity"`
@@ -358,6 +360,13 @@ func (pub *Published) Detail(ctx context.Context, id, perspective string) (View,
 			continue
 		}
 		detail.CheckResults = append(detail.CheckResults, detail.evaluate(ctx, pub.scope, check, option))
+	}
+	if pub.caseOps != nil && pub.CanExecuteActions && detail.tenant == pub.scope.Tenant && len(view.Actions) > 0 {
+		choices, err := pub.caseChoices(ctx, id)
+		if err != nil {
+			return View{}, Detail{}, err
+		}
+		detail.Record.Cases = &choices
 	}
 	return view, detail, nil
 }

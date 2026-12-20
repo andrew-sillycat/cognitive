@@ -62,7 +62,6 @@ type GraphNode struct {
 	FullName       string              `json:"full_name,omitempty"`
 	EntityType     string              `json:"entity_type,omitempty"`
 	Quality        string              `json:"quality,omitempty"`
-	Health         int                 `json:"health,omitempty"`
 	InstanceCount  int                 `json:"instance_count,omitempty"`
 	CognitionCount int                 `json:"cognition_count,omitempty"`
 	Properties     []GraphNodeProp     `json:"properties,omitempty"`
@@ -241,7 +240,6 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 				FullName:      instLabel,
 				EntityType:    firstNonEmpty(et.Alias, etName),
 				Quality:       string(inst.LifecycleState),
-				Health:        85, // Phase 1: 固定值
 				Properties:    buildGraphProps(inst, et),
 			}
 			visibleInst := addNode(instNode)

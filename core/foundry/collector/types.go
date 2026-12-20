@@ -32,7 +32,7 @@ type Collector struct {
 	UpdatedAt string          `json:"updated_at"`
 }
 
-// CollectConfig 设计态配置。对应 mock 的 0/A/B/C/D/E/F/G/H 配置块。
+// CollectConfig 设计态配置。保存目录采集规则。
 type CollectConfig struct {
 	TaxonomyBinding TaxonomyBinding // 0 分类树绑定（状态树骨架来源）
 	TypeRoutes      []TypeRoute     // A 类型路由

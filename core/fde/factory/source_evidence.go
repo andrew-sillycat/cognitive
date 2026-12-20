@@ -225,25 +225,9 @@ func (s *FactorySourceEvidenceService) ParseDocument(ctx context.Context, worksp
 		sum := sha256.Sum256(content)
 		digest = "sha256:" + hex.EncodeToString(sum[:])
 	}
-	blocks, err := s.parser.ParseDocument(ctx, pipeline.DocumentParseRequest{MediaType: mediaType, SourcePath: sourceRef, DocumentDigest: digest, Content: content})
+	blocks, err := parseSourceBlocks(ctx, s.parser, s.ocr, mediaType, sourceRef, digest, content)
 	if err != nil {
 		return nil, err
-	}
-	needsOCR := false
-	for _, block := range blocks {
-		if required, _ := block["_ocr_required"].(bool); required {
-			needsOCR = true
-			break
-		}
-	}
-	if needsOCR {
-		if s.ocr == nil {
-			return nil, fmt.Errorf("document contains scanned pages requiring OCR but no OCR provider is configured")
-		}
-		blocks, err = s.ocr.RecognizeDocument(ctx, blocks, map[string]any{"engine": "auto", "languages": "zh-CN,en", "only_if_needed": true})
-		if err != nil {
-			return nil, fmt.Errorf("document OCR provider: %w", err)
-		}
 	}
 	limit := req.MaxAnchors
 	if limit <= 0 || limit > 1000 {
@@ -303,4 +287,32 @@ func minInt(left, right int) int {
 		return left
 	}
 	return right
+}
+
+// parseSourceBlocks keeps the workspace and session upload paths on the same parser and OCR providers.
+func parseSourceBlocks(ctx context.Context, parser pipeline.DocumentParser, ocr pipeline.DocumentOCR, mediaType, sourceRef, digest string, content []byte) ([]pipeline.Row, error) {
+	if parser == nil {
+		return nil, fmt.Errorf("%w: 未配置文档解析器", ErrWorkbenchUnavailable)
+	}
+	blocks, err := parser.ParseDocument(ctx, pipeline.DocumentParseRequest{MediaType: mediaType, SourcePath: sourceRef, DocumentDigest: digest, Content: content})
+	if err != nil {
+		return nil, err
+	}
+	needsOCR := false
+	for _, block := range blocks {
+		if required, _ := block["_ocr_required"].(bool); required {
+			needsOCR = true
+			break
+		}
+	}
+	if needsOCR {
+		if ocr == nil {
+			return nil, fmt.Errorf("%w: 扫描件需要 OCR，当前未配置", ErrWorkbenchUnavailable)
+		}
+		blocks, err = ocr.RecognizeDocument(ctx, blocks, map[string]any{"engine": "auto", "languages": "zh-CN,en", "only_if_needed": true})
+		if err != nil {
+			return nil, fmt.Errorf("document OCR provider: %w", err)
+		}
+	}
+	return blocks, nil
 }

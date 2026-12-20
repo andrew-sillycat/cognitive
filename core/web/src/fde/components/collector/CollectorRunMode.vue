@@ -10,13 +10,12 @@
       <div class="dash-top">
         <div class="dash-title">目录治理状态</div>
         <div class="dash-pct"><b>{{ dashboard.completionPercent }}%</b><span>profile 完成度</span></div>
-        <div class="dash-window">🌙 夜间窗口 22:00 – 06:00 · 白天只读</div>
       </div>
 
       <div class="lights">
         <div class="light"><div class="light-dot g"></div><div><div class="light-n">{{ dashboard.lights.green.toLocaleString() }}</div><div class="light-l">🟢 已完成 profile</div></div></div>
         <div class="light"><div class="light-dot y"></div><div><div class="light-n">{{ dashboard.lights.yellow }}</div><div class="light-l">🟡 进行中·待确认</div></div></div>
-        <div class="light"><div class="light-dot r"></div><div><div class="light-n">{{ dashboard.lights.red }}</div><div class="light-l">🔴 失败·可重试</div></div></div>
+        <div class="light"><div class="light-dot r"></div><div><div class="light-n">{{ dashboard.lights.red }}</div><div class="light-l">🔴 失败</div></div></div>
         <div class="light"><div class="light-dot w"></div><div><div class="light-n">{{ dashboard.lights.white.toLocaleString() }}</div><div class="light-l">⚪ 排队·跳过</div></div></div>
       </div>
 
@@ -52,7 +51,6 @@
     <div v-else class="tree-wrap">
       <div class="tree-toolbar">
         <span class="tree-title">状态树 · 红绿灯沿树传递（父节点取最差灯）</span>
-        <span class="gloss-bind">分类树骨架 ← 术语库定义</span>
         <button class="btn-sm" @click="expandAll = true">全部展开</button>
         <button class="btn-sm" @click="expandAll = false">全部收起</button>
       </div>
@@ -62,7 +60,7 @@
           <div class="tnode" @click="selectNode({ kind: 'root' })">
             <span class="light-dot-sm" :class="worstDomainLight"></span>
             <span class="t-icon">📁</span>
-            <span class="t-name dir">chanyeduban/</span>
+            <span class="t-name dir">{{ directory }}</span>
             <span class="t-cnt">{{ dashboard.totalFiles.toLocaleString() }} · {{ dashboard.completionPercent }}%</span>
           </div>
           <!-- Domain nodes -->
@@ -89,7 +87,7 @@
         <div class="tree-detail">
           <template v-if="selectedNode">
             <div class="td-h">{{ selectedNode.kind === 'root' ? '目录' : selectedNode.kind === 'domain' ? '领域' : '部门' }}</div>
-            <div class="td-title">{{ selectedNode.name || 'chanyeduban/' }}</div>
+            <div class="td-title">{{ selectedNode.name || directory }}</div>
             <div v-if="selectedNode.kind === 'root'" class="td-sub">
               {{ dashboard.totalFiles.toLocaleString() }} 文件
             </div>
@@ -113,9 +111,7 @@
 
     <!-- Footer -->
     <div class="run-foot">
-      <span class="rf-note">下次夜间窗口：今晚 22:00 自动开始。失败 {{ dashboard.lights.red }} 个文件次夜自动重试。</span>
       <button class="btn-sm" @click="$emit('go-design')">← 回设计态改规则</button>
-      <button class="btn-primary">立即触发采集</button>
     </div>
   </div>
 </template>
@@ -123,10 +119,19 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { CollectorDashboardContract, CollectorDomainNode, CollectorFileItem, CollectorLight } from '../../types'
-import { getWorstLight } from '../../api/collector.mock'
+import { CollectorLightEnum } from '../../types'
 import CollectorFileTable from './CollectorFileTable.vue'
 
+function getWorstLight(statuses: CollectorLight[]): CollectorLight {
+  if (!statuses.length) return CollectorLightEnum.White
+  if (statuses.includes(CollectorLightEnum.Red)) return CollectorLightEnum.Red
+  if (statuses.includes(CollectorLightEnum.Yellow)) return CollectorLightEnum.Yellow
+  if (statuses.includes(CollectorLightEnum.White)) return CollectorLightEnum.White
+  return CollectorLightEnum.Green
+}
+
 const props = defineProps<{
+  directory: string
   dashboard: CollectorDashboardContract
   files: CollectorFileItem[]
   domains: CollectorDomainNode[]

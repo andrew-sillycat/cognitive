@@ -301,3 +301,14 @@ func TestParseAllowsEmptyCognitiveDomain(t *testing.T) {
 		t.Fatalf("cognitive_domain = %q, want empty", got)
 	}
 }
+
+func TestRejectRetiredDeclarations(t *testing.T) {
+	for _, input := range []string{"metrics_file: metrics.yaml", "metric_specs: []", "analysis_specs: [{metric_refs: [a]}]", "report_sections: [{metric_refs: [b]}]"} {
+		if _, err := Parse([]byte(input)); err == nil || !strings.Contains(err.Error(), "已停用") {
+			t.Errorf("%q: %v", input, err)
+		}
+	}
+	if err := rejectRetiredFields([]byte("evaluation_suites: [{metrics: [accuracy]}]\nentity_types: {A: {properties: {metric_refs: {type: string}}}}")); err != nil {
+		t.Fatal(err)
+	}
+}

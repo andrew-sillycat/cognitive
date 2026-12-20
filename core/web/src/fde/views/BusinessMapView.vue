@@ -46,16 +46,13 @@
                 <div class="node-card-label">{{ selectedNodeCard.label }}</div>
                 <div class="node-card-meta">
                   <span v-if="selectedNodeCard.domain">{{ selectedNodeCard.domain }}</span>
-                  <span v-if="selectedNodeCard.health" :class="['nc-health', selectedNodeCard.health]">{{ selectedNodeCard.health === 'good' ? '正常' : selectedNodeCard.health === 'gap' ? '待补' : '缺失' }}</span>
                   <span class="nc-type">{{ selectedNodeCard.type === 'entity' ? '对象' : selectedNodeCard.type === 'source' ? '数据源' : '分类' }}</span>
                 </div>
                 <button v-if="selectedNodeCard.type === 'entity' && selectedNodeCard.entityType" class="node-card-enter" @click="openEntity(selectedNodeCard.entityType!)">进入详情 →</button>
               </div>
             </div>
             <div class="fg-legend">
-              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(181,122,78,.2);border:1px solid #2563EB"></span>实体对象（健康）</span>
-              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(224,148,75,.2);border:1px solid #E0944B"></span>实体对象（待补）</span>
-              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(127,140,141,.2);border:1px solid #7F8C8D"></span>实体对象（缺失）</span>
+              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(181,122,78,.2);border:1px solid #2563EB"></span>实体对象</span>
               <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(224,148,75,.2);border:1px solid #f59e0b"></span>数据源</span>
               <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(168,155,140,.22);border:1px solid #9CA3AF;transform:rotate(45deg)"></span>分类对象</span>
               <span class="fg-lg"><span class="fg-lg-line" style="background:#2563EB"></span>关系</span>
@@ -278,7 +275,7 @@
               <p class="page-subtitle">这里展示已发布对象与实例入口。对象、属性和关系的改动统一保存在本体草稿中。</p>
             </div>
             <div class="page-actions">
-              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer', query: workspaceQuery(route.query) })">对象浏览</n-button>
+              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer', query: workspaceQuery(route.query) })">对象探索</n-button>
               <n-button class="filter-action" @click="router.push({ name: 'CognitiveOntologyDesign', query: workspaceQuery(route.query) })">管理草稿</n-button>
               <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveOntologyDesign', query: { ...workspaceQuery(route.query), add: 'entity' } })">＋ 新建对象</n-button>
             </div>
@@ -556,16 +553,12 @@ function mapInstanceGraphToForce(data: InstanceGraphContract) {
   const nodes: ForceNode[] = data.nodes.map(n => {
     const nodeType: ForceNode['type'] = n.type === 'onto' ? 'entity' : n.type === 'asset' ? 'source' : 'entity'
     const color = n.color || domainColorMap.get(n.domain || '') || '#2563EB'
-    const health: ForceNode['health'] = n.quality === 'healthy' || (n.health != null && n.health >= 0.8) ? 'good'
-      : n.quality === 'gap' || (n.health != null && n.health < 0.8 && n.health > 0) ? 'gap'
-      : n.quality === 'missing' ? 'missing' : undefined
     return {
       id: n.id,
       label: n.label,
       type: nodeType,
       color,
       r: n.r || (nodeType === 'source' ? 18 : 26),
-      health,
       domain: n.domain,
       s: n.description
     }
@@ -665,7 +658,6 @@ interface NodeCardInfo {
   label: string
   type: 'entity' | 'source' | 'category'
   domain?: string
-  health?: 'good' | 'gap' | 'missing'
   entityType?: string
 }
 const selectedNodeCard = ref<NodeCardInfo | null>(null)
@@ -681,7 +673,6 @@ function onBizNodeSelect(nodeId: string) {
     label: node.label,
     type: node.type,
     domain: node.domain,
-    health: node.health,
     entityType: rawNode?.entity_type_key || rawNode?.api_name || (node.type === 'entity' ? node.id : undefined)
   }
   const board = bizBoardRef.value
@@ -1629,17 +1620,6 @@ void loadBizGraph()
   margin-bottom: 10px;
   font-size: 11px;
   color: var(--muted);
-
-  .nc-health {
-    padding: 1px 6px;
-    border-radius: 99px;
-    font-weight: 700;
-    font-size: 10px;
-
-    &.good { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-    &.gap { background: rgba(224, 148, 75, 0.12); color: var(--gap); }
-    &.missing { background: rgba(199, 107, 91, 0.12); color: var(--danger); }
-  }
 
   .nc-type {
     padding: 1px 6px;

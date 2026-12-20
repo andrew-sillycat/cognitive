@@ -327,7 +327,7 @@ func (p *CommandDocumentExtractor) ExtractDocumentCandidates(ctx context.Context
 			"_extractor_provider": response.Provider, "_extractor_provider_version": response.ProviderVersion,
 		}
 		for key, value := range candidate.Properties {
-			if strings.HasPrefix(key, "_") {
+			if strings.HasPrefix(strings.TrimSpace(key), "_") {
 				return nil, fmt.Errorf("document extractor candidate property %q is reserved", key)
 			}
 			row[key] = value
@@ -342,7 +342,9 @@ func (p *CommandDocumentExtractor) ExtractDocumentCandidates(ctx context.Context
 			row["_from_entity_id"] = candidate.FromEntityID
 			row["_to_entity_id"] = candidate.ToEntityID
 		}
-		if candidate.Confidence < minimum {
+		if candidate.Confidence < 0 || candidate.Confidence > 1 {
+			row["_sample_issue"] = "candidate confidence must be between 0 and 1"
+		} else if candidate.Confidence < minimum {
 			row["_sample_issue"] = fmt.Sprintf("candidate confidence %.3f is below %.3f", candidate.Confidence, minimum)
 		}
 		if len(response.Diagnostics) > 0 {

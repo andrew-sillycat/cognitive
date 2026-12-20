@@ -58,7 +58,7 @@
               <code class="ov-id-chip">{{ instance.instance_id }}</code>
               <span class="ov-status-pill" :class="qualityTone">
                 <i aria-hidden="true" />
-                {{ qualityLabel }}{{ instance.health != null ? ` · ${instance.health}%` : '' }}
+                {{ qualityLabel }}
               </span>
             </div>
             <p class="ov-subtitle-line">
@@ -74,36 +74,14 @@
         </div>
 
         <div class="ov-actions-bar">
-          <button type="button" class="ov-btn" @click="emit('openGraph')">在关联分析中打开 ↗</button>
-          <button type="button" class="ov-btn" @click="emit('openScene')">场景办案台 ↗</button>
-          <div ref="actionMenuWrap" class="ov-action-dropdown">
-            <button
-              type="button"
-              class="ov-btn primary"
-              :aria-expanded="actionsOpen"
-              @click="actionsOpen = !actionsOpen"
-            >
-              业务动作 ▾
-            </button>
-            <div v-if="actionsOpen" class="ov-dropdown-menu" role="menu">
-              <button type="button" role="menuitem" @click="runMenuAction('graph')">
-                <span>在关联分析中展开多跳拓扑</span>
-                <small>送入画布执行穿透或互保检测</small>
-              </button>
-              <button type="button" role="menuitem" @click="runMenuAction('saveSet')">
-                <span>保存本对象及 1 跳关联为对象集</span>
-                <small>共 {{ 1 + nonSelfNeighbors.length }} 个关联实例</small>
-              </button>
-              <button type="button" role="menuitem" @click="runMenuAction('scene')">
-                <span>前往场景办案台执行受控动作</span>
-                <small>运行确定性三态体检与 L3 提案</small>
-              </button>
-              <button type="button" role="menuitem" @click="runMenuAction('copy')">
-                <span>复制标准对象引用 URI</span>
-                <small>object://{{ instance.entity_type_key }}/{{ instance.instance_id }}</small>
-              </button>
-            </div>
-          </div>
+          <button type="button" class="ov-btn" title="保存当前对象及其直接关联对象" @click="saveNeighborhood">
+            保存对象集（{{ nonSelfNeighbors.length + 1 }}）
+          </button>
+          <button type="button" class="ov-btn" @click="emit('openGraph')">在关系探索中打开 →</button>
+          <router-link v-if="entry" class="ov-btn primary" :to="entry.to" :title="`打开场景视图 · ${entry.label}`">
+            {{ entry.label }} →
+          </router-link>
+          <button v-else-if="sceneLoadFailed" type="button" class="ov-btn" @click="loadScenes">重新加载场景</button>
         </div>
       </div>
 
@@ -219,7 +197,7 @@
                 </button>
               </div>
             </div>
-            <button type="button" class="ov-link-btn" @click="emit('openGraph')">全屏图谱 ↗</button>
+            <button type="button" class="ov-link-btn" @click="emit('openGraph')">关系探索 →</button>
           </header>
 
           <div class="ov-ego-canvas">
@@ -376,7 +354,7 @@
           <header class="ov-card-head">
             <h2>关联原件与分析产物</h2>
             <button type="button" class="ov-link-btn" @click="activeTab = 'evidence'">
-              查看全部 ({{ evidenceCards.length + 1 }}) →
+              查看证据 ({{ evidenceCards.length }}) →
             </button>
           </header>
 
@@ -396,7 +374,7 @@
                 <span class="ov-thumb-kind">GRAPH</span>
               </div>
               <strong>{{ instance.label }}关系子图</strong>
-              <small>{{ neighborData.totalEdges }} 条关联边 · 点击推演</small>
+              <small>{{ neighborData.totalEdges }} 条关系 · 打开关系探索</small>
             </button>
 
             <button
@@ -414,19 +392,6 @@
               <small>{{ ev.fieldLabel }} · {{ ev.fieldValue }}</small>
             </button>
 
-            <button
-              v-if="!evidenceCards.length"
-              type="button"
-              class="ov-artifact-card"
-              @click="emit('openScene')"
-            >
-              <div class="ov-thumb registry" aria-hidden="true">
-                <div class="ov-doc-lines"><i /><i /><i /></div>
-                <span class="ov-thumb-kind">VIEW</span>
-              </div>
-              <strong>场景复核工作台</strong>
-              <small>{{ typeLabel }}核查与行动</small>
-            </button>
           </div>
         </section>
 
@@ -609,8 +574,10 @@
 </template>
 
 <script setup lang="ts">
-import { onClickOutside } from '@vueuse/core'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { sceneCatalog, type SceneCatalog } from '../api/sceneViews.api'
+import { sceneEntry } from '../composables/sceneNavigation'
 import { ServiceStateEnum } from '../types'
 import type {
   BusinessMapEntityContract,
@@ -653,7 +620,6 @@ const emit = defineEmits<{
   openNeighbor: [node: InstanceGraphNode]
   pivotType: [entityTypeKey: string, targetKeys: string[]]
   openGraph: []
-  openScene: []
   saveAsSet: [memberKeys: string[]]
   reloadTimeline: []
 }>()
@@ -661,14 +627,26 @@ const emit = defineEmits<{
 const activeTab = ref('overview')
 const graphFilter = ref<'all' | 'governance' | 'finance'>('all')
 const propSearch = ref('')
-const actionsOpen = ref(false)
-const actionMenuWrap = ref<HTMLElement>()
 const titleHeading = ref<HTMLElement>()
 const collapsedGroups = ref<Set<string>>(new Set())
 
-onClickOutside(actionMenuWrap, () => {
-  actionsOpen.value = false
-})
+const route = useRoute()
+const scenes = shallowRef<SceneCatalog>()
+const sceneLoadFailed = ref(false)
+const controller = new AbortController()
+const entry = computed(() => sceneEntry(
+  route.query, scenes.value, props.instance.entity_type_key || '', props.instance.instance_id || '',
+))
+async function loadScenes() {
+  sceneLoadFailed.value = false
+  try {
+    scenes.value = await sceneCatalog(controller.signal)
+  } catch {
+    if (!controller.signal.aborted) sceneLoadFailed.value = true
+  }
+}
+onMounted(loadScenes)
+onBeforeUnmount(() => controller.abort())
 
 watch(
   () => [props.instance.entity_type_key, props.instance.instance_id],
@@ -676,7 +654,6 @@ watch(
     activeTab.value = 'overview'
     graphFilter.value = 'all'
     propSearch.value = ''
-    actionsOpen.value = false
     collapsedGroups.value = new Set()
   },
 )
@@ -815,15 +792,9 @@ function openHistoryTab() {
   emit('reloadTimeline')
 }
 
-function runMenuAction(kind: 'graph' | 'saveSet' | 'scene' | 'copy') {
-  actionsOpen.value = false
-  if (kind === 'graph') emit('openGraph')
-  else if (kind === 'scene') emit('openScene')
-  else if (kind === 'copy') emit('copyRef')
-  else if (kind === 'saveSet') {
-    const selfKey = JSON.stringify([props.instance.entity_type_key, props.instance.instance_id])
-    emit('saveAsSet', [selfKey, ...nonSelfNeighbors.value.map((n) => n.key)])
-  }
+function saveNeighborhood() {
+  const selfKey = JSON.stringify([props.instance.entity_type_key, props.instance.instance_id])
+  emit('saveAsSet', [selfKey, ...nonSelfNeighbors.value.map((n) => n.key)])
 }
 
 defineExpose({ focusTitle: () => titleHeading.value?.focus({ preventScroll: true }) })
@@ -991,6 +962,11 @@ html[data-theme='dark'] .ov-root {
 }
 
 .ov-btn.primary {
+  text-decoration: none;
+  max-width: 100%;
+  height: auto;
+  min-height: 30px;
+  overflow-wrap: anywhere;
   background: var(--ov-blue);
   border-color: var(--ov-blue);
   color: #ffffff;
@@ -1117,50 +1093,6 @@ html[data-theme='dark'] .ov-root {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.ov-action-dropdown {
-  position: relative;
-}
-
-.ov-dropdown-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 4px);
-  z-index: 35;
-  width: 256px;
-  padding: 4px;
-  border: 1px solid var(--ov-line);
-  border-radius: 6px;
-  background: var(--ov-panel);
-  display: grid;
-  gap: 2px;
-}
-
-.ov-dropdown-menu button {
-  display: grid;
-  gap: 2px;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  text-align: left;
-  color: var(--ov-ink);
-  cursor: pointer;
-}
-
-.ov-dropdown-menu button:hover {
-  background: var(--ov-subtle);
-}
-
-.ov-dropdown-menu span {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ov-dropdown-menu small {
-  color: var(--ov-muted);
-  font-size: 11px;
 }
 
 .ov-tabs {

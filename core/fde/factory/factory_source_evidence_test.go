@@ -102,7 +102,7 @@ func TestFactorySourceEvidenceRejectsScannedBlocksWithoutOCR(t *testing.T) {
 		return []pipeline.Row{{"text": "", "_ocr_required": true}}, nil
 	}))
 	_, err := service.ParseDocument(context.Background(), workspaceID, FactorySourceEvidenceParseRequest{SourceRef: "scan.pdf", MediaType: "pdf", ContentBase64: base64.StdEncoding.EncodeToString([]byte("pdf"))})
-	if err == nil || !strings.Contains(err.Error(), "requiring OCR") {
+	if err == nil || !strings.Contains(err.Error(), "OCR") {
 		t.Fatalf("missing OCR provider must fail closed, got %v", err)
 	}
 }

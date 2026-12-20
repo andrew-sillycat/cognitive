@@ -15,9 +15,9 @@ import (
 //
 // 当前阶段只实现概览 tab，对应 §2.3.11 表格的"概览"行：
 //
-//	identity / lifecycle_state / 关键属性 / 健康度摘要 / 上下文回路条
+//	identity / lifecycle_state / 关键属性 / 上下文回路条
 //
-// 健康度摘要、上下文回路条由 UI 侧拼装；服务层只回 identity / 主属性 / lifecycle_state。
+// UI 侧拼装上下文回路条，服务层只回 identity / 主属性 / lifecycle_state。
 //
 // 入口形态遵守 §2.3.10：调用方必带 ObjectID，服务层不接受"凭空搜实例"的入参。
 type InstanceService struct {

@@ -68,7 +68,7 @@ export interface SpotlightCardModel {
   badge?: string
   badgeTone?: 'neutral' | 'good' | 'warn' | 'blue'
   subtext: string
-  kind: 'metric' | 'coverage' | 'segments' | 'signal'
+  kind: 'metric' | 'coverage' | 'evidence' | 'segments' | 'signal'
   ratioPct?: number
   segments?: Array<{ label: string; count: number; color: string; pct: number }>
   signalTone?: 'good' | 'warn'
@@ -873,7 +873,7 @@ export function build360SpotlightCards(
         kind: 'metric',
       }
 
-  // Card 2: Exposure vs Collateral Coverage (if linked financing/collateral exists) OR Property & Evidence Coverage
+  // 一项属性可以有多条证据，不能用证据条数推算属性覆盖率。
   let exposureFen = 0
   let collateralFen = 0
   for (const p of formattedProps) {
@@ -909,17 +909,12 @@ export function build360SpotlightCards(
       ratioPct: Math.max(8, Math.min(100, coveragePct)),
     }
   } else {
-    const totalProps = Math.max(formattedProps.length, 1)
-    const sourced = evidenceCount > 0 ? Math.min(100, Math.round((evidenceCount / totalProps) * 100)) : node.health ?? 85
     card2 = {
-      id: 'coverage',
-      title: '属性完整度与证据覆盖',
-      value: `${formattedProps.length} 项属性 · ${evidenceCount} 项溯源`,
-      badge: `${sourced}%`,
-      badgeTone: sourced >= 80 ? 'good' : 'neutral',
-      subtext: evidenceCount > 0 ? '字段级来源凭证已挂载' : '当前基于已发布实例快照展示',
-      kind: 'coverage',
-      ratioPct: Math.max(10, Math.min(100, sourced)),
+      id: 'evidence',
+      title: '属性与来源',
+      value: `${formattedProps.length} 项属性`,
+      subtext: evidenceCount > 0 ? `${evidenceCount} 条来源记录` : '暂无来源记录',
+      kind: 'evidence',
     }
   }
 
@@ -948,11 +943,11 @@ export function build360SpotlightCards(
     .flatMap((g) => g.items)
     .filter((item) => item.relations.some((r) => r.includes('担保'))).length
   const qualityText = qualityDisplayLabel(node.quality)
-  let signalValue = lgfvProp
+  const signalValue = lgfvProp
     ? lgfvProp.displayValue === '是'
       ? '政信园区平台主体'
       : '非政信园区平台'
-    : `${qualityText}${node.health != null ? ` · 健康度 ${node.health}%` : ''}`
+    : qualityText
   const isWarn =
     lgfvProp?.displayValue === '是' ||
     guaranteeEdges > 0 ||
@@ -968,8 +963,8 @@ export function build360SpotlightCards(
     id: 'signal',
     title: '状态与风险定性',
     value: signalValue,
-    badge: qualityText,
-    badgeTone: isWarn ? 'warn' : 'good',
+    badge: lgfvProp ? qualityText : undefined,
+    badgeTone: isWarn ? 'warn' : qualityToneClass(node.quality),
     subtext: signalSub,
     kind: 'signal',
     signalTone: isWarn ? 'warn' : 'good',
@@ -987,12 +982,12 @@ export function qualityDisplayLabel(quality?: string): string {
     published: '已发布',
     draft: '草稿',
   }
-  return map[key] || quality || '有效'
+  return map[key] || quality || '状态未知'
 }
 
 export function qualityToneClass(quality?: string): 'good' | 'warn' | 'neutral' {
   const value = String(quality || '').toLowerCase()
-  if (!value || value === 'active' || value === 'verified' || value === 'published' || value.includes('确认')) {
+  if (value === 'active' || value === 'verified' || value === 'published' || value.includes('确认')) {
     return 'good'
   }
   if (value.includes('draft') || value.includes('pending') || value.includes('候选')) {

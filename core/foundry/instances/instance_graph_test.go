@@ -2,6 +2,7 @@ package instances
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"dintal.io/ontology/oag"
@@ -36,6 +37,17 @@ func TestInstanceGraphReturnsRelationFiltersAndStableInstanceFields(t *testing.T
 	}
 	if brandNode.InstanceID != "brand-1" || brandNode.EntityTypeKey != "Brand" {
 		t.Fatalf("instance jump fields = (%q, %q)", brandNode.InstanceID, brandNode.EntityTypeKey)
+	}
+	data, err := json.Marshal(brandNode)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := fields["health"]; ok || string(fields["quality"]) != `"active"` {
+		t.Fatalf("instance must expose lifecycle state without a health score: %s", data)
 	}
 	if graph.Limit != 10 {
 		t.Fatalf("limit = %d", graph.Limit)

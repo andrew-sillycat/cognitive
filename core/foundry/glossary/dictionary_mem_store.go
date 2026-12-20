@@ -7,7 +7,7 @@ import (
 	"sync"
 )
 
-// MemDictionaryStore 字典内存仓储（测试 / 未接持久化用），含种子数据。
+// MemDictionaryStore 字典内存仓储（测试 / 未接持久化用）。
 type MemDictionaryStore struct {
 	mu  sync.RWMutex
 	m   map[string]*Dictionary
@@ -16,44 +16,7 @@ type MemDictionaryStore struct {
 
 func NewMemDictionaryStore() *MemDictionaryStore {
 	s := &MemDictionaryStore{m: map[string]*Dictionary{}}
-	s.seed()
 	return s
-}
-
-// 种子：政务场景常用受控编码表。
-func (s *MemDictionaryStore) seed() {
-	seeds := []Dictionary{
-		{Key: "admin_division_code", Alias: "行政区划码", Entries: []DictionaryEntry{
-			{Code: "440304", Label: "福田区", Meaning: "深圳市市辖区"},
-			{Code: "440303", Label: "罗湖区", Meaning: "深圳市市辖区"},
-			{Code: "440305", Label: "南山区", Meaning: "深圳市市辖区"},
-			{Code: "440300", Label: "深圳市", Meaning: "地级市"},
-			{Code: "440000", Label: "广东省", Meaning: "省级"},
-		}},
-		{Key: "id_type", Alias: "证件类型", Entries: []DictionaryEntry{
-			{Code: "resident_id", Label: "居民身份证"},
-			{Code: "passport", Label: "护照"},
-			{Code: "org_license", Label: "营业执照"},
-			{Code: "unified_credit", Label: "统一社会信用代码"},
-		}},
-		{Key: "task_status", Alias: "任务状态", Entries: []DictionaryEntry{
-			{Code: "pending", Label: "待处理"},
-			{Code: "processing", Label: "处理中"},
-			{Code: "done", Label: "已完成"},
-			{Code: "returned", Label: "已退回"},
-		}},
-		{Key: "industry_sector", Alias: "行业分类", Entries: []DictionaryEntry{
-			{Code: "finance", Label: "金融业"},
-			{Code: "wholesale_retail", Label: "批发和零售业"},
-			{Code: "real_estate", Label: "房地产业"},
-			{Code: "profitable_service", Label: "营利性服务业"},
-			{Code: "non_profit_service", Label: "非营利性服务业"},
-		}},
-	}
-	for i := range seeds {
-		s.m[seeds[i].Key] = &seeds[i]
-	}
-	s.seq = len(seeds)
 }
 
 func (s *MemDictionaryStore) List(_ context.Context) ([]Dictionary, error) {

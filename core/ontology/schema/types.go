@@ -43,7 +43,6 @@ type OntologyModel struct {
 	Functions              []FunctionSpec            `yaml:"functions,omitempty" json:"functions,omitempty"`
 	EvidenceTypes          []EvidenceTypeSpec        `yaml:"evidence_types,omitempty" json:"evidence_types,omitempty"`
 	AnalysisSpecs          []AnalysisSpec            `yaml:"analysis_specs,omitempty" json:"analysis_specs,omitempty"`
-	MetricSpecs            []MetricSpec              `yaml:"metric_specs,omitempty" json:"metric_specs,omitempty"`
 	AnalysisMethods        []AnalysisMethodSpec      `yaml:"analysis_methods,omitempty" json:"analysis_methods,omitempty"`
 	ReportSections         []ReportSectionSpec       `yaml:"report_sections,omitempty" json:"report_sections,omitempty"`
 	ReportTemplates        []ReportTemplateSpec      `yaml:"report_templates,omitempty" json:"report_templates,omitempty"`
@@ -354,33 +353,33 @@ const (
 // PropertyDef 属性定义
 type PropertyDef struct {
 	Type             string          `yaml:"type" json:"type"`
-	StructRef        string          `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"` // type=struct/struct[] 时引用的 StructTypeDef
-	TermRef          string          `yaml:"term_ref,omitempty" json:"term_ref,omitempty"`     // 纯语义弱引用源域 SourceTerm（管释义/同义词/贯标追溯，不驱动校验）
+	StructRef        string          `yaml:"struct_ref,omitempty" json:"struct_ref,omitempty"`                 // type=struct/struct[] 时引用的 StructTypeDef
+	TermRef          string          `yaml:"term_ref,omitempty" json:"term_ref,omitempty"`                     // 纯语义弱引用源域 SourceTerm（管释义/同义词/贯标追溯，不驱动校验）
 	ValueTypeRef     string          `yaml:"value_type_ref,omitempty" json:"value_type_ref,omitempty"`         // Retired(A+): 仅作退役字段显式报错检测，禁止业务使用
 	ValueTypeVersion string          `yaml:"value_type_version,omitempty" json:"value_type_version,omitempty"` // Retired(A+): 仅作退役字段显式报错检测，禁止业务使用
 	retiredVTKey     bool            `yaml:"-" json:"-"`
 	Required         bool            `yaml:"required" json:"required,omitempty"`
-	Description  string          `yaml:"description"`        // Deprecated: 迁移到 Semantic.Description，保留兼容读取
-	DisplayLabel string          `yaml:"display_label"`      // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
-	Scope        string          `yaml:"scope,omitempty"`    // instance(默认)/type — 实例级值 vs 类型级知识
-	Semantic     *SemanticDef    `yaml:"semantic,omitempty"` // 语义身份（描述/AI用途/别名）
-	Supply       SupplyDef       `yaml:"supply"`             // 来历轴: declared/sourced/derived/relational/stateful/none
-	TruthPolicy  *TruthPolicyDef `yaml:"truth_policy,omitempty" json:"truth_policy,omitempty"`
-	Carrier      string          `yaml:"carrier,omitempty"`    // inline=进语义层是事实; ref=只回钻
-	Shape        string          `yaml:"shape,omitempty"`      // point/windowed/series_ref/object_ref
-	AssetMeta    *AssetMetaDef   `yaml:"asset_meta,omitempty"` // type=asset_set 时必填
-	Searchable   bool            `yaml:"searchable,omitempty"`
-	Filterable   bool            `yaml:"filterable,omitempty"`
-	Sortable     bool            `yaml:"sortable,omitempty"`
-	Vectorized   bool            `yaml:"vectorized,omitempty"`
-	VectorIndex  string          `yaml:"vector_index,omitempty"`
-	SemanticRole string          `yaml:"semantic_role,omitempty"` // 检索语义角色: lexical/embedding/lexical+embedding/none，收敛 Searchable/Vectorized 零散开关（见 [本体契约·语义检索与混合召回]）
-	Validation   *ValidationDef  `yaml:"validation,omitempty"`
-	Modality     string          `yaml:"modality,omitempty"`
-	Cardinality  string          `yaml:"cardinality,omitempty"`
-	Temporality  TemporalityDef  `yaml:"temporality,omitempty"`
-	BindingRef   string          `yaml:"binding_ref,omitempty"`
-	Projections  []ProjectionDef `yaml:"projections,omitempty"`
+	Description      string          `yaml:"description"`        // Deprecated: 迁移到 Semantic.Description，保留兼容读取
+	DisplayLabel     string          `yaml:"display_label"`      // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
+	Scope            string          `yaml:"scope,omitempty"`    // instance(默认)/type — 实例级值 vs 类型级知识
+	Semantic         *SemanticDef    `yaml:"semantic,omitempty"` // 语义身份（描述/AI用途/别名）
+	Supply           SupplyDef       `yaml:"supply"`             // 来历轴: declared/sourced/derived/relational/stateful/none
+	TruthPolicy      *TruthPolicyDef `yaml:"truth_policy,omitempty" json:"truth_policy,omitempty"`
+	Carrier          string          `yaml:"carrier,omitempty"`    // inline=进语义层是事实; ref=只回钻
+	Shape            string          `yaml:"shape,omitempty"`      // point/windowed/series_ref/object_ref
+	AssetMeta        *AssetMetaDef   `yaml:"asset_meta,omitempty"` // type=asset_set 时必填
+	Searchable       bool            `yaml:"searchable,omitempty"`
+	Filterable       bool            `yaml:"filterable,omitempty"`
+	Sortable         bool            `yaml:"sortable,omitempty"`
+	Vectorized       bool            `yaml:"vectorized,omitempty"`
+	VectorIndex      string          `yaml:"vector_index,omitempty"`
+	SemanticRole     string          `yaml:"semantic_role,omitempty"` // 检索语义角色: lexical/embedding/lexical+embedding/none，收敛 Searchable/Vectorized 零散开关（见 [本体契约·语义检索与混合召回]）
+	Validation       *ValidationDef  `yaml:"validation,omitempty"`
+	Modality         string          `yaml:"modality,omitempty"`
+	Cardinality      string          `yaml:"cardinality,omitempty"`
+	Temporality      TemporalityDef  `yaml:"temporality,omitempty"`
+	BindingRef       string          `yaml:"binding_ref,omitempty"`
+	Projections      []ProjectionDef `yaml:"projections,omitempty"`
 }
 
 // FeatureDef is the federated-object name for PropertyDef. The alias keeps

@@ -31,6 +31,9 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 	if err != nil {
 		return nil, fmt.Errorf("read manifest: %w", err)
 	}
+	if err := rejectRetiredFields(manifestBytes); err != nil {
+		return nil, err
+	}
 	var manifest modelpack.Manifest
 	if err := yaml.Unmarshal(manifestBytes, &manifest); err != nil {
 		return nil, fmt.Errorf("parse manifest: %w", err)
@@ -238,15 +241,6 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 		if err := mergeAnalysisSpecsFile(bytes, model); err != nil {
 			return nil, fmt.Errorf("%s: %w", manifest.AnalysisSpecsFile, err)
-		}
-	}
-	if manifest.MetricsFile != "" {
-		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.MetricsFile))
-		if err != nil {
-			return nil, fmt.Errorf("read metrics: %w", err)
-		}
-		if err := mergeMetricsFile(bytes, model); err != nil {
-			return nil, fmt.Errorf("%s: %w", manifest.MetricsFile, err)
 		}
 	}
 	if manifest.AnalysisMethodsFile != "" {
@@ -1075,10 +1069,6 @@ type analysisSpecsFile struct {
 	AnalysisSpecs []schema.AnalysisSpec `yaml:"analysis_specs"`
 }
 
-type metricsFile struct {
-	Metrics []schema.MetricSpec `yaml:"metrics"`
-}
-
 type analysisMethodsFile struct {
 	Methods []schema.AnalysisMethodSpec `yaml:"analysis_methods"`
 }
@@ -1120,6 +1110,9 @@ type deliveryManifestsFile struct {
 }
 
 func mergeAnalysisSpecsFile(b []byte, model *schema.OntologyModel) error {
+	if err := rejectRetiredFields(b); err != nil {
+		return err
+	}
 	var f analysisSpecsFile
 	if err := yaml.Unmarshal(b, &f); err != nil {
 		return fmt.Errorf("parse: %w", err)
@@ -1129,20 +1122,6 @@ func mergeAnalysisSpecsFile(b []byte, model *schema.OntologyModel) error {
 			return fmt.Errorf("analysis spec missing id")
 		}
 		model.AnalysisSpecs = append(model.AnalysisSpecs, item)
-	}
-	return nil
-}
-
-func mergeMetricsFile(b []byte, model *schema.OntologyModel) error {
-	var f metricsFile
-	if err := yaml.Unmarshal(b, &f); err != nil {
-		return fmt.Errorf("parse: %w", err)
-	}
-	for _, item := range f.Metrics {
-		if item.ID == "" {
-			return fmt.Errorf("metric spec missing id")
-		}
-		model.MetricSpecs = append(model.MetricSpecs, item)
 	}
 	return nil
 }
@@ -1162,6 +1141,9 @@ func mergeAnalysisMethodsFile(b []byte, model *schema.OntologyModel) error {
 }
 
 func mergeReportSectionsFile(b []byte, model *schema.OntologyModel) error {
+	if err := rejectRetiredFields(b); err != nil {
+		return err
+	}
 	var f reportSectionsFile
 	if err := yaml.Unmarshal(b, &f); err != nil {
 		return fmt.Errorf("parse: %w", err)
@@ -1346,7 +1328,6 @@ func checkOrchestrationBlocks(m *schema.OntologyModel) error {
 }
 
 func checkSolutionAssetRefs(m *schema.OntologyModel) error {
-	metricIDs := map[string]struct{}{}
 	methodIDs := map[string]struct{}{}
 	analysisIDs := map[string]struct{}{}
 	sectionIDs := map[string]struct{}{}
@@ -1354,9 +1335,6 @@ func checkSolutionAssetRefs(m *schema.OntologyModel) error {
 	actionIDs := map[string]struct{}{}
 	workflowIDs := map[string]struct{}{}
 	resourceIDs := map[string]struct{}{}
-	for _, item := range m.MetricSpecs {
-		metricIDs[item.ID] = struct{}{}
-	}
 	for _, item := range m.AnalysisMethods {
 		methodIDs[item.ID] = struct{}{}
 	}
@@ -1379,11 +1357,6 @@ func checkSolutionAssetRefs(m *schema.OntologyModel) error {
 		resourceIDs[item.ID] = struct{}{}
 	}
 	for _, item := range m.AnalysisSpecs {
-		for _, ref := range item.MetricRefs {
-			if _, ok := metricIDs[ref]; !ok {
-				return fmt.Errorf("analysis spec %q: metric %q not declared", item.ID, ref)
-			}
-		}
 		for _, ref := range item.MethodRefs {
 			if _, ok := methodIDs[ref]; !ok {
 				return fmt.Errorf("analysis spec %q: method %q not declared", item.ID, ref)
@@ -1420,11 +1393,6 @@ func checkSolutionAssetRefs(m *schema.OntologyModel) error {
 		}
 	}
 	for _, item := range m.ReportSections {
-		for _, ref := range item.MetricRefs {
-			if _, ok := metricIDs[ref]; !ok {
-				return fmt.Errorf("report section %q: metric %q not declared", item.ID, ref)
-			}
-		}
 		for _, ref := range item.MethodRefs {
 			if _, ok := methodIDs[ref]; !ok {
 				return fmt.Errorf("report section %q: method %q not declared", item.ID, ref)

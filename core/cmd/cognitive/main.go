@@ -17,7 +17,6 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
 	"time"
 
@@ -36,7 +35,6 @@ import (
 	"dintal.io/harvest/aip/observability/agentops"
 	aiposdk "dintal.io/harvest/aip/osdk"
 	"dintal.io/harvest/aip/reasoning"
-	"dintal.io/harvest/aip/recommend"
 	"dintal.io/harvest/aip/skill"
 	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/fde/factory"
@@ -122,6 +120,7 @@ const (
 func main() {
 	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "PostgreSQL DSN, env "+envDSN)
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
+	pilotTenant := flag.String("pilot-tenant", "", "Isolated tenant for registered graph functions and existing-case submissions")
 	demoTenant := flag.String("osdk-demo-tenant", "", "OSDK local demo instance tenant (loopback with disabled auth only)")
 	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack, ontology.yaml, or declarative solution directory, env "+envModelPack)
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
@@ -349,9 +348,7 @@ func main() {
 		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
 	}
 	var qaIndex aipask.QAIndexWriter
-	if storage.kind() == "sqlite" {
-		qaIndex = noopQAIndexWriter{}
-	} else {
+	if storage.kind() != "sqlite" {
 		qaIndex = &postgresQAIndexAdapter{store: pgstore.NewQAIndexStore(db)}
 	}
 
@@ -384,31 +381,6 @@ func main() {
 		domainStore = glossary.NewPostgresBusinessDomainStore(db)
 	}
 	vocabularyService := glossary.NewVocabularyService(snap, termStore, domainStore, chatClient)
-	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
-	// L3 语义精修(P6):chatClient 非 nil 时接框架 LLM 做候选重排/置信度微调;nil 时退化到确定性结果。
-	recommendRefiner := recommend.NewMetricRefiner(chatClient)
-	recommendEngine := recommend.NewDefaultEngine(recommendRefiner)
-	recommendCache := recommend.NewMemRecommendationStore()
-	recommendQuery := recommend.NewOAGReadOnlyQuery(oagClient, "")
-	recommendScheduler := recommend.NewScheduler(recommendEngine, recommendCache, nil)
-	// 注册周期目标:对全部实体跑 L2 数据画像(batch)
-	recommendScheduler.Register(recommend.ScheduleTarget{
-		CapabilityID: recommend.MetricCapabilityID,
-		EntityIDs:    sortedModelEntityIDs(model),
-		ContextFn: func() *recommend.RecommendContext {
-			return &recommend.RecommendContext{
-				Model:     snap.CurrentModel(),
-				Query:     recommendQuery,
-				EntityIDs: sortedModelEntityIDs(snap.CurrentModel()),
-			}
-		},
-	})
-	// 每日 03:17 预计算 L2 画像(避开整点);冷启动先跑一次填缓存
-	if err := recommendScheduler.Start(ctx, "17 3 * * *"); err != nil {
-		log.Printf("cognitive-server: recommend scheduler start: %v", err)
-	} else {
-		defer recommendScheduler.Stop()
-	}
 	// 能力级 dry-run(供 Deps 与 AI 工作台卡片生成复用同一实例)
 	capabilityDryRun := capruntime.NewCapabilityDryRunService(snap, aiplogic.NewLogicDryRunService(snap, chatClient), oagClient)
 	// AI 工作台卡片生成的语义匹配:复用 intentRouter(L0/L2/L3),适配成 CardIntentRouter
@@ -429,7 +401,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize ingest task store: %v", err)
 	}
-	ingestService := factingestion.NewIngestService(snap, ingestTasks, proposalStore, ingestInboxDir).
+	ingestService := factingestion.NewIngestService(snap, ingestTasks, ingestInboxDir).
 		WithPipelineOperatorRegistry(operatorRegistry).
 		WithPipelineDefinitionTemplates(solutionPipelineTemplates)
 	if pipelineDraftStore, err := pipeline.NewSQLPipelineDefinitionStore(ctx, db, storage.kind()); err != nil {
@@ -448,17 +420,9 @@ func main() {
 
 	var dataSupplyStore foundrydatasupply.DataSupplyStore
 	if storage.kind() == "sqlite" {
-		sqliteDS := foundrydatasupply.NewSQLiteDataSupplyStore(db)
-		if err := sqliteDS.SeedDucha(ctx); err != nil {
-			log.Printf("warning: seed ducha datasources: %v", err)
-		}
-		dataSupplyStore = sqliteDS
+		dataSupplyStore = foundrydatasupply.NewSQLiteDataSupplyStore(db)
 	} else {
-		pgDS := foundrydatasupply.NewPostgresDataSupplyStore(db)
-		if err := pgDS.SeedDucha(ctx); err != nil {
-			log.Printf("warning: seed ducha datasources: %v", err)
-		}
-		dataSupplyStore = pgDS
+		dataSupplyStore = foundrydatasupply.NewPostgresDataSupplyStore(db)
 	}
 	dataSupplyService := foundrydatasupply.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
 	businessResourceService := catalog.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
@@ -518,14 +482,12 @@ func main() {
 
 	assetStore := foundryassets.NewMemAssetStore()
 	assetService := foundryassets.NewAssetService(snap, assetStore)
-	// 实例时间线 / 能力运行 / 留痕：postgres 落 ontology store；sqlite 下软禁用为内存 noop
-	// （这些功能路径在本地换包测试中不被 T-025 八端点触碰；保持 Deps 可装配、进程可启动）。
+	// SQLite 未接入时间线存储，查询时明确返回不可用。
 	var instanceTimeline *instances.InstanceTimelineService
 	var capRunStore capruntime.CapabilityRunStore
 	var ruleTraceStore trace.RuleTraceStore
 	var actionLogStore trace.ActionLogStore
 	if storage.kind() == "sqlite" {
-		instanceTimeline = instances.NewInstanceTimelineService(noopTimelineStore{})
 		capRunStore = capruntime.NewMemCapabilityRunStore()
 		ruleTraceStore = trace.NewMemRuleTraceStore()
 		actionLogStore = trace.NewMemActionLogStore()
@@ -535,7 +497,7 @@ func main() {
 		ruleTraceStore = ruleTraceStoreAdapter{store: pgstore.NewRuleTraceStore(db)}
 		actionLogStore = actionLogStoreAdapter{store: pgstore.NewActionLogStore(db)}
 	}
-	capEngine := capruntime.NewCapabilityEngine(snap, oagClient, capRunStore)
+	capEngine := capruntime.NewCapabilityEngine(snap, oagClient, capRunStore).WithAssets(assetService)
 
 	logicEngine := aiplogic.NewLogicEngine(snap, aiplogic.NewLogicDryRunService(snap, chatClient), ruleTraceStore)
 	actionExecutor := capruntime.NewActionExecutor(snap, capEngine, actionLogStore)
@@ -684,7 +646,7 @@ func main() {
 		log.Printf("cognitive-server: resumed %d interrupted pipeline production runs", recovered)
 	}
 
-	// 知识溯源 — 双追溯。knowledge 从快照+provenance 派生，reasoning 从内存 trace store seed。
+	// 知识溯源 — 双追溯。knowledge 从快照+provenance 派生，reasoning 只显示已记录的推理轨迹。
 	// 回填 reasoning lookup，让 knowledge 详情能反查 linked_trace_refs（红线 R4 双向穿透）。
 	reasoningTraceStore := trace.NewMemReasoningTraceStore()
 	reasoningLineage := trace.NewReasoningLineageService(reasoningTraceStore)
@@ -746,21 +708,17 @@ func main() {
 	factoryBuilderService := factory.NewFactorySemanticBuilderService(workspaceService, snap, chatClient).
 		WithDatasetRepo(datasetRepo)
 	factoryCopilotService := factory.NewFactoryCopilotService(workspaceService, snap, chatClient)
-	localBrowserDemo := allowLocalBrowserDemo(*addr, os.Getenv(envAuthMode))
-	var copilotModel, sceneModel copilot.Model
-	if chat, ok := chatClient.(*reasoning.OpenAIChatClient); ok && strings.TrimSpace(chat.Model) != "" && !authDisabled(os.Getenv(envAuthMode)) {
-		client := *chat
-		client.SystemPrompt = copilot.SystemPrompt
-		copilotModel = &client
-		sceneClient := *chat
-		sceneClient.SystemPrompt = copilot.SceneSystemPrompt
-		sceneModel = &sceneClient
+	authSetting := os.Getenv(envAuthMode)
+	localBrowserDemo := allowLocalBrowserDemo(*addr, authSetting)
+	assistantModels, modelErr := copilotModels(llmCfg, *addr, authSetting)
+	if modelErr != nil {
+		log.Printf("warning: Copilot model disabled: %v", modelErr)
 	}
-	globalCopilot, err := copilot.New(ctx, db, snap, copilotModel)
+	globalCopilot, err := copilot.NewWithModels(ctx, db, snap, assistantModels)
 	if err != nil {
 		log.Printf("warning: global Copilot unavailable: %v", err)
-	} else {
-		globalCopilot = globalCopilot.WithSceneModel(sceneModel)
+	} else if globalCopilot.ModelAvailable() {
+		log.Printf("Copilot models configured (default=%s, count=%d, local_demo=%t)", globalCopilot.ModelName(), len(assistantModels), localBrowserDemo)
 	}
 	factoryPackImportService := factory.NewFactoryPackImportService(workspaceService, resolveRuntimeDir(*industryPackRoot))
 	var factoryRepository factory.FactoryRepositoryDescriptor
@@ -792,7 +750,7 @@ func main() {
 		Skeleton:           businessmap.NewSkeletonService(snap, oagClient),
 		Instance:           instances.NewInstanceService(snap, oagClient),
 		Twin:               twinService,
-		Analysis:           businessmap.NewAnalysisEngineWithTwin(twinService, snap, oagClient, platformcapability.NewPlatformCapabilityService(snap, oagClient).WithRecommendEngine(recommend.NewDefaultEngine(nil))),
+		Analysis:           businessmap.NewAnalysisEngineWithTwin(twinService, snap, oagClient, platformcapability.NewPlatformCapabilityService(snap, oagClient)),
 		Ask:                aipask.NewAskService(engine, agentopsClient, qaIndex),
 		Mapping:            foundrydatasupply.NewMappingService(snap, bindingStore, model.Version),
 		SourceSupply:       foundrydatasupply.NewSourceSupplyService(snap, bindingStore),
@@ -801,6 +759,7 @@ func main() {
 		OntologyDesign:     ontologyDesign,
 		SceneViews:         sceneViews,
 		ObjectSets:         objectSets,
+		PilotTenant:        *pilotTenant,
 		GraphReasoning:     graphreasoning.New(db, snap, objectSets),
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
@@ -819,6 +778,7 @@ func main() {
 		FactoryCopilot:     factoryCopilotService,
 		Copilot:            globalCopilot,
 		LocalBrowserDemo:   localBrowserDemo,
+		LocalCopilot:       localBrowserDemo && len(assistantModels) > 0,
 		FactoryPackImport:  factoryPackImportService,
 		MarketCatalog:      catalog.NewMarketCatalogService(envOr("COGNITIVE_SOLUTIONS_ROOT", "../solutions")),
 		FactoryRepository:  factoryRepository,
@@ -829,7 +789,7 @@ func main() {
 		LogicDryRun:        aiplogic.NewLogicDryRunService(snap, chatClient),
 		RuleShelf:          catalog.NewRuleShelfService(snap),
 		CapabilityDryRun:   capabilityDryRun,
-		AIWorkbench:        factory.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(recommend.NewVocabularyTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
+		AIWorkbench:        factory.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithChat(chatClient).WithDocumentParser(documentParser, documentOCR),
 		LineageView:        lineageView,
 		Cards:              cardService,
 		DataSupply:         dataSupplyService,
@@ -914,11 +874,6 @@ func main() {
 	jobStore := jobcenter.NewMemStore()
 	jobCenter := jobcenter.NewCenter(jobStore, jobIDGen)
 	collectorStore := collector.NewMemCollectorStore()
-	// 播种 col-001 演示采集器（仅设计态配置，供前端契约 header/config 端点投影）。
-	// files/dashboard 仍走实时 profile，未接 OBS connector 时为空态，不伪造文件数据。
-	if err := collectorStore.Save(context.Background(), collector.DemoCollector()); err != nil {
-		log.Printf("collector: seed demo collector failed: %v", err)
-	}
 	collectorTax := collector.NewGlossaryTaxonomy(sourceGlossaryService)
 	collectorSvc := collector.NewService(
 		collector.NewUnconfiguredLister(), // 待接 T-026 OBS connector
@@ -1090,19 +1045,6 @@ func loadModel(path string) (*schema.OntologyModel, error) {
 		return solution.Model, nil
 	}
 	return loader.LoadYAML(path)
-}
-
-// sortedModelEntityIDs 返回模型里全部实体类型名（升序，调度器周期画像目标用）。
-func sortedModelEntityIDs(model *schema.OntologyModel) []string {
-	if model == nil {
-		return nil
-	}
-	ids := make([]string, 0, len(model.EntityTypes))
-	for name := range model.EntityTypes {
-		ids = append(ids, name)
-	}
-	sort.Strings(ids)
-	return ids
 }
 
 func displayAddr(addr string) string {

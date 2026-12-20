@@ -160,19 +160,6 @@ type DataSupplyRegisterResponse struct {
 	Message string `json:"message"`
 }
 
-// DataSupplyTestConnectionResponse E-06 测试连接响应。
-type DataSupplyTestConnectionResponse struct {
-	Success   bool   `json:"success"`
-	LatencyMs *int   `json:"latency_ms"`
-	Message   string `json:"message"`
-}
-
-// DataSupplyRefreshSchemaResponse E-07 刷新 Schema 响应。
-type DataSupplyRefreshSchemaResponse struct {
-	Status  string `json:"status"`
-	Message string `json:"message"`
-}
-
 // --- DataSupplyService ---
 
 // DataSupplyService 数据供给页面服务层。
@@ -326,10 +313,7 @@ func (s *DataSupplyService) GetPermissions(ctx context.Context, id string) (*Dat
 		return nil, fmt.Errorf("data_supply: list permissions: %w", err)
 	}
 	if perms == nil {
-		// 返回默认权限
-		perms = []*DataSourcePermission{
-			{Role: "DataArchitect", Level: "读写", GrantedBy: "系统默认", Expires: "永久"},
-		}
+		perms = []*DataSourcePermission{}
 	}
 
 	return &DataSupplyPermissionsResponse{
@@ -372,50 +356,7 @@ func (s *DataSupplyService) Register(ctx context.Context, req DataSupplyRegister
 		ID:      id,
 		Name:    req.Name,
 		Status:  "pending",
-		Message: "已注册，正在发现 Schema...",
-	}, nil
-}
-
-// TestConnection E-06: 测试连接（Phase 1: 模拟）。
-func (s *DataSupplyService) TestConnection(ctx context.Context, id string) (*DataSupplyTestConnectionResponse, error) {
-	rec, err := s.store.GetByID(ctx, id)
-	if err != nil {
-		return nil, err
-	}
-	if rec == nil {
-		return nil, fmt.Errorf("data_supply: source %q not found", id)
-	}
-
-	// Phase 1: 基于当前 status 模拟
-	if rec.Status == "err" {
-		return &DataSupplyTestConnectionResponse{
-			Success:   false,
-			LatencyMs: nil,
-			Message:   fmt.Sprintf("Connection refused: %s", extractHost(rec.Connection)),
-		}, nil
-	}
-
-	latency := 45
-	return &DataSupplyTestConnectionResponse{
-		Success:   true,
-		LatencyMs: &latency,
-		Message:   "连接正常",
-	}, nil
-}
-
-// RefreshSchema E-07: 刷新 Schema（Phase 1: 模拟异步）。
-func (s *DataSupplyService) RefreshSchema(ctx context.Context, id string) (*DataSupplyRefreshSchemaResponse, error) {
-	rec, err := s.store.GetByID(ctx, id)
-	if err != nil {
-		return nil, err
-	}
-	if rec == nil {
-		return nil, fmt.Errorf("data_supply: source %q not found", id)
-	}
-
-	return &DataSupplyRefreshSchemaResponse{
-		Status:  "refreshing",
-		Message: "Schema 刷新已启动，预计 10-30s 完成",
+		Message: "已注册，尚未探测连接或读取表结构",
 	}, nil
 }
 

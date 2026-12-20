@@ -245,15 +245,12 @@
             :detail-result="entityDetailResult"
             :patching="patching"
             :biz-recommend="bizRecommendResult"
-            :metric-recommend="metricRecommendResult"
             :recommending="recommending"
             @retry="loadEntity"
             @patch-field="patchField"
             @patch-entity="patchEntity"
             @trigger-biz-recommend="recommendBiz"
-            @trigger-metric-recommend="recommendMetrics"
-            @adopt-biz="adoptBizSuggestion"
-            @metric-action="onMetricAction" />
+            @adopt-biz="adoptBizSuggestion" />
         </div>
       </div>
 
@@ -302,15 +299,12 @@
             :detail-result="entityDetailResult"
             :patching="patching"
             :biz-recommend="bizRecommendResult"
-            :metric-recommend="metricRecommendResult"
             :recommending="recommending"
             @retry="loadEntity"
             @patch-field="patchField"
             @patch-entity="patchEntity"
             @trigger-biz-recommend="recommendBiz"
-            @trigger-metric-recommend="recommendMetrics"
-            @adopt-biz="adoptBizSuggestion"
-            @metric-action="onMetricAction" />
+            @adopt-biz="adoptBizSuggestion" />
         </div>
       </div>
 
@@ -341,7 +335,6 @@ import { NEmpty, useMessage } from 'naive-ui'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { decideClassification, getClassificationReport, getMetadataGovernanceEntity, getMetadataGovernanceObjects, patchCognition, recommendBizNames, runClassification } from '../api/metaGovernance.api'
-import { createAiForgeSession, discoverAiForgeMetrics } from '../api/aiWorkbench.api'
 import { getBusinessDomains, getDatasourcesList } from '../api/businessMap.api'
 import ServiceGapState from '../components/ServiceGapState.vue'
 import EntityDetailPanel from '../components/metadata/EntityDetailPanel.vue'
@@ -359,8 +352,6 @@ import {
   type RecommendBizRequest,
   type RecommendBizResponse,
   type RecommendSuggestion,
-  type AiForgeDiscoverMetricsResponse,
-  type AiForgeMetricCandidate,
   type GovernanceClassifyReportContract,
   type GovernanceClassifyCardContract
 } from '../types'
@@ -395,10 +386,7 @@ const showFields = ref(false)
 
 // ── AI 推荐状态 ────────────────────────────────────────────────────────
 const GAP_BIZ: ServiceResult<RecommendBizResponse> = { state: ServiceStateEnum.Gap, data: null, message: '' }
-const GAP_METRIC: ServiceResult<AiForgeDiscoverMetricsResponse> = { state: ServiceStateEnum.Gap, data: null, message: '' }
 const bizRecommendResult = ref<ServiceResult<RecommendBizResponse>>({ ...GAP_BIZ })
-const metricRecommendResult = ref<ServiceResult<AiForgeDiscoverMetricsResponse>>({ ...GAP_METRIC })
-const metricSessionId = ref<string | null>(null)
 const recommending = ref(false)
 
 // ── 全局 AI 推荐（meta-toolbar 右侧按钮，批量） ──────────────────────
@@ -735,49 +723,6 @@ async function adoptBizSuggestion(field: MetadataGovernanceField, suggestion: Re
   }
 }
 
-// ── AI 推荐指标（复用 discover-metrics）────────────────────────────────
-async function ensureMetricSession(): Promise<string | null> {
-  if (metricSessionId.value) return metricSessionId.value
-  const res = await createAiForgeSession({ scenario: 'metric_design' })
-  if (res.state === ServiceStateEnum.Ready && res.data) {
-    metricSessionId.value = res.data.session_id
-    return metricSessionId.value
-  }
-  return null
-}
-
-async function recommendMetrics() {
-  if (recommending.value) return
-  const obj = selectedObject.value
-  if (!obj) return
-  recommending.value = true
-  metricRecommendResult.value = { state: ServiceStateEnum.Loading, data: null, message: '' }
-  try {
-    const sessionId = await ensureMetricSession()
-    if (!sessionId) {
-      metricRecommendResult.value = { state: ServiceStateEnum.Gap, data: null, message: 'session not ready' }
-      message.warning(t('cognitive.metadataGovernance.recommendMetricGap'))
-      return
-    }
-    const res = await discoverAiForgeMetrics(sessionId, { entity_ids: [obj.id], document_ids: [] })
-    if (res.state === ServiceStateEnum.Ready && res.data) {
-      const sorted = [...res.data.candidates].sort((a, b) => b.confidence - a.confidence).slice(0, 3)
-      metricRecommendResult.value = { ...res, data: { candidates: sorted, proposal_id: res.data.proposal_id } }
-      message.success(`${t('cognitive.metadataGovernance.recommendMetrics')}：${sorted.length}`)
-    } else {
-      metricRecommendResult.value = res
-      if (res.state === ServiceStateEnum.Gap) message.warning(t('cognitive.metadataGovernance.recommendMetricGap'))
-      else if (res.state === ServiceStateEnum.Error) message.error(`${t('cognitive.metadataGovernance.recommendMetricGap')}: ${res.message}`)
-    }
-  } catch (err) {
-    logger.error('recommend metrics failed', err)
-    metricRecommendResult.value = { state: ServiceStateEnum.Error, data: null, message: err instanceof Error ? err.message : 'network error' }
-    message.error(t('cognitive.metadataGovernance.recommendMetricGap'))
-  } finally {
-    recommending.value = false
-  }
-}
-
 // ── 全局 AI 推荐（批量推荐当前列表实体的待命名字段） ───────────────────
 async function recommendBizGlobal() {
   // 切换显隐：再次点击关闭
@@ -846,16 +791,9 @@ async function adoptGlobalSuggestion(group: AiGlobalGroup, suggestion: Recommend
   }
 }
 
-// ── 指标推荐 confirm/reject（后端无 confirm 接口 → Gap 提示） ──────────
-function onMetricAction(action: 'confirm' | 'reject', _metric: AiForgeMetricCandidate) {
-  message.warning(t('cognitive.metadataGovernance.metricActionGap'))
-  logger.info('metric action', { action, name: _metric.name })
-}
-
 // 切换实体清空推荐结果
 watch(selectedObjectId, () => {
   bizRecommendResult.value = { ...GAP_BIZ }
-  metricRecommendResult.value = { ...GAP_METRIC }
 })
 
 // ── Canvas 拓扑图 ──────────────────────────────────────────────────────

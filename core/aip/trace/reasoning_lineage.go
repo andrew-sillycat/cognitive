@@ -2,6 +2,7 @@ package trace
 
 import (
 	"context"
+	"fmt"
 	"sort"
 	"strings"
 	"sync"
@@ -18,8 +19,7 @@ const (
 // ReasoningLineageService 推理追溯服务 — 回答"一次业务结论怎么推出来"。
 //
 // 追的是一次决策过程（event → reads → logic eval → decision），不是事实来源（红线 R2/R3）。
-// Phase 1 数据来自 ReasoningTraceStore（内存 seed 福田样例）；未来由 capability runtime /
-// dry-run 在执行后写入。本服务只读，不重跑推理（红线 R5）。
+// 只读取实际记录，无历史时返回空列表。
 type ReasoningLineageService struct {
 	store ReasoningTraceStore
 }
@@ -179,7 +179,7 @@ func linkedAssetsFromReads(reads []ReasoningRead) []LinkedAssetRef {
 
 // --- MemReasoningTraceStore ---
 
-// MemReasoningTraceStore 内存推理记录存储（Phase 1 seed 福田样例）。
+// MemReasoningTraceStore 内存推理记录存储。
 type MemReasoningTraceStore struct {
 	mu      sync.RWMutex
 	records map[string]*ReasoningTraceRecord
@@ -188,7 +188,6 @@ type MemReasoningTraceStore struct {
 
 func NewMemReasoningTraceStore() *MemReasoningTraceStore {
 	s := &MemReasoningTraceStore{records: map[string]*ReasoningTraceRecord{}}
-	s.seedFutian()
 	return s
 }
 
@@ -212,9 +211,15 @@ func (s *MemReasoningTraceStore) Get(_ context.Context, id string) (*ReasoningTr
 	return r, nil
 }
 
-func (s *MemReasoningTraceStore) put(r *ReasoningTraceRecord) {
+// Record adds an execution to the in-process history.
+func (s *MemReasoningTraceStore) Record(r ReasoningTraceRecord) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	if _, exists := s.records[r.ID]; !exists {
 		s.order = append(s.order, r.ID)
 	}
-	s.records[r.ID] = r
+	s.records[r.ID] = &r
+}
+func errReasoningTraceNotFound(id string) error {
+	return fmt.Errorf("cognitive: reasoning trace %q not found", id)
 }

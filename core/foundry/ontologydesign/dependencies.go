@@ -219,11 +219,6 @@ func dependency(m *schema.OntologyModel, c Change) string {
 			return "分析定义 " + a.ID
 		}
 	}
-	for _, k := range m.MetricSpecs {
-		if mentions(k.Formula) || refs(k.SourceBindings) || refs(k.Dimensions) {
-			return "指标 " + k.ID
-		}
-	}
 	return ""
 }
 

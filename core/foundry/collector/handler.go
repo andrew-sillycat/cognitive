@@ -2,6 +2,7 @@ package collector
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strings"
 )
@@ -39,6 +40,13 @@ func (h *Handler) handleRoot(w http.ResponseWriter, r *http.Request) {
 		}
 		if c.ID == "" {
 			c.ID = h.idGen()
+		}
+		if existing, err := h.store.Get(r.Context(), c.ID); err != nil {
+			writeOrErr(w, nil, err)
+			return
+		} else if existing != nil {
+			http.Error(w, "采集器编号已存在", http.StatusConflict)
+			return
 		}
 		if c.Status == "" {
 			c.Status = CollectorDraft
@@ -89,13 +97,15 @@ func (h *Handler) handleConfig(w http.ResponseWriter, r *http.Request, col *Coll
 			return
 		}
 		var cfg CollectConfig
-		if err := json.NewDecoder(r.Body).Decode(&cfg); err != nil {
+		decoder := json.NewDecoder(r.Body)
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&cfg); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
 		col.Config = cfg
 		col.ConfigRev++ // 配置版本化：改规则不影响已 profile 文件
-		writeOrErr(w, col.Config, h.store.Save(r.Context(), *col))
+		writeOrErr(w, col, h.store.Save(r.Context(), *col))
 	default:
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 	}
@@ -106,7 +116,7 @@ func (h *Handler) handleFiles(w http.ResponseWriter, r *http.Request, col Collec
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	items, err := h.svc.Profile(r.Context(), col)
+	items, err := h.svc.Latest(col)
 	writeOrErr(w, map[string]any{"items": items, "total": len(items)}, err)
 }
 
@@ -122,14 +132,14 @@ func (h *Handler) handleStatusTree(w http.ResponseWriter, r *http.Request, col C
 	if groupBy == "" {
 		groupBy = "dept"
 	}
-	items, err := h.svc.Profile(r.Context(), col)
+	items, err := h.svc.Latest(col)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		writeOrErr(w, nil, err)
 		return
 	}
 	root, err := h.taxonomy.Tree(r.Context(), groupBy)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		writeOrErr(w, nil, err)
 		return
 	}
 	writeJSON(w, BuildStatusTree(root, items, groupBy))
@@ -151,7 +161,11 @@ func writeJSON(w http.ResponseWriter, v any) {
 
 func writeOrErr(w http.ResponseWriter, v any, err error) {
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		status := http.StatusInternalServerError
+		if errors.Is(err, ErrNotConfigured) || errors.Is(err, ErrNoProfile) {
+			status = http.StatusServiceUnavailable
+		}
+		http.Error(w, err.Error(), status)
 		return
 	}
 	writeJSON(w, v)

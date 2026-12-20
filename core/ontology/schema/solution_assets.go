@@ -33,7 +33,6 @@ type AnalysisSpec struct {
 	SubjectScope          []string                    `yaml:"subject_scope,omitempty" json:"subject_scope,omitempty"`
 	Objective             string                      `yaml:"objective,omitempty" json:"objective,omitempty"`
 	Questions             []string                    `yaml:"questions,omitempty" json:"questions,omitempty"`
-	MetricRefs            []string                    `yaml:"metric_refs,omitempty" json:"metric_refs,omitempty"`
 	MethodRefs            []string                    `yaml:"method_refs,omitempty" json:"method_refs,omitempty"`
 	FunctionRefs          []string                    `yaml:"function_refs,omitempty" json:"function_refs,omitempty"`
 	LogicRefs             []string                    `yaml:"logic_refs,omitempty" json:"logic_refs,omitempty"`
@@ -134,23 +133,6 @@ type AnalysisOutputContract struct {
 	UnknownPolicy        string   `yaml:"unknown_policy,omitempty" json:"unknown_policy,omitempty"`
 }
 
-// MetricSpec is a reusable metric definition. Runtime values belong to a
-// separate observation/fact model.
-type MetricSpec struct {
-	DefinitionEnvelope   `yaml:",inline" json:",inline"`
-	MetricKind           string   `yaml:"metric_kind,omitempty" json:"metric_kind,omitempty"`
-	Kind                 string   `yaml:"kind,omitempty" json:"kind,omitempty"` // legacy alias
-	Formula              string   `yaml:"formula,omitempty" json:"formula,omitempty"`
-	Unit                 string   `yaml:"unit,omitempty" json:"unit,omitempty"`
-	Grain                string   `yaml:"grain,omitempty" json:"grain,omitempty"`
-	Dimensions           []string `yaml:"dimensions,omitempty" json:"dimensions,omitempty"`
-	TimeSemantics        string   `yaml:"time_semantics,omitempty" json:"time_semantics,omitempty"`
-	Aggregation          string   `yaml:"aggregation,omitempty" json:"aggregation,omitempty"`
-	SourceBindings       []string `yaml:"source_bindings,omitempty" json:"source_bindings,omitempty"`
-	QualityRules         []string `yaml:"quality_rules,omitempty" json:"quality_rules,omitempty"`
-	EvidenceRequirements []string `yaml:"evidence_requirements,omitempty" json:"evidence_requirements,omitempty"`
-}
-
 // AnalysisMethodSpec defines a reusable analytical method. Presentation
 // methods and deterministic/model judgement rules should be separate assets.
 type AnalysisMethodSpec struct {
@@ -173,7 +155,6 @@ type ReportSectionSpec struct {
 	Module               string   `yaml:"module,omitempty" json:"module,omitempty"`
 	Mode                 string   `yaml:"mode,omitempty" json:"mode,omitempty"`
 	AnalysisRefs         []string `yaml:"analysis_refs,omitempty" json:"analysis_refs,omitempty"`
-	MetricRefs           []string `yaml:"metric_refs,omitempty" json:"metric_refs,omitempty"`
 	MethodRefs           []string `yaml:"method_refs,omitempty" json:"method_refs,omitempty"`
 	OutputRefs           []string `yaml:"output_refs,omitempty" json:"output_refs,omitempty"`
 	ExpansionTriggers    []string `yaml:"expansion_triggers,omitempty" json:"expansion_triggers,omitempty"`

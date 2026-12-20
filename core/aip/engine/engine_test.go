@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/harvest/aip/kmclient"
+	"dintal.io/harvest/aip/kmclient/kmtest"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )
@@ -58,7 +58,7 @@ func TestQueryEvolveCompare(t *testing.T) {
 	eng := New(Config{
 		Model:   testModel(),
 		Store:   store,
-		KM:      km.NewMockClient(),
+		KM:      kmtest.NewMockClient(),
 		RagKBID: "test-kb",
 	})
 

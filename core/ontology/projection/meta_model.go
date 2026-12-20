@@ -167,8 +167,6 @@ func (p *Projector) countInstances(metaModelName string) int {
 		return len(p.ontology.EvidenceTypes)
 	case "analysis_spec":
 		return len(p.ontology.AnalysisSpecs)
-	case "metric_spec":
-		return len(p.ontology.MetricSpecs)
 	case "analysis_method_spec":
 		return len(p.ontology.AnalysisMethods)
 	case "report_section_spec":

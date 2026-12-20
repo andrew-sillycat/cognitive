@@ -236,7 +236,10 @@ func (c *Coordinator) GetCaseDossier(ctx context.Context, tenantID, callerBranch
 			readiness.Blockers = append(readiness.Blockers, fmt.Sprintf("变更提案单 %s 处于 %s 未决状态", p.ID, p.Status))
 		}
 	}
-	readiness.Ready = ddCase.Status != schema.CaseStatusSealed &&
+	if ddCase.Status != schema.CaseStatusSealed {
+		readiness.Blockers = append(readiness.Blockers, materialBlockers(spec, ddCase, artifacts, c.nowFn())...)
+	}
+	readiness.Ready = len(readiness.Blockers) == 0 && ddCase.Status != schema.CaseStatusSealed &&
 		readiness.ValidStatusForSeal &&
 		readiness.HasIndependentReviewer &&
 		readiness.UnresolvedBlockingIssues == 0 &&
@@ -325,6 +328,12 @@ func (c *Coordinator) SealCase(ctx context.Context, tenantID, caseID, sealingAct
 				return "", ErrSoDViolation
 			}
 		}
+		if c.models.CurrentModel() != model {
+			return "", ErrCaseSealBlocked
+		}
+		if missing := materialBlockers(spec, lockedCase, artifacts, c.nowFn()); len(missing) > 0 {
+			return "", fmt.Errorf("%w: %s", ErrCaseSealBlocked, strings.Join(missing, "、"))
+		}
 		return computeCaseSealDigest(model.Version, lockedCase, artifacts, issues, proposals), nil
 	})
 }
@@ -383,6 +392,12 @@ func (c *Coordinator) RegisterArtifact(ctx context.Context, art *DocumentArtifac
 	case schema.ArtifactStatusUploaded, schema.ArtifactStatusParsed, schema.ArtifactStatusValid:
 	default:
 		return nil, validationErr("new artifact cannot be registered in status %q", out.Status)
+	}
+	delete(out.Metadata, "verified_by")
+	delete(out.Metadata, "verified_at")
+	delete(out.Metadata, "verified_hash")
+	if slices.Contains(spec.CasePolicy.RequiredMaterials, out.MaterialCode) {
+		out.Status = schema.ArtifactStatusUploaded
 	}
 	if out.IsExpiredAt(now) {
 		return nil, fmt.Errorf("%w: artifact %s (material %s) collected at %s is already expired",
@@ -605,6 +620,17 @@ func (c *Coordinator) EvaluateRuleWaiverTelemetry(ctx context.Context, tenantID,
 // --- 4. ChangeProposal 唯一受控变更提案单与写门禁闭环 ---
 
 func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*ChangeProposal, error) {
+	out, err := c.prepareProposal(ctx, p)
+	if err != nil {
+		return nil, err
+	}
+	if err := c.store.InsertProposal(ctx, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *Coordinator) prepareProposal(ctx context.Context, p *ChangeProposal) (*ChangeProposal, error) {
 	model, spec, err := c.activeSpec()
 	if err != nil {
 		return nil, err
@@ -668,9 +694,6 @@ func (c *Coordinator) SubmitProposal(ctx context.Context, p *ChangeProposal) (*C
 	out.CreatedAt = c.nowFn()
 	if out.PatchProps == nil {
 		out.PatchProps = make(map[string]any)
-	}
-	if err := c.store.InsertProposal(ctx, out); err != nil {
-		return nil, err
 	}
 	return out, nil
 }

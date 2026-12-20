@@ -25,7 +25,7 @@ func TestReferenceCSVPreview(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := factingestion.NewIngestService(snapshot.Static{Model: model}, tasks, nil, "")
+	svc := factingestion.NewIngestService(snapshot.Static{Model: model}, tasks, "")
 	def, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)

@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { publishedInstanceViews } from '../composables/sceneNavigation'
+import { useExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import {
   setsRequest,
@@ -64,6 +66,12 @@ const choices = computed(() =>
 )
 const changed = computed(() => JSON.stringify(current.value?.definition) !== JSON.stringify(draft.value))
 const pinned = computed(() => ({ ...workspaceQuery(route.query), setId: current.value?.id, setRevision: current.value?.revision }))
+const exploration = useExploration()
+watchEffect(() => {
+  if (route.name === 'CognitiveObjectSets') {
+    exploration.graphQuery = current.value && !changed.value ? pinned.value : {}
+  }
+})
 const canUpdate = computed(() => current.value?.mine && current.value.revision === history.value[0]?.revision)
 const filters = (i: number) => (i ? draft.value.traversals![i - 1]! : draft.value)
 const colors: Record<string, string> = {
@@ -280,7 +288,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="oss">
     <aside>
-      <router-link :to="{ name: 'CognitiveObjectExplorer', query: { view: 'all' } }">← 对象浏览</router-link>
+      <router-link :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), ...exploration.objectQuery } }">← 对象探索</router-link>
       <h2>对象集</h2>
       <button class="new" :disabled="saving" @click="fresh(types[0] || '')">＋ 新建查询</button>
       <template v-for="mine in [true, false]" :key="String(mine)"
@@ -497,20 +505,17 @@ onBeforeUnmount(() => {
         <section v-if="current && !changed">
           <div class="row">
             <strong>使用 v{{ current.revision }}</strong
-            ><router-link :to="{ name: 'CognitiveGraphReasoning', query: pinned }">在关联分析中打开</router-link
+            ><router-link :to="{ name: 'CognitiveGraphReasoning', query: pinned }">在关系探索中打开</router-link
             ><router-link :to="{ name: 'CognitiveBusinessMap', query: pinned }">在业务版图查看</router-link
             ><router-link
-              v-for="v in scenes?.views.filter(
-                (v) =>
-                  v.published_revision && v.entity === output && (v.published_source || v.source) === 'instances',
-              )"
+              v-for="v in publishedInstanceViews(scenes, output)"
               :key="v.id"
               :to="{
                 name: 'CognitiveSceneViewPublished',
                 params: { viewId: v.id },
                 query: { ...pinned, base: scenes?.base, revision: v.published_revision },
               }"
-              >场景 · {{ v.name }}</router-link
+              >场景 · {{ v.published_name || v.name }}</router-link
             >
           </div>
           <button @click="inspectImpact">查看 Logic 依赖</button>

@@ -33,7 +33,7 @@ func TestIngestPipelineDefinition_UsesMatchingSolutionRuntimeTemplate(t *testing
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(foundrysnapshot.Static{Model: loaded.Model}, tasks, nil, "").WithPipelineDefinitionTemplates(templates)
+	svc := NewIngestService(foundrysnapshot.Static{Model: loaded.Model}, tasks, "").WithPipelineDefinitionTemplates(templates)
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)

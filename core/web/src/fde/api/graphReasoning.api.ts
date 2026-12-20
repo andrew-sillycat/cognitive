@@ -312,6 +312,7 @@ export type GraphPlacement = 'toolbar' | 'more' | 'object_menu' | 'inspector' | 
 export type GraphParameter = 'max_hops' | 'threshold_bps' | 'relations'
 
 export interface GraphReasoningPreset {
+  allowCopilot?: boolean
   disabled?: boolean
   presentation?: { placements: GraphPlacement[]; order?: number }
   lockedParameters?: GraphParameter[]
@@ -360,7 +361,19 @@ export interface GraphReasoningPreset {
   labels?: GraphReasoningLabels
 }
 
+export interface GraphSkill {
+  skillVersion?: string
+  functionId?: string
+  functionVersion?: string
+  id: string
+  mode: Exclude<GraphReasoningMode, 'simulate'>
+  label: string
+  hint: string
+  preset?: string
+}
+
 export interface GraphOverview {
+  skills?: GraphSkill[]
   domain: string
   domainLabel?: string
   modelVersion: string
@@ -539,6 +552,7 @@ export interface GraphSimulationReport {
 }
 
 export interface GraphQueryRequest {
+  anchorId?: string
   mode: GraphReasoningMode
   preset?: string
   seedIds?: string[]
@@ -560,6 +574,14 @@ export interface GraphQueryRequest {
 }
 
 export interface GraphQueryResponse {
+  functionRun?: {
+    id: string
+    version: string
+    runId: string
+    requestHash: string
+    domain: string
+    modelVersion: string
+  }
   mode: GraphReasoningMode
   graph: GraphData
   paths: GraphPathResult[]
@@ -610,7 +632,13 @@ export async function graphOverview(signal?: AbortSignal): Promise<GraphOverview
     method: 'GET',
     signal
   })
-  return parseGraphJson<GraphOverview>(res, '无法加载关联分析总览')
+  return parseGraphJson<GraphOverview>(res, '无法加载关系探索总览')
+}
+
+export async function graphNeighborhood(id: string, entityType: string, signal: AbortSignal): Promise<GraphData> {
+  const params = new URLSearchParams({ id, entityType })
+  const res = await cognitiveFetch(`/api/cognitive/graph-reasoning/neighborhood?${params}`, { method: 'GET', signal })
+  return parseGraphJson<GraphData>(res, '无法读取对象的直接关联')
 }
 
 export async function graphQuery(body: GraphQueryRequest, signal?: AbortSignal): Promise<GraphQueryResponse> {
@@ -620,7 +648,7 @@ export async function graphQuery(body: GraphQueryRequest, signal?: AbortSignal):
     body: JSON.stringify(body),
     signal
   })
-  return parseGraphJson<GraphQueryResponse>(res, '关联分析执行失败')
+  return parseGraphJson<GraphQueryResponse>(res, '关系探索执行失败')
 }
 
 export async function previewGraphTemplate(template: GraphReasoningPreset, targetId: string) {

@@ -1,6 +1,7 @@
 <template>
   <div class="cognitive-center-layout" :class="{
     'has-ontology': inOntology,
+    'has-exploration': inExploration,
     'with-ontology-rail': inOntology && !mobileOntology,
     'compact-ontology': compactOntology
   }">
@@ -20,6 +21,27 @@
         @toggle="panel = panel === 'apps' ? undefined : 'apps'"
         @dismiss="panel = undefined"
         @navigate="enterApp" />
+
+      <nav v-if="inExploration" class="exploration-tabs" aria-label="业务探索">
+        <router-link :to="objects" :class="{ active: !onGraph }" :aria-current="!onGraph ? 'page' : undefined"
+          title="查找对象，查看档案和直接关联">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM3 8h14M3 12h14M8 8v8"/></svg>
+          对象探索
+        </router-link>
+        <router-link :to="onGraph ? route.fullPath : graph" :class="{ active: onGraph }"
+          title="在画布上展开关联，查找对象之间的路径">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="5" r="2.5"/><circle cx="15" cy="10" r="2.5"/><circle cx="5" cy="15" r="2.5"/><path d="m7 6 6 3m0 2-6 3M5 7.5v5"/></svg>
+          关系探索
+        </router-link>
+        <button type="button" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="6" height="5" rx="1"/><rect x="12" y="13" width="6" height="5" rx="1"/><path d="M8 4.5h7V10m-3-3 3 3 3-3M12 15.5H5V10"/></svg>
+          流程探索 <small>待规划</small>
+        </button>
+        <button type="button" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8c0 4.4-6.5 10-6.5 10S3.5 12.4 3.5 8a6.5 6.5 0 1 1 13 0Z"/><circle cx="10" cy="8" r="2.3"/></svg>
+          空间探索 <small>待规划</small>
+        </button>
+      </nav>
 
       <div class="utilities">
         <button class="theme-control" type="button" :title="isDark ? '切换到日间模式' : '切换到夜间模式'" :aria-label="isDark ? '切换到日间模式' : '切换到夜间模式'" @click="toggleDark()">
@@ -48,7 +70,7 @@
 
     <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
-        <router-view :key="identityBoundView ? identityKey : undefined" />
+        <router-view :key="viewKey" />
       </n-config-provider>
     </main>
     <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="panel = 'copilot'" @close="closeCopilot" />
@@ -66,23 +88,34 @@ import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
 import OntologyNav from '../components/OntologyNav.vue'
 import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, resourceCountsKey, type DefinitionCounts, type ResourceCounts } from '../composables/ontologyNavigation'
+import { provideExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
+import { provideGraphCopilot } from '../composables/graphCopilot'
 import GlobalCopilot from '../components/GlobalCopilot.vue'
 import { draftSelectionKey } from '../composables/draftSelection'
 
 const route = useRoute()
 provide(draftSelectionKey, shallowRef())
+provideGraphCopilot()
 const definitionCounts = shallowRef<DefinitionCounts>()
 provide(definitionCountsKey, definitionCounts)
 const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
 const identityBoundView = computed(() => [
-  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGlossary', 'CognitiveGroups', 'CognitiveObjectSets', 'CognitiveGraphReasoning', 'CognitiveSceneViews', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
+  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGlossary', 'CognitiveGroups', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
 ].includes(String(route.name)))
 const identityKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
   return JSON.stringify([claims?.iss, claims?.sub, claims?.tenant_id, claims?.org_id, claims?.permissions, auth.user?.roles])
+})
+const { inExploration, onGraph, scope: explorationScope, objects, graph } = provideExploration(identityKey)
+const viewKey = computed(() => {
+  // Each graph URL has its own canvas, selection and outstanding requests.
+  if (onGraph.value) return JSON.stringify([explorationScope.value, route.fullPath])
+  if (inExploration.value) return explorationScope.value
+  if (route.name === 'CognitiveSceneViews') return JSON.stringify([identityKey.value, route.fullPath])
+  return identityBoundView.value ? identityKey.value : undefined
 })
 // Keep searches in memory while visiting sibling definitions. Never carry them into another workspace.
 const resourceCounts = reactive<ResourceCounts>({})
@@ -222,6 +255,58 @@ function syncThemeAttribute(dark: boolean): void {
   letter-spacing: -.4px;
   color: var(--nav-ink);
   svg { color: var(--nav-blue); }
+}
+
+.exploration-tabs {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  a, button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 2px clamp(6px, 3vw - 26px, 14px) 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--nav-sub);
+    text-decoration: none;
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  button:disabled { cursor: not-allowed; }
+  small {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--nav-hover);
+    border: 1px solid var(--nav-line);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  a {
+    &:hover { color: var(--nav-blue); background: var(--nav-hover); }
+    &:focus-visible { outline: 2px solid var(--nav-blue); outline-offset: -3px; }
+    &.active { color: var(--nav-blue); border-color: currentColor; font-weight: 650; }
+  }
+  svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+}
+@media (max-width: 1080px) {
+  .has-exploration {
+    --app-header-height: 92px;
+    .cognitive-topbar { flex-wrap: wrap; row-gap: 0; }
+    .exploration-tabs { order: 1; width: 100%; height: 40px; }
+    .exploration-tabs > * { flex: 1; padding-inline: 4px; }
+  }
+}
+@media (max-width: 640px) {
+  .exploration-tabs {
+    svg { display: none; }
+    button { flex-direction: column; gap: 0; line-height: 1.2; }
+    small { padding: 0; border: 0; background: transparent; }
+  }
 }
 
 .utilities {

@@ -65,4 +65,4 @@ docker run --rm -p 9902:9902 -v cognitive-data:/data cognitive:local
 
 ## 目录导航
 
-以当前磁盘目录为准，完整归属与整理记录见 [仓库目录说明](docs/engineering/repository-layout.md)。研究文章位于 `docs/articles/workspace-notes/`，可独立浏览的 HTML 原型位于 `docs/ux/prototypes/`。
+以当前磁盘目录为准，完整归属与整理记录见 [仓库目录说明](docs/engineering/repository-layout.md)。文章与分享已迁至工作区的行业资产，见[访问说明](docs/articles/README.md)，可独立浏览的 HTML 原型位于 `docs/ux/prototypes/`。

@@ -25,7 +25,6 @@ func TestFactoryPackImportProjectsCandidatesIntoDraft(t *testing.T) {
 	writePackJSON(t, filepath.Join(packDir, "test_cases.json"), map[string]any{"cases": []any{map[string]any{"case_id": "case-1", "rule_id": "R-1", "inputs": map[string]any{"amount": 10}, "expected": "pass"}}})
 	writePackJSON(t, filepath.Join(packDir, "ontology", "classes.json"), map[string]any{"classes": []any{map[string]any{"id": "Contract", "name": "合同"}, map[string]any{"id": "Customer", "name": "客户"}}})
 	writePackJSON(t, filepath.Join(packDir, "ontology", "relations.json"), map[string]any{"relations": []any{map[string]any{"id": "HAS_CUSTOMER", "domain": "Contract", "range": "Customer", "name": "拥有客户"}}})
-	writePackJSON(t, filepath.Join(packDir, "ontology", "metrics.json"), map[string]any{"metrics": []any{map[string]any{"id": "amount", "name": "金额"}}})
 	writePackJSON(t, filepath.Join(packDir, "ontology", "analysis_specs.json"), map[string]any{"definitions": []any{map[string]any{"id": "review", "name": "合同评审"}}})
 	writePackJSON(t, filepath.Join(packDir, "ontology", "journey_templates.json"), map[string]any{"templates": []any{map[string]any{"journey_type": "contract_review", "name": "合同评审 Journey"}}})
 	writePackJSON(t, filepath.Join(packDir, "knowledge", "rules.json"), map[string]any{"rules": []any{map[string]any{"id": "R-1", "name": "金额校验"}}})
@@ -49,7 +48,7 @@ func TestFactoryPackImportProjectsCandidatesIntoDraft(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if result.CandidateCount != 7 || result.TestCaseCount != 1 || result.Counts["object"] != 2 || result.Counts["policy"] != 1 {
+	if result.CandidateCount != 6 || result.TestCaseCount != 1 || result.Counts["object"] != 2 || result.Counts["policy"] != 1 {
 		t.Fatalf("unexpected import summary: %+v", result)
 	}
 	rows, err := workspaces.GetCognitions(context.Background(), ws.ID, "solution", "draft")
@@ -65,7 +64,7 @@ func TestFactoryPackImportProjectsCandidatesIntoDraft(t *testing.T) {
 		}
 	}
 	items, ok := draft["candidates"].([]any)
-	if !ok || len(items) != 7 {
+	if !ok || len(items) != 6 {
 		t.Fatalf("draft candidates = %#v", draft["candidates"])
 	}
 	first := items[0].(map[string]any)

@@ -205,9 +205,156 @@ try {
     )
   }
 
+  // A preview is not a selection. A selected object survives a round trip within this workspace.
+  const objectHome = `${uiOrigin}/#/cognitive/object-explorer?workspace_id=credit`
+  const exploration = page.getByRole('navigation', { name: '业务探索', exact: true })
+  const graphTab = exploration.getByRole('link', { name: '关系探索' })
+  const objectTab = exploration.getByRole('link', { name: '对象探索' })
+  const homeSearch = page.getByRole('searchbox', { name: '按名称、编号、类型或属性搜索对象' })
+  const inlineSearch = page.getByRole('searchbox', { name: '输入关键词过滤' })
+  await page.goto(objectHome)
+  await homeSearch.waitFor()
+  for (const width of [390, 800, 1366]) {
+    await page.setViewportSize({ width, height: 860 })
+    await checkNoOverflow('explore-' + width)
+    const tabs = await exploration.boundingBox()
+    const searchBox = await homeSearch.boundingBox()
+    assert.ok(tabs.x >= 0 && tabs.x + tabs.width <= width && tabs.y + tabs.height <= searchBox.y)
+  }
+  await homeSearch.click()
+  await page.keyboard.type('ORG-')
+  assert.equal(await inlineSearch.inputValue(), 'ORG-', 'Typing must continue as the home search becomes a filter')
+  assert.equal(await inlineSearch.evaluate(el => el === document.activeElement), true)
+  assert.doesNotMatch(await graphTab.getAttribute('href'), /focus=/)
+  await page.getByRole('row', { name: /青川集团 ORG-B/ }).click()
+  const targetQuery = new URLSearchParams((await graphTab.getAttribute('href')).split('?')[1])
+  assert.equal(targetQuery.get('focus'), 'ORG-B')
+  assert.equal(targetQuery.get('focusType'), 'Organization')
+  assert.equal(targetQuery.get('workspace_id'), 'credit')
+  await graphTab.click()
+  await page.getByRole('heading', { name: '样例·青川集团' }).waitFor()
+  assert.equal(await page.getByRole('button', { name: '预览场景' }).count(), 0)
+  const connected = new Set(['ORG-B'])
+  for (const edge of overview.initialGraph.edges) {
+    if (edge.from === 'ORG-B') connected.add(edge.to)
+    if (edge.to === 'ORG-B') connected.add(edge.from)
+  }
+  const rendered = await page.locator('.gr-svg .gr-node-card').evaluateAll(nodes => nodes.map(n => n.dataset.nodeId))
+  assert.deepEqual(new Set(rendered), connected)
+  await objectTab.click()
+  await inlineSearch.waitFor()
+  assert.equal(await inlineSearch.inputValue(), 'ORG-')
+  assert.equal(await page.locator('tr.selected').getAttribute('data-instance'), 'ORG-B')
+  await page.getByRole('button', { name: '在关系探索中打开 →' }).click()
+  await page.getByRole('link', { name: '查看档案 →' }).click()
+  await page.getByRole('heading', { name: '样例·青川集团', level: 1 }).waitFor()
+  assert.equal(await page.locator('.ov-actions-bar a').count(), 0)
+  await page.goto(`${uiOrigin}/#/cognitive/scene-views?entity=Organization&record=ORG-B`)
+  await page.getByText('当前对象类型暂无可用的已发布场景视图。').waitFor()
+  await page.getByRole('link', { name: '查看对象档案' }).click()
+  await page.getByRole('heading', { name: '样例·青川集团', level: 1 }).waitFor()
+  await page.goto(objectHome)
+  await homeSearch.fill('FIN-A')
+  await page.getByRole('button', { name: '查看档案', exact: true }).click()
+  await page.getByRole('link', { name: '授信押品与敞口复核台 →' }).click()
+  await page.getByRole('region', { name: '已发布场景工作台' }).waitFor()
+  assert.match(page.url(), /credit-facility-review\/published.*revision=\d+.*record=FIN-A/)
+  await page.goto(objectHome)
+  await homeSearch.fill('ORG-B')
+  await inlineSearch.waitFor()
+  await page.goto(objectHome + '-other')
+  await homeSearch.waitFor()
+  assert.equal(await homeSearch.inputValue(), '')
+  assert.doesNotMatch(await graphTab.getAttribute('href'), /focus=/)
+  await page.goto(`${uiOrigin}/#/cognitive/graph?focus=ORG-B&focusType=CreditFacility`)
+  await page.getByText(/未找到指定对象/).waitFor()
+  assert.equal(await page.locator('.gr-svg .gr-node-card').count(), 0)
+  await page.goto(objectHome)
+  await homeSearch.waitFor()
+  assert.deepEqual(guardedMutations, [], 'Exploring real object links should only require reads')
+
+  // Use a separate browser workspace for a real second publication on the temporary server.
+  const reviewer = await browser.newPage()
+  try {
+    const catalogUrl = `${uiOrigin}/api/cognitive/scene-views`
+    const catalog = await (await reviewer.request.get(catalogUrl)).json()
+    const alternate = await reviewer.request.post(catalogUrl, {
+      data: {
+        action: 'publish', base: catalog.base, revision: 0, id: 'facility-reference',
+        entity: 'CreditFacility', source: 'instances', name: '授信编号核对', fields: ['facility_id']
+      }
+    })
+    assert.equal(alternate.status(), 200)
+    await reviewer.goto(objectHome + '&type=CreditFacility&instance=FIN-A')
+    await reviewer.getByRole('link', { name: /选择场景视图/ }).click()
+    const choices = reviewer.getByRole('region', { name: '适用的场景视图' })
+    await choices.getByRole('link', { name: /授信押品与敞口复核台/ }).waitFor({ timeout: 5000 })
+    await choices.getByRole('link', { name: /授信编号核对/ }).click()
+    await reviewer.getByRole('heading', { name: '授信编号核对', exact: true }).waitFor()
+    assert.match(reviewer.url(), /facility-reference\/published.*workspace_id=credit.*revision=1.*record=FIN-A/)
+  } finally {
+    await reviewer.close()
+  }
+
+  // On a separate page, compare direct questions and manual skills without an LLM.
+  const assistantPage = await browser.newPage({ viewport: { width: 1600, height: 900 }, locale: 'zh-CN' })
+  assistantPage.setDefaultTimeout(12000)
+  assistantPage.on('pageerror', err => pageErrors.push(err.message))
+  try {
+    await assistantPage.goto(`${uiOrigin}/#/cognitive/graph`)
+    await assistantPage.locator('.gr-svg .gr-node-card').first().waitFor()
+    await assistantPage.getByRole('button', { name: '全局助手', exact: true }).click()
+    const panel = assistantPage.locator('#global-copilot')
+    const skills = panel.getByLabel('助手技能')
+    await skills.waitFor()
+    assert.deepEqual(await skills.locator('option').allTextContents(), ['技能 · 自动', '查找路径', '展开关联', '股权穿透', '互保闭环'])
+    const query = panel.getByLabel('向全局助手提问')
+    const messages = panel.locator('.graph-report')
+    const results = assistantPage.locator('.gr-result-card')
+    let queryCount = 0
+    assistantPage.on('request', r => {
+      if (r.url().includes('/graph-reasoning/query') || r.url().endsWith('/copilot/conversations') && r.method() === 'POST') queryCount++
+    })
+    const ask = async (question, expected) => {
+      const before = await messages.count()
+      if (question) await query.fill(question)
+      await panel.locator('button.send').click()
+      await messages.nth(before).getByText(expected, { exact: false }).first().waitFor()
+    }
+    await ask('查找林甲的路径', '请指定终点')
+    assert.match(await panel.getByLabel('技能起点').inputValue(), /PER-A/)
+    await ask('一号厂房', '17 条路径')
+    assert.equal(await results.count(), 17)
+    await panel.getByRole('button', { name: '路径 3', exact: true }).click()
+    await assistantPage.locator('.gr-result-card.active', { hasText: '路径 #3' }).waitFor()
+    await query.fill('只看最短的')
+    await panel.locator('button.send').click()
+    await assistantPage.getByRole('button', { name: '查看全部 17 条' }).waitFor()
+    assert.equal(await results.count(), 3)
+    assert.equal(queryCount, 2, '定位与筛选应复用同一次结果')
+    await ask('改成正向还有几条', '9 条路径')
+    await ask('林甲在青川制造的 73% 怎么来的', '合计 73.00%')
+    await ask('青川集团卷入了哪些互保环', '1 个闭环')
+    await ask('林甲涉及哪些互保闭环', '0 个闭环')
+    assert.equal(await results.count(), 0)
+    await ask('看青川集团对外担保了谁', '2 个对象、1 条关系')
+    await assistantPage.getByRole('button', { name: '取消预览' }).click()
+    await skills.selectOption({ label: '查找路径' })
+    await panel.getByLabel('技能起点').fill('林甲')
+    await panel.locator('.matches button').filter({ hasText: 'PER-A' }).click()
+    await panel.getByLabel('技能终点').fill('一号厂房')
+    await panel.locator('.matches button').filter({ hasText: 'ASSET-A' }).click()
+    await ask('', '9 条路径')
+    assert.equal(queryCount, 8, '每次回答只请求一次，画布不重复查图')
+    await assistantPage.goto(objectHome)
+    await skills.waitFor({ state: 'detached' })
+  } finally {
+    await assistantPage.close()
+  }
+
   // 1. Initial GET-only load & Fact Mode Visual Purity (CE-4, CE-6)
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
-  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
   await page.getByText('v1 · 已保存').waitFor()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').waitFor()
   await page.locator('.gr-svg .gr-node-risk-dot').first().waitFor()
@@ -263,7 +410,7 @@ try {
     assert.ok(!railText.includes(bannedToken), `Right inspector must not leak technical/approval token "${bannedToken}", got:\n${railText}`)
   }
   assert.ok(!/\bfx\b/i.test(railText), `Right inspector must not leak raw "fx" token, got:\n${railText}`)
-  const handoffHref = await ruleBlock.getByRole('link', { name: /去办案台发起/ }).getAttribute('href')
+  const handoffHref = await ruleBlock.getByRole('link', { name: '打开场景视图 →' }).getAttribute('href')
   assert.ok(
     handoffHref?.includes('credit-facility-review') && handoffHref.includes('revision=') && handoffHref.includes('record=FIN-A'),
     `Expected deep-link handoff with viewId, revision & record=FIN-A, got: ${handoffHref}`
@@ -287,7 +434,7 @@ try {
   await page.getByRole('button', { name: '切换应用', exact: true }).click()
   const nav = page.locator('nav.cognitive-nav')
   await nav.waitFor()
-  assert.equal(await nav.getByRole('link', { name: '关联分析', exact: true }).getAttribute('aria-current'), 'page')
+  assert.equal(await nav.getByRole('link', { name: '业务探索', exact: true }).getAttribute('aria-current'), 'page')
   await page.keyboard.press('Escape')
   await nav.waitFor({ state: 'hidden' })
   await checkNoOverflow('desktop-1366-initial')
@@ -492,7 +639,7 @@ try {
   guardedMutations.length = 0
   guardGetOnly = true
   await page.reload()
-  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
   assert.deepEqual(guardedMutations, [], 'Reloading /#/cognitive/graph must be strictly GET-only')
   guardGetOnly = false
 
@@ -594,6 +741,7 @@ try {
 
   // Cycles + Save Ring as OSS Object Set
   await page.locator('.gr-verify-group').getByRole('button', { name: '互保闭环', exact: true }).click()
+  await page.locator('.gr-param-bar').getByRole('button', { name: '全部闭环', exact: true }).click()
   const ringCard = page.locator('.gr-result-card', { hasText: '闭环 #1 ·' })
   await ringCard.waitFor()
   const ringText = await ringCard.textContent()
@@ -631,6 +779,7 @@ try {
   assert.equal(queryRequestCount, queryCountBeforeRepath, '再次点击工具条「查找路径」必须命中上次结果，不得重复发查询')
   await page.locator('.gr-verify-group').getByRole('button', { name: '互保闭环', exact: true }).click()
 
+  await cycleParamBar.getByRole('button', { name: '全部闭环', exact: true }).click()
   await page.getByRole('button', { name: '另存环内主体为对象集', exact: true }).click()
   await page.getByRole('button', { name: '确认保存对象集', exact: true }).click()
   await page.getByText(/已保存固定成员对象集「互保闭环风险主体集 · v1」/).waitFor()
@@ -642,7 +791,7 @@ try {
 
   guardedMutations.length = 0
   guardGetOnly = true
-  await page.getByRole('link', { name: '在关联分析中打开', exact: true }).click()
+  await page.getByRole('link', { name: '在关系探索中打开', exact: true }).click()
   await page.getByText(/已从对象集工作台带入：互保闭环风险主体集 · v1/).waitFor()
   assert.deepEqual(guardedMutations, [], 'Navigating from Object Sets to Graph Reasoning must remain GET-only until user runs expand')
   guardGetOnly = false
@@ -939,7 +1088,7 @@ try {
   await page.locator('.gr-pb-listbox').getByRole('option', { name: /FIN-A/ }).first().click()
   await page.locator('.gr-result-card', { hasText: '路径 #1 ·' }).waitFor()
 
-  // Cycles anchor scope + fallback when anchor no longer matches
+  // Cycles must not silently widen the requested scope when the anchor has no match
   await page.locator('.gr-param-bar').getByRole('button', { name: '返回画布', exact: true }).click()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').click()
   await verifyCycleBtn.click()
@@ -954,6 +1103,8 @@ try {
   await page.locator('.gr-svg .gr-node-card[data-node-id="PER-A"]').click()
   await verifyCycleBtn.click()
   await page.locator('#gr-verify-hint', { hasText: '未发现包含' }).waitFor()
+  assert.equal(await anchorScopeBtn.getAttribute('aria-pressed'), 'true')
+  assert.equal(await anchoredCycleCard.count(), 0, '选中主体不在任何闭环里，不能显示无关的闭环')
 
   // 7. Explicit What-If Scenario Simulation Boundary + Undo Isolation + Zero Residual Bleed (CE-2, CE-7)
   assert.ok(await page.getByRole('button', { name: '撤销', exact: true }).isDisabled(), 'Clean saved subgraph should have empty undo stack before sandbox')
@@ -1049,7 +1200,7 @@ try {
   assert.ok((await threeStagePanel.locator('[data-stage="shocked"]').innerText()).includes('LTV 100.00%'), 'Stage 2 shocked must preserve intermediate LTV 100.00% after action')
   const remStageText = await threeStagePanel.locator('[data-stage="remediated"]').innerText()
   assert.ok(remStageText.includes('LTV 70.00%') && remStageText.includes('恢复合规') && remStageText.includes('-30.00%'), `Stage 3 remediated must show LTV 70.00% (-30.00% 恢复合规): ${remStageText}`)
-  assert.ok((await ltvActionCard.getByRole('link', { name: '前往办案台发起审批 →' }).getAttribute('href'))?.includes('credit-facility-review'), 'Expected deep link to published credit-facility-review scene view')
+  assert.ok((await ltvActionCard.getByRole('link', { name: '打开场景视图 →' }).getAttribute('href'))?.includes('credit-facility-review'), 'Expected deep link to published credit-facility-review scene view')
   await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-simulate-action.png'), animations: 'disabled' })
 
   // Revert simulated action -> restores 100.00% breach state cleanly
@@ -1090,7 +1241,7 @@ try {
   )
 
   // 8. Slide-over SceneViewPanel Evidence Drawer + inert background + Escape Key Close + Focus Return
-  const drawerTrigger = page.getByRole('button', { name: '查看原件证据', exact: true })
+  const drawerTrigger = page.getByRole('button', { name: '预览场景', exact: true })
   await drawerTrigger.click()
   const dialog = page.getByRole('dialog')
   await dialog.waitFor()
@@ -1101,7 +1252,7 @@ try {
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
   const restoredFocusText = await page.evaluate(() => document.activeElement?.textContent?.trim() || '')
-  assert.equal(restoredFocusText, '查看原件证据', 'Expected focus to return to 查看原件证据 button after Escape')
+  assert.equal(restoredFocusText, '预览场景', 'Expected focus to return to 预览场景 button after Escape')
 
   // Archive user-created subgraph branch with confirmation dialog
   await page.getByRole('tab', { name: /底稿/ }).click()
@@ -1349,7 +1500,7 @@ try {
   await page.setViewportSize({ width: 1366, height: 860 })
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.reload()
-  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
   await page.getByText('v1 · 已保存').waitFor()
   await page.locator('.gr-svg .gr-node-card[data-node-id="ORG-A"]').waitFor()
@@ -1464,7 +1615,7 @@ try {
   await page.setViewportSize({ width: 1366, height: 860 })
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.reload()
-  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
   await page.getByText('v1 · 已保存').waitFor()
   await grNode('ORG-A').waitFor()
@@ -1604,7 +1755,7 @@ try {
   await page.setViewportSize({ width: 1366, height: 860 })
   await page.goto(`${uiOrigin}/#/cognitive/graph`)
   await page.reload()
-  await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+  await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
   await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
   await page.getByText('v1 · 已保存').waitFor()
   await grNode('ORG-A').waitFor()
@@ -1687,7 +1838,7 @@ try {
 
     await page.goto(`${uiOrigin}/#/cognitive/graph`)
     await page.reload()
-    await page.getByRole('heading', { name: '关联分析', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '关系探索', exact: true }).waitFor()
     await page.getByLabel('切换当前子图实例').selectOption('GRAPH_QINGCHUAN_RING_DD')
     await page.getByText('v1 · 已保存').waitFor()
     await grNode('ORG-A').waitFor()
@@ -1806,13 +1957,22 @@ try {
   const traceEditor = page.getByRole('dialog', { name: '编辑分析模板' })
   await traceEditor.getByLabel('更多分析').check()
   assert.ok(!(await traceEditor.getByLabel('画布工具栏').isChecked()))
+  const inCopilot = traceEditor.getByLabel('允许全局助手调用')
+  const hasTraceSkill = () => page.evaluate(async () => {
+    const data = await (await fetch('/api/cognitive/graph-reasoning/overview')).json()
+    return data.skills.some(s => s.id === 'graph.penetrate' && s.preset === 'equity_penetration')
+  })
+  assert.ok(await inCopilot.isChecked())
+  await inCopilot.uncheck()
   await traceEditor.getByLabel('固定阈值').check()
   await traceEditor.getByRole('button', { name: '试运行' }).click()
   await traceEditor.getByText(/找到 \d+ 个来源/).waitFor()
   await traceEditor.getByRole('button', { name: '保存草稿' }).click()
   await traceRow.getByText('待发布').waitFor()
   assert.equal(await traceButton.count(), 1, '保存草稿不改变当前入口')
+  assert.ok(await hasTraceSkill(), '草稿操作不应提前关闭助手技能')
   await publishChanges()
+  assert.equal(await hasTraceSkill(), false, '已取消授权的技能不得继续在助手中出现')
   await more.click()
   await page.locator('.gr-verify-menu').getByRole('button', { name: '股权穿透', exact: true }).waitFor()
   assert.equal(await traceButton.count(), 0, '发布后股权穿透仅在更多分析中展示')

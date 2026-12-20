@@ -1,6 +1,7 @@
 package loader
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"strings"
@@ -21,6 +22,9 @@ func LoadYAML(path string) (*schema.OntologyModel, error) {
 
 // Parse 从字节流解析本体模型
 func Parse(data []byte) (*schema.OntologyModel, error) {
+	if err := rejectRetiredFields(data); err != nil {
+		return nil, err
+	}
 	var model schema.OntologyModel
 	if err := yaml.Unmarshal(data, &model); err != nil {
 		return nil, fmt.Errorf("parse ontology yaml: %w", err)
@@ -199,15 +203,6 @@ func normalizeSolutionAssets(m *schema.OntologyModel) {
 		}
 		if len(item.DynamicExpansionRules) == 0 {
 			item.DynamicExpansionRules = append([]string(nil), item.DynamicExpansion...)
-		}
-	}
-	for i := range m.MetricSpecs {
-		item := &m.MetricSpecs[i]
-		if item.MetricKind == "" {
-			item.MetricKind = item.Kind
-		}
-		if item.Kind == "" {
-			item.Kind = item.MetricKind
 		}
 	}
 	for i := range m.AnalysisMethods {
@@ -447,5 +442,40 @@ func validateEntityType(name string, et *schema.EntityTypeDef) error {
 		}
 	}
 	// cognitive_domain 合法值校验由 checkCognitiveDomains 对照 manifest 做，此处不再硬编码。
+	return nil
+}
+
+// Prevent silent data loss when the YAML decoder ignores retired declarations.
+// Check only these levels so evaluation metrics and user properties stay valid.
+func rejectRetiredFields(data []byte) error {
+	if !bytes.Contains(data, []byte("metric")) {
+		return nil
+	}
+	type refs struct {
+		Refs yaml.Node `yaml:"metric_refs"`
+	}
+	var fields struct {
+		File     yaml.Node `yaml:"metrics_file"`
+		Specs    yaml.Node `yaml:"metric_specs"`
+		Analyses []refs    `yaml:"analysis_specs"`
+		Sections []refs    `yaml:"report_sections"`
+	}
+	if err := yaml.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	retired := func(name string) error {
+		return fmt.Errorf("%s 已停用，请将事实迁移到对象属性，将计算迁移到函数", name)
+	}
+	if fields.File.Kind != 0 {
+		return retired("metrics_file")
+	}
+	if fields.Specs.Kind != 0 {
+		return retired("metric_specs")
+	}
+	for _, item := range append(fields.Analyses, fields.Sections...) {
+		if item.Refs.Kind != 0 {
+			return retired("metric_refs")
+		}
+	}
 	return nil
 }

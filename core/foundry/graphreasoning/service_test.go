@@ -230,8 +230,12 @@ func TestDeclaredCreditPresetsMatchLegacy(t *testing.T) {
 	if len(offered) != 3 || offered[2].ID != "credit_sandbox" || offered[2].Finance == nil || len(offered[2].Scenarios) != 2 {
 		t.Fatalf("%+v", offered)
 	}
-	if !reflect.DeepEqual(offered, legacyPresets()) {
-		t.Fatalf("declared credit presets drifted from the legacy defaults:\n%+v\n%+v", offered, legacyPresets())
+	// The sample opts two published analyses into the copilot. Their calculation
+	// and the default visibility of legacy packs must remain unchanged.
+	expected := legacyPresets()
+	expected[0].AllowCopilot, expected[1].AllowCopilot = true, true
+	if !reflect.DeepEqual(offered, expected) {
+		t.Fatalf("declared credit presets drifted from the expected defaults:\n%+v\n%+v", offered, expected)
 	}
 	withoutDeclaration := *model
 	withoutDeclaration.GraphReasoning = nil

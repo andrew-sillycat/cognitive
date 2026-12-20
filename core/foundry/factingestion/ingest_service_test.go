@@ -8,7 +8,6 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/harvest/foundry/entityworkbench"
 	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
@@ -26,7 +25,7 @@ func ingestTestModel() *schema.OntologyModel {
 func newIngestSvc(t *testing.T, inboxDir string) *IngestService {
 	t.Helper()
 	snap := foundrysnapshot.Static{Model: ingestTestModel()}
-	return NewIngestService(snap, NewMemIngestTaskStore(), entityworkbench.NewMemProposalStore(), inboxDir)
+	return NewIngestService(snap, NewMemIngestTaskStore(), inboxDir)
 }
 
 func TestIngestListInboxFiles(t *testing.T) {
@@ -74,44 +73,18 @@ func TestIngestProposeModelsDegrades(t *testing.T) {
 	}
 }
 
-func TestIngestCreateTaskRunsPipelineAndTriage(t *testing.T) {
+func TestIngestCreateTaskWithoutOptionsOnlyCreatesDraft(t *testing.T) {
 	dir := t.TempDir()
-	// 含命中(Task/Department)与范围外行
-	os.WriteFile(filepath.Join(dir, "f.txt"), []byte("Task 优化平台\nDepartment 政数局\n无关内容一行\n"), 0o644)
-	svc := newIngestSvc(t, dir)
-
-	task, err := svc.CreateTask(context.Background(), IngestCreateTaskRequest{
-		TenantID:   "tenant-test",
-		SourcePath: filepath.Join(dir, "f.txt"),
-		Mode:       IngestModeSimple,
-	})
+	path := filepath.Join(dir, "f.txt")
+	if err := os.WriteFile(path, []byte("Task"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	task, err := newIngestSvc(t, dir).CreateTask(context.Background(), IngestCreateTaskRequest{SourcePath: path, TenantID: "a"})
 	if err != nil {
-		t.Fatalf("CreateTask: %v", err)
+		t.Fatal(err)
 	}
-
-	// 异步跑流水线 → 轮询到待确认入图
-	var got *IngestTask
-	for i := 0; i < 50; i++ {
-		got, _ = svc.GetTask(context.Background(), task.ID)
-		if got.Status == IngestStatusAwaitingCommit || got.Status == IngestStatusFailed {
-			break
-		}
-		time.Sleep(10 * time.Millisecond)
-	}
-	if got.Status != IngestStatusAwaitingCommit {
-		t.Fatalf("status = %s, want awaiting_commit", got.Status)
-	}
-	// 三态：Task/Department 行命中，无关行候审
-	mp, _ := svc.GetMappingPreview(context.Background(), task.ID)
-	if len(mp.Hits) != 2 {
-		t.Errorf("hits = %d, want 2 (Task+Department)", len(mp.Hits))
-	}
-	if len(mp.Review) != 1 {
-		t.Errorf("review = %d, want 1 (范围外行候审)", len(mp.Review))
-	}
-	// provenance 回链
-	if len(got.Recognition) > 0 && got.Recognition[0].Source == "" {
-		t.Error("recognition entity missing provenance source")
+	if task.Status != IngestStatusDraft || task.Progress != 0 || len(task.Recognition) != 0 {
+		t.Fatalf("unexpected execution: %+v", task)
 	}
 }
 
@@ -125,7 +98,7 @@ func TestIngestCreateTaskDesignOnlyWaitsForPublishedPipeline(t *testing.T) {
 	tasks := NewMemIngestTaskStore()
 	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{
 		Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}},
-	}}, tasks, nil, dir)
+	}}, tasks, dir)
 	task, err := svc.CreateTask(ctx, IngestCreateTaskRequest{
 		TenantID: "tenant-design", Name: "组织管线", SourcePath: sourcePath, Mode: IngestModeSimple,
 		TargetTypes: []string{"Organization"}, DesignOnly: true,
@@ -158,7 +131,7 @@ func TestIngestCreateTaskRejectsUnknownOrAmbiguousOntologyTarget(t *testing.T) {
 	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{
 		EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}},
 		Relations:   []schema.RelationDef{{Type: "responsible_for"}},
-	}}, NewMemIngestTaskStore(), nil, "")
+	}}, NewMemIngestTaskStore(), "")
 	_, err := svc.CreateTask(context.Background(), IngestCreateTaskRequest{TenantID: "tenant-test", SourcePath: "/tmp/source.csv", TargetTypes: []string{"Unknown"}})
 	var requestErr *IngestRequestError
 	if !errors.As(err, &requestErr) {
@@ -171,38 +144,6 @@ func TestIngestCreateTaskRejectsUnknownOrAmbiguousOntologyTarget(t *testing.T) {
 	_, err = svc.CreateTask(context.Background(), IngestCreateTaskRequest{TenantID: "tenant-test", SourcePath: "/tmp/source.csv", TargetTypes: []string{"Organization"}, OntologyDomain: "old-domain", OntologyVersion: "0.1.0"})
 	if !errors.As(err, &requestErr) {
 		t.Fatalf("stale ontology selection must be request error, got %v", err)
-	}
-}
-
-func TestIngestCommitWritesOnlyConfirmedHits(t *testing.T) {
-	dir := t.TempDir()
-	os.WriteFile(filepath.Join(dir, "f.txt"), []byte("Task A\nDepartment B\n"), 0o644)
-	svc := newIngestSvc(t, dir)
-	task, _ := svc.CreateTask(context.Background(), IngestCreateTaskRequest{TenantID: "tenant-test", SourcePath: filepath.Join(dir, "f.txt"), Mode: IngestModeSimple})
-
-	var got *IngestTask
-	for i := 0; i < 50; i++ {
-		got, _ = svc.GetTask(context.Background(), task.ID)
-		if got.Status == IngestStatusAwaitingCommit {
-			break
-		}
-		time.Sleep(10 * time.Millisecond)
-	}
-	// 只确认一个 hit
-	hitName := got.Mapping.Hits[0].Name
-	resp, err := svc.Commit(context.Background(), task.ID, CommitRequest{ConfirmedHits: []string{hitName}})
-	if err != nil {
-		t.Fatalf("Commit: %v", err)
-	}
-	if resp.BatchID == "" {
-		t.Error("commit should produce batch_id")
-	}
-	if resp.Ingested.Entities != 1 {
-		t.Errorf("ingested = %d, want 1 (只写确认的 hit)", resp.Ingested.Entities)
-	}
-	final, _ := svc.GetTask(context.Background(), task.ID)
-	if final.Status != IngestStatusCompleted {
-		t.Errorf("status = %s, want completed", final.Status)
 	}
 }
 

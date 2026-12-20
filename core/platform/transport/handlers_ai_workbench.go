@@ -11,7 +11,7 @@ import (
 )
 
 // maxUploadBytes 文档上传体积上限（契约 §错误 413）。
-const maxUploadBytes = 20 << 20 // 20 MiB
+const maxUploadBytes = 12 << 20 // 12 MiB
 
 // handleAIWorkbenchSessionsRoot 处理 POST /api/ai-workbench/sessions（新建会话，契约 §1）。
 func (s *server) handleAIWorkbenchSessionsRoot(w http.ResponseWriter, r *http.Request) {
@@ -38,7 +38,6 @@ func (s *server) handleAIWorkbenchSessionsRoot(w http.ResponseWriter, r *http.Re
 //	POST   /sessions/{id}/messages            发消息→卡片
 //	GET    /sessions/{id}/entities            可用实体（分页）
 //	POST   /sessions/{id}/documents           文档上传（multipart）
-//	POST   /sessions/{id}/discover-metrics    指标口径发现
 //	GET    /sessions/{id}/cards               卡片流（分页）
 //	GET    /sessions/{id}/context             上下文查询
 //	POST   /sessions/{id}/context             上下文加载
@@ -83,7 +82,7 @@ func (s *server) handleAIWorkbenchSessions(w http.ResponseWriter, r *http.Reques
 			return
 		}
 		var req factory.PostMessageRequest
-		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 128<<10)).Decode(&req); err != nil {
 			http.Error(w, "invalid request body", http.StatusBadRequest)
 			return
 		}
@@ -104,19 +103,6 @@ func (s *server) handleAIWorkbenchSessions(w http.ResponseWriter, r *http.Reques
 			return
 		}
 		s.handleAIWorkbenchDocumentUpload(w, r, id)
-
-	case "discover-metrics":
-		if r.Method != http.MethodPost {
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-			return
-		}
-		var req factory.DiscoverMetricsRequest
-		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			http.Error(w, "invalid request body", http.StatusBadRequest)
-			return
-		}
-		result, err := s.deps.AIWorkbench.DiscoverMetrics(r.Context(), id, req)
-		writeAIWorkbenchResponse(w, result, err)
 
 	case "cards":
 		if r.Method != http.MethodGet {
@@ -184,6 +170,7 @@ func (s *server) handleAIWorkbenchContext(w http.ResponseWriter, r *http.Request
 
 // handleAIWorkbenchDocumentUpload 处理 §5 multipart 文档上传。
 func (s *server) handleAIWorkbenchDocumentUpload(w http.ResponseWriter, r *http.Request, id string) {
+	r.Body = http.MaxBytesReader(w, r.Body, maxUploadBytes+(1<<20))
 	if err := r.ParseMultipartForm(maxUploadBytes); err != nil {
 		http.Error(w, "upload too large or malformed", http.StatusRequestEntityTooLarge)
 		return
@@ -202,34 +189,6 @@ func (s *server) handleAIWorkbenchDocumentUpload(w http.ResponseWriter, r *http.
 	writeAIWorkbenchResponse(w, result, uerr)
 }
 
-// handleAIWorkbenchProposalConfirm 处理 POST /api/ai-workbench/proposals/{id}/confirm（契约 §7）。
-func (s *server) handleAIWorkbenchProposalConfirm(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-	if s.deps.AIWorkbench == nil {
-		http.Error(w, "ai-workbench service not configured", http.StatusServiceUnavailable)
-		return
-	}
-
-	trimmed := strings.TrimPrefix(r.URL.Path, "/api/ai-workbench/proposals/")
-	proposalID := strings.TrimSuffix(trimmed, "/confirm")
-	if proposalID == "" || proposalID == trimmed {
-		http.Error(w, "proposal id required in path", http.StatusBadRequest)
-		return
-	}
-
-	var req factory.ConfirmProposalRequest
-	// confirm 允许空 body（默认 decision=confirm）。
-	if r.Body != nil {
-		_ = json.NewDecoder(r.Body).Decode(&req)
-	}
-
-	result, err := s.deps.AIWorkbench.ConfirmProposal(r.Context(), proposalID, req)
-	writeAIWorkbenchResponse(w, result, err)
-}
-
 // writeAIWorkbenchResponse 把 service sentinel error 映射成 HTTP 状态码（契约 §错误与状态）。
 func writeAIWorkbenchResponse(w http.ResponseWriter, value any, err error) {
 	if err != nil {
@@ -240,6 +199,8 @@ func writeAIWorkbenchResponse(w http.ResponseWriter, value any, err error) {
 			http.Error(w, err.Error(), http.StatusConflict)
 		case errors.Is(err, factory.ErrWorkbenchBadRequest):
 			http.Error(w, err.Error(), http.StatusBadRequest)
+		case errors.Is(err, factory.ErrWorkbenchUnavailable):
+			http.Error(w, err.Error(), http.StatusServiceUnavailable)
 		case errors.Is(err, factory.ErrWorkbenchUnprocessable):
 			http.Error(w, err.Error(), http.StatusUnprocessableEntity)
 		case strings.Contains(err.Error(), "not found"):

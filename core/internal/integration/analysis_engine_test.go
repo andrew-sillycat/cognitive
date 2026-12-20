@@ -4,7 +4,6 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/harvest/aip/recommend"
 	"dintal.io/harvest/foundry/businessmap"
 	"dintal.io/harvest/foundry/instances"
 	foundryoag "dintal.io/harvest/foundry/oag"
@@ -91,10 +90,7 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 }
 
 // newWorkbenchAnalysisEngine 保留 cognitive/engine.go 的真实装配路径。
-// recommend 属于 AIP，因此这个跨层装配用例位于 internal/integration，
-// 不在 foundry 中反向 import AIP，也不以 nil/空 reader 替换平台能力服务。
 func newWorkbenchAnalysisEngine(snapshot snapshot.Provider, oagClient foundryoag.Client) businessmap.AnalysisEngine {
 	return businessmap.NewAnalysisEngine(snapshot, oagClient,
-		platformcapability.NewPlatformCapabilityService(snapshot, oagClient).
-			WithRecommendEngine(recommend.NewDefaultEngine(nil)))
+		platformcapability.NewPlatformCapabilityService(snapshot, oagClient))
 }

@@ -161,7 +161,7 @@
         <div class="section-heading">
           <strong>核心对象类型</strong>
           <span class="dot-sep">·</span>
-          <span class="sub">{{ draft.entities.length }} 个类型 · 与对象浏览共享色彩标识</span>
+          <span class="sub">{{ draft.entities.length }} 个类型 · 与对象探索共享色彩标识</span>
         </div>
         <span class="sub count-summary">共 {{ draft.entities.length }} 个活跃对象</span>
       </header>

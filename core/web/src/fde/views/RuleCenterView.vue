@@ -655,7 +655,8 @@ function shortHash(value: string): string {
   return normalized.length > 14 ? `${normalized.slice(0, 8)}…${normalized.slice(-6)}` : normalized
 }
 
-function formatConfidence(value: number): string {
+function formatConfidence(value?: number): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '—'
   return `${Math.round(value * 100)}%`
 }
 

@@ -491,7 +491,7 @@
               </label>
               <label>
                 原状态
-                <input v-model.trim="st.from" :aria-label="'原状态 ' + (idx + 1)" placeholder="pending 或 *" />
+                <input v-model.trim="st.from" :aria-label="'原状态 ' + (idx + 1)" required placeholder="请输入起始状态" />
               </label>
               <label>
                 目标状态
@@ -861,7 +861,7 @@ function onEffectTypeChange(ef: ActionEffect) {
 function addTransition() {
   const obj = orderedEntities.value.find(e => e.key === form.target_entity)?.key || orderedEntities.value[0]?.key || ''
   const prop = propertiesOf(obj)[0]?.key || ''
-  form.state_transitions.push({ object_type: obj, property: prop, from: '*', to: '' })
+  form.state_transitions.push({ object_type: obj, property: prop, from: '', to: '' })
 }
 
 function onTransitionObjectChange(st: ActionStateTransition) {
@@ -901,7 +901,7 @@ async function submitForm() {
         state_transitions: form.state_transitions.map(st => ({
           object_type: st.object_type,
           property: st.property,
-          from: st.from.trim() || '*',
+          from: st.from.trim(),
           to: st.to.trim(),
         })),
       },

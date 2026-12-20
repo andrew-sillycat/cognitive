@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"time"
 )
 
 // SQLiteDataSupplyStore 数据源注册表的 SQLite 持久化实现。
@@ -15,7 +14,7 @@ import (
 //   - ? 占位符 vs $1..$N，NOW() → datetime('now')
 //   - INSERT 后取自增 id 走 LastInsertId()（PG 走 RETURNING id）
 //
-// 字段语义、label 列读写、Update/Delete 方法、SeedDucha 种子全部与 postgres 版一致。
+// 字段语义、label 列读写、Update/Delete 方法全部与 postgres 版一致。
 // 种子数据走 seed_ducha.go 的包级自由函数，两套 store 同源。
 type SQLiteDataSupplyStore struct {
 	db *sql.DB
@@ -306,24 +305,4 @@ func (s *SQLiteDataSupplyStore) scanSourceRow(row *sql.Row) (*DataSourceRecord, 
 		json.Unmarshal([]byte(dirJSON.String), rec.Directory)
 	}
 	return rec, nil
-}
-
-// SeedDucha 督查场景种子数据（仅在表空时写入）。种子源与 postgres 版同源（seed_ducha.go）。
-func (s *SQLiteDataSupplyStore) SeedDucha(ctx context.Context) error {
-	var count int
-	s.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM data_source`).Scan(&count)
-	if count > 0 {
-		return nil // 已有数据，跳过
-	}
-
-	now := time.Now()
-	m := func(v string) *string { return &v }
-
-	for _, rec := range buildDuchaSeeds(now, m) {
-		if err := s.Create(ctx, rec); err != nil {
-			return fmt.Errorf("seed ducha datasource %s: %w", rec.ID, err)
-		}
-	}
-
-	return seedDuchaPermissions(ctx, s.db)
 }

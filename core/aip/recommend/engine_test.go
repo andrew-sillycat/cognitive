@@ -25,24 +25,24 @@ func (p *stubProbe) Run(ctx context.Context, rc *RecommendContext) ([]Candidate,
 	return p.cands, p.err
 }
 
-func metricCand(name string, conf float64, by string) Candidate {
-	return Candidate{Kind: "metric", Payload: map[string]any{"name": name}, Confidence: conf, ResolvedBy: by}
+func testCandidate(name string, conf float64, by string) Candidate {
+	return Candidate{Kind: "test", Payload: map[string]any{"name": name}, Confidence: conf, ResolvedBy: by}
 }
 
 func TestEngineMergesAndSorts(t *testing.T) {
 	eng := NewEngine(nil)
 	eng.Register(&Recommender{
-		CapabilityID: "metric_exploration",
+		CapabilityID: "test_recommend",
 		WriteTarget:  "term_registry",
 		Probes: []Probe{
 			&stubProbe{id: "p1", kind: ProbeRealtime, by: ResolvedByStructural,
-				cands: []Candidate{metricCand("低分", 0.6, ResolvedByStructural)}},
+				cands: []Candidate{testCandidate("低分", 0.6, ResolvedByStructural)}},
 			&stubProbe{id: "p2", kind: ProbeRealtime, by: ResolvedByAnalogy,
-				cands: []Candidate{metricCand("高分", 0.9, ResolvedByAnalogy)}},
+				cands: []Candidate{testCandidate("高分", 0.9, ResolvedByAnalogy)}},
 		},
 	})
 
-	res, err := eng.Recommend(context.Background(), "metric_exploration", &RecommendContext{})
+	res, err := eng.Recommend(context.Background(), "test_recommend", &RecommendContext{})
 	if err != nil {
 		t.Fatalf("Recommend: %v", err)
 	}
@@ -61,13 +61,13 @@ func TestEngineMergesAndSorts(t *testing.T) {
 func TestEngineDedupKeepsHigherConfidence(t *testing.T) {
 	eng := NewEngine(nil)
 	eng.Register(&Recommender{
-		CapabilityID: "metric_exploration",
+		CapabilityID: "test_recommend",
 		Probes: []Probe{
-			&stubProbe{id: "p1", kind: ProbeRealtime, cands: []Candidate{metricCand("逾期数", 0.6, "structural")}},
-			&stubProbe{id: "p2", kind: ProbeRealtime, cands: []Candidate{metricCand("逾期数", 0.85, "analogy")}},
+			&stubProbe{id: "p1", kind: ProbeRealtime, cands: []Candidate{testCandidate("逾期数", 0.6, "structural")}},
+			&stubProbe{id: "p2", kind: ProbeRealtime, cands: []Candidate{testCandidate("逾期数", 0.85, "analogy")}},
 		},
 	})
-	res, _ := eng.Recommend(context.Background(), "metric_exploration", &RecommendContext{})
+	res, _ := eng.Recommend(context.Background(), "test_recommend", &RecommendContext{})
 	if len(res.Candidates) != 1 {
 		t.Fatalf("candidates = %d, want 1 (deduped)", len(res.Candidates))
 	}
@@ -82,7 +82,7 @@ func TestEngineSkipsErroringProbe(t *testing.T) {
 		CapabilityID: "x",
 		Probes: []Probe{
 			&stubProbe{id: "bad", kind: ProbeRealtime, err: context.Canceled},
-			&stubProbe{id: "good", kind: ProbeRealtime, cands: []Candidate{metricCand("ok", 0.7, "structural")}},
+			&stubProbe{id: "good", kind: ProbeRealtime, cands: []Candidate{testCandidate("ok", 0.7, "structural")}},
 		},
 	})
 	res, err := eng.Recommend(context.Background(), "x", &RecommendContext{})
@@ -105,14 +105,14 @@ func TestEngineUnknownCapability(t *testing.T) {
 func TestEngineBatchReadsCacheNotProbe(t *testing.T) {
 	ran := 0
 	store := NewMemRecommendationStore()
-	store.Put("batch1:Task", []Candidate{metricCand("缓存指标", 0.8, ResolvedByData)})
+	store.Put("batch1:Task", []Candidate{testCandidate("缓存候选", 0.8, ResolvedByData)})
 
 	eng := NewEngine(nil)
 	eng.Register(&Recommender{
 		CapabilityID: "x",
 		Probes: []Probe{
 			&stubProbe{id: "batch1", kind: ProbeBatch, by: ResolvedByData, ranLog: &ran,
-				cands: []Candidate{metricCand("不该出现", 0.99, ResolvedByData)}},
+				cands: []Candidate{testCandidate("不该出现", 0.99, ResolvedByData)}},
 		},
 	})
 	res, _ := eng.Recommend(context.Background(), "x", &RecommendContext{EntityIDs: []string{"Task"}, Cache: store})
@@ -121,8 +121,8 @@ func TestEngineBatchReadsCacheNotProbe(t *testing.T) {
 	if ran != 0 {
 		t.Errorf("batch probe Run executed %d times, want 0 (should read cache)", ran)
 	}
-	if len(res.Candidates) != 1 || candidateName(res.Candidates[0]) != "缓存指标" {
-		t.Errorf("candidates = %+v, want cached 缓存指标", res.Candidates)
+	if len(res.Candidates) != 1 || candidateName(res.Candidates[0]) != "缓存候选" {
+		t.Errorf("candidates = %+v, want cached 缓存候选", res.Candidates)
 	}
 }
 
@@ -133,7 +133,7 @@ func TestEngineBatchCacheMissReturnsEmpty(t *testing.T) {
 		CapabilityID: "x",
 		Probes: []Probe{
 			&stubProbe{id: "batch1", kind: ProbeBatch, ranLog: &ran,
-				cands: []Candidate{metricCand("x", 0.5, ResolvedByData)}},
+				cands: []Candidate{testCandidate("x", 0.5, ResolvedByData)}},
 		},
 	})
 	// 有 Cache 但无对应 key → 缓存未命中

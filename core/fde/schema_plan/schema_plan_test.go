@@ -2,6 +2,7 @@ package schema_plan_test
 
 import (
 	"context"
+	"dintal.io/harvest/fde/review/reviewtest"
 	"testing"
 
 	"dintal.io/harvest/fde/review"
@@ -128,11 +129,19 @@ func TestExecutor_Execute(t *testing.T) {
 	}
 
 	logs, err := executor.Execute(context.Background(), plan)
+	if err == nil || len(logs) != 0 || plan.Status != schema_plan.PlanApproved {
+		t.Fatal("unsupported steps must fail before mutation")
+	}
+	if _, ok := kernel.Current().Model.EntityTypes["VehicleTrim"].Properties["dealer_count"]; ok {
+		t.Fatal("partial change")
+	}
+	plan.Steps = plan.Steps[:1]
+	logs, err = executor.Execute(context.Background(), plan)
 	if err != nil {
 		t.Fatalf("execute: %v", err)
 	}
-	if len(logs) != 4 {
-		t.Fatalf("expected 4 logs, got %d", len(logs))
+	if len(logs) != 1 {
+		t.Fatalf("expected 1 log, got %d", len(logs))
 	}
 	if plan.Status != schema_plan.PlanDone {
 		t.Fatalf("expected done, got %s", plan.Status)
@@ -148,7 +157,7 @@ func TestExecutor_Execute(t *testing.T) {
 
 func TestSubmitForReview(t *testing.T) {
 	queue := review.NewQueue()
-	identity := review.NewMockIdentityProvider()
+	identity := reviewtest.NewMockIdentityProvider()
 	assigner := review.NewAssigner(identity, queue)
 
 	plan := &schema_plan.SchemaPlan{ID: "plan-001", Status: schema_plan.PlanDraft}

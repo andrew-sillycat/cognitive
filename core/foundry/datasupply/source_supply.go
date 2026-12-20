@@ -46,8 +46,7 @@ type PropertyCoverageView struct {
 	SourceMappingKeys []string `json:"source_mapping_keys"`
 }
 
-// RelationCoverageView 关系覆盖。Phase 1 占位：关系供给走 RelationDiscovery/Derivation，
-// 不经 SourceMapping.field_map（见 Q-004），故 coverage_status 恒 not_required。
+// RelationCoverageView 只报告已能核实的关系供给。
 type RelationCoverageView struct {
 	Type              string   `json:"type"`
 	TargetEntity      string   `json:"target_entity"`
@@ -177,17 +176,21 @@ func coverageForProperty(pd schema.PropertyDef, bindingCount int) string {
 	return coverageMissing
 }
 
-// buildRelationCoverage Phase 1 占位：列出以该实体为源的关系，覆盖态恒 not_required。
+// 关系的外部数据映射未核验时，不推断供给是否充足。
 func buildRelationCoverage(relations []schema.RelationDef, entityType string) []RelationCoverageView {
 	out := make([]RelationCoverageView, 0)
 	for _, rel := range relations {
 		if rel.SourceEntity != entityType {
 			continue
 		}
+		status := "unmeasured"
+		if rel.Mapping != nil && rel.Mapping.Mode == "manual" {
+			status = coverageNotRequired
+		}
 		out = append(out, RelationCoverageView{
 			Type:              rel.Type,
 			TargetEntity:      rel.TargetEntity,
-			CoverageStatus:    coverageNotRequired,
+			CoverageStatus:    status,
 			SourceMappingKeys: []string{},
 		})
 	}

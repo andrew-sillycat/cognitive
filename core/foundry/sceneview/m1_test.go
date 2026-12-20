@@ -115,3 +115,49 @@ func TestSceneActionClosureAndMigration(t *testing.T) {
 		t.Fatalf("missing action diagnosis: %+v %v", checks, err)
 	}
 }
+
+func TestCaseRulesAndStateEdges(t *testing.T) {
+	view := View{Entity: "CreditFacility", Fields: []string{"scope"}}
+	entity := Entity{Key: view.Entity, AvailableChecks: []CheckOption{{Kind: "rule", Ref: "governed", Version: "1.0.0"}}}
+	a := schema.ActionDef{ID: "confirm", TargetEntity: view.Entity, StateTransitions: []schema.ActionStateTransitionDef{
+		{ObjectType: view.Entity, Property: "scope", From: "draft", To: "review"},
+		{ObjectType: view.Entity, Property: "scope", From: "returned", To: "review"},
+	}}
+	model := &schema.OntologyModel{Actions: []schema.ActionDef{a}, Logic: []schema.LogicDef{{ID: "governed", Governs: []string{"confirm"}, Strength: schema.StrengthHard}}}
+	plan, err := entity.action(model, view, a.ID)
+	if err != nil || len(plan.gates) != 1 {
+		t.Fatalf("reverse reference: %v %+v", err, plan)
+	}
+	model.Actions[0].AppliedLogics = []schema.AppliedLogicRef{{LogicID: "governed", Required: true}}
+	plan, err = entity.action(model, view, a.ID)
+	if err != nil || len(plan.gates) != 1 {
+		t.Fatalf("duplicate gate: %v %+v", err, plan)
+	}
+	model.Logic[0].EffectiveUntil = "2000-01-01"
+	plan, err = entity.action(model, view, a.ID)
+	if err != nil || len(plan.gates) != 0 {
+		t.Fatalf("expired gate: %v %+v", err, plan)
+	}
+	pub := Published{model: model}
+	for _, from := range []string{"draft", "returned", "unrelated"} {
+		result := pub.validate(t.Context(), Detail{Record: Record{Values: map[string]any{"scope": from}}}, plan, nil, false)
+		if from == "unrelated" && result.Valid || from != "unrelated" && (!result.Valid || len(result.PlannedEdits) != 1 || result.PlannedEdits[0].Before != from) {
+			t.Fatalf("transition %s: %+v", from, result)
+		}
+	}
+	model.Logic[0].EffectiveUntil = ""
+	model.Journeys = []schema.JourneyDef{{ID: "confirm"}}
+	if _, err := entity.action(model, view, a.ID); err == nil {
+		t.Fatal("ambiguous target allowed")
+	}
+	model.Journeys = nil
+	if _, err := (Entity{}).action(model, view, a.ID); err == nil {
+		t.Fatal("unresolved mandatory rule allowed")
+	}
+	for _, from := range []string{"*", "", "draft"} {
+		a.StateTransitions[1].From = from
+		if a.ValidateStateChanges() == nil {
+			t.Fatalf("accepted ambiguous state %q", from)
+		}
+	}
+}

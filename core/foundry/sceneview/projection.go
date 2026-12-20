@@ -31,6 +31,7 @@ type Entity struct {
 }
 
 type Record struct {
+	Cases           *[]CaseChoice             `json:"cases,omitempty"`
 	ID              string                    `json:"id"`
 	Label           string                    `json:"label"`
 	Values          map[string]any            `json:"values"`

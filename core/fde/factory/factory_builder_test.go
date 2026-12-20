@@ -65,17 +65,18 @@ func TestFactorySemanticBuilderRejectsUntrustedSourceAndUnsupportedKind(t *testi
 	service, workspaceID := newFactoryBuilderTestService(t, factoryBuilderChat{reply: `{"candidates":[
 {"id":"contract","title":"合同","kind":"object","source":"制度.md","confidence":90},
 {"id":"ghost","title":"凭空定义","kind":"capability","source":"doc:brief","confidence":99},
-{"id":"metric","title":"合同额","kind":"metric","source":"doc:brief","confidence":80}
+{"id":"metric","title":"合同额","kind":"metric","source":"doc:brief","confidence":80},
+{"id":"amount","title":"合同额","kind":"property","source":"doc:brief","confidence":80}
 ]}`})
 	result, err := service.Generate(context.Background(), workspaceID, FactorySemanticBuilderRequest{Goal: "建立合同评审", Materials: []string{"doc:brief"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result.Candidates) != 1 || result.Candidates[0].ID != "metric" {
+	if len(result.Candidates) != 1 || result.Candidates[0].ID != "amount" {
 		t.Fatalf("unexpected candidates: %+v", result.Candidates)
 	}
-	if len(result.Warnings) != 2 {
-		t.Fatalf("expected two warnings, got %+v", result.Warnings)
+	if len(result.Warnings) != 3 {
+		t.Fatalf("expected three warnings, got %+v", result.Warnings)
 	}
 	if result.Candidates[0].State != "pending" || result.Candidates[0].Origin != "ai" {
 		t.Fatalf("builder must return reviewable candidates: %+v", result.Candidates[0])

@@ -696,7 +696,7 @@ export interface LogicDryRunResponseContract {
   result: Record<string, string>
   evidence_refs: string[]
   review_flags: string[]
-  confidence: number
+  confidence?: number
   explanation: string
 }
 
@@ -710,91 +710,6 @@ export interface BusinessMapActionContract {
 export interface BusinessMapActionListContract {
   items: BusinessMapActionContract[]
   total: number
-}
-
-// --- T-014: AI Workbench Contracts ---
-
-export const AiWorkbenchCardTypeEnum = {
-  DataAccess: 'data_access',
-  ScanResult: 'scan_result',
-  ChangeProposal: 'change_proposal',
-  DryRun: 'dry_run',
-  PublishCheck: 'publish_check'
-} as const
-
-export type AiWorkbenchCardType = (typeof AiWorkbenchCardTypeEnum)[keyof typeof AiWorkbenchCardTypeEnum]
-
-export interface AiWorkbenchModelPackContract {
-  id: string
-  version?: string
-  status?: string
-}
-
-export interface AiWorkbenchTaskContract {
-  id: string
-  name: string
-  description?: string
-  status?: string
-  tags?: string[]
-}
-
-export interface AiWorkbenchContextContract {
-  loaded?: string[]
-  evidence?: string
-  summary?: string
-}
-
-export interface AiWorkbenchToolScopeContract {
-  id: string
-  label: string
-  status?: string
-}
-
-export interface AiWorkbenchProposalContract {
-  id: string
-  title: string
-  status?: string
-  validation_result?: string
-}
-
-export interface AiWorkbenchCardActionContract {
-  id: string
-  label: string
-  kind?: string
-  target_route?: string
-  disabled?: boolean
-  phase?: 1 | 2
-}
-
-export interface AiWorkbenchCardContract {
-  id: string
-  type: AiWorkbenchCardType | string
-  title: string
-  status?: string
-  source_module?: string
-  summary?: string
-  payload?: Record<string, unknown>
-  actions?: AiWorkbenchCardActionContract[]
-  phase?: 1 | 2
-}
-
-export interface AiWorkbenchSessionContract {
-  session_id: string
-  model_pack: AiWorkbenchModelPackContract
-  tasks: AiWorkbenchTaskContract[]
-  context: AiWorkbenchContextContract
-  tool_scope: AiWorkbenchToolScopeContract[]
-  pending_proposals: AiWorkbenchProposalContract[]
-}
-
-export interface AiWorkbenchCardsContract {
-  cards: AiWorkbenchCardContract[]
-}
-
-export interface AiWorkbenchProposalConfirmResponse {
-  status: string
-  change_record?: string
-  validation_result?: string
 }
 
 // --- T-014 / T-016: Capability-driven Forge (实测后端响应) ---
@@ -816,10 +731,6 @@ export interface AiForgeMessage {
   role: string
   content: string
 }
-export interface AiForgeIntent {
-  type: string
-  confidence: number
-}
 export interface AiForgeCardAction {
   id: string
   label: string
@@ -840,7 +751,6 @@ export interface AiForgeCard {
 }
 export interface AiForgePostMessageResponse {
   message: AiForgeMessage
-  intent: AiForgeIntent
   cards: AiForgeCard[]
 }
 export interface AiForgeGenerateCardsResponse {
@@ -885,7 +795,6 @@ export interface AiForgeEntityList {
 export interface AiForgeDocColumn {
   name: string
   sample?: string
-  suggested_role?: string
 }
 export interface AiForgeDocument {
   document_id: string
@@ -893,42 +802,10 @@ export interface AiForgeDocument {
   kind?: string
   status?: string
   extracted_summary?: string
+  locator?: string
   row_count?: number
   columns?: AiForgeDocColumn[]
   error_reason?: string
-}
-
-/** POST /api/ai-workbench/sessions/{id}/discover-metrics */
-export interface AiForgeMetricCandidate {
-  name: string
-  term_type: string
-  layer: string
-  confidence: number
-  aggregation?: string
-  calc?: string
-  bound_entity?: string
-  source_doc?: string
-  dimensions?: string[]
-  match?: string
-  group_field?: string
-  display_field?: string
-  levels?: string[]
-}
-export interface AiForgeDiscoverMetricsResponse {
-  candidates: AiForgeMetricCandidate[]
-  proposal_id: string
-}
-
-/** POST /api/ai-workbench/proposals/{id}/confirm 响应（批量提案） */
-export interface AiForgeConfirmWritten {
-  term: string
-  term_type: string
-  target: string
-}
-export interface AiForgeConfirmResponse {
-  status: string
-  change_record?: { proposal_id: string; written: AiForgeConfirmWritten[] }
-  validation_result?: { passed: boolean; warnings: string[] }
 }
 
 // --- T-005E: Vocabulary / Term Contracts ---
@@ -1247,7 +1124,6 @@ export interface InstanceGraphNode {
   entity_type?: string
   entity_type_key?: string
   quality?: string
-  health?: number
   properties?: InstanceGraphNodeProperty[]
   relations?: InstanceGraphNodeRelation[]
   // prop fields
@@ -2260,7 +2136,6 @@ export interface ModelPackItemContract {
     orchestrations: number | null
     journeys: number | null
     analysis_specs: number | null
-    metric_specs: number | null
     analysis_methods: number | null
     report_sections: number | null
     report_templates: number | null
@@ -2290,7 +2165,6 @@ export interface ModelPackActiveContract {
     orchestrations: number | null
     journeys: number | null
     analysis_specs: number | null
-    metric_specs: number | null
     analysis_methods: number | null
     report_sections: number | null
     report_templates: number | null

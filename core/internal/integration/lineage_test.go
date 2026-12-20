@@ -123,14 +123,32 @@ func TestKnowledgeUnknownAsset(t *testing.T) {
 	}
 }
 
+func testReasoningLineage() *trace.ReasoningLineageService {
+	store := trace.NewMemReasoningTraceStore()
+	store.Record(trace.ReasoningTraceRecord{
+		ID: "trace_industry_route", EventSummary: "职责分派", Status: "processed",
+		Reads:      []trace.ReasoningRead{{AssetType: "logic", AssetID: knowledgeLogicPrefix + "rule_responsibility_match", FieldPath: "Unit.name", Value: "业务部门"}},
+		LogicEvals: []trace.LogicEval{{LogicID: "rule_responsibility_match", Name: "职责匹配", Matched: true, Status: "matched"}},
+		Decision:   "分派", Conflict: "无冲突", Routing: "业务部门", Opinion: "复核",
+	})
+	return trace.NewReasoningLineageService(store)
+}
+
+func TestReasoningStartsEmpty(t *testing.T) {
+	list, err := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore()).ListTraces(context.Background())
+	if err != nil || list.Total != 0 {
+		t.Fatalf("unexpected initial traces %+v, %v", list, err)
+	}
+}
+
 func TestReasoningListAndDetail(t *testing.T) {
-	svc := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
+	svc := testReasoningLineage()
 	list, err := svc.ListTraces(context.Background())
 	if err != nil {
 		t.Fatalf("list traces: %v", err)
 	}
 	if list.Total == 0 {
-		t.Fatal("expected seeded traces")
+		t.Fatal("expected recorded traces")
 	}
 	detail, err := svc.GetTrace(context.Background(), "trace_industry_route")
 	if err != nil {
@@ -147,7 +165,7 @@ func TestReasoningListAndDetail(t *testing.T) {
 }
 
 func TestReasoningTraceNotFound(t *testing.T) {
-	svc := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
+	svc := testReasoningLineage()
 	if _, err := svc.GetTrace(context.Background(), "nope"); err == nil {
 		t.Fatal("expected not-found error")
 	}
@@ -155,7 +173,7 @@ func TestReasoningTraceNotFound(t *testing.T) {
 
 // TestLineageBidirectionalCrosslink 验证红线 R4：知识 → 推理与推理 → 知识 id 对齐。
 func TestLineageBidirectionalCrosslink(t *testing.T) {
-	reasoning := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
+	reasoning := testReasoningLineage()
 	knowledge := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	knowledge.SetReasoningLookup(reasoning)
 

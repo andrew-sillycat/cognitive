@@ -29,7 +29,10 @@ import (
 	"dintal.io/ontology/store/sqlutil"
 )
 
-func TestSceneViewM1(t *testing.T) {
+func TestSceneViewM1(t *testing.T)          { runSceneView(t, false, false) }
+func TestBatch01TwoCases(t *testing.T)      { runSceneView(t, true, false) }
+func TestBatch01TwoFacilities(t *testing.T) { runSceneView(t, true, true) }
+func runSceneView(t *testing.T, pilot, secondFacility bool) {
 	ctx := t.Context()
 	must := func(err error) {
 		t.Helper()
@@ -38,6 +41,14 @@ func TestSceneViewM1(t *testing.T) {
 		}
 	}
 	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
+	var tenant string
+	if pilot {
+		tenant = "synthetic-credit"
+		cmd.Args = append(cmd.Args, "-case-pilot")
+	}
+	if secondFacility {
+		cmd.Args = append(cmd.Args, "-second-facility")
+	}
 	cmd.Dir = "../.."
 	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir())
 	cmd.Stderr = os.Stderr
@@ -59,7 +70,7 @@ func TestSceneViewM1(t *testing.T) {
 	assistant, err := copilot.New(ctx, db, snap, nil)
 	must(err)
 	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
-	handler := transport.NewHandler(transport.Deps{SceneViews: views, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
+	handler := transport.NewHandler(transport.Deps{PilotTenant: tenant, SceneViews: views, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
 	const root = "/api/cognitive/scene-views"
 	const facility = "/credit-facility-review"
 	const asset = "/collateral-instance-review"
@@ -145,8 +156,12 @@ func TestSceneViewM1(t *testing.T) {
 		t.Fatalf("bad anchor: %+v", anchor)
 	}
 	var assets sceneview.Detail
+	expectedFacilities := 1
+	if secondFacility {
+		expectedFacilities = 2
+	}
 	send(user, asset+"/records/ASSET-A"+pin, nil, "", 200, &assets)
-	if assets.Record.Values["lease_info.has_waiver_letter"] != false || assets.CheckResults[0].State != "blocked_missing_evidence" || assets.Linked["facility"].Count != 1 {
+	if assets.Record.Values["lease_info.has_waiver_letter"] != false || assets.CheckResults[0].State != "blocked_missing_evidence" || assets.Linked["facility"].Count != expectedFacilities {
 		t.Fatalf("bad lease projection: %+v", assets)
 	}
 	var page sceneview.Projection
@@ -201,6 +216,13 @@ func TestSceneViewM1(t *testing.T) {
 	ask.UseSceneModel = true
 	send(user, "/api/copilot/conversations", ask, "", 422, nil)
 	input := sceneview.ActionInput{Parameters: map[string]any{"supplement_margin_bps": 3000, "adjusted_exposure_fen": 4000000000}}
+	if pilot {
+		checkTwoCases(t, handler, send, user, admin, record, action, requests, pin, input, secondFacility)
+		if secondFacility && os.Getenv("COGNITIVE_RESTORE_DRILL") == "1" {
+			checkBatchRestore(t, dir)
+		}
+		return
+	}
 	preflight := func(principal authn.Principal) sceneview.ActionInput {
 		t.Helper()
 		var validation sceneview.ActionResult

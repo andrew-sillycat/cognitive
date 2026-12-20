@@ -93,7 +93,11 @@ func TestDatasetDetailReturnsImmutableProfileAndBoundedPreview(t *testing.T) {
 
 func TestDatasetImportCreatesParsedProfile(t *testing.T) {
 	repo := infrastructure.NewMemDatasetRepo()
-	supply := foundrydatasupply.NewDataSupplyService(foundrydatasupply.NewMemDataSupplyStore(), nil, nil)
+	sources := foundrydatasupply.NewMemDataSupplyStore()
+	if err := sources.Create(t.Context(), &foundrydatasupply.DataSourceRecord{ID: "ds_upload", Name: "批次", Category: "file", Type: "upload"}); err != nil {
+		t.Fatal(err)
+	}
+	supply := foundrydatasupply.NewDataSupplyService(sources, nil, nil)
 	handler := NewHandler(Deps{DataSupply: supply, DatasetRepo: repo})
 	var body bytes.Buffer
 	form := multipart.NewWriter(&body)
