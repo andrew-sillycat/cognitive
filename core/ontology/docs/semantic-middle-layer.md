@@ -42,10 +42,10 @@ layer: abox
 
 ## 存储边界
 
-`ontology/fact` 提供存储中立的 Statement、查询端口、快照和溯源契约。SQLite/MySQL 只是适配器，不能被 FDE 或 AIP 直接依赖。
+`ontology/fact` 提供存储中立的 Statement、查询端口、快照和溯源契约。Supabase 适配器受存储层管理，不能被 FDE 或 AIP 直接依赖。
 
 - Git/Gitea：保存 JSON/YAML 资产、变更集、分支和评审记录；
-- SQLite/PostgreSQL/MySQL：保存规范化断言、事实、版本索引和查询投影；
+- Supabase：保存规范化断言、事实、版本索引和查询投影；
 - 对象存储：保存原始文档、图片、音频和表格；
 - 搜索/向量索引：由本体图派生，不作为语义真相；
 - 图数据库：可选查询投影，不是业务模型依赖。

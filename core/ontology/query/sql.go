@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 var ErrInvalid = errors.New("对象集类型、字段、关系或参数无效")
@@ -21,10 +21,14 @@ var ErrGroups = errors.New("分组超过 200 个，请缩小范围")
 type Type struct {
 	Label  string            `json:"label"`
 	Fields map[string]string `json:"fields"`
+	Units  map[string]string `json:"units,omitempty"`
 	Links  []Traversal       `json:"links"`
 }
 type Catalog map[string]Type
 type Executor struct {
+	// AsOf selects relation validity only. A zero value binds now once
+	// per operation. It is never stored in a shared object-set definition.
+	AsOf    time.Time
 	DB      *sqlutil.DB
 	Tenant  string
 	Catalog Catalog
@@ -50,19 +54,14 @@ func (c *compiler) field(typ, key string) (string, error) {
 	if kind == "" || !FieldKey.MatchString(key) {
 		return "", ErrInvalid
 	}
-	if c.DB.Dialect() == sqlutil.DialectPostgres {
-		x := "(props->>'" + key + "')"
-		if kind == "number" {
-			x = "CAST(" + x + " AS NUMERIC)"
-		}
-		if kind == "boolean" {
-			x = "CAST(" + x + " AS BOOLEAN)"
-		}
-		return "(CASE WHEN jsonb_typeof(props->'" + key + "')='" + kind + "' THEN " + x + " END)", nil
+	x := "(props->>'" + key + "')"
+	if kind == "number" {
+		x = "CAST(" + x + " AS NUMERIC)"
 	}
-	types := map[string]string{"number": "'integer','real'", "string": "'text'", "boolean": "'true','false'"}
-	path := `'$."` + key + `"'`
-	return "(CASE WHEN json_type(props," + path + ") IN (" + types[kind] + ") THEN json_extract(props," + path + ") END)", nil
+	if kind == "boolean" {
+		x = "CAST(" + x + " AS BOOLEAN)"
+	}
+	return "(CASE WHEN jsonb_typeof(props->'" + key + "')='" + kind + "' THEN " + x + " END)", nil
 }
 func (c *compiler) where(typ string, filters []Filter) (string, []any, error) {
 	if len(filters) > 16 {
@@ -96,11 +95,7 @@ func (c *compiler) where(typ string, filters []Filter) (string, []any, error) {
 			if kind != "string" {
 				return "", nil, ErrInvalid
 			}
-			if c.DB.Dialect() == sqlutil.DialectPostgres {
-				sql += " AND strpos(" + x + ",?)>0"
-			} else {
-				sql += " AND instr(" + x + ",?)>0"
-			}
+			sql += " AND strpos(" + x + ",?)>0"
 		default:
 			if op == "" {
 				return "", nil, ErrInvalid
@@ -128,6 +123,9 @@ func (c *compiler) where(typ string, filters []Filter) (string, []any, error) {
 func (c *compiler) members(s *ObjectSet, depth int) (string, string, error) {
 	if s == nil || depth > 4 || len(s.Traversals) > 4 || len(s.IDs) > 500 || len(c.parts) > 16 {
 		return "", "", ErrInvalid
+	}
+	if c.AsOf.IsZero() {
+		c.AsOf = time.Now().UTC().Truncate(time.Microsecond)
 	}
 	typ := s.EntityType
 	if _, ok := c.Catalog[typ]; !ok || typ == "" {
@@ -172,7 +170,9 @@ func (c *compiler) members(s *ObjectSet, depth int) (string, string, error) {
 		if err != nil {
 			return "", "", err
 		}
-		name = c.add(base+` AND id IN (SELECT `+to+` FROM entity_relation WHERE tenant_id=? AND relation_type=? AND lifecycle_state='active' AND review_state='approved' AND `+from+` IN (SELECT id FROM `+name+`))`+where, append([]any{c.Tenant, typ, c.Tenant, hop.RelationType}, vals...)...)
+		predicate, bound := sqlutil.EligibleRelation("rel", c.AsOf)
+		params := append([]any{c.Tenant, typ, c.Tenant, hop.RelationType}, bound...)
+		name = c.add(base+` AND id IN (SELECT `+to+` FROM entity_relation rel WHERE tenant_id=? AND relation_type=?`+predicate+` AND `+from+` IN (SELECT id FROM `+name+`))`+where, append(params, vals...)...)
 		c.plan = append(c.plan, hop.Direction+" · "+hop.RelationType+" → "+typ)
 	}
 	if s.Other != nil || s.Operation != "" {
@@ -193,7 +193,14 @@ func (c *compiler) members(s *ObjectSet, depth int) (string, string, error) {
 
 // A single statement keeps the page, total and aggregates on the same snapshot.
 func (e Executor) Execute(ctx context.Context, s *ObjectSet) (*Result, error) {
-	if e.DB == nil || strings.TrimSpace(e.Tenant) == "" || s == nil || s.Offset < 0 || s.Limit < 0 || s.Limit > 100 || len(s.Sort) > 4 {
+	if e.DB == nil {
+		return nil, ErrInvalid
+	}
+	return e.execute(ctx, s, e.DB, nil, false)
+}
+
+func (e Executor) execute(ctx context.Context, s *ObjectSet, db SQLReader, data *Snapshot, all bool) (*Result, error) {
+	if strings.TrimSpace(e.Tenant) == "" || s == nil || s.Offset < 0 || s.Limit < 0 || s.Limit > 100 || len(s.Sort) > 4 {
 		return nil, ErrInvalid
 	}
 	c := compiler{Executor: &e}
@@ -219,14 +226,20 @@ func (e Executor) Execute(ctx context.Context, s *ObjectSet) (*Result, error) {
 		order += x + " " + sort.Direction + " NULLS LAST,"
 	}
 	order += "id"
-	limit := s.Limit
-	if limit == 0 {
+	limit, maxGroups := s.Limit, 200
+	if all {
+		if data == nil || limit != 0 || s.Offset != 0 {
+			return nil, ErrInvalid
+		}
+		limit, maxGroups = max(1, data.size), max(1, data.size)
+	} else if limit == 0 {
 		limit = 20
 	}
 	src := c.add("SELECT id,props FROM entity WHERE id IN (SELECT id FROM "+name+") AND tenant_id=? AND entity_type=? AND lifecycle_state='active'", e.Tenant, typ)
 	window := c.add("SELECT id,props FROM "+src+" ORDER BY "+order+" LIMIT ? OFFSET ?", limit, s.Offset)
 	page := c.add("SELECT id,CAST(props AS TEXT) AS body,ROW_NUMBER() OVER (ORDER BY " + order + ") AS pos FROM " + window)
-	q := "SELECT 0 AS kind,0 AS seq,NULL AS ident,NULL AS body,count(*) AS n,CAST(NULL AS DOUBLE PRECISION) AS amount,CAST(NULL AS DOUBLE PRECISION) AS mean FROM " + src + " UNION ALL SELECT 1,pos,id,body,0,NULL,NULL FROM " + page
+	q := "SELECT 0 AS kind,0 AS seq,NULL AS ident,NULL AS body,count(*) AS n,CAST(NULL AS DOUBLE PRECISION) AS amount,CAST(NULL AS DOUBLE PRECISION) AS mean,CAST(NULL AS TEXT) AS fixed_sum,0 AS measured,0 AS invalid FROM " + src + " UNION ALL SELECT 1,pos,id,body,0,NULL,NULL,NULL,0,0 FROM " + page
+	unit := e.Catalog[typ].Units[s.Metric]
 	if s.GroupBy != "" || s.Metric != "" {
 		key, metric, group := "NULL", "NULL", ""
 		if s.GroupBy != "" {
@@ -242,13 +255,18 @@ func (e Executor) Execute(ctx context.Context, s *ObjectSet) (*Result, error) {
 				return nil, ErrInvalid
 			}
 		}
-		stats := c.add("SELECT " + key + " AS bucket,count(*) AS n,sum(CAST(" + metric + " AS DOUBLE PRECISION)) AS amount,avg(CAST(" + metric + " AS DOUBLE PRECISION)) AS mean FROM " + src + group + " LIMIT 201")
-		q += " UNION ALL SELECT 2,0,CAST(bucket AS TEXT),NULL,n,amount,mean FROM " + stats
+		measures := "sum(CAST(" + metric + " AS DOUBLE PRECISION)) AS amount,avg(CAST(" + metric + " AS DOUBLE PRECISION)) AS mean,CAST(NULL AS TEXT) AS fixed_sum,0 AS measured,0 AS invalid"
+		if unit != "" {
+			measures = fixedMeasures(s.Metric)
+		}
+		stats := c.add("SELECT "+key+" AS bucket,count(*) AS n,"+measures+" FROM "+src+group+" LIMIT ?", maxGroups+1)
+		q += " UNION ALL SELECT 2,0,CAST(bucket AS TEXT),NULL,n,amount,mean,fixed_sum,measured,invalid FROM " + stats
 		c.plan = append(c.plan, "聚合 · 全部命中成员")
 	}
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
-	rows, err := e.DB.QueryContext(ctx, "WITH "+strings.Join(c.parts, ",")+" "+q+" ORDER BY 1,2,3", c.args...)
+	stmt, args := c.statement(data, q+" ORDER BY 1,2,3")
+	rows, err := db.QueryContext(ctx, stmt, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -258,29 +276,22 @@ func (e Executor) Execute(ctx context.Context, s *ObjectSet) (*Result, error) {
 		var kind, seq, n int
 		var id, body *string
 		var g Group
-		if err := rows.Scan(&kind, &seq, &id, &body, &n, &g.Sum, &g.Avg); err != nil {
+		var sum *string
+		var measured, invalid int64
+		if err := rows.Scan(&kind, &seq, &id, &body, &n, &g.Sum, &g.Avg, &sum, &measured, &invalid); err != nil {
 			return nil, err
 		}
 		switch kind {
 		case 0:
 			out.Total = n
 		case 1:
-			var props map[string]any
-			if err = json.Unmarshal([]byte(*body), &props); err != nil {
+			values, err := projectScalars(*body, fields, e.Catalog[typ].Units)
+			if err != nil {
 				return nil, err
-			}
-			values := map[string]any{}
-			for _, k := range fields {
-				if v, ok := props[k]; ok {
-					switch v.(type) {
-					case string, float64, bool, nil:
-						values[k] = v
-					}
-				}
 			}
 			out.Entities = append(out.Entities, map[string]any{"primaryKey": *id, "properties": values})
 		case 2:
-			if len(out.Groups) >= 200 {
+			if len(out.Groups) >= maxGroups {
 				return nil, ErrGroups
 			}
 			if id != nil {
@@ -290,13 +301,28 @@ func (e Executor) Execute(ctx context.Context, s *ObjectSet) (*Result, error) {
 				}
 			}
 			g.Count = n
+			if invalid != 0 {
+				return nil, ErrInvalid
+			}
+			if sum != nil {
+				if err := g.setExact(unit, *sum, measured); err != nil {
+					return nil, err
+				}
+			}
 			out.Groups = append(out.Groups, g)
 		}
 	}
 	return out, rows.Err()
 }
 func (e Executor) Count(ctx context.Context, s *ObjectSet) (int, error) {
-	if e.DB == nil || strings.TrimSpace(e.Tenant) == "" {
+	if e.DB == nil {
+		return 0, ErrInvalid
+	}
+	return e.count(ctx, s, e.DB, nil)
+}
+
+func (e Executor) count(ctx context.Context, s *ObjectSet, db SQLReader, data *Snapshot) (int, error) {
+	if strings.TrimSpace(e.Tenant) == "" {
 		return 0, ErrInvalid
 	}
 	c := compiler{Executor: &e}
@@ -307,13 +333,15 @@ func (e Executor) Count(ctx context.Context, s *ObjectSet) (int, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 	var n int
-	err = e.DB.QueryRowContext(ctx, "WITH "+strings.Join(c.parts, ",")+" SELECT COUNT(*) FROM "+name, c.args...).Scan(&n)
+	stmt, args := c.statement(data, "SELECT COUNT(*) FROM "+name)
+	err = db.QueryRowContext(ctx, stmt, args...).Scan(&n)
 	return n, err
 }
 
-// Membership is embedded in another tenant-scoped read, preserving the consumer's own projection.
+// Membership only compiles SQL for an enclosing authorized read. The caller
+// supplies the connection or transaction and projects the fields it owns.
 func (e Executor) Membership(set *ObjectSet, tenant, typ string) (string, []any, error) {
-	if e.DB == nil || tenant == "" || tenant != e.Tenant {
+	if e.Catalog == nil || tenant == "" || tenant != e.Tenant {
 		return "", nil, ErrInvalid
 	}
 	c := compiler{Executor: &e}

@@ -5,8 +5,7 @@ import "fmt"
 type AdapterID string
 
 const (
-	AdapterSQLite AdapterID = "sqlite"
-	AdapterMySQL  AdapterID = "mysql"
+	AdapterSupabase AdapterID = "supabase"
 )
 
 type Capabilities struct {
@@ -44,8 +43,7 @@ func (d AdapterDescriptor) Validate() error {
 func BuiltinAdapters() []AdapterDescriptor {
 	capabilities := Capabilities{AppendOnly: true, TemporalQuery: true, Transactions: true, BatchWrite: true, SnapshotManifest: true}
 	return []AdapterDescriptor{
-		{ID: AdapterSQLite, Version: "v1", ContractVersion: "fact-storage/v1", Capabilities: capabilities},
-		{ID: AdapterMySQL, Version: "v1", ContractVersion: "fact-storage/v1", Capabilities: capabilities},
+		{ID: AdapterSupabase, Version: "v1", ContractVersion: "fact-storage/v1", Capabilities: capabilities},
 	}
 }
 

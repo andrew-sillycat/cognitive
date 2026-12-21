@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 治理门禁错误哨兵 — 供网关、管道与 HTTP 传输层精确识别拦截原因。

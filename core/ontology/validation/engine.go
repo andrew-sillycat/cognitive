@@ -3,7 +3,7 @@ package validation
 import (
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Severity 校验结果严重程度

@@ -1,8 +1,8 @@
 package projection
 
 import (
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type QueryField struct {

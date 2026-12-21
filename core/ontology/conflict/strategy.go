@@ -1,6 +1,6 @@
 package conflict
 
-import "dintal.io/ontology/registry"
+import "github.com/andrew-sillycat/cognitive/core/ontology/registry"
 
 // Strategy 冲突仲裁策略接口
 type Strategy interface {

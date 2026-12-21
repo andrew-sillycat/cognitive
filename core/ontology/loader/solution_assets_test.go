@@ -3,7 +3,7 @@ package loader
 import (
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestParseFinalSolutionAssetsAndJourneyContract(t *testing.T) {

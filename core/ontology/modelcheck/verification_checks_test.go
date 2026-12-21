@@ -3,7 +3,7 @@ package modelcheck
 import (
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestValidateBytes_CreditDDPhase1CleanModel(t *testing.T) {

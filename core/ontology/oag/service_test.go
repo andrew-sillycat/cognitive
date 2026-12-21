@@ -2,11 +2,17 @@ package oag
 
 import (
 	"context"
+	"errors"
 	"testing"
+	"time"
 
-	"dintal.io/ontology/internal/memstore"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/internal/memstore"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestDefaultScopeOnlyReturnsVerifiedObjects(t *testing.T) {
@@ -78,8 +84,25 @@ func TestInvalidFederationConstraintReturnsStructuredError(t *testing.T) {
 }
 
 func TestRelationLookupReturnsRelations(t *testing.T) {
-	store := memstore.NewRegistryStore()
-	_ = store.PutRelation(context.Background(), &registry.RelationInstance{
+	db, err := testsupabase.Open(t, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = supabase.Migrate(t.Context(), db); err != nil {
+		t.Fatal(err)
+	}
+	store := supabase.NewRegistryStore(db)
+	id := registry.ComputeRelationID("supplier_of", "company:a", "company:b")
+	src := &provenance.Provenance{EntityID: id, Origin: provenance.Origin{SourceID: "contracts", RawItemID: "supplier-file", EvidenceLocator: "page 1"}}
+	if err = supabase.NewProvenanceStore(db).Record(t.Context(), src); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{"company:a", "company:b"} {
+		if err := store.Put(context.Background(), &registry.Entity{ID: id, TenantID: "tenant-1", EntityType: "Company", LifecycleState: registry.LifecycleActive}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := store.PutRelation(context.Background(), &registry.RelationInstance{ReviewState: registry.ReviewApproved,
 		ID:             registry.ComputeRelationID("supplier_of", "company:a", "company:b"),
 		TenantID:       "tenant-1",
 		RelationType:   "supplier_of",
@@ -87,24 +110,56 @@ func TestRelationLookupReturnsRelations(t *testing.T) {
 		ToEntityID:     "company:b",
 		RunID:          "",
 		LifecycleState: registry.LifecycleActive,
-		ProvenanceRefs: []int64{1},
-	})
-
-	service := NewService(&schema.OntologyModel{}, store, store)
-	result, err := service.Query(context.Background(), QueryRequest{
+		ProvenanceRefs: []int64{src.ID},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	service := NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Company": {}}, Relations: []schema.RelationDef{{Type: "supplier_of", SourceEntity: "Company", TargetEntity: "Company"}}}, store, store)
+	req := QueryRequest{
 		QueryType: QueryRelationLookup,
+		Output:    Output{IncludeEvidence: true},
 		Target: Target{
 			ObjectIDs:     []string{"company:a"},
 			RelationTypes: []string{"supplier_of"},
 		},
 		Constraints: Constraints{TenantID: "tenant-1", PermissionScope: ScopeAgentDefault, Limit: 20},
-	})
+	}
+	result, err := service.Query(t.Context(), req)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(result.Relations) != 1 || len(result.Relations[0].ProvenanceRefs) != 1 {
 		t.Fatalf("expected relation with provenance refs, got %#v", result.Relations)
 	}
+
+	t.Run("complete export uses only the expected edges and their evidence", func(t *testing.T) {
+		graph, err := registrySource(store, store, service.ontology, req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		graph.catalog = GraphCatalog(service.ontology, graph.tenant, nil)
+		sel := query.RelationSelection{At: time.Now(), Direction: "out", ObjectIDs: req.Target.ObjectIDs, RelationTypes: req.Target.RelationTypes}
+		want := map[string]bool{id: true}
+		links, err := ReadCompleteLinks(t.Context(), graph, sel, want)
+		if err != nil || len(links) != 1 || len(links[0].Evidence) != 1 || links[0].Evidence[0].DocumentID != "supplier-file" {
+			t.Fatalf("export: %v %v", links, err)
+		}
+		reject := func(expected map[string]bool) {
+			t.Helper()
+			got, err := ReadCompleteLinks(t.Context(), graph, sel, expected)
+			var qe *QueryError
+			if got != nil || !errors.As(err, &qe) || qe.Code != ErrIncompleteSnapshot {
+				t.Fatalf("partial export: %v %v", got, err)
+			}
+		}
+		reject(map[string]bool{})
+		reject(map[string]bool{"other": true})
+		reject(map[string]bool{id: true, "other": true})
+		if _, err = db.ExecContext(t.Context(), "UPDATE entity_relation SET provenance_refs='[]' WHERE tenant_id=$1 AND relation_id=$2", graph.tenant, id); err != nil {
+			t.Fatal(err)
+		}
+		reject(want)
+	})
 }
 
 func TestObjectLookupHonorsIDsWhenEntityTypeIsAlsoProvided(t *testing.T) {

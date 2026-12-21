@@ -3,7 +3,7 @@ package modelcheck
 import (
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func checkFederatedFeatures(entityName string, entity *schema.EntityTypeDef, report *ModelValidationReport) {

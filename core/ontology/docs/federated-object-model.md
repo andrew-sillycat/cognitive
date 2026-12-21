@@ -89,4 +89,4 @@ Binding Catalog 可按环境独立版本化，示例见 [`storage-bindings.produ
 - 同一 key 不得同时出现在 `features` 与 `properties`。
 - 实例以 `InlineValues` 和 `FeatureRefs` 表达新模型；`Props` 继续作为 inline 标量兼容镜像。
 - `StorageDef` 与 `BoundMappings` 保留，分别兼容对象级旧路由和采集映射。
-- MySQL/SQLite L0 定义表持久化模态、时态、绑定和投影；SQLite 旧库采用幂等加列迁移。
+- Supabase 在私有模式中保存模态、时态、绑定和投影定义，升级采用幂等迁移。

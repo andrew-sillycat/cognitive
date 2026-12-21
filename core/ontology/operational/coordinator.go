@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type ModelProvider interface {

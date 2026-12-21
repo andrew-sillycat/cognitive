@@ -30,7 +30,7 @@ type Cognition struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
-// Store 是 workspace 存储层的抽象接口。SQLite/MySQL 各一套实现。
+// Store 是 workspace 存储层的抽象接口。由 Supabase 实现。
 type Store interface {
 	Migrate(ctx context.Context) error
 

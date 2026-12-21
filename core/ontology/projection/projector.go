@@ -1,6 +1,6 @@
 package projection
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // Projector 从本体模型生成各消费者视图
 type Projector struct {

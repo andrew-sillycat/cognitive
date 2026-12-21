@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/changeset"
+	"github.com/andrew-sillycat/cognitive/core/ontology/changeset"
 )
 
 var (
@@ -49,8 +49,15 @@ type Record struct {
 	Properties map[string]any
 }
 
+// BackingLink is a captured pair of eligible pointer legs. Its bridge can
+// be off-canvas. It never grants access to another endpoint.
+type BackingLink struct {
+	Type, Bridge, From, To, SourceID, TargetID string
+}
 type State struct {
 	Entities, Relations map[string]Record
+	Backings            map[string]Record `json:",omitempty"`
+	Links               []BackingLink     `json:",omitempty"`
 }
 
 type snapshot struct {
@@ -71,6 +78,15 @@ type Branch struct {
 func (b *Branch) ID() string      { return b.id }
 func (b *Branch) AsOf() time.Time { return b.base.AsOf }
 
+// BackingIDs returns the original dependencies even after a branch edit
+// hides a contributor. Revocation must apply to the baseline and its deltas.
+func (b *Branch) BackingIDs(current Binding) ([]string, error) {
+	if current != b.base.Binding {
+		return nil, ErrScope
+	}
+	return slices.Sorted(maps.Keys(b.base.Data.Backings)), nil
+}
+
 func digest(raw []byte) string { return fmt.Sprintf("sha256:%x", sha256.Sum256(raw)) }
 
 func Freeze(binding Binding, at time.Time, data State) (*Branch, error) {
@@ -85,7 +101,7 @@ func Freeze(binding Binding, at time.Time, data State) (*Branch, error) {
 	for _, group := range []struct {
 		records  map[string]Record
 		relation bool
-	}{{data.Entities, false}, {data.Relations, true}} {
+	}{{data.Entities, false}, {data.Backings, false}, {data.Relations, true}} {
 		for id, r := range group.records {
 			if id == "" || r.Type == "" || r.Properties == nil {
 				return nil, ErrSnapshot
@@ -107,6 +123,11 @@ func Freeze(binding Binding, at time.Time, data State) (*Branch, error) {
 			}
 		}
 	}
+	for _, link := range data.Links {
+		if link.Type == "" || link.SourceID == "" || link.TargetID == "" || data.Backings[link.Bridge].Type == "" || data.Entities[link.From].Type == "" || data.Entities[link.To].Type == "" {
+			return nil, ErrSnapshot
+		}
+	}
 	base := &snapshot{Version: 1, Binding: binding, AsOf: at.UTC(), Data: data.clone()}
 	raw, err := json.Marshal(base)
 	if err != nil {
@@ -125,7 +146,7 @@ func (s State) clone() State {
 		}
 		return out
 	}
-	return State{clone(s.Entities), clone(s.Relations)}
+	return State{Entities: clone(s.Entities), Relations: clone(s.Relations), Backings: clone(s.Backings), Links: slices.Clone(s.Links)}
 }
 
 // ExportBase excludes all branch edits. The expected ID for Restore must
@@ -151,7 +172,7 @@ func Restore(current Binding, id string, raw []byte) (*Branch, error) {
 	if saved.Binding != current {
 		return nil, ErrScope
 	}
-	for _, rows := range []map[string]Record{saved.Data.Entities, saved.Data.Relations} {
+	for _, rows := range []map[string]Record{saved.Data.Entities, saved.Data.Relations, saved.Data.Backings} {
 		for _, r := range rows {
 			for k, v := range r.Properties {
 				if n, ok := v.(json.Number); ok {
@@ -180,7 +201,16 @@ func (b *Branch) Read(current Binding) (State, error) {
 	out := b.base.Data.clone()
 	for key, val := range b.edits {
 		if key.Kind == changeset.Entity {
-			out.Entities[key.ID].Properties[key.Property] = val
+			if key.Property == "" {
+				delete(out.Backings, key.ID)
+				continue
+			}
+			if row, ok := out.Backings[key.ID]; ok {
+				row.Properties[key.Property] = val
+			}
+			if row, ok := out.Entities[key.ID]; ok {
+				row.Properties[key.Property] = val
+			}
 		} else if key.Property == "" {
 			delete(out.Relations, key.ID)
 		} else {
@@ -210,6 +240,9 @@ func (b *Branch) Fork(current Binding, edits ...changeset.Edit) (*Branch, error)
 		case changeset.Relation:
 			rows = b.base.Data.Relations
 		case changeset.Entity:
+			if _, ok := b.base.Data.Backings[k.ID]; ok {
+				rows = b.base.Data.Backings
+			}
 		default:
 			return nil, ErrEdit
 		}
@@ -218,7 +251,7 @@ func (b *Branch) Fork(current Binding, edits ...changeset.Edit) (*Branch, error)
 			return nil, ErrEdit
 		}
 		if k.Property == "" {
-			if k.Kind != changeset.Relation || edit.Value != nil {
+			if k.Kind != changeset.Relation && b.base.Data.Backings[k.ID].Type == "" || edit.Value != nil {
 				return nil, ErrEdit
 			}
 			next[k] = nil
@@ -235,8 +268,8 @@ func (b *Branch) Fork(current Binding, edits ...changeset.Edit) (*Branch, error)
 		}
 	}
 	for key := range next {
-		if key.Kind == changeset.Relation && key.Property != "" {
-			if _, removed := next[changeset.Target{Kind: changeset.Relation, ID: key.ID}]; removed {
+		if key.Property != "" {
+			if _, removed := next[changeset.Target{Kind: key.Kind, ID: key.ID}]; removed {
 				return nil, ErrEdit
 			}
 		}
@@ -254,10 +287,14 @@ func (b *Branch) Diff(current Binding) ([]changeset.Delta, error) {
 	for k, v := range b.edits {
 		d := changeset.Delta{Target: k, After: v}
 		switch {
-		case k.Kind == changeset.Entity:
-			d.Before = b.base.Data.Entities[k.ID].Properties[k.Property]
 		case k.Property == "":
 			d.Before, d.After = true, false
+		case k.Kind == changeset.Entity:
+			row, ok := b.base.Data.Backings[k.ID]
+			if !ok {
+				row = b.base.Data.Entities[k.ID]
+			}
+			d.Before = row.Properties[k.Property]
 		default:
 			d.Before = b.base.Data.Relations[k.ID].Properties[k.Property]
 		}

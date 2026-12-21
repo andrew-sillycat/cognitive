@@ -3,7 +3,7 @@ package projection
 import (
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type IntentRouterView struct {

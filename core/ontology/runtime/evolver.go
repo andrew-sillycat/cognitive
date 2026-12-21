@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Evolver 本体演化处理器 — 评估 Agent 的演化请求

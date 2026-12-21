@@ -4,27 +4,29 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"path/filepath"
 	"strconv"
 	"testing"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func TestSearchLimitCountsMatchesAcrossRegistryPages(t *testing.T) {
 	ctx := context.Background()
-	db, err := sqlite.Open(ctx, "file:"+filepath.Join(t.TempDir(), "objects.db"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	if err := sqlite.Migrate(ctx, db); err != nil {
+	if err := supabase.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	store := sqlite.NewRegistryStore(db)
+	store := supabase.NewRegistryStore(db)
 	for i := 0; i <= 105; i++ {
 		id := fmt.Sprintf("%03d", i)
 		tenant := "one"

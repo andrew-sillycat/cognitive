@@ -3,7 +3,7 @@ package runtime
 import (
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func testModel(version string) *schema.OntologyModel {

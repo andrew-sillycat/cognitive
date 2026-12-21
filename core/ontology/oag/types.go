@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 type QueryType string
@@ -38,6 +38,7 @@ const (
 	ErrRegistryUnavailable ErrorCode = "registry_unavailable"
 	ErrUnsupportedQuery    ErrorCode = "unsupported_query"
 	ErrLimitExceeded       ErrorCode = "limit_exceeded"
+	ErrIncompleteSnapshot  ErrorCode = "incomplete_snapshot"
 	ErrInvalidFeature      ErrorCode = "invalid_feature"
 	ErrBindingUnavailable  ErrorCode = "binding_unavailable"
 	ErrResolverUnavailable ErrorCode = "resolver_unavailable"
@@ -46,8 +47,8 @@ const (
 )
 
 type QueryError struct {
-	Code    ErrorCode
-	Message string
+	Code    ErrorCode `json:"code"`
+	Message string    `json:"message"`
 }
 
 func (e *QueryError) Error() string {
@@ -65,16 +66,22 @@ type QueryRequest struct {
 }
 
 type Target struct {
-	ObjectIDs     []string `json:"object_ids,omitempty"`
-	RelationIDs   []string `json:"relation_ids,omitempty"`
-	EntityTypes   []string `json:"entity_types,omitempty"`
-	RelationTypes []string `json:"relation_types,omitempty"`
+	CaseID        string   `json:"case_id,omitempty"`
+	EnterpriseID  string   `json:"enterprise_id,omitempty"`
+	Direction     string   `json:"direction,omitempty"`
+	Layers        []string `json:"layers,omitzero"`
+	ObjectIDs     []string `json:"object_ids,omitzero"`
+	RelationIDs   []string `json:"relation_ids,omitzero"`
+	EntityTypes   []string `json:"entity_types,omitzero"`
+	RelationTypes []string `json:"relation_types,omitzero"`
 	PropertyPaths []string `json:"property_paths,omitempty"`
 	FeaturePaths  []string `json:"feature_paths,omitempty"`
 	MetaConcept   string   `json:"meta_concept,omitempty"` // schema_meta: EntityTypes / Relations / BoundMappings / Features / StorageBindings / Capabilities
 }
 
 type Query struct {
+	Cypher        string         `json:"cypher,omitempty"`
+	CypherParams  map[string]any `json:"cypher_params,omitempty"`
 	Text          string         `json:"text,omitempty"`
 	RetrievalMode string         `json:"retrieval_mode,omitempty"`
 	VectorFields  []string       `json:"vector_fields,omitempty"`
@@ -82,6 +89,8 @@ type Query struct {
 }
 
 type Constraints struct {
+	AsOfMs               int64                     `json:"as_of_ms,omitempty"`
+	ValidAtEpoch         string                    `json:"valid_at_epoch,omitempty"`
 	TenantID             string                    `json:"tenant_id,omitempty"`
 	LifecycleStates      []registry.LifecycleState `json:"lifecycle_states,omitempty"`
 	PermissionScope      string                    `json:"permission_scope,omitempty"`
@@ -97,6 +106,7 @@ type Constraints struct {
 }
 
 type Output struct {
+	IncludeEvidence      bool   `json:"include_evidence,omitempty"`
 	Evidence             string `json:"evidence,omitempty"`
 	IncludeSourceSummary bool   `json:"include_source_summary,omitempty"`
 	IncludeExplanation   bool   `json:"include_explanation,omitempty"`
@@ -104,15 +114,17 @@ type Output struct {
 }
 
 type OAGQueryResult struct {
-	Objects      []BusinessObjectView   `json:"objects,omitempty"`
-	Relations    []BusinessRelationView `json:"relations,omitempty"`
-	Traversal    *TraversalResult       `json:"traversal,omitempty"`
-	Schema       *SchemaResult          `json:"schema,omitempty"`
-	Evidence     []EvidenceSummary      `json:"evidence,omitempty"`
-	Explanations []Explanation          `json:"explanations,omitempty"`
-	Warnings     []Warning              `json:"warnings,omitempty"`
-	QueryPlan    *FederatedQueryPlan    `json:"query_plan,omitempty"`
-	Partial      bool                   `json:"partial,omitempty"`
+	// Bounded source count for adapter receipts, never an unscoped total.
+	CandidateCount int                    `json:"-"`
+	Objects        []BusinessObjectView   `json:"objects,omitempty"`
+	Relations      []BusinessRelationView `json:"relations,omitempty"`
+	Traversal      *TraversalResult       `json:"traversal,omitempty"`
+	Schema         *SchemaResult          `json:"schema,omitempty"`
+	Evidence       []EvidenceSummary      `json:"evidence,omitempty"`
+	Explanations   []Explanation          `json:"explanations,omitempty"`
+	Warnings       []Warning              `json:"warnings,omitempty"`
+	QueryPlan      *FederatedQueryPlan    `json:"query_plan,omitempty"`
+	Partial        bool                   `json:"partial,omitempty"`
 }
 
 // SchemaResult schema_lookup / schema_meta 查询结果。
@@ -133,6 +145,12 @@ type SchemaItem struct {
 }
 
 type BusinessObjectView struct {
+	GraphNodeID      string                           `json:"graph_node_id,omitempty"`
+	Label            string                           `json:"label,omitempty"`
+	Subtitle         string                           `json:"subtitle,omitempty"`
+	ConfidenceBps    int64                            `json:"confidence_bps,omitempty"`
+	EvidenceIDs      []string                         `json:"evidence_ids,omitempty"`
+	Layer            string                           `json:"layer,omitempty"`
 	ObjectID         string                           `json:"object_id"`
 	ObjectType       string                           `json:"object_type"`
 	PrimaryProps     map[string]any                   `json:"primary_props,omitempty"`
@@ -144,26 +162,54 @@ type BusinessObjectView struct {
 }
 
 type BusinessRelationView struct {
-	RelationID     string                  `json:"relation_id"`
-	RelationType   string                  `json:"relation_type"`
-	FromObjectID   string                  `json:"from_object_id"`
-	ToObjectID     string                  `json:"to_object_id"`
-	RunID          string                  `json:"run_id,omitempty"`
-	ReviewState    string                  `json:"review_state,omitempty"`
-	LifecycleState registry.LifecycleState `json:"lifecycle_state"`
-	Confidence     float64                 `json:"confidence,omitempty"`
-	ProvenanceRefs []int64                 `json:"provenance_refs,omitempty"`
+	ExactProperties map[string]string       `json:"exact_properties,omitempty"`
+	EvidenceMissing bool                    `json:"evidence_missing,omitempty"`
+	Label           string                  `json:"label,omitempty"`
+	ConfidenceBps   int64                   `json:"confidence_bps,omitempty"`
+	IsRiskEdge      bool                    `json:"is_risk_edge,omitempty"`
+	EdgeLayer       string                  `json:"edge_layer"`
+	EffectiveFrom   *time.Time              `json:"effective_from,omitempty"`
+	EffectiveTo     *time.Time              `json:"effective_to,omitempty"`
+	Properties      map[string]any          `json:"properties,omitempty"`
+	EvidenceIDs     []string                `json:"evidence_ids,omitempty"`
+	RelationID      string                  `json:"relation_id"`
+	RelationType    string                  `json:"relation_type"`
+	FromObjectID    string                  `json:"from_object_id"`
+	ToObjectID      string                  `json:"to_object_id"`
+	RunID           string                  `json:"run_id,omitempty"`
+	ReviewState     string                  `json:"review_state,omitempty"`
+	LifecycleState  registry.LifecycleState `json:"lifecycle_state"`
+	Confidence      float64                 `json:"confidence,omitempty"`
+	ProvenanceRefs  []int64                 `json:"provenance_refs,omitempty"`
 }
 
+// EvidenceSummary identifies a source within the caller's scope. A reference
+// is not a grant to read bytes. Verified means the provider checked the
+// original, never merely that a relation has been approved.
 type EvidenceSummary struct {
-	ProvenanceRefs []int64 `json:"provenance_refs,omitempty"`
+	ChainKind      string   `json:"chain_kind,omitempty"`
+	BoundTargets   []string `json:"bound_targets,omitempty"`
+	Title          string   `json:"title,omitempty"`
+	SHA256         string   `json:"sha256,omitempty"`
+	Excerpt        string   `json:"excerpt,omitempty"`
+	Verified       bool     `json:"verified"`
+	EvidenceID     string   `json:"evidence_id"`
+	RelationID     string   `json:"relation_id,omitempty"`
+	SourceID       string   `json:"source_id,omitempty"`
+	DocumentID     string   `json:"document_id,omitempty"`
+	Locator        string   `json:"locator,omitempty"`
+	ProvenanceRefs []int64  `json:"provenance_refs,omitempty"`
 }
 
 type Explanation struct {
-	MatchType           string  `json:"match_type,omitempty"`
-	MatchedField        string  `json:"matched_field,omitempty"`
-	Score               float64 `json:"score,omitempty"`
-	ProjectionStaleness string  `json:"projection_staleness,omitempty"`
+	ScoreBps            int64    `json:"score_bps,omitempty"`
+	Summary             string   `json:"summary,omitempty"`
+	RelationID          string   `json:"relation_id,omitempty"`
+	EvidenceIDs         []string `json:"evidence_ids,omitempty"`
+	MatchType           string   `json:"match_type,omitempty"`
+	MatchedField        string   `json:"matched_field,omitempty"`
+	Score               float64  `json:"score,omitempty"`
+	ProjectionStaleness string   `json:"projection_staleness,omitempty"`
 }
 
 type Warning struct {

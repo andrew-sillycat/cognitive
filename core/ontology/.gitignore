@@ -4,3 +4,5 @@
 /ontologyctl
 /ontology-viewer
 /bin/
+/.build/
+/store/cypherlite/native/

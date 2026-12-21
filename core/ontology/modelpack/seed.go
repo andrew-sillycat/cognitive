@@ -10,7 +10,6 @@ import (
 	"os"
 	"path/filepath"
 
-	"dintal.io/ontology/store/sqlutil"
 	"gopkg.in/yaml.v3"
 )
 
@@ -84,7 +83,6 @@ func Seed(ctx context.Context, db *sql.DB, manifest *Manifest, seeds []*SeedFile
 		return report, nil
 	}
 
-	d := sqlutil.DetectDialect(db)
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
@@ -95,12 +93,12 @@ func Seed(ctx context.Context, db *sql.DB, manifest *Manifest, seeds []*SeedFile
 
 	for _, sf := range seeds {
 		for _, e := range sf.SeedEntities {
-			if err := writeSeedEntity(ctx, tx, d, e, sourceID, manifest.Version); err != nil {
+			if err := writeSeedEntity(ctx, tx, e, sourceID, manifest.Version); err != nil {
 				return nil, fmt.Errorf("entity %s: %w", e.ID, err)
 			}
 		}
 		for _, r := range sf.SeedRelations {
-			if err := writeSeedRelation(ctx, tx, d, r, manifest.Version); err != nil {
+			if err := writeSeedRelation(ctx, tx, r, manifest.Version); err != nil {
 				return nil, fmt.Errorf("relation %s: %w", r.ID, err)
 			}
 		}
@@ -109,14 +107,14 @@ func Seed(ctx context.Context, db *sql.DB, manifest *Manifest, seeds []*SeedFile
 	return report, tx.Commit()
 }
 
-func writeSeedEntity(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, e SeedEntity, sourceID, version string) error {
+func writeSeedEntity(ctx context.Context, tx *sql.Tx, e SeedEntity, sourceID, version string) error {
 	identity := extractIdentity(e.Props)
 	identityJSON, _ := json.Marshal(identity)
 	propsJSON, _ := json.Marshal(e.Props)
 	contentHash := computeEntityHash(e.EntityType, e.Props)
 	lifecycle := mapLifecycleState(e.LifecycleState)
 
-	_, err := execDialect(ctx, tx, d,
+	_, err := execStatement(ctx, tx,
 		`INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props,
 		                     content_hash, lifecycle_state, sync_state, business_state, schema_version)
 		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'synced', '', ?)
@@ -132,9 +130,9 @@ func writeSeedEntity(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, e SeedE
 	return err
 }
 
-func writeSeedRelation(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, r SeedRelation, version string) error {
+func writeSeedRelation(ctx context.Context, tx *sql.Tx, r SeedRelation, version string) error {
 	propsJSON, _ := json.Marshal(r.Props)
-	_, err := execDialect(ctx, tx, d,
+	_, err := execStatement(ctx, tx,
 		`INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id,
 		                              properties, lifecycle_state, schema_version)
 		 VALUES (?, 'default', ?, ?, ?, ?, 'active', ?)

@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/conflict"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/conflict"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // 时间线故事：

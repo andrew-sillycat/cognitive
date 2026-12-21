@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/ontology/changeset"
-	"dintal.io/ontology/overlay"
+	"github.com/andrew-sillycat/cognitive/core/ontology/changeset"
+	"github.com/andrew-sillycat/cognitive/core/ontology/overlay"
 )
 
 func TestFrozenBranches(t *testing.T) {

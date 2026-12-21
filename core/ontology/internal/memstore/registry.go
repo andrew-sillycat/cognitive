@@ -6,7 +6,7 @@ import (
 	"sort"
 	"sync"
 
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // RegistryStore 内存实现 — 用于测试和 Phase 1 闭环验证

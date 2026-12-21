@@ -8,15 +8,15 @@ import (
 	"slices"
 	"time"
 
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // SubmitCaseProposal shares the case lock with sealing. The caller records
 // the request receipt in the very same transaction, never on another DB.
 func (c *Coordinator) SubmitCaseProposal(ctx context.Context, p *ChangeProposal, expected *DDCase, reserve func(*sqlutil.Tx) error) error {
 	store, ok := c.store.(*SQLStore)
-	if !ok || expected == nil || reserve == nil || p == nil || p.TargetKind != ProposalTargetEntity || p.ProposedByKind != schema.ActorKindHuman {
+	if !ok || expected == nil || reserve == nil || p == nil || p.ProposedByKind != schema.ActorKindHuman {
 		return validationErr("SQL case and receipt required")
 	}
 	out, err := c.prepareProposal(ctx, p)
@@ -35,7 +35,7 @@ func (c *Coordinator) SubmitCaseProposal(ctx context.Context, p *ChangeProposal,
 	if branch, present := CallerBranchFromContext(ctx); !present || branch == "" || branch != locked.BranchOrgID {
 		return ErrCrossBranchAccessDenied
 	}
-	if locked.OwnerActorID != expected.OwnerActorID || locked.SubjectEntityID != expected.SubjectEntityID || locked.OwnerActorID != out.ProposedByID || locked.SubjectEntityID != out.TargetEntityID ||
+	if locked.OwnerActorID != expected.OwnerActorID || locked.SubjectEntityID != expected.SubjectEntityID || locked.OwnerActorID != out.ProposedByID || !caseTarget(locked, out) ||
 		locked.BranchOrgID != expected.BranchOrgID || locked.ID != expected.ID || locked.TenantID != expected.TenantID ||
 		locked.Status != expected.Status || locked.ReviewerActorID != expected.ReviewerActorID || !locked.UpdatedAt.Equal(expected.UpdatedAt) {
 		return ErrCaseChanged
@@ -69,7 +69,7 @@ func materialBlockers(spec schema.OperationalSpecDef, dd *DDCase, arts []*Docume
 // VerifyArtifact records a human review of the exact content hash presented
 // by the reviewer. Uploading a document cannot attest to its own validity.
 func (c *Coordinator) VerifyArtifact(ctx context.Context, tenant, caseID, artifactID, hash, actor string) error {
-	_, spec, err := c.activeSpec()
+	model, spec, err := c.activeSpec()
 	if err != nil {
 		return err
 	}
@@ -95,13 +95,13 @@ func (c *Coordinator) VerifyArtifact(ctx context.Context, tenant, caseID, artifa
 	if actor == "" || actor != dd.ReviewerActorID || actor == dd.OwnerActorID {
 		return ErrSoDViolation
 	}
-	arts, err := queryCaseArtifacts(ctx, tx, tenant, caseID)
+	arts, err := ReadCaseArtifacts(ctx, tx, tenant, caseID)
 	if err != nil {
 		return err
 	}
 	now := c.nowFn()
 	for _, a := range arts {
-		if a.ID != artifactID || a.ContentHash != hash || a.IsExpiredAt(now) || !slices.Contains(spec.CasePolicy.RequiredMaterials, a.MaterialCode) {
+		if a.ID != artifactID || a.ContentHash != hash || a.IsExpiredAt(now) || !(slices.Contains(spec.CasePolicy.RequiredMaterials, a.MaterialCode) || slices.ContainsFunc(model.MaterialCatalog, func(m schema.MaterialSpecDef) bool { return m.Code == a.MaterialCode })) {
 			continue
 		}
 		if a.Status != schema.ArtifactStatusUploaded && a.Status != schema.ArtifactStatusParsed && a.Status != schema.ArtifactStatusValid {
