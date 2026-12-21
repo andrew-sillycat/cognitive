@@ -184,7 +184,7 @@ export GOWORK=off
 export GOMODCACHE="$(mktemp -d)"
 go mod init example.com/ontology-consumer
 module=github.com/andrew-sillycat/cognitive/core/ontology
-go get "$module@v0.1.0"
+go get "$module@v0.2.0"
 go mod download
 go mod verify
 go list -m -f '{{.Path}} {{.Version}} {{.Sum}} {{if .Replace}}REPLACED{{end}}' "$module"
@@ -195,7 +195,9 @@ bash "$dir/scripts/cypherlite/with-native.sh" -- go test -mod=mod -count=1 -v \
 go mod verify
 ```
 
-预期版本为 `v0.1.0`，校验值非空且没有 `REPLACED` 标记。仓库使用 `core/ontology/v0.1.0` 标签，使用方只写版本号。发布新版本时使用新标签，保留旧版本校验值。
+`TestSnapshotObjectSet/sqlite` 仅需本地文件，`TestSnapshotObjectSet/supabase` 使用独立容器。两者使用相同断言，覆盖授权快照、213 个分组、缺失值、分页、精确整数过滤、抵消及溢出。工作台另以相同三案核对两种账本的 OAG、原生图、逐笔证据、权限及 Word 报告。
+
+预期版本为 `v0.2.0`，校验值非空且没有 `REPLACED` 标记。仓库使用 `core/ontology/v0.2.0` 标签，使用方只写版本号。发布新版本时使用新标签，保留旧版本校验值。
 
 ## 六、缺失的关键测试点
 

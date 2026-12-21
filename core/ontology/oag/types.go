@@ -113,7 +113,25 @@ type Output struct {
 	IncludeQueryPlan     bool   `json:"include_query_plan,omitempty"`
 }
 
+// DataScope is supplied by the trusted application adapter, never by a
+// request. Partial describes completeness inside this scope only. A zero
+// scope from a bare registry conveys no assumption of enterprise coverage.
+type DataScope struct {
+	Origin string `json:"origin"`
+	Range  string `json:"range"`
+}
+
+const (
+	OriginLocal      = "local"
+	OriginCentral    = "central"
+	RangeCase        = "authorized_case"
+	RangePortfolio   = "authorized_portfolio"
+	RangeTenant      = "authorized_tenant"
+	RangeApplication = "authorized_application"
+)
+
 type OAGQueryResult struct {
+	DataScope DataScope `json:"data_scope,omitzero"`
 	// Bounded source count for adapter receipts, never an unscoped total.
 	CandidateCount int                    `json:"-"`
 	Objects        []BusinessObjectView   `json:"objects,omitempty"`

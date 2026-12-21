@@ -1,6 +1,7 @@
 package query_test
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/andrew-sillycat/cognitive/core/ontology/query"
 	"github.com/andrew-sillycat/cognitive/core/ontology/query/exact"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlite"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
@@ -17,12 +19,26 @@ import (
 func TestMain(m *testing.M) { os.Exit(testsupabase.Run(m)) }
 
 func TestSnapshotObjectSet(t *testing.T) {
+	t.Run("supabase", func(t *testing.T) {
+		raw, err := testsupabase.Open(t, "snapshot")
+		if err != nil {
+			t.Fatal(err)
+		}
+		testObjectSet(t, sqlutil.Wrap(raw), query.NewSnapshot)
+	})
+	t.Run("sqlite", func(t *testing.T) {
+		db, err := sqlite.Open(t.Context(), t.TempDir()+"/本地 #?.sqlite3")
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { db.Close() })
+		testObjectSet(t, db, query.NewSQLiteSnapshot)
+	})
+}
+
+func testObjectSet(t *testing.T, db query.SQLReader, open func(query.SQLReader, query.SnapshotInput) (*query.Snapshot, error)) {
+	t.Helper()
 	ctx := t.Context()
-	raw, err := testsupabase.Open(t, "snapshot")
-	if err != nil {
-		t.Fatal(err)
-	}
-	db := sqlutil.Wrap(raw)
 	hop := query.Traversal{RelationType: "refers", Direction: "outgoing", TargetType: "Entry"}
 	input := query.SnapshotInput{Scope: "case-a", At: time.Now(), Catalog: query.Catalog{
 		"Subject": {Links: []query.Traversal{hop}},
@@ -40,7 +56,7 @@ func TestSnapshotObjectSet(t *testing.T) {
 		input.Objects = append(input.Objects, query.SnapshotObject{ID: id, Type: "Entry", Props: props})
 		input.Links = append(input.Links, query.SnapshotLink{Type: "refers", From: "root", To: id})
 	}
-	s, err := query.NewSnapshot(db, input)
+	s, err := open(db, input)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -80,19 +96,43 @@ func TestSnapshotObjectSet(t *testing.T) {
 		t.Fatal(err)
 	}
 	input.Objects[1].Props["amount"] = int64(math.MaxInt64)
-	s, err = query.NewSnapshot(db, input)
+	s, err = open(db, input)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, err = s.All(ctx, &query.ObjectSet{EntityType: "Entry", Metric: "amount"}); !errors.Is(err, exact.ErrOverflow) {
 		t.Fatal(err)
 	}
+	// The middle addition overflows int64, but the final sum is in range.
+	// JSON filters must not coerce the key through a 53-bit float.
+	numeric := query.SnapshotInput{Scope: "case-b", At: input.At, Catalog: query.Catalog{
+		"Item": {Fields: map[string]string{"checked": "boolean", "note": "string", "金额-分": "number"}, Units: map[string]string{"金额-分": "money_fen"}},
+	}}
+	for i, v := range []int64{math.MaxInt64, 1, -1} {
+		numeric.Objects = append(numeric.Objects, query.SnapshotObject{ID: fmt.Sprint(i), Type: "Item", Props: map[string]any{"checked": true, "note": "乙方's ?合同", "金额-分": v}})
+	}
+	s, err = open(db, numeric)
+	if err != nil {
+		t.Fatal(err)
+	}
+	set := &query.ObjectSet{EntityType: "Item", GroupBy: "checked", Metric: "金额-分", Filters: []query.Filter{
+		{Property: "note", Operator: "contains", Value: "'s ?"},
+		{Property: "checked", Operator: "eq", Value: true},
+	}}
+	res, err = s.All(ctx, set)
+	if err != nil || len(res.Groups) != 1 || res.Groups[0].Key != true || res.Groups[0].Exact == nil || res.Groups[0].Exact.Sum != "9223372036854775807" {
+		t.Fatal("signed total", res, err)
+	}
+	set.Filters = append(set.Filters, query.Filter{Property: "金额-分", Operator: "eq", Value: json.Number("9223372036854775807")})
+	if n, err := s.Count(ctx, set); n != 1 || err != nil {
+		t.Fatal("exact filter", n, err)
+	}
 	input.Objects = nil
-	if _, err = query.NewSnapshot(db, input); !errors.Is(err, query.ErrInvalid) {
+	if _, err = open(db, input); !errors.Is(err, query.ErrInvalid) {
 		t.Fatal("dangling links", err)
 	}
 	input.Links = nil
-	s, err = query.NewSnapshot(db, input)
+	s, err = open(db, input)
 	if err != nil {
 		t.Fatal(err)
 	}

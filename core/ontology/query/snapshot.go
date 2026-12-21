@@ -43,11 +43,23 @@ type Snapshot struct {
 	executor       Executor
 	objects, links string
 	size           int
+	sqlite         bool
 }
 
 var _ Querier = (*Snapshot)(nil)
 
+// NewSnapshot binds an authorized snapshot to a Supabase reader.
 func NewSnapshot(db SQLReader, input SnapshotInput) (*Snapshot, error) {
+	return newSnapshot(db, input, false)
+}
+
+// NewSQLiteSnapshot uses the same snapshot and ObjectSet contract with a
+// local SQLite connection or transaction. No live tables are read.
+func NewSQLiteSnapshot(db SQLReader, input SnapshotInput) (*Snapshot, error) {
+	return newSnapshot(db, input, true)
+}
+
+func newSnapshot(db SQLReader, input SnapshotInput, sqlite bool) (*Snapshot, error) {
 	if db == nil || strings.TrimSpace(input.Scope) == "" || input.At.IsZero() || len(input.Catalog) == 0 {
 		return nil, ErrInvalid
 	}
@@ -116,7 +128,7 @@ func NewSnapshot(db SQLReader, input SnapshotInput) (*Snapshot, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Snapshot{db: db, executor: Executor{Tenant: input.Scope, AsOf: input.At.UTC().Truncate(time.Microsecond), Catalog: catalog}, objects: string(body), links: string(links), size: len(objects)}, nil
+	return &Snapshot{db: db, sqlite: sqlite, executor: Executor{Tenant: input.Scope, AsOf: input.At.UTC().Truncate(time.Microsecond), Catalog: catalog}, objects: string(body), links: string(links), size: len(objects)}, nil
 }
 
 func (s *Snapshot) Execute(ctx context.Context, set *ObjectSet) (*Result, error) {
@@ -139,7 +151,7 @@ func (c *compiler) statement(s *Snapshot, selectSQL string) (string, []any) {
 	}
 	// Shadow BOTH registry tables, including for empty sets and nested
 	// traversals. Links have already been approved at this one instant.
-	const source = `WITH entity AS (
+	const postgresSource = `WITH entity AS (
  SELECT ?::text AS tenant_id, 'active' AS lifecycle_state, o.*
  FROM jsonb_to_recordset(?::jsonb) AS o(id text,entity_type text,props jsonb)
 ), entity_relation AS (
@@ -147,5 +159,9 @@ func (c *compiler) statement(s *Snapshot, selectSQL string) (string, []any) {
  ?::timestamptz AS effective_from, NULL::timestamptz AS effective_to, l.*
  FROM jsonb_to_recordset(?::jsonb) AS l(relation_type text,from_entity_id text,to_entity_id text)
 ), `
+	source := postgresSource
+	if s.sqlite {
+		source = sqliteSource
+	}
 	return source + parts, append([]any{c.Tenant, s.objects, c.Tenant, c.AsOf, s.links}, c.args...)
 }

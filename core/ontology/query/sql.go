@@ -35,6 +35,7 @@ type Executor struct {
 }
 type compiler struct {
 	*Executor
+	sqlite      bool
 	args        []any
 	parts, plan []string
 }
@@ -53,6 +54,11 @@ func (c *compiler) field(typ, key string) (string, error) {
 	kind := c.Catalog[typ].Fields[key]
 	if kind == "" || !FieldKey.MatchString(key) {
 		return "", ErrInvalid
+	}
+	if c.sqlite {
+		// newSnapshot has checked the catalog and each non-null value's
+		// type. json_extract preserves int64, unlike conversion via REAL.
+		return sqliteField(key), nil
 	}
 	x := "(props->>'" + key + "')"
 	if kind == "number" {
@@ -95,7 +101,11 @@ func (c *compiler) where(typ string, filters []Filter) (string, []any, error) {
 			if kind != "string" {
 				return "", nil, ErrInvalid
 			}
-			sql += " AND strpos(" + x + ",?)>0"
+			fn := "strpos"
+			if c.sqlite {
+				fn = "instr"
+			}
+			sql += " AND " + fn + "(" + x + ",?)>0"
 		default:
 			if op == "" {
 				return "", nil, ErrInvalid
@@ -115,8 +125,19 @@ func (c *compiler) where(typ string, filters []Filter) (string, []any, error) {
 			if got != kind {
 				return "", nil, ErrInvalid
 			}
+			// database/sql otherwise binds json.Number as TEXT on SQLite.
+			// json_extract has no column affinity to coerce it back.
+			if num, ok := v.(json.Number); ok && c.sqlite {
+				if i, err := num.Int64(); err == nil {
+					v = i
+				} else if dec, err := num.Float64(); err == nil && c.Catalog[typ].Units[f.Property] == "" {
+					v = dec
+				} else {
+					return "", nil, ErrInvalid
+				}
+			}
+			args = append(args, v)
 		}
-		args = append(args, vals...)
 	}
 	return sql, args, nil
 }
@@ -203,7 +224,7 @@ func (e Executor) execute(ctx context.Context, s *ObjectSet, db SQLReader, data 
 	if strings.TrimSpace(e.Tenant) == "" || s == nil || s.Offset < 0 || s.Limit < 0 || s.Limit > 100 || len(s.Sort) > 4 {
 		return nil, ErrInvalid
 	}
-	c := compiler{Executor: &e}
+	c := compiler{Executor: &e, sqlite: data != nil && data.sqlite}
 	name, typ, err := c.members(s, 0)
 	if err != nil {
 		return nil, err
@@ -257,7 +278,11 @@ func (e Executor) execute(ctx context.Context, s *ObjectSet, db SQLReader, data 
 		}
 		measures := "sum(CAST(" + metric + " AS DOUBLE PRECISION)) AS amount,avg(CAST(" + metric + " AS DOUBLE PRECISION)) AS mean,CAST(NULL AS TEXT) AS fixed_sum,0 AS measured,0 AS invalid"
 		if unit != "" {
-			measures = fixedMeasures(s.Metric)
+			if c.sqlite {
+				measures = sqliteFixedMeasures(s.Metric)
+			} else {
+				measures = fixedMeasures(s.Metric)
+			}
 		}
 		stats := c.add("SELECT "+key+" AS bucket,count(*) AS n,"+measures+" FROM "+src+group+" LIMIT ?", maxGroups+1)
 		q += " UNION ALL SELECT 2,0,CAST(bucket AS TEXT),NULL,n,amount,mean,fixed_sum,measured,invalid FROM " + stats
@@ -305,6 +330,13 @@ func (e Executor) execute(ctx context.Context, s *ObjectSet, db SQLReader, data 
 				return nil, ErrInvalid
 			}
 			if sum != nil {
+				if c.sqlite {
+					value, err := sqliteExactSum(*sum)
+					if err != nil {
+						return nil, err
+					}
+					sum = &value
+				}
 				if err := g.setExact(unit, *sum, measured); err != nil {
 					return nil, err
 				}
@@ -325,7 +357,7 @@ func (e Executor) count(ctx context.Context, s *ObjectSet, db SQLReader, data *S
 	if strings.TrimSpace(e.Tenant) == "" {
 		return 0, ErrInvalid
 	}
-	c := compiler{Executor: &e}
+	c := compiler{Executor: &e, sqlite: data != nil && data.sqlite}
 	name, _, err := c.members(s, 0)
 	if err != nil {
 		return 0, err
