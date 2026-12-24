@@ -4,14 +4,17 @@ from __future__ import annotations
 import csv
 import json
 import re
-import sqlite3
+import os
 import sys
 from pathlib import Path
 from typing import Any, Iterable
 
+import psycopg
+from psycopg.conninfo import conninfo_to_dict
+
 
 INDUSTRY_SHARE_RE = re.compile(r"[（(]占\s*([^）)]+)[）)]")
-BUILDER_VERSION = "0.1.1"
+BUILDER_VERSION = "0.2.0"
 SCHEMA_VERSION = "0.1.0"
 
 EXPORTS = {
@@ -85,11 +88,9 @@ def normalized_industry(raw: str) -> tuple[str, str | None]:
     return name, share
 
 
-def create_schema(connection: sqlite3.Connection) -> None:
-    connection.executescript(
+def create_schema(connection: psycopg.Connection) -> None:
+    connection.execute(
         """
-        PRAGMA foreign_keys = ON;
-
         CREATE TABLE metadata (
           key TEXT PRIMARY KEY,
           value TEXT NOT NULL
@@ -111,7 +112,7 @@ def create_schema(connection: sqlite3.Connection) -> None:
           source_id TEXT NOT NULL,
           file_name TEXT NOT NULL,
           media_type TEXT NOT NULL,
-          bytes INTEGER NOT NULL,
+          bytes BIGINT NOT NULL,
           sha256 TEXT NOT NULL,
           expected_indicator_count INTEGER,
           observed_indicator_count INTEGER,
@@ -125,8 +126,8 @@ def create_schema(connection: sqlite3.Connection) -> None:
           run_id TEXT NOT NULL,
           source_id TEXT NOT NULL,
           page INTEGER NOT NULL,
-          width_pt REAL NOT NULL,
-          height_pt REAL NOT NULL,
+          width_pt DOUBLE PRECISION NOT NULL,
+          height_pt DOUBLE PRECISION NOT NULL,
           rotation INTEGER NOT NULL,
           orientation TEXT NOT NULL,
           text_status TEXT NOT NULL,
@@ -236,11 +237,11 @@ def create_schema(connection: sqlite3.Connection) -> None:
     )
 
 
-def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
+def load_run(connection: psycopg.Connection, run_dir: Path) -> None:
     run = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     run_id = run["run_id"]
     connection.execute(
-        "INSERT INTO extraction_run VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO extraction_run VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
         (
             run_id,
             run["extractor"],
@@ -255,7 +256,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
 
     for source in read_jsonl(run_dir / "source-manifest.jsonl"):
         connection.execute(
-            "INSERT INTO source VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO source VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 run_id,
                 source["source_id"],
@@ -272,7 +273,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
 
     for page in read_jsonl(run_dir / "pdf-pages.jsonl"):
         connection.execute(
-            "INSERT INTO pdf_page VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO pdf_page VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 run_id,
                 page["source_id"],
@@ -289,7 +290,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
 
     for paragraph in read_jsonl(run_dir / "docx-paragraphs.jsonl"):
         connection.execute(
-            "INSERT INTO docx_paragraph VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO docx_paragraph VALUES (%s, %s, %s, %s, %s, %s)",
             (
                 run_id,
                 paragraph["source_id"],
@@ -302,7 +303,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
 
     for table in read_jsonl(run_dir / "docx-tables.jsonl"):
         connection.execute(
-            "INSERT INTO docx_table VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO docx_table VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 run_id,
                 table["source_id"],
@@ -318,7 +319,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
     for candidate in read_jsonl(run_dir / "indicator-candidates.jsonl"):
         industry_name, share = normalized_industry(candidate["industry_raw"])
         connection.execute(
-            "INSERT INTO indicator_candidate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO indicator_candidate VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 run_id,
                 candidate["candidate_id"],
@@ -334,8 +335,8 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
                 candidate["evidence_ref"],
             ),
         )
-        connection.executemany(
-            "INSERT INTO indicator_candidate_cell VALUES (?, ?, ?, ?)",
+        connection.cursor().executemany(
+            "INSERT INTO indicator_candidate_cell VALUES (%s, %s, %s, %s)",
             [
                 (run_id, candidate["candidate_id"], index, value)
                 for index, value in enumerate(candidate["value_cells_raw"], start=1)
@@ -345,7 +346,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
     for candidate in read_jsonl(run_dir / "industry-performance-candidates.jsonl"):
         subject_name, share = normalized_industry(candidate["subject_raw"])
         connection.execute(
-            "INSERT INTO industry_candidate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO industry_candidate VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
             (
                 run_id,
                 candidate["candidate_id"],
@@ -359,8 +360,8 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
                 candidate["evidence_ref"],
             ),
         )
-        connection.executemany(
-            "INSERT INTO industry_candidate_cell VALUES (?, ?, ?, ?)",
+        connection.cursor().executemany(
+            "INSERT INTO industry_candidate_cell VALUES (%s, %s, %s, %s)",
             [
                 (run_id, candidate["candidate_id"], index, value)
                 for index, value in enumerate(candidate["value_cells_raw"], start=1)
@@ -368,7 +369,7 @@ def load_run(connection: sqlite3.Connection, run_dir: Path) -> None:
         )
 
 
-def export_latest_csv(connection: sqlite3.Connection, output_dir: Path) -> dict[str, int]:
+def export_latest_csv(connection: psycopg.Connection, output_dir: Path) -> dict[str, int]:
     counts = {}
     for file_name, (query, headers) in EXPORTS.items():
         rows = connection.execute(query).fetchall()
@@ -380,21 +381,42 @@ def export_latest_csv(connection: sqlite3.Connection, output_dir: Path) -> dict[
     return counts
 
 
+def isolated_database() -> psycopg.Connection:
+    # Restricted inputs may only be processed in the temporary local service.
+    dsn = os.environ.get("COGNITIVE_FIXTURE_DB_URL")
+    if os.getenv("COGNITIVE_PREVIEW_CHILD") != "1" or not dsn:
+        raise SystemExit("start this builder with core/scripts/testdata/withsupabase")
+    params = conninfo_to_dict(dsn)
+    if (params.get("host") != "127.0.0.1" or not params.get("port", "").isdigit()
+            or params.keys() - {"dbname", "host", "port", "user", "password", "sslmode"}):
+        raise SystemExit("expected a private loopback Supabase service")
+    conn = psycopg.connect(**params, hostaddr="127.0.0.1", connect_timeout=5)
+    try:
+        if not conn.execute("""
+            SELECT current_setting('cognitive.fixture', true) = 'isolated'
+               AND EXISTS (SELECT FROM pg_roles WHERE rolname = 'supabase_admin')
+               AND to_regnamespace('auth') IS NOT NULL
+               AND to_regnamespace('storage') IS NOT NULL
+        """).fetchone()[0]:
+            raise SystemExit("expected a disposable Supabase service")
+        conn.execute("CREATE SCHEMA futian_analysis")
+        conn.execute("SET LOCAL search_path = futian_analysis")
+        return conn
+    except BaseException:
+        conn.close()
+        raise
+
+
 def main() -> None:
     if len(sys.argv) != 3:
-        raise SystemExit("usage: build_sample_analysis_store.py RUNS_DIR OUTPUT_SQLITE")
-
-    runs_dir = Path(sys.argv[1]).resolve()
-    output = Path(sys.argv[2]).resolve()
-    output.parent.mkdir(parents=True, exist_ok=True)
-    if output.exists():
-        output.unlink()
-
-    connection = sqlite3.connect(output)
-    try:
+        raise SystemExit("usage: build_sample_analysis_store.py RUNS_DIR NEW_EXPORT_DIR")
+    runs_dir = Path(sys.argv[1]).resolve(strict=True)
+    output = Path(sys.argv[2]).absolute()
+    with isolated_database() as connection:
+        output.mkdir(mode=0o700, exist_ok=False)
         create_schema(connection)
-        connection.executemany(
-            "INSERT INTO metadata VALUES (?, ?)",
+        connection.cursor().executemany(
+            "INSERT INTO metadata VALUES (%s, %s)",
             [
                 ("builder_version", BUILDER_VERSION),
                 ("data_classification", "restricted_local"),
@@ -404,8 +426,11 @@ def main() -> None:
         )
         for run_dir in sorted(path for path in runs_dir.iterdir() if path.is_dir()):
             load_run(connection, run_dir)
-        connection.commit()
-        connection.execute("VACUUM")
+        metadata = dict(connection.execute("SELECT key, value FROM metadata").fetchall())
+        verified_keys = connection.execute("""
+            SELECT count(*) FROM pg_constraint
+            WHERE contype = 'f' AND connamespace = current_schema()::regnamespace AND convalidated
+        """).fetchone()[0]
 
         counts = {}
         for table in (
@@ -418,23 +443,16 @@ def main() -> None:
             "indicator_candidate_cell",
             "industry_candidate",
             "industry_candidate_cell",
+            "latest_indicator_candidate",
+            "latest_indicator_value_cell",
+            "latest_industry_candidate",
         ):
             counts[table] = connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
-        exports = export_latest_csv(connection, output.parent)
-        print(
-            json.dumps(
-                {
-                    "database": str(output),
-                    "builder_version": BUILDER_VERSION,
-                    "counts": counts,
-                    "exports": exports,
-                },
-                ensure_ascii=False,
-                indent=2,
-            )
-        )
-    finally:
-        connection.close()
+        exports = export_latest_csv(connection, output)
+    print(json.dumps({
+        "backend": "supabase", "verified_keys": verified_keys,
+        "metadata": metadata, "counts": counts, "exports": exports,
+    }))
 
 
 if __name__ == "__main__":

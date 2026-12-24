@@ -1,4 +1,4 @@
-"""回读 SQLite 对象和属性证据，另跑场景助手投影测试。"""
+"""回读 Supabase 对象和属性证据，另跑场景助手投影测试。"""
 from pathlib import Path
 import csv, json, subprocess, tempfile
 root = Path(__file__).resolve().parent

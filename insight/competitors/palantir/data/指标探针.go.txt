@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"dintal.io/ontology/store/testsupabase"
 	"encoding/json"
 	"net/http/httptest"
 	"os"
@@ -22,7 +23,7 @@ import (
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/operational"
 	"dintal.io/ontology/registry"
-	"dintal.io/ontology/store/sqlite"
+	"dintal.io/ontology/store/supabase"
 )
 
 // 用合成数据记录各模块返回值。这里验证查询能运行，不把当前分歧当成正确的业务规则。
@@ -34,9 +35,10 @@ func TestResearchMetric(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	dsn := testsupabase.DSN(t, "credit")
 	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
 	cmd.Dir = "../.."
-	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir())
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir(), "COGNITIVE_FIXTURE_DB_URL="+dsn)
 	cmd.Stderr = os.Stderr
 	raw, err := cmd.Output()
 	must(err)
@@ -44,14 +46,14 @@ func TestResearchMetric(t *testing.T) {
 	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
 	must(err)
 	snap := snapshot.NewLive(model)
-	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	db, err := supabase.Open(ctx, dsn)
 	must(err)
 	defer db.Close()
 	fn, err := functions.NewService(ctx, db, snap)
 	must(err)
 	rules, err := logicassets.NewStore(ctx, db)
 	must(err)
-	views, err := sceneview.New(ctx, db, "sqlite", snap)
+	views, err := sceneview.New(ctx, db, snap)
 	must(err)
 	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
 	sets, err := objectset.New(ctx, db, snap)
@@ -94,7 +96,7 @@ func TestResearchMetric(t *testing.T) {
 	send("", nil, &catalog)
 	pin := "?base=" + catalog.Base + "&revision=1"
 
-	store := sqlite.NewRegistryStore(db)
+	store := supabase.NewRegistryStore(db)
 	input := sceneview.ActionInput{Parameters: map[string]any{
 		"supplement_margin_bps": 3000, "adjusted_exposure_fen": 4000000000,
 	}}

@@ -1,3 +1,4 @@
+import "../../../../core/scripts/supabase-preview.mjs";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -52,8 +53,6 @@ try {
 		bin,
 		[
 			`-addr=127.0.0.1:${port}`,
-			"-store=sqlite",
-			`-sqlite-dsn=${join(seed, "demo.sqlite")}`,
 			`-pipeline-artifacts=${join(seed, "pipeline")}`,
 			"-document-extractor=disabled",
 			`-llm-config=${join(seed, "absent.yml")}`,

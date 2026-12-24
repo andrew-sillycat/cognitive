@@ -13,7 +13,7 @@ spec:
     - ../samples/extracted/latest-run-summary.json
     - ../samples/extracted/2025-m03-indicator-schema.jsonl
     - ../samples/extracted/runs/index.json
-    - ../samples/extracted/analysis/economic-analysis.sqlite
+    - ../samples/extracted/analysis/examples.sql
     - ../samples/extracted/analysis/latest-indicator-candidates.csv
     - ../samples/extracted/analysis/latest-indicator-values-long.csv
     - ../samples/extracted/analysis/latest-industry-candidates.csv

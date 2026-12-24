@@ -26,8 +26,8 @@ spec:
     tracked_summary: samples/extracted/latest-run-summary.json
     tracked_schema_snapshot: samples/extracted/2025-m03-indicator-schema.jsonl
   analysis:
-    database: samples/extracted/analysis/economic-analysis.sqlite
-    builder: ../../scripts/build_sample_analysis_store.py@0.1.1
+    backend: supabase
+    builder: ../../scripts/build_sample_analysis_store.py@0.2.0
     queries: samples/extracted/analysis/examples.sql
     data_classification: restricted_local
     distributable: false

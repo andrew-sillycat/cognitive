@@ -6,9 +6,9 @@ core = root.parents[2] / 'core' / 'ontology'
 with tempfile.TemporaryDirectory() as tmp:
     overlay = Path(tmp) / 'overlay.json'
     overlay.write_text(json.dumps({'Replace': {
-        str(core / 'store/sqlite/time_research_test.go'): str(root / 'data/时态探针.go.txt')}}))
+        str(core / 'store/supabase/time_research_test.go'): str(root / 'data/时态探针.go.txt')}}))
     p = subprocess.run(['go','test','-overlay',str(overlay),'-count=1','-v',
-                        './store/sqlite','-run',
+                        './store/supabase','-run',
                         '^(TestResearchTime|TestFactStoreReadsFactAtBusinessTime)$'],
                        cwd=core,stdout=subprocess.PIPE,text=True)
     if p.returncode or p.stdout.count('--- PASS: Test') != 2:

@@ -1,4 +1,4 @@
-"""Use ORYH's state checker against Cognitive's two real HTTP/SQLite test paths.
+"""Use ORYH's state checker against Cognitive's two real HTTP/Supabase test paths.
 Only isolated scenario records are observed. No changes to either source tree.
 """
 import json

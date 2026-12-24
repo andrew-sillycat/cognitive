@@ -1,23 +1,24 @@
 package gateway
 
 import (
-	"context"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/schema"
-	sqlstore "dintal.io/ontology/store/sqlite"
+	sqlstore "dintal.io/ontology/store/supabase"
+	"dintal.io/ontology/store/testsupabase"
 	"errors"
+	"github.com/jackc/pgx/v5/pgconn"
 	"testing"
 )
 
-type researchUnavailable struct{}
-
-var researchErr = errors.New("simulated evidence failure")
-
-func (researchUnavailable) Record(context.Context, *provenance.Provenance) error { return researchErr }
 func TestResearchLineage(t *testing.T) {
 	ctx := t.Context()
-	db, err := sqlstore.Open(ctx, "file:lineage_research?mode=memory&cache=shared")
+	dsn, stop, err := testsupabase.Start(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer stop()
+	db, err := sqlstore.Open(ctx, dsn)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -35,7 +36,10 @@ func TestResearchLineage(t *testing.T) {
 		for i := 0; i < 3; i++ {
 			gw.SetProvenanceRecorder(ps)
 			if mode == "failure" && i == 1 {
-				gw.SetProvenanceRecorder(researchUnavailable{})
+				// Exercise the real database constraint failure on the second write.
+				if _, err := db.ExecContext(ctx, `ALTER TABLE entity_provenance ADD CONSTRAINT denied_evidence CHECK (entity_id <> 'failure') NOT VALID`); err != nil {
+					t.Fatal(err)
+				}
 			}
 			value, src := "vacant", "M1"
 			if i > 0 {
@@ -51,7 +55,13 @@ func TestResearchLineage(t *testing.T) {
 			} else {
 				_, err = gw.UpdateObject(ctx, req)
 			}
-			if err != nil && !errors.Is(err, researchErr) {
+			if mode == "failure" && i == 1 {
+				if _, e := db.ExecContext(ctx, `ALTER TABLE entity_provenance DROP CONSTRAINT denied_evidence`); e != nil {
+					t.Fatal(e)
+				}
+			}
+			var cause *pgconn.PgError
+			if err != nil && (!errors.As(err, &cause) || cause.ConstraintName != "denied_evidence") {
 				t.Fatal(mode, i, err)
 			}
 			failed := err != nil

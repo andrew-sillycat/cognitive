@@ -1,13 +1,13 @@
 // Standalone research check for the 2026-12-17 AIP study. Run from core.
-// Uses the embedded synthetic ledger and a fresh temporary SQLite database.
+// Uses the embedded synthetic ledger and a fresh temporary Supabase service.
 // The orchestration between graph queries is Go code in this experiment.
 package main
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -19,9 +19,8 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/store/sqlite"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func main() {
@@ -37,8 +36,13 @@ func verify(ctx context.Context) error {
 		return err
 	}
 	defer os.RemoveAll(root)
+	dsn, stop, err := testsupabase.Start(ctx)
+	if err != nil {
+		return err
+	}
+	defer stop()
 	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
-	cmd.Env = append(os.Environ(), "TMPDIR="+root)
+	cmd.Env = append(os.Environ(), "TMPDIR="+root, "COGNITIVE_FIXTURE_DB_URL="+dsn)
 	cmd.Stderr = os.Stderr
 	out, err := cmd.Output()
 	if err != nil {
@@ -49,7 +53,7 @@ func verify(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	db, err := supabase.Open(ctx, dsn)
 	if err != nil {
 		return err
 	}
@@ -65,7 +69,12 @@ func verify(ctx context.Context) error {
 	scope := graph.Scope{Tenant: tenant, DataTenant: tenant, Org: "demo", User: "research"}
 
 	// Keep the investigation logic separate from the read-only graph fixture.
-	rules, err := sql.Open("sqlite", ":memory:")
+	rulesDSN, stopRules, err := testsupabase.Start(ctx)
+	if err != nil {
+		return err
+	}
+	defer stopRules()
+	rules, err := supabase.Open(ctx, rulesDSN)
 	if err != nil {
 		return err
 	}

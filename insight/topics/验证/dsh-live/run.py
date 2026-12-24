@@ -7,6 +7,7 @@ import json
 import os
 import pathlib
 import subprocess
+import sys
 import tempfile
 import time
 import uuid
@@ -200,11 +201,23 @@ def main():
         help="New private output directory for synthetic previews",
     )
     opts = parser.parse_args()
+    if os.environ.get("COGNITIVE_PREVIEW_CHILD") != "1":
+        subprocess.run(["make", "native"], cwd=CORE, check=True)
+        # Keep the caller's relative paths while the Go launcher runs in core.
+        with tempfile.TemporaryDirectory(prefix="dsh-runner-") as parent:
+            runner = pathlib.Path(parent) / "withsupabase"
+            subprocess.run(["go", "build", "-o", str(runner), "./scripts/testdata/withsupabase"], cwd=CORE, check=True)
+            raise SystemExit(subprocess.call([str(runner), sys.executable, str(HERE / "run.py"), *sys.argv[1:]]))
     if opts.export:
         opts.export.mkdir(mode=0o700)
     with tempfile.TemporaryDirectory(prefix="cognitive-dsh-") as work:
         tmp = pathlib.Path(work)
         (tmp / "previews").mkdir()
+        # Only the Go bridge needs the temporary service URL. Keep it out of
+        # model inputs, subprocess arguments, exported receipts and previews.
+        secret = tmp / "database-url"
+        secret.touch(mode=0o600, exist_ok=False)
+        secret.write_text(os.environ["COGNITIVE_FIXTURE_DB_URL"])
         f = subprocess.check_output(
             ["go", "run", "./scripts/testdata/credit"],
             cwd=CORE,

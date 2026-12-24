@@ -7,6 +7,7 @@ require "json"
 require "open3"
 require "pathname"
 require "yaml"
+require "tmpdir"
 
 ROOT = Pathname.new(__dir__).parent.expand_path
 # A clean checkout contains sanitized examples only. Default to full validation.
@@ -482,18 +483,11 @@ def load_jsonl(path)
   records
 end
 
-def sqlite_value(database, sql)
-  stdout, stderr, status = Open3.capture3("sqlite3", "-batch", "-noheader", database.to_s, sql)
-  assert(status.success?, "#{database}: sqlite3 failed: #{stderr.strip}")
-  stdout.strip
-end
-
 def validate_analysis_store(solution_dir, manifest)
   manifest_path = solution_dir / "samples/evidence-manifest.yaml"
   analysis = manifest.dig("spec", "analysis") || {}
-  database = solution_dir / analysis.fetch("database")
-  assert(database.file?, "#{manifest_path}: missing analysis database #{database}")
-
+  database = analysis.fetch("backend")
+  assert(database == "supabase", "#{manifest_path}: expected Supabase")
   builder_ref = analysis.fetch("builder").sub(/@[^@]+\z/, "")
   builder_version = analysis.fetch("builder").split("@").last
   assert((solution_dir / builder_ref).cleanpath.file?, "#{manifest_path}: missing analysis builder #{builder_ref}")
@@ -501,11 +495,31 @@ def validate_analysis_store(solution_dir, manifest)
   assert(analysis["data_classification"] == "restricted_local", "#{manifest_path}: analysis data must be restricted_local")
   assert(analysis["distributable"] == false, "#{manifest_path}: analysis data must not be distributable")
 
-  assert(sqlite_value(database, "PRAGMA integrity_check;") == "ok", "#{database}: integrity_check failed")
-  assert(sqlite_value(database, "SELECT COUNT(*) FROM pragma_foreign_key_check;") == "0", "#{database}: foreign key check failed")
-  assert(sqlite_value(database, "SELECT value FROM metadata WHERE key='data_classification';") == "restricted_local", "#{database}: invalid data classification")
-  assert(sqlite_value(database, "SELECT value FROM metadata WHERE key='distributable';") == "false", "#{database}: database must not be distributable")
-  assert(sqlite_value(database, "SELECT value FROM metadata WHERE key='builder_version';") == builder_version, "#{database}: builder version mismatch")
+  # Keep the executable fixed even if the manifest is edited.
+  builder = ROOT / "scripts/build_sample_analysis_store.py"
+  assert((solution_dir / builder_ref).cleanpath == builder, "#{manifest_path}: unexpected analysis builder")
+  exports = analysis.fetch("exports")
+  receipt = Dir.mktmpdir("futian-analysis-") do |tmp|
+    generated = Pathname.new(tmp) / "exports"
+    stdout, _, status = Open3.capture3(
+      "go", "run", "./scripts/testdata/withsupabase", "python3", builder.to_s,
+      (solution_dir / "samples/extracted/runs").to_s, generated.to_s, chdir: (ROOT.parent / "core").to_s
+    )
+    assert(status.success?, "#{manifest_path}: isolated Supabase analysis failed. Check local prerequisites and inputs.")
+    exports.each do |export|
+      path = solution_dir / export.fetch("path")
+      assert(path.file?, "#{manifest_path}: missing analysis export #{path.basename}")
+      assert(CSV.read(path) == CSV.read(generated / path.basename), "#{path.basename}: rebuilt data differs")
+    end
+    JSON.parse(stdout)
+  end
+  assert(receipt.fetch("backend") == database, "#{database}: incorrect backend")
+  assert(receipt.fetch("verified_keys") == 8, "#{database}: expected eight validated foreign keys")
+  metadata = receipt.fetch("metadata")
+  assert(metadata["data_classification"] == "restricted_local", "#{database}: invalid data classification")
+  assert(metadata["distributable"] == "false", "#{database}: database must not be distributable")
+  assert(metadata["builder_version"] == builder_version, "#{database}: builder version mismatch")
+  counts = receipt.fetch("counts")
 
   extraction = manifest.dig("spec", "extraction") || {}
   run_dirs = (extraction["tracked_full_runs"] || []).map { |relative| solution_dir / relative }
@@ -519,7 +533,7 @@ def validate_analysis_store(solution_dir, manifest)
     "industry_candidate" => run_dirs.sum { |dir| load_jsonl(dir / "industry-performance-candidates.jsonl").length }
   }
   expected.each do |table, count|
-    actual = sqlite_value(database, "SELECT COUNT(*) FROM #{table};").to_i
+    actual = counts.fetch(table)
     assert(actual == count, "#{database}: #{table} expected #{count}, found #{actual}")
   end
 
@@ -529,10 +543,9 @@ def validate_analysis_store(solution_dir, manifest)
   expected_industry_cells = run_dirs.sum do |dir|
     load_jsonl(dir / "industry-performance-candidates.jsonl").sum { |row| row.fetch("value_cells_raw").length }
   end
-  assert(sqlite_value(database, "SELECT COUNT(*) FROM indicator_candidate_cell;").to_i == expected_indicator_cells, "#{database}: indicator cell count mismatch")
-  assert(sqlite_value(database, "SELECT COUNT(*) FROM industry_candidate_cell;").to_i == expected_industry_cells, "#{database}: industry cell count mismatch")
+  assert(counts.fetch("indicator_candidate_cell") == expected_indicator_cells, "#{database}: indicator cell count mismatch")
+  assert(counts.fetch("industry_candidate_cell") == expected_industry_cells, "#{database}: industry cell count mismatch")
 
-  exports = analysis["exports"] || []
   exports.each do |export|
     path = solution_dir / export.fetch("path")
     assert(path.file?, "#{manifest_path}: missing analysis export #{path}")
@@ -540,9 +553,9 @@ def validate_analysis_store(solution_dir, manifest)
     assert(rows.length == export.fetch("row_count"), "#{path}: expected #{export['row_count']} rows, found #{rows.length}")
   end
 
-  latest_indicator_count = sqlite_value(database, "SELECT COUNT(*) FROM latest_indicator_candidate;").to_i
-  latest_indicator_value_count = sqlite_value(database, "SELECT COUNT(*) FROM latest_indicator_value_cell;").to_i
-  latest_industry_count = sqlite_value(database, "SELECT COUNT(*) FROM latest_industry_candidate;").to_i
+  latest_indicator_count = counts.fetch("latest_indicator_candidate")
+  latest_indicator_value_count = counts.fetch("latest_indicator_value_cell")
+  latest_industry_count = counts.fetch("latest_industry_candidate")
   indicator_export = exports.find { |item| item["path"].end_with?("latest-indicator-candidates.csv") }
   value_export = exports.find { |item| item["path"].end_with?("latest-indicator-values-long.csv") }
   industry_export = exports.find { |item| item["path"].end_with?("latest-industry-candidates.csv") }

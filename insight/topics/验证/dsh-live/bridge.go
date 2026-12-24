@@ -23,8 +23,8 @@ import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func must(err error) {
@@ -38,7 +38,9 @@ func main() {
 	m, e := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
 	must(e)
 	snap := snapshot.NewLive(m)
-	db, e := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	dsn, e := os.ReadFile(filepath.Join(filepath.Dir(dir), "database-url"))
+	must(e)
+	db, e := supabase.Open(ctx, string(dsn))
 	must(e)
 	defer db.Close()
 	db.SetMaxOpenConns(1)

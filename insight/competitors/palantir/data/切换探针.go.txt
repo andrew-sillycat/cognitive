@@ -3,24 +3,59 @@ package gateway
 import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/loader"
-	sqlitestore "dintal.io/ontology/store/sqlite"
+	sqlstore "dintal.io/ontology/store/supabase"
+	"dintal.io/ontology/store/testsupabase"
 	"maps"
+	"os"
 	"path/filepath"
 	"testing"
 )
 
 func TestResearchSwitch(t *testing.T) {
 	ctx := t.Context()
-	dir, err := filepath.Abs("../../model_packs/futian-oa-drafting-v0.2")
+	// Exercise the title migration without a developer's private model pack.
+	dir := filepath.Join(t.TempDir(), "document-pack")
+	if err := os.MkdirAll(filepath.Join(dir, "ontology"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	for file, body := range map[string]string{
+		"manifest.yaml": `name: document-pack
+version: "1.0.0"
+industry: reference
+model_pack_type: l1_solution_package
+requires:
+  metamodel_epoch: cognitive-center-v0.2
+  ontology_engine_version: ">=0.2.0"
+cognitive_domains: [{key: reference, label: 合成公文}]
+entities: [IncomingDocument]
+`,
+		"ontology/entities-core.yaml": `entities:
+  IncomingDocument:
+    alias: 来文
+    description: 校验标题由可选变为必填时的存量数据。
+    cognitive_domain: reference
+    identity: {fields: [document_id]}
+    properties:
+      document_id: {type: string, validation: {required: true}}
+      sender: {type: string}
+      title: {type: string, validation: {required: true}}
+`,
+	} {
+		if err := os.WriteFile(filepath.Join(dir, file), []byte(body), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	dsn, stop, err := testsupabase.Start(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	db, err := sqlitestore.Open(ctx, "file:research_switch?mode=memory&cache=shared")
+	defer stop()
+	db, err := sqlstore.Open(ctx, dsn)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	if err := sqlitestore.Migrate(ctx, db); err != nil {
+	if err := sqlstore.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
 	old, err := loader.LoadPack(dir)
@@ -34,7 +69,7 @@ func TestResearchSwitch(t *testing.T) {
 	props["title"] = title
 	live := snapshot.NewLive(old.Model)
 	svc := snapshot.NewModelPackService(db, live, filepath.Dir(dir))
-	store := newInMemoryGatewayStore()
+	store := NewRegistryGatewayAdapter(sqlstore.NewRegistryStore(db))
 	gw := NewObjectGateway(live, store)
 	requests := map[string]ObjectWriteRequest{}
 	for _, state := range []string{"missing", "valid"} {

@@ -2,17 +2,16 @@ package logicruntime
 
 import (
 	"context"
-	"database/sql"
 	"dintal.io/harvest/foundry/logicassets"
+	"dintal.io/ontology/store/testsupabase"
 	"encoding/json"
-	"path/filepath"
 	"testing"
 )
 
 // Fictional review rule, in integer units. The editor never supplies the oracle.
 func TestStudyThreshold(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "threshold.db"))
+	db, err := testsupabase.Open(t, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,7 +65,7 @@ func TestStudyThreshold(t *testing.T) {
 // The child is reachable in the plan but conditional at execution.
 func TestStudyReadSet(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "conditional.db"))
+	db, err := testsupabase.Open(t, "")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,16 +1,15 @@
-// Run from core/ontology with go run. All cases live in a disposable SQLite database.
+// Run from core/ontology with go run. All cases live in a disposable Supabase service.
 package main
 
 import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func check(err error) {
@@ -21,13 +20,13 @@ func check(err error) {
 
 func main() {
 	ctx := context.Background()
-	dir, err := os.MkdirTemp("", "cognitive-waivers-")
+	dsn, stop, err := testsupabase.Start(ctx)
 	check(err)
-	defer os.RemoveAll(dir)
-	db, err := sqlite.Open(ctx, "file:"+filepath.Join(dir, "evidence.sqlite"))
+	defer stop()
+	db, err := supabase.Open(ctx, dsn)
 	check(err)
 	defer db.Close()
-	check(sqlite.Migrate(ctx, db))
+	check(supabase.Migrate(ctx, db))
 	store := operational.NewSQLStore(db)
 	for _, version := range []string{"1.0.0", "2.0.0"} {
 		model := &schema.OntologyModel{

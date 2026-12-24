@@ -1,6 +1,6 @@
 # Cognitive Solutions
 
-从仓库根目录运行 `make solutions-check` 验证可分发内容。持有本地受限资料时运行 `make solutions-check-local` 做完整核验。完整提取、分析库和原件由 Git 忽略。华胜方案的证据清单使用相对证据目录的 ../samples/_local/originals/h1-2026.pptx 作为本地原件位置，未复制外部客户文件。
+从仓库根目录运行 `make solutions-check` 验证可分发内容。持有本地受限资料时运行 `make solutions-check-local` 做完整核验。完整提取、分析导出和原件由 Git 忽略。福田方案的完整核验需要 Go、Docker、`supabase/postgres:17.6.1.136` 镜像和 Python 的 `psycopg` 3。脚本在本机创建临时 Supabase 实例，校验外键、视图和三份 CSV 的每个字段，退出后销毁临时实例和导出。核验不使用应用数据库凭据，严禁向远端上传原件。华胜方案的证据清单使用相对证据目录的 ../samples/_local/originals/h1-2026.pptx 作为本地原件位置，未复制外部客户文件。
 
 `solutions` 是 Cognitive 平台的声明式领域与行业解决方案内容库。
 

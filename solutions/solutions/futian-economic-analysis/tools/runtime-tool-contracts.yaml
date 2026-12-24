@@ -141,9 +141,9 @@ spec:
         - logic://contributor-ranking@1.0.0
       development_adapter:
         entrypoint: ../../../scripts/build_sample_analysis_store.py
-        version: 0.1.1
+        version: 0.2.0
         scope: restricted-sample-analysis-only
-        output: samples/extracted/analysis/economic-analysis.sqlite
+        output: samples/extracted/analysis/latest-*.csv
 
     - id: evidence-bound-report-composer
       ref: tool://evidence-bound-report-composer

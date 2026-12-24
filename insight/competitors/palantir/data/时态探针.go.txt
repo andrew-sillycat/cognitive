@@ -1,14 +1,15 @@
-package sqlite
+package supabase
 
 import (
 	"dintal.io/ontology/fact"
+	"dintal.io/ontology/store/testsupabase"
 	"testing"
 	"time"
 )
 
 func TestResearchTime(t *testing.T) {
 	ctx := t.Context()
-	db, e := Open(ctx, "file:time_research?mode=memory&cache=shared")
+	db, e := testsupabase.Open(t, "")
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -31,7 +32,7 @@ func TestResearchTime(t *testing.T) {
 			t.Fatal(e)
 		}
 		var ref string
-		e = db.QueryRowContext(ctx, "SELECT id FROM fact_assertion WHERE tenant_id='demo' AND graph_ref='default' AND layer=? AND object_ref='lease' AND property_ref='state' AND valid_from<=? AND (valid_to IS NULL OR valid_to>?) AND recorded_at<=? ORDER BY valid_from DESC,recorded_at DESC,id DESC LIMIT 1", fact.LayerABox, day(b), day(b), day(k)).Scan(&ref)
+		e = db.QueryRowContext(ctx, "SELECT id FROM fact_assertion WHERE tenant_id='demo' AND graph_ref='default' AND layer=$1 AND object_ref='lease' AND property_ref='state' AND valid_from<=$2 AND (valid_to IS NULL OR valid_to>$3) AND recorded_at<=$4 ORDER BY valid_from DESC,recorded_at DESC,id DESC LIMIT 1", fact.LayerABox, day(b), day(b), day(k)).Scan(&ref)
 		if e != nil || ref != want {
 			t.Fatal(ref, e)
 		}
