@@ -33,11 +33,21 @@ type SortField struct {
 	Property  string `json:"property"`
 	Direction string `json:"direction"`
 }
+
+// ExactAggregate keeps fixed-unit sums and rational means independent of
+// JavaScript number precision. Count excludes null or absent measures.
+type ExactAggregate struct {
+	Unit  string `json:"unit"`
+	Count int64  `json:"count"`
+	Sum   string `json:"sum"`
+	Avg   string `json:"avg"`
+}
 type Group struct {
-	Key   any      `json:"key"`
-	Count int      `json:"count"`
-	Sum   *float64 `json:"sum"`
-	Avg   *float64 `json:"avg"`
+	Exact *ExactAggregate `json:"exact,omitempty"`
+	Key   any             `json:"key"`
+	Count int             `json:"count"`
+	Sum   *float64        `json:"sum"`
+	Avg   *float64        `json:"avg"`
 }
 type Result struct {
 	Entities   []map[string]any `json:"entities"`

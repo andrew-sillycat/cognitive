@@ -8,6 +8,10 @@
 |[solutions](solutions/README.md)|领域定义、版本锁、方案清单、验收样例|[目录清单](solutions/catalog.yaml)|
 |[insight](insight/README.md)|外部研究、技术专题、证据和设计建议|[Palantir 图册](insight/competitors/palantir/index.html)|
 
+## 运行环境
+
+Cognitive 和尽调中心用 Supabase 保存事实，Claw 单机使用 SQLite，两端共用对象集和图查询接口，原生 CypherLite 负责可重建的图投影。桌面代理只访问中心 API，不会在断网后接管业务写入。中心启动前由后端配置 `SUPABASE_DB_URL` 和原生构建环境，见[存储与验收规范](core/docs/architecture/technical/supabase-cypherlite.md)。测试由 Docker 创建隔离服务，不连接业务库。
+
 ## 从仓库根目录运行
 
 |命令|用途|
@@ -17,8 +21,9 @@
 |[分层测试](core/testing/README.md)|`make test-unit`、`make test-contract`、`make test-integration`、`make test-e2e`|
 |`make test-industry`、`make test-localpack`|单独验收行业方案和开发机安装的模型包|
 |`make web`、`make web-check`、`make web-build`|启动前端、检查 Web 类型、构建生产包|
+|`make eval-supabase`|时态、精确金额和五道确定性业务评测|
 |`make solutions-check`|用 Ruby 和 Python 检查方案清单、工具和转换测试|
-|`make solutions-check-local`|额外核验本地受限样本、完整提取和分析库|
+|`make solutions-check-local`|额外核验本地受限样本、完整提取和临时 Supabase 重建结果|
 |`make insight-check`|运行研究案例，使用合成数据|
 |`make image`|仅以 core 为构建上下文，需本地模型包|
 

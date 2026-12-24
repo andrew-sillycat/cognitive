@@ -15,7 +15,7 @@ import (
 	"dintal.io/harvest/foundry/factingestion"
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {

@@ -2,16 +2,16 @@ package transport
 
 import (
 	"context"
-	"database/sql"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/fde/factory"
 	fdeworkspace "dintal.io/harvest/fde/workspace"
-	"dintal.io/ontology/store/workspace"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 )
 
 // TestFactoryRuntimeEndpointsRetiredAsserts404 verifies that the FDE runtime
@@ -20,12 +20,13 @@ import (
 // workspace/release dependencies but no runtime control; every retired path must
 // answer 404 (gone), never 401 (auth), 501 (nil service), 503, or a 200 SPA body.
 func TestFactoryRuntimeEndpointsRetiredAsserts404(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}

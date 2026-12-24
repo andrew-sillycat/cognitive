@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // querySchemaLookup 查某实体类型的属性定义。

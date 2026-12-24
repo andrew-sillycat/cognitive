@@ -260,7 +260,7 @@ import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
 import SchemaGraphPanel from '../components/SchemaGraphPanel.vue'
 import { knownObjectKinds, objectTone, type OntologyResourceKind } from '../composables/objectTone'
-import { definitionCountsKey } from '../composables/ontologyNavigation'
+import { definitionCountsKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
 const route = useRoute()
@@ -268,6 +268,7 @@ const router = useRouter()
 const message = useMessage()
 const context = computed(() => workspaceQuery(route.query))
 const counts = inject(definitionCountsKey)
+const resourceCounts = inject(resourceCountsKey, {})
 const draft = shallowRef<OntologyDraft>()
 const loading = ref(false)
 const publishingDraft = ref(false)
@@ -477,13 +478,28 @@ const searchHits = computed<SearchHit[]>(() => {
       })
     }
   }
+  for (const bp of draft.value.blueprints ?? []) {
+    if ([bp.name, bp.id, bp.description, bp.tracked_entity_label, bp.subject_entity_label].some(v => v?.toLowerCase().includes(q))) {
+      hits.push({
+        id: `blueprint:${bp.id}`,
+        label: bp.name,
+        code: bp.id,
+        kindLabel: '业务蓝图',
+        meta: `${bp.stages.length} 阶段 · ${bp.data_gap_count ? `${bp.data_gap_count} 缺口` : '供数已齐'}`,
+        badgeKind: bp.id,
+        resource: 'blueprint',
+        targetRoute: 'CognitiveBusinessBlueprints',
+        targetQuery: { blueprint: bp.id },
+      })
+    }
+  }
   for (const j of draft.value.journeys ?? []) {
     if ([j.label, j.key, j.objective, j.tracked_object_type].some(v => v?.toLowerCase().includes(q))) {
       hits.push({
         id: `journey:${j.key}`,
         label: j.label,
         code: j.key,
-        kindLabel: '业务旅程',
+        kindLabel: '智能体旅程',
         meta: `跟踪 ${j.tracked_object_type} · ${j.stages.length} 阶段`,
         badgeKind: j.key,
         resource: 'journey',
@@ -534,6 +550,8 @@ function onPublished(next: PublishOntologyResponse) {
   publishingDraft.value = false
   draft.value = next
   if (counts) counts.value = { entity: next.entities.length, relation: next.relations.length, struct: next.structs.length }
+  resourceCounts.blueprints = next.blueprints?.length ?? 0
+  resourceCounts.journeys = next.journeys?.length ?? 0
   graphKey.value++
   message.success(`生效本体已更新至 ${next.version} · 基线 ${next.base.slice(0, 8)}`)
 }
@@ -546,7 +564,7 @@ async function load() {
     const doc = await getOntologyDraft()
     if (id !== ticket) return
     draft.value = doc
-    if (counts) counts.value = { entity: doc.entities.length, relation: doc.relations.length, struct: doc.structs.length }
+    syncOntologyDraftCounts(doc, counts, resourceCounts)
   } catch {
     if (id === ticket) draft.value = undefined
   } finally {
@@ -572,6 +590,8 @@ onBeforeUnmount(() => { ticket++ })
   --accent: #225bda;
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
@@ -1068,6 +1088,8 @@ html[data-theme='dark'] .type-tag {
   border-color: color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
+.graph-section { flex: 1; display: flex; flex-direction: column; }
+.graph-wrap { flex: 1; display: flex; flex-direction: column; }
 /* Panels, Search Hits & Schema Graph */
 .panel {
   background: var(--surface);

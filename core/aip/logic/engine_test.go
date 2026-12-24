@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // logicEngineModel 构造含 capability + rule_set 的最小模型：

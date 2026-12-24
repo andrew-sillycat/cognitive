@@ -222,7 +222,7 @@
         <template v-else>
           <label v-if="record?.cases" class="svp-param-field">
             <span>尽调案卷</span>
-            <select v-model="caseId" :disabled="!!actionBusyId || !record.cases.length" @change="resetActionRuntime(true)">
+            <select v-model="caseId" :disabled="!!actionBusyId || !record.cases.length" @change="onCaseChange">
               <option value="">{{ record.cases.length ? '请选择本次办理的案号' : '暂无可办案卷，请先在尽调台立案' }}</option>
               <option v-for="item in record.cases" :key="item.id" :value="item.id">
                 {{ item.id }} · {{ item.title }}（{{ item.status }}）
@@ -233,6 +233,15 @@
             <div class="svp-action-head">
               <h4>{{ act.name || act.label || act.id }}</h4>
               <code>{{ act.id }}</code>
+            </div>
+            <div
+              v-if="handoffAction?.actionId === act.id"
+              class="svp-action-banner warn"
+              data-testid="handoff-live-preflight-notice"
+              role="status"
+            >
+              <strong>实时权威账本正式预检（已剥离情景假设）</strong>
+              <span>仅带入拟行动参数，不包含情景推演中的估值下跌或解保假设。请核对以下基于当前实时账本计算的变更明细后手动确认提交。</span>
             </div>
             <p v-if="act.description" class="svp-action-desc">{{ act.description }}</p>
 
@@ -411,6 +420,12 @@ const props = withDefaults(defineProps<{
   canExecuteActions?: boolean
   detailLoading?: boolean
   activePerspectiveId?: string
+  handoffAction?: {
+    actionId: string
+    parameters: Record<string, string | number | boolean>
+    sourceGraphId?: string
+    sourceRevision?: string
+  }
 }>(), {
   mode: 'full',
   usePublished: true,
@@ -666,6 +681,14 @@ function resetActionRuntime(clearInputs = false) {
   }
 }
 
+function onCaseChange() {
+  resetActionRuntime(false)
+  const handoffId = props.handoffAction?.actionId
+  if (handoffId && caseId.value && resolvedActions.value.some(a => a.id === handoffId)) {
+    void runValidate(handoffId)
+  }
+}
+
 watch(
   [() => props.view.id, () => props.view.published_revision, () => props.record?.id],
   ([vId, rev, rId], [oldVId, oldRev, oldRId]) => {
@@ -749,6 +772,35 @@ async function runValidate(actionId: string) {
     }
   }
 }
+
+const appliedHandoffKey = ref('')
+watch(
+  [() => props.handoffAction, () => props.record, () => resolvedActions.value, () => props.detailLoading],
+  ([handoff, rec, acts, loadingDetail]) => {
+    if (!handoff || !rec || loadingDetail || isSampleSource.value) return
+    const act = acts.find(a => a.id === handoff.actionId)
+    if (!act) return
+    const key = JSON.stringify([props.view.id, props.view.published_revision, rec.id, handoff.actionId, handoff.parameters])
+    if (appliedHandoffKey.value !== key) {
+      appliedHandoffKey.value = key
+      const nextInputs: Record<string, unknown> = {}
+      const declared = new Set((act.parameters ?? []).map(p => p.name))
+      for (const [k, v] of Object.entries(handoff.parameters)) {
+        if (!declared.size || declared.has(k)) {
+          nextInputs[k] = v
+        }
+      }
+      actionInputs[act.id] = nextInputs
+      if (rec.cases?.length === 1 && !caseId.value) {
+        caseId.value = rec.cases[0]!.id
+      }
+      if (!rec.cases || caseId.value) {
+        void runValidate(act.id)
+      }
+    }
+  },
+  { immediate: true }
+)
 
 async function runApply(actionId: string) {
   const pre = preflights[actionId]

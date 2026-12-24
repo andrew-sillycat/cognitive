@@ -7,7 +7,7 @@ import (
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/snapshot"
 	platformcard "dintal.io/harvest/platform/card"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // fakeReasoningTraceSource 空推理留痕源：实现 lineage.ReasoningTraceSource，

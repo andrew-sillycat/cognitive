@@ -199,7 +199,8 @@ const nouns: Record<Kind, string> = {
   interface: '接口',
   entity_interface: '接口实现',
   action: '行动类型',
-  journey: '业务旅程',
+  journey: '智能体旅程',
+  blueprint: '业务蓝图',
 }
 const example: Record<Kind, { label: string; key: string }> = {
   entity: { label: '例如，企业', key: 'Company' },
@@ -210,6 +211,7 @@ const example: Record<Kind, { label: string; key: string }> = {
   entity_interface: { label: '例如，商事主体', key: 'LegalSubject' },
   action: { label: '例如，批复额度', key: 'approve_limit' },
   journey: { label: '例如，授信审批旅程', key: 'credit_journey' },
+  blueprint: { label: '例如，对公授信尽调蓝图', key: 'credit_due_diligence' },
 }
 const pattern = '[a-zA-Z_][a-zA-Z0-9_]*'
 const scalarTypes = ['string', 'text', 'int', 'int64', 'float', 'decimal', 'money_fen', 'rate_bps', 'credit_code', 'id_card', 'phone', 'email', 'bool', 'date', 'datetime', 'timestamp', 'json', 'string[]']

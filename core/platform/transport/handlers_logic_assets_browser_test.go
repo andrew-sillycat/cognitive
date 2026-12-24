@@ -2,7 +2,6 @@ package transport
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -11,12 +10,14 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	aiplogic "dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Opt-in because the browser runtime is a local developer dependency, not Go's.
@@ -24,7 +25,8 @@ func TestLogicAssetBrowserWorkflow(t *testing.T) {
 	if os.Getenv("LOGIC_BROWSER_TEST") != "1" {
 		t.Skip("set LOGIC_BROWSER_TEST=1 with Playwright/Chrome installed")
 	}
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "browser.db"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}

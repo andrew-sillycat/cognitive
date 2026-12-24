@@ -8,7 +8,7 @@ import (
 	"dintal.io/harvest/foundry/assets"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // --- Phase 1: Capability Router + Action Gate ---

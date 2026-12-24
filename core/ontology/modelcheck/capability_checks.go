@@ -3,7 +3,7 @@ package modelcheck
 import (
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // checkCapabilities 校验业务能力声明的结构完善性。

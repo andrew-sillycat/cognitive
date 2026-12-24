@@ -1,51 +1,19 @@
-# dintal-ontology 测试验证方案
+# Cognitive Ontology 验证
 
-## 一、当前状态速览
+## 一、测试边界
 
-```
-$ cd /Users/tianxufeng/Workspace/dintal2/dintal-ontology
-$ go test ./... -v
-=== RUN   TestFullLoop
-    integration_test.go:194: full loop passed: load → validate → register → provenance → conflict → mutation → query
---- PASS: TestFullLoop (0.00s)
-PASS
-```
+在本目录运行模块测试。需要 Go、CGO、Rust、C 编译器、Docker、`supabase/postgres:17.6.1.136` 镜像及 [CypherLite 源码](README.md)。业务验收使用临时数据库，不传入线上连接地址。`industry` 和 `localpack` 构建标签使用工作区外部资料，不属于发布包自测。
 
-**测试覆盖率现状**：
-- 集成测试：1个 ✓（通过）
-- 单元测试：**10 个 package 全为空白**
-- 代码覆盖率估算：< 15%
+## 二、源码验证
 
----
-
-## 二、立即可执行的验证（已有代码）
-
-### 2.1 跑通全部现有测试
-```bash
-cd /Users/tianxufeng/Workspace/dintal2/dintal-ontology
-go test ./... -v
-go test ./... -v -count=1 -race           # 加竞态检测
-go test ./... -v -cover                   # 查看覆盖率
-go test ./... -v -bench=.                 # 跑基准测试（暂无）
+```sh
+export GOWORK=off
+go mod tidy -diff
+bash scripts/cypherlite/with-native.sh -- go vet ./...
+bash scripts/cypherlite/with-native.sh -- go test -count=1 ./...
 ```
 
-### 2.2 作为独立 Module 的基础验证
-```bash
-# 确保 module 声明可被外部引用
-cat go.mod   # → module dintal.io/ontology
-
-# 验证无编译错误
-go build ./...
-
-# 验证 go mod tidy 后无漂移
-go mod tidy -v
-git diff --exit-code go.mod go.sum        # 期望无输出，否则说明依赖不一致
-
-# 依赖安全扫描（如安装过 govulncheck）
-govulncheck ./...
-```
-
----
+下文保留早期测试设计样例。测试覆盖范围以当前可执行测试为准。独立消费者见第五节。
 
 ## 三、缺失的单元测试清单
 
@@ -207,89 +175,29 @@ func TestQualityStateTransition_Invalid(t *testing.T) {
 
 ---
 
-## 五、作为独立 Go Module 的验证
+## 五、验证独立发布的 Go 模块
 
-### 5.1 本地引用测试
-
-创建临时测试项目验证 module 可被外部引用：
+在空目录中执行以下命令。测试使用独立的模块缓存，要求 Docker 已启动且本机有 `supabase/postgres:17.6.1.136` 镜像。设置 `CYPHERLITE_SRC` 后再运行原生图测试。
 
 ```bash
-mkdir /tmp/ontology-consumer && cd /tmp/ontology-consumer
-go mod init ontology-consumer
-
-# 指向本地路径（开发期）
-go mod edit -replace dintal.io/ontology=/Users/tianxufeng/Workspace/dintal2/dintal-ontology
-
-# 写一个最小 consumer.go
-cat > main.go << 'EOF'
-package main
-
-import (
-    "fmt"
-    "dintal.io/ontology/loader"
-)
-
-func main() {
-    ont, err := loader.LoadYAML("/Users/tianxufeng/Workspace/dintal2/dintal-ontology/testdata/model_packs/auto_retail/ontology.yaml")
-    if err != nil { panic(err) }
-    fmt.Printf("domain=%s entities=%d\n", ont.Domain, len(ont.EntityTypes))
-}
-EOF
-
-go mod tidy
-go run main.go
-# 期望输出: domain=auto_retail entities=1
+export GOWORK=off
+export GOMODCACHE="$(mktemp -d)"
+go mod init example.com/ontology-consumer
+module=github.com/andrew-sillycat/cognitive/core/ontology
+go get "$module@v0.2.0"
+go mod download
+go mod verify
+go list -m -f '{{.Path}} {{.Version}} {{.Sum}} {{if .Replace}}REPLACED{{end}}' "$module"
+dir="$(go list -m -f '{{.Dir}}' "$module")"
+bash "$dir/scripts/cypherlite/with-native.sh" -- go test -mod=mod -count=1 -v \
+  -run '^Test(SnapshotObjectSet|GuaranteeContract|NativeTextAndReopen)$' \
+  "$module/query" "$module/oag" "$module/store/cypherlite"
+go mod verify
 ```
 
-### 5.2 CI 验证脚本
+`TestSnapshotObjectSet/sqlite` 仅需本地文件，`TestSnapshotObjectSet/supabase` 使用独立容器。两者使用相同断言，覆盖授权快照、213 个分组、缺失值、分页、精确整数过滤、抵消及溢出。工作台另以相同三案核对两种账本的 OAG、原生图、逐笔证据、权限及 Word 报告。
 
-```bash
-#!/bin/sh
-# .github/workflows/test.yml 或本地 pre-push hook
-
-set -e
-cd /Users/tianxufeng/Workspace/dintal2/dintal-ontology
-
-echo "=== build ==="
-go build ./...
-
-echo "=== fmt ==="
-gofmt -l . | [ $(wc -l) -eq 0 ] || (echo "gofmt needed"; exit 1)
-
-echo "=== vet ==="
-go vet ./...
-
-echo "=== test ==="
-go test ./... -v -race -coverprofile=coverage.out
-
-echo "=== coverage ==="
-go tool cover -func=coverage.out | tail -1
-
-echo "=== tidy check ==="
-go mod tidy -v
-git diff --exit-code go.mod go.sum
-```
-
-### 5.3 发布 Tag 验证
-
-```bash
-# 在 dintal2 monorepo 中，dintal-ontology 是独立目录
-# 若作为子 module 发布，需要：
-
-cd /Users/tianxufeng/Workspace/dintal2/dintal-ontology
-
-git add .
-git commit -m "feat(ontology): v0.1.0"
-git tag dintal-ontology/v0.1.0    # monorepo 子目录 tag 约定
-git push origin dintal-ontology/v0.1.0
-
-# 消费方引用：
-# go get dintal.io/ontology@dintal-ontology/v0.1.0
-```
-
-**注意**：当前 `dintal-ontology/` 不是 git submodule，只是 monorepo 中的子目录。Go 模块系统支持子目录作为独立 module，但 `go get` 的 tag 命名需要遵循 `module-path/version` 或 `subdirectory/version` 约定。
-
----
+预期版本为 `v0.2.0`，校验值非空且没有 `REPLACED` 标记。仓库使用 `core/ontology/v0.2.0` 标签，使用方只写版本号。发布新版本时使用新标签，保留旧版本校验值。
 
 ## 六、缺失的关键测试点
 

@@ -37,6 +37,6 @@
 
 ## 复验
 
-从 core 运行 `make check`。`OSS_TEST_POSTGRES` 传入独立测试库连接串，运行 `OSS_TEST_MILLION=1 go test -count=1 -v ./foundry/objectset` 可附加百万行测试。PostgreSQL 用临时表，SQLite 用完整迁移。
+从 core 运行 `make check`。使用隔离 Supabase 数据库服务。执行 `OSS_TEST_MILLION=1 go test -count=1 -v ./foundry/objectset` 可附加百万行测试。
 
 运行 `scripts/preview-credit.command --no-open` 启动隔离合成数据。使用已安装的 Playwright 和 Chrome 运行 `node scripts/verify-object-sets.mjs`，可用 `PLAYWRIGHT_MODULE` 和 `CHROMIUM_PATH` 指定路径。临时库随预览进程退出清理，勿在此预览保存正式资产。

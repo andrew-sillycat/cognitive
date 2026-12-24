@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/internal/memstore"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/internal/memstore"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestSchemaLookupExposesFederatedFeatureSemantics(t *testing.T) {

@@ -1,6 +1,6 @@
 package sceneview
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // A real model can share the domain and schema of the reference pack.
 // Require an explicit sample marker before exposing any synthetic records.

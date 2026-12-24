@@ -4,10 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"strings"
 
 	"dintal.io/harvest/foundry/datasupply/domain"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // RelationCatalog reads dataset profiles only. No relationship instances are
@@ -79,22 +80,27 @@ func CheckRelationSources(ctx context.Context, m *schema.OntologyModel, catalog 
 // check. An object-backed link does not require an additional join dataset.
 func ValidateBackingObject(m *schema.OntologyModel, r schema.RelationDef) error {
 	b := r.Mapping
-	if b == nil || b.Mode != "backing_object" || schema.RelationCardinalityCode(r.Cardinality) != "M:N" || b.Dataset != "" || b.SourceField != "" || b.TargetField != "" {
+	if m == nil || b == nil || b.Mode != "backing_object" || schema.RelationCardinalityCode(r.Cardinality) != "M:N" || b.Dataset != "" || b.SourceField != "" || b.TargetField != "" {
 		return fmt.Errorf("中间对象只适用于多对多关系，请移除数据集和列参数")
 	}
 	if _, ok := m.EntityTypes[b.BridgeEntity]; !ok || b.SourceLink == b.TargetLink || b.SourceLink == "" || b.TargetLink == "" {
 		return fmt.Errorf("请选择已声明的中间对象和两条不同的关系")
 	}
-	for _, end := range []struct{ key, entity string }{{b.SourceLink, r.SourceEntity}, {b.TargetLink, r.TargetEntity}} {
+	for _, end := range []struct {
+		key, entity string
+		union       []string
+	}{{b.SourceLink, r.SourceEntity, r.SourceTypes}, {b.TargetLink, r.TargetEntity, r.TargetTypes}} {
 		count := 0
-		_, ok := m.EntityTypes[end.entity]
+		expected := concreteTypes(m, end.entity, end.union)
 		for _, leg := range m.Relations {
 			if leg.Type != end.key {
 				continue
 			}
 			count++
-			if !ok || leg.SourceEntity != b.BridgeEntity || leg.TargetEntity != end.entity || len(leg.SourceTypes)+len(leg.TargetTypes) != 0 || schema.RelationCardinalityCode(leg.Cardinality) != "N:1" {
-				return fmt.Errorf("两条关系须分别从同一中间对象以多对一指向起点和终点")
+			card := schema.RelationCardinalityCode(leg.Cardinality)
+			if leg.Type == r.Type || leg.SourceEntity != b.BridgeEntity || len(leg.SourceTypes) != 0 || (card != "N:1" && card != "M:N") ||
+				(leg.Mapping != nil && leg.Mapping.Mode == "backing_object") || len(expected) == 0 || !maps.Equal(expected, concreteTypes(m, leg.TargetEntity, leg.TargetTypes)) {
+				return fmt.Errorf("承载关系 %s 须从中间对象指向相同的具体端点集合，基数限 N:1 或 M:N", leg.Type)
 			}
 		}
 		if count != 1 {
@@ -102,6 +108,26 @@ func ValidateBackingObject(m *schema.OntologyModel, r schema.RelationDef) error 
 		}
 	}
 	return nil
+}
+
+func concreteTypes(m *schema.OntologyModel, single string, union []string) map[string]bool {
+	if single != "" {
+		if len(union) > 0 {
+			return nil
+		}
+		union = []string{single}
+	}
+	types := map[string]bool{}
+	for _, name := range union {
+		members := m.ExpandSubjectTypes(name)
+		if len(members) == 0 {
+			return nil
+		}
+		for _, member := range members {
+			types[member] = true
+		}
+	}
+	return types
 }
 
 func keyType(typ string) string {

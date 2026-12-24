@@ -1,6 +1,7 @@
+import './supabase-preview.mjs'
 // Verify end-to-end Ontology Draft Precheck, Reverse Usages (Views + Interfaces),
 // Impact Warning, Atomic Publish, and Scene View field propagation against a
-// private disposable Cognitive SQLite server (never mutates shared preview).
+// private disposable Cognitive Supabase server (never mutates shared preview).
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -19,7 +20,7 @@ if (shots) await mkdir(shots, { recursive: true })
 const work = await mkdtemp(join(tmpdir(), 'cognitive-publish-e2e-'))
 const serverBin = join(work, 'cognitive-server')
 execFileSync('go', ['build', '-trimpath', '-o', serverBin, './cmd/cognitive'], {
-  env: { ...process.env, CGO_ENABLED: '0' },
+  env: { ...process.env, CGO_ENABLED: '1' },
   stdio: 'inherit',
 })
 const seedDir = execFileSync('go', ['run', './scripts/testdata/credit'], {
@@ -37,8 +38,6 @@ const server = spawn(
   serverBin,
   [
     '-addr=' + new URL(apiOrigin).host,
-    '-store=sqlite',
-    '-sqlite-dsn=' + join(seedDir, 'demo.sqlite'),
     '-pipeline-artifacts=' + join(seedDir, 'pipeline'),
     '-document-extractor=disabled',
     '-llm-config=' + join(seedDir, 'absent.yml'),

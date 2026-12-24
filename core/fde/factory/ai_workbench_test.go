@@ -8,7 +8,7 @@ import (
 
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/platform/pagination"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // mockLogicSnapshot 是 cognitive/logic_test_compat_test.go 中同名 fixture 的语义等价副本

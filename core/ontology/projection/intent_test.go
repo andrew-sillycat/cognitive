@@ -3,7 +3,7 @@ package projection
 import (
 	"testing"
 
-	"dintal.io/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
 )
 
 func TestIntentRouterViewRoutesWithSignalsAndGaps(t *testing.T) {

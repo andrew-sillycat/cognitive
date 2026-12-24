@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	storeworkspace "dintal.io/ontology/store/workspace"
+	storeworkspace "github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 )
 
 const fdeDeliveryJourneyID = "fde-project-delivery"

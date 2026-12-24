@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 与 foundry/catalog/rule_shelf_test.go 的加载 fixture 同源；保持真实 solution 加载。

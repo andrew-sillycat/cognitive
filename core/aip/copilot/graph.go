@@ -13,8 +13,8 @@ import (
 	"dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/skill"
 	graph "dintal.io/harvest/foundry/graphreasoning"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 var (
@@ -24,6 +24,7 @@ var (
 
 // GraphPage contains references and UI controls, never facts or permissions.
 type GraphPage struct {
+	AsOf       string       `json:"as_of,omitempty"`
 	Domain     string       `json:"domain"`
 	Version    string       `json:"version"`
 	GraphID    string       `json:"graphId,omitempty"`
@@ -37,8 +38,19 @@ type GraphPage struct {
 	Expand     GraphOptions `json:"expand"`
 	Analysis   GraphOptions `json:"analysis"`
 	// Explicit form choices override implicit selection. Text is checked separately.
-	Objects   []string            `json:"objects,omitempty"`
-	ObjectSet *graph.ObjectSetRef `json:"objectSet,omitempty"`
+	Objects      []string              `json:"objects,omitempty"`
+	ObjectSet    *graph.ObjectSetRef   `json:"objectSet,omitempty"`
+	SelectedEdge string                `json:"selectedEdge,omitempty"`
+	Scenario     *GraphScenarioContext `json:"scenario,omitempty"`
+}
+
+// GraphScenarioContext passes only UI stage selection and deterministic
+// simulation request parameters, never client-authored derivation records.
+type GraphScenarioContext struct {
+	Stage   string              `json:"stage,omitempty"`
+	Request *graph.QueryRequest `json:"request,omitempty"`
+	RuleID  string              `json:"ruleId,omitempty"`
+	LinkID  string              `json:"linkId,omitempty"`
 }
 
 type GraphOptions struct {
@@ -82,10 +94,12 @@ type GraphPreview struct {
 }
 
 const (
-	findPaths = "graph.find_paths"
-	expand    = "graph.expand"
-	penetrate = "graph.penetrate"
-	cycles    = "graph.cycles"
+	findPaths       = "graph.find_paths"
+	expand          = "graph.expand"
+	penetrate       = "graph.penetrate"
+	cycles          = "graph.cycles"
+	explainRule     = "graph.explain_rule"
+	verifyLinkBasis = "graph.verify_link_basis"
 )
 
 var graphSkills = []GraphSkill{
@@ -93,6 +107,8 @@ var graphSkills = []GraphSkill{
 	{ID: expand, Mode: "expand", Label: "展开关联", Hint: "选择起点，或输入对象名和要展开的关系"},
 	{ID: penetrate, Mode: "penetrate", Label: "加权溯源", Hint: "选择或输入要向上穿透的目标企业"},
 	{ID: cycles, Mode: "cycles", Label: "有向环检测", Hint: "输入参与主体，或查当前范围的全部闭环"},
+	{ID: explainRule, Mode: "explain_rule", Label: "解释规则命中", Hint: "选择或输入对象，解释标红、缺证或试算差额"},
+	{ID: verifyLinkBasis, Mode: "verify_link", Label: "核查关系依据", Hint: "输入关系/合同编号或关联主体，核查是否计入"},
 }
 
 type graphRuntime struct {
@@ -125,8 +141,15 @@ func (s *Service) GraphSkills(scope graph.Scope, presets []schema.GraphReasoning
 func (g *graphRuntime) catalog(scope graph.Scope, presets []schema.GraphReasoningPreset) []GraphSkill {
 	var result []GraphSkill
 	for _, d := range graphSkills {
+		isBasis := d.ID == explainRule || d.ID == verifyLinkBasis
 		if g.pilotTenant != "" && g.pilotTenant == scope.Tenant {
-			b, ok := function.RegisteredGraph(d.Mode)
+			var b function.GraphBinding
+			var ok bool
+			if isBasis {
+				b, ok = function.RegisteredGraphBasis(d.Mode)
+			} else {
+				b, ok = function.RegisteredGraph(d.Mode)
+			}
 			if !ok || b.SkillID != d.ID {
 				continue
 			}
@@ -134,7 +157,7 @@ func (g *graphRuntime) catalog(scope graph.Scope, presets []schema.GraphReasonin
 		} else if !g.engine.RuntimeReady(d.ID) {
 			continue
 		}
-		if d.ID == findPaths || d.ID == expand {
+		if d.ID == findPaths || d.ID == expand || isBasis {
 			result = append(result, d)
 			continue
 		}
@@ -157,6 +180,9 @@ type graphCall struct {
 }
 
 func (h graphHandler) Execute(ctx context.Context, in skill.NativeHandlerRequest) (*skill.NativeHandlerResult, error) {
+	if h.def.ID == explainRule || h.def.ID == verifyLinkBasis {
+		return executeBasisSkill(ctx, h.def, in)
+	}
 	call, ok := in.Payload["query"].(graphCall)
 	if !ok || call.req.Mode != h.def.Mode || in.SkillID != h.def.ID {
 		return nil, query.ErrInvalid
@@ -171,8 +197,14 @@ func (h graphHandler) Execute(ctx context.Context, in skill.NativeHandlerRequest
 func (g *graphRuntime) run(ctx context.Context, r Request, t *Turn, model ModelPair) (*GraphPreview, error) {
 	p, scope := r.Graph, r.GraphScope
 	if p.Domain == "" || p.Version == "" || len(p.Selected) > 300 || len(p.Objects) > 2 || len(p.Canvas) > 300 ||
-		len(p.Skill) > 128 || len(p.Preset) > 256 || p.Skill == "" && (len(p.Objects) != 0 || p.Preset != "") {
+		len(p.Skill) > 128 || len(p.Preset) > 256 || len(p.SelectedEdge) > 256 ||
+		p.Skill == "" && (len(p.Objects) != 0 || p.Preset != "") {
 		return nil, ErrInvalid
+	}
+	if sc := p.Scenario; sc != nil {
+		if len(sc.Stage) > 32 || len(sc.RuleID) > 128 || len(sc.LinkID) > 256 || (sc.Request != nil && sc.Request.Mode != "simulate") {
+			return nil, ErrInvalid
+		}
 	}
 	view, m, presets, err := g.service.PublishedView(scope)
 	if err != nil || m.Domain != p.Domain || m.Version != p.Version {
@@ -205,6 +237,13 @@ func (g *graphRuntime) run(ctx context.Context, r Request, t *Turn, model ModelP
 			return nil, ErrPageChanged
 		}
 	}
+	if p.Scenario != nil && task.ID != explainRule && task.ID != verifyLinkBasis {
+		t.Answer = "当前处于情景推演模式，仅支持「解释规则命中」与「核查关系依据」只读查证；如需查找路径或展开关联，请先退出情景推演。"
+		return nil, nil
+	}
+	if task.ID == explainRule || task.ID == verifyLinkBasis {
+		return g.runBasisSkill(ctx, r, t, view, m, scope, task, names, start)
+	}
 	var preset schema.GraphReasoningPreset
 	for _, v := range presets {
 		if v.ID == task.Preset {
@@ -223,9 +262,9 @@ func (g *graphRuntime) run(ctx context.Context, r Request, t *Turn, model ModelP
 		t.Answer = note
 		return nil, nil
 	}
+	req.AnchorID = anchor
 	var resp *graph.QueryResponse
 	if g.pilotTenant != "" && g.pilotTenant == scope.Tenant {
-		req.AnchorID = anchor
 		resp, err = function.InvokeGraph(ctx, view, scope, req, task.ID, task.FunctionID, task.FunctionVersion)
 		if err != nil {
 			return nil, errors.Join(ErrGraphQuery, err)
@@ -284,6 +323,9 @@ type graphPlan struct {
 
 func (p graphPlan) conditions(q graph.QueryRequest) string {
 	parts := []string{"全库"}
+	if q.AsOf != "" {
+		parts = append(parts, "截至 "+q.AsOf)
+	}
 	if len(q.ScopeNodeIDs) > 0 {
 		parts[0] = fmt.Sprintf("仅画布对象（%d）", len(q.ScopeNodeIDs))
 	}

@@ -9,7 +9,7 @@ import (
 	"dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // BusinessMapService 业务版图总览服务 — 提供 /api/cognitive/business-map/* 系列端点数据。

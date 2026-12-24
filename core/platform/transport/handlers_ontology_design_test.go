@@ -1,21 +1,22 @@
 package transport
 
 import (
-	"database/sql"
 	"encoding/json"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestOntologyDesignHTTP(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -24,7 +25,7 @@ func TestOntologyDesignHTTP(t *testing.T) {
 	base := snapshot.NewLive(&schema.OntologyModel{Domain: "sales", Version: "1", Governance: &schema.GovernanceDef{RiskTier: schema.RiskTierOperational}, EntityTypes: map[string]schema.EntityTypeDef{
 		"Company": {Alias: "企业", IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string", Required: true}}},
 	}})
-	design, err := ontologydesign.New(t.Context(), db, "sqlite", base)
+	design, err := ontologydesign.New(t.Context(), db, base)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -201,7 +202,8 @@ func TestOntologyDesignHTTP(t *testing.T) {
 }
 
 func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -223,7 +225,7 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 		},
 	}
 	live := snapshot.NewLive(model)
-	design, err := ontologydesign.New(t.Context(), db, "sqlite", live)
+	design, err := ontologydesign.New(t.Context(), db, live)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -298,5 +300,106 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	graphRaw := string(req("GET", "/api/cognitive/ontology/schema-graph", "", 200))
 	if !strings.Contains(graphRaw, `"统一社会信用代码"`) || !strings.Contains(graphRaw, `"LegalSubject"`) {
 		t.Fatalf("schema-graph did not project bound term_refs and interfaces: %s", graphRaw)
+	}
+}
+
+func TestOntologyDesignBlueprintsHTTPRoundtrip(t *testing.T) {
+	live := snapshot.NewLive(&schema.OntologyModel{
+		Domain:      "credit",
+		Version:     "0.1.0",
+		EntityTypes: map[string]schema.EntityTypeDef{},
+	})
+	db, err := testsupabase.Open(t, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	design, err := ontologydesign.New(t.Context(), db, live)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := NewHandler(Deps{OntologyDesign: design, Snapshot: live, PilotTenant: "T_BP"})
+	principal := authn.Principal{
+		TenantID:    "T_BP",
+		OrgID:       "O1",
+		Subject:     "fde_user",
+		Permissions: []string{"ontology:read", "ontology:write", "ontology:publish"},
+	}
+	req := func(method, path, payload string, want int) []byte {
+		t.Helper()
+		r := httptest.NewRequest(method, path, strings.NewReader(payload))
+		r = r.WithContext(authn.WithPrincipal(r.Context(), principal))
+		if payload != "" {
+			r.Header.Set("Content-Type", "application/json")
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != want {
+			t.Fatalf("%s %s = %d (%s), want %d", method, path, w.Code, w.Body.String(), want)
+		}
+		return w.Body.Bytes()
+	}
+
+	var draft designResponse
+	if err := json.Unmarshal(req("GET", designRoot, "", 200), &draft); err != nil {
+		t.Fatal(err)
+	}
+	var preview ontologydesign.BlueprintExtractResponse
+	if err := json.Unmarshal(req("POST", designRoot+"/blueprints/extract",
+		`{"name":"对公授信尽调","prose":"授信尽调进件、押品与租赁穿透、增信调整与独立审查封签","anchor_mode":"matter","check_catalog":true}`, 200), &preview); err != nil {
+		t.Fatal(err)
+	}
+
+	createBody, _ := json.Marshal(map[string]any{
+		"base":      draft.Base,
+		"revision":  0,
+		"key":       preview.Blueprint.ID,
+		"label":     preview.Blueprint.Name,
+		"blueprint": preview.Blueprint,
+	})
+	if err := json.Unmarshal(req("POST", designRoot+"/blueprints", string(createBody), 201), &draft); err != nil {
+		t.Fatal(err)
+	}
+	if len(draft.Blueprints) != 1 || draft.Blueprints[0].DataGapCount != 2 {
+		t.Fatalf("unexpected blueprint view after create: %+v", draft.Blueprints)
+	}
+
+	// KB02 diagnostic endpoint returns exact 2 DataGaps
+	diagRaw := string(req("GET", designRoot+"/blueprints/"+preview.Blueprint.ID+"/diagnose?revision=1", "", 200))
+	if !strings.Contains(diagRaw, `"data_gap_count":2`) {
+		t.Fatalf("expected data_gap_count=2 in diagnose response: %s", diagRaw)
+	}
+
+	// Publish blocked while DataGap > 0
+	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":1,"version":"1.0.0"}`, 422)
+
+	// Resolve both DataGaps and publish
+	bp := draft.Blueprints[0].BlueprintDef
+	for i := range bp.Materials {
+		bp.Materials[i].SlotBound = true
+	}
+	for i := range bp.SupplyBindings {
+		if bp.SupplyBindings[i].ID == "CollateralAsset.has_waiver_letter" {
+			bp.SupplyBindings[i].SupplySource = "doc"
+			bp.SupplyBindings[i].DocMaterialCode = "M78"
+			bp.SupplyBindings[i].SlotBound = true
+		}
+		if bp.SupplyBindings[i].ID == "material:M78" {
+			bp.SupplyBindings[i].SupplySource = "doc"
+			bp.SupplyBindings[i].SlotBound = true
+		}
+	}
+	patchBody, _ := json.Marshal(map[string]any{
+		"base":      draft.Base,
+		"revision":  1,
+		"key":       bp.ID,
+		"label":     bp.Name,
+		"blueprint": bp,
+	})
+	req("PATCH", designRoot+"/blueprints/"+bp.ID, string(patchBody), 200)
+	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":2,"version":"1.0.0"}`, 200)
+	if live.CurrentModel().Version != "1.0.0" || len(live.CurrentModel().Blueprints) != 1 {
+		t.Fatalf("live model not updated after blueprint publish: %+v", live.CurrentModel())
 	}
 }

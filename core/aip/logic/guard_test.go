@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestLogicGuardCollectsGoverningLogicAndRanksStrength(t *testing.T) {

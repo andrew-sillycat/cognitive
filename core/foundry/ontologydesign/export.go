@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"strings"
 
-	"dintal.io/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
 	"gopkg.in/yaml.v3"
 )
 

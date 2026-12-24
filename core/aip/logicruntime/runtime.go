@@ -4,16 +4,18 @@ package logicruntime
 import (
 	"context"
 	"crypto/rand"
-	"dintal.io/harvest/aip/logic"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"math"
+	"math/big"
 	"strconv"
 	"strings"
 	"time"
 
+	"dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type Runtime struct {
@@ -204,6 +206,14 @@ func comparisonValue(value any, kind string) (any, error) {
 				return v, nil
 			}
 		case "number", "integer":
+			if v, err := strconv.ParseInt(text, 10, 64); err == nil {
+				// Keep Integer editor literals within the UI's safe range.
+				// Typed facts from pinned operations retain the full int64 range.
+				if primitive(kind) == "integer" && (v < -9007199254740991 || v > 9007199254740991) {
+					return nil, invalid("integer editor literal outside safe range")
+				}
+				return v, nil
+			}
 			v, err := strconv.ParseFloat(text, 64)
 			if err == nil && matches(v, kind) {
 				return v, nil
@@ -216,6 +226,42 @@ func comparisonValue(value any, kind string) (any, error) {
 	}
 	return value, nil
 }
+
+// Numeric editor rules may compare an integer fact with a JSON number.
+// Do not round either operand to the representation of the other one.
+func compareEditorNumbers(a, b any) (int, error) {
+	number := func(v any) *big.Rat {
+		switch n := v.(type) {
+		case int:
+			return new(big.Rat).SetInt64(int64(n))
+		case int64:
+			return new(big.Rat).SetInt64(n)
+		case float64:
+			return new(big.Rat).SetFloat64(n)
+		}
+		return nil
+	}
+	left, right := number(a), number(b)
+	if left == nil || right == nil {
+		return 0, invalid("invalid numeric comparison")
+	}
+	return left.Cmp(right), nil
+}
+
+func exactFacts(facts map[string]any) bool {
+	integer := false
+	for _, v := range facts {
+		switch v.(type) {
+		case int64:
+			integer = true
+		case int, bool, string, float64, json.Number:
+		default:
+			return false
+		}
+	}
+	return integer
+}
+
 func matches(value any, kind string) bool {
 	if strings.HasSuffix(kind, "[]") {
 		items, ok := value.([]any)
@@ -248,6 +294,10 @@ func matches(value any, kind string) bool {
 		_, err := time.Parse(layout, text)
 		return err == nil
 	case "number", "integer":
+		switch value.(type) {
+		case int, int64:
+			return true
+		}
 		v, ok := value.(float64)
 		return ok && !math.IsNaN(v) && !math.IsInf(v, 0) && (primitive(kind) != "integer" || math.Trunc(v) == v && math.Abs(v) <= 9007199254740991)
 	}
@@ -270,29 +320,48 @@ func (r *Runtime) Run(ctx context.Context, space, id, actor string, inputs map[s
 }
 
 func (r *Runtime) RunPinned(ctx context.Context, space, id, pinned, actor string, inputs map[string]any, persist bool) (*logicassets.Run, error) {
-	active, err := r.Store.GetActive(ctx, space, id)
+	return r.runVersion(ctx, r.Store.Reader, space, id, pinned, actor, inputs, persist, false)
+}
+
+// RunTransactionalRule reuses the normal compiler, contract checks and execution.
+// No orchestration, external code, or writes outside the caller's transaction.
+func (r *Runtime) RunTransactionalRule(ctx context.Context, reader *logicassets.Reader, space, id, pinned, actor string, inputs map[string]any) (*logicassets.Run, error) {
+	if pinned == "" {
+		return nil, logicassets.ErrConflict
+	}
+	return r.runVersion(ctx, reader, space, id, pinned, actor, inputs, false, true)
+}
+func (r *Runtime) runVersion(ctx context.Context, reader *logicassets.Reader, space, id, pinned, actor string, inputs map[string]any, persist, ruleOnly bool) (*logicassets.Run, error) {
+	active, err := reader.GetActive(ctx, space, id)
 	if err != nil {
 		return nil, err
 	}
 	if pinned != "" && active.Version != pinned {
 		return nil, logicassets.ErrConflict
 	}
-	v, err := r.Store.GetVersion(ctx, space, id, active.Version)
+	v, err := reader.GetVersion(ctx, space, id, active.Version)
 	if err != nil {
 		return nil, err
+	}
+	if ruleOnly && (v.ID != id || v.Implementation.Kind != "rule") {
+		return nil, logicassets.ErrConflict
 	}
 	p, err := r.prepare(ctx, space, v, map[string]bool{})
 	if err != nil {
 		return nil, err
 	}
-	// Normalize into the JSON number model and detach caller-owned maps before execution.
-	raw, err := json.Marshal(inputs)
-	if err != nil {
-		return nil, invalid("inputs are not JSON")
-	}
+	// Scalar rules must not round-trip integer facts through JSON floats.
 	var facts map[string]any
-	if err = json.Unmarshal(raw, &facts); err != nil {
-		return nil, invalid("inputs are not an object")
+	if p.Code == nil && p.Graph == nil && exactFacts(inputs) {
+		facts = maps.Clone(inputs)
+	} else {
+		raw, err := json.Marshal(inputs)
+		if err != nil {
+			return nil, invalid("inputs are not JSON")
+		}
+		if err = json.Unmarshal(raw, &facts); err != nil {
+			return nil, invalid("inputs are not an object")
+		}
 	}
 	run := logicassets.Run{ID: rand.Text(), LogicID: id, Version: v.Version, Actor: actor, Status: "running", Inputs: facts, StartedAt: time.Now().UTC().Format("2006-01-02T15:04:05.000000000Z"), Trace: []logicassets.RunStep{{Stage: "resolve", Status: "completed", Detail: "immutable version " + v.Version}}}
 	run.Dependencies = p.Dependencies
@@ -392,7 +461,11 @@ func executeTrace(ctx context.Context, p *plan, facts map[string]any, trace *[]l
 		return output, nil
 	}
 	if p.Expression != "" {
-		output, err := logic.EvalExpression(p.Expression, facts)
+		evaluate := logic.EvalExpression
+		if exactFacts(facts) {
+			evaluate = logic.EvalExactExpression
+		}
+		output, err := evaluate(p.Expression, facts)
 		if err != nil {
 			return nil, err
 		}
@@ -409,18 +482,21 @@ func executeTrace(ctx context.Context, p *plan, facts map[string]any, trace *[]l
 		}
 		var ok bool
 		switch r.Operator {
-		case "eq":
-			expected, err := comparisonValue(r.Value, ports[r.Fact].Type)
+		case "eq", "gt":
+			kind := ports[r.Fact].Type
+			expected, err := comparisonValue(r.Value, kind)
 			if err != nil {
 				return nil, err
 			}
-			ok = value == expected
-		case "gt":
-			expected, err := comparisonValue(r.Value, ports[r.Fact].Type)
-			if err != nil {
-				return nil, err
+			if primitive(kind) == "integer" || primitive(kind) == "number" {
+				cmp, err := compareEditorNumbers(value, expected)
+				if err != nil {
+					return nil, err
+				}
+				ok = r.Operator == "eq" && cmp == 0 || r.Operator == "gt" && cmp > 0
+			} else {
+				ok = value == expected
 			}
-			ok = value.(float64) > expected.(float64)
 		case "contains":
 			expected, isString := r.Value.(string)
 			if !isString {

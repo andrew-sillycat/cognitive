@@ -8,14 +8,14 @@ import (
 
 	"dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestBusinessResourceCatalogMergesRealRegistriesByResourceRef(t *testing.T) {
 	updated := time.Date(2026, 7, 21, 9, 30, 0, 0, time.UTC)
 	data := datasupply.NewEmptyMemDataSupplyStore()
 	if err := data.Create(context.Background(), &datasupply.DataSourceRecord{
-		ID: "orders", Name: "订单库", Category: "db", Type: "PostgreSQL", Level: "read",
+		ID: "orders", Name: "订单库", Category: "db", Type: "Supabase", Level: "read",
 		Status: "ok", ConnectorRef: "connector.orders", Connection: map[string]any{"host": "orders.internal", "port": 5432},
 		Objects: []datasupply.DataSourceObject{{Name: "orders", Fields: []datasupply.DataSourceObjField{{Name: "id"}, {Name: "amount"}}}}, UpdatedAt: updated,
 	}); err != nil {

@@ -7,8 +7,8 @@ import (
 	"fmt"
 
 	kmclient "dintal.io/harvest/aip/kmclient"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // --- #16 实例语义内容入 RAGFlow（领域无关上传服务）---

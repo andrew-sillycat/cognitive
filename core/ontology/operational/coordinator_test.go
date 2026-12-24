@@ -3,16 +3,17 @@ package operational_test
 import (
 	"context"
 	"errors"
-	"path/filepath"
 	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
 
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 type recordingDomainApplier struct {
@@ -128,12 +129,13 @@ func creditDDTestModel() *schema.OntologyModel {
 
 func TestOperationalCoordinator_EndToEndGatesAcrossStores(t *testing.T) {
 	ctx := context.Background()
-	sqliteDB, err := sqlite.Open(ctx, "file:"+filepath.Join(t.TempDir(), "operational.sqlite"))
+	supabaseDB, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer sqliteDB.Close()
-	if err := sqlite.Migrate(ctx, sqliteDB); err != nil {
+	defer supabaseDB.Close()
+	if err := supabase.Migrate(ctx, supabaseDB); err != nil {
 		t.Fatal(err)
 	}
 
@@ -142,7 +144,7 @@ func TestOperationalCoordinator_EndToEndGatesAcrossStores(t *testing.T) {
 		store operational.Store
 	}{
 		{"memory_store", operational.NewMemoryStore()},
-		{"sql_store_sqlite", operational.NewSQLStore(sqliteDB)},
+		{"supabase", operational.NewSQLStore(supabaseDB)},
 	}
 
 	for _, tc := range stores {
@@ -558,12 +560,13 @@ func TestParseStoredTimestamp_PostgresFormats(t *testing.T) {
 
 func TestSealCaseVsConcurrentChildWrites_NeverProducesSealedCaseWithOpenBlockers(t *testing.T) {
 	ctx := context.Background()
-	sqliteDB, err := sqlite.Open(ctx, "file:"+filepath.Join(t.TempDir(), "race.sqlite")+"?_pragma=busy_timeout(5000)")
+	supabaseDB, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer sqliteDB.Close()
-	if err := sqlite.Migrate(ctx, sqliteDB); err != nil {
+	defer supabaseDB.Close()
+	if err := supabase.Migrate(ctx, supabaseDB); err != nil {
 		t.Fatal(err)
 	}
 
@@ -572,7 +575,7 @@ func TestSealCaseVsConcurrentChildWrites_NeverProducesSealedCaseWithOpenBlockers
 		store operational.Store
 	}{
 		{"memory", operational.NewMemoryStore()},
-		{"sqlite", operational.NewSQLStore(sqliteDB)},
+		{"supabase", operational.NewSQLStore(supabaseDB)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			coord := operational.NewCoordinator(operational.StaticModelProvider{Model: creditDDTestModel()}, tc.store, newRecordingDomainApplier())

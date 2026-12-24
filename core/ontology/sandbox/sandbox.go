@@ -35,10 +35,10 @@ import (
 	"sync"
 	"time"
 
-	"dintal.io/ontology/internal/memstore"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/internal/memstore"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ──────────────────────────────────────────────────────────────────────────────

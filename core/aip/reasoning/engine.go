@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"dintal.io/harvest/aip/skill"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // SchemaProvider 本体模型查询接口 — schema_list 目标直接读模型，不走 OAG。

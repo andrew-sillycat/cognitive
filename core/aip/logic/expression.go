@@ -167,6 +167,7 @@ func matchOp(s string) string {
 // 优先级（低→高）：|| < && < 比较 < 加减 < 乘除模 < 一元 < primary。
 
 type exprParser struct {
+	exact      bool
 	tokens     []exprToken
 	pos        int
 	facts      map[string]any
@@ -264,6 +265,9 @@ func (p *exprParser) parseComparison() (any, error) {
 		if p.analyze {
 			return nil, nil
 		}
+		if p.exact {
+			return exactBinary(t.text, left, right)
+		}
 		return compareValues(t.text, left, right)
 	}
 	return left, nil
@@ -297,6 +301,13 @@ func (p *exprParser) parseAdditive() (any, error) {
 			left = l + r
 			continue
 		}
+		if p.exact {
+			left, err = exactBinary(t.text, left, right)
+			if err != nil {
+				return nil, err
+			}
+			continue
+		}
 		lf, err1 := toFloat(left)
 		rf, err2 := toFloat(right)
 		if err1 != nil || err2 != nil {
@@ -327,6 +338,13 @@ func (p *exprParser) parseMultiplicative() (any, error) {
 		}
 		if p.analyze {
 			left = nil
+			continue
+		}
+		if p.exact {
+			left, err = exactBinary(t.text, left, right)
+			if err != nil {
+				return nil, err
+			}
 			continue
 		}
 		lf, err1 := toFloat(left)
@@ -377,6 +395,10 @@ func (p *exprParser) parseUnary() (any, error) {
 		if p.analyze {
 			return nil, nil
 		}
+		if p.exact {
+			zero, _ := exactFact(0)
+			return exactBinary("-", zero, v)
+		}
 		f, err := toFloat(v)
 		if err != nil {
 			return nil, fmt.Errorf("expression: 一元 - 需要数值操作数")
@@ -394,6 +416,9 @@ func (p *exprParser) parsePrimary() (any, error) {
 	switch t.kind {
 	case tokNumber:
 		p.next()
+		if p.exact {
+			return exactLiteral(t.text)
+		}
 		f, err := strconv.ParseFloat(t.text, 64)
 		if err != nil {
 			return nil, fmt.Errorf("expression: 非法数值 %q", t.text)
@@ -434,6 +459,9 @@ func (p *exprParser) parsePrimary() (any, error) {
 		v, ok := p.facts[t.text]
 		if !ok {
 			return nil, fmt.Errorf("expression: 字段 %q 在事实中缺失", t.text)
+		}
+		if p.exact {
+			return exactFact(v)
 		}
 		return normalizeFact(v), nil
 	default:
@@ -485,6 +513,9 @@ func (p *exprParser) parseCall(name string) (any, error) {
 			return nil, fmt.Errorf("expression: unsupported function or argument count: %s", name)
 		}
 		return nil, nil
+	}
+	if p.exact {
+		return exactCall(name, args)
 	}
 	return callWhitelistFn(name, args)
 }

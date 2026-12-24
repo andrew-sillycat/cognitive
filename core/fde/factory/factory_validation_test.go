@@ -8,7 +8,7 @@ import (
 	datasupplydomain "dintal.io/harvest/foundry/datasupply/domain"
 	datasupplyinfra "dintal.io/harvest/foundry/datasupply/infrastructure"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestFactoryValidationAllowsManualProjectWithoutDataset(t *testing.T) {

@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/quality"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/quality"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // VerdictProcessor 裁决处理器 — 执行审核裁决并更新实体状态

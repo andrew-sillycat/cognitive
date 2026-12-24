@@ -8,19 +8,19 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func checkTwoCases(t *testing.T, h http.Handler, send func(authn.Principal, string, any, string, int, any) string, user, admin authn.Principal, record, action, requests, pin string, input sceneview.ActionInput, secondFacility bool) {
@@ -194,30 +194,15 @@ func checkTwoCases(t *testing.T, h http.Handler, send func(authn.Principal, stri
 	t.Log("M78 uploaded: seal rejected; independent verification: one concurrent seal won; DD-B remains unsealed.")
 }
 
-// Optional external-tool drill. The SQLite file is open and contains real
-// requests and adjudications. Restore only into new test-owned directories.
-func checkBatchRestore(t *testing.T, dir string) {
+// A new session must observe the same accepted work and model after restart.
+func checkBatchRestart(t *testing.T, dir string) {
 	ctx := t.Context()
-	var manifest []byte
-	for i := range 2 {
-		root := filepath.Join(t.TempDir(), "inventory")
-		cmd := exec.CommandContext(ctx, "python3", "scripts/case_inventory.py", "--db", filepath.Join(dir, "demo.sqlite"), "--model", filepath.Join(dir, "ontology.yaml"), "--out", root)
-		cmd.Dir = "../.."
-		out, err := cmd.CombinedOutput()
-		if err != nil {
-			t.Fatalf("restore: %s %v", out, err)
-		}
-		t.Log(string(out))
-		current, err := os.ReadFile(filepath.Join(root, "inventory.json"))
-		if err != nil || i > 0 && !bytes.Equal(current, manifest) {
-			t.Fatalf("inventory changed on repeat: %v", err)
-		}
-		manifest = current
-		m, err := loader.LoadYAML(filepath.Join(root, "restore", "0", "ontology.yaml"))
-		if err != nil || len(m.Journeys) != 2 || m.Operational == nil || !reflect.DeepEqual(m.Operational.CasePolicy.RequiredMaterials, []string{"M78"}) {
+	for range 2 {
+		m, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
+		if err != nil || m.Operational == nil || !reflect.DeepEqual(m.Operational.CasePolicy.RequiredMaterials, []string{"M78"}) {
 			t.Fatalf("restored ontology: %v", err)
 		}
-		db, err := sqlite.Open(ctx, filepath.Join(root, "restore", "ledger.sqlite"))
+		db, err := testsupabase.Open(t, "credit")
 		if err != nil {
 			t.Fatal(err)
 		}

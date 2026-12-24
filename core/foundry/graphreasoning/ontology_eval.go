@@ -10,13 +10,14 @@ import (
 	"fmt"
 	"maps"
 	"math"
+	"math/big"
 	"slices"
 	"strconv"
 	"strings"
 
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func isLocalDemoScope(scope Scope) bool {
@@ -151,12 +152,11 @@ func cleanPropertyLabel(prop schema.PropertyDef, key string) string {
 }
 
 func formatMoneyWan(fen int64) string {
-	wan := float64(fen) / 1000000.0
-	return fmt.Sprintf("%.2f 万元", wan)
+	return big.NewRat(fen, 1000000).FloatString(2) + " 万元"
 }
 
 func formatRateBps(bps int64) string {
-	return fmt.Sprintf("%.2f%% (%d bps)", float64(bps)/100.0, bps)
+	return fmt.Sprintf("%s%% (%d bps)", big.NewRat(bps, 100).FloatString(2), bps)
 }
 
 func formatMetricDisplay(value any, outputType string) string {
@@ -181,10 +181,10 @@ func toInt64(v any) (int64, bool) {
 	case int:
 		return int64(typed), true
 	case float64:
-		if math.IsNaN(typed) || math.IsInf(typed, 0) || math.Abs(typed) > maxSafe {
+		if math.IsNaN(typed) || math.IsInf(typed, 0) || math.Abs(typed) > maxSafe || math.Trunc(typed) != typed {
 			return 0, false
 		}
-		return int64(math.Round(typed)), true
+		return int64(typed), true
 	default:
 		return 0, false
 	}
@@ -717,7 +717,8 @@ func filterStepsByRelations(steps []step, allowedRelations []string) []step {
 	return filtered
 }
 
-func resolveNodeInputs(model *schema.OntologyModel, fullGraph *graph, allSteps []step, node Node, inputNames, allowedRelations []string) (map[string]any, bool) {
+func resolveNodeInputs(model *schema.OntologyModel, fullGraph GraphView, allSteps []step, node Node, inputNames, allowedRelations []string) (map[string]any, inputBasis) {
+	var basis inputBasis
 	resolved := make(map[string]any, len(inputNames))
 	steps := filterStepsByRelations(allSteps, allowedRelations)
 	complete := len(inputNames) > 0
@@ -747,14 +748,15 @@ func resolveNodeInputs(model *schema.OntologyModel, fullGraph *graph, allSteps [
 		neighborNodes := make([]Node, 0, len(steps))
 		var neighborPropDef schema.PropertyDef
 		for _, st := range steps {
-			if seenNeighbor[st.next] {
-				continue
-			}
-			nb, ok := fullGraph.nodes[st.next]
+			nb, ok := fullGraph.node(st.next)
 			if !ok {
 				continue
 			}
 			if pDef, owns := entityOwnsProperty(model, nb.EntityType, name); owns {
+				basis.add(name, st.edge, nb, !seenNeighbor[st.next])
+				if seenNeighbor[st.next] {
+					continue
+				}
 				seenNeighbor[st.next] = true
 				neighborNodes = append(neighborNodes, nb)
 				neighborPropDef = pDef
@@ -773,7 +775,12 @@ func resolveNodeInputs(model *schema.OntologyModel, fullGraph *graph, allSteps [
 					complete = false
 					break
 				}
-				sum, _ = addSaturated(sum, num)
+				var overflow bool
+				sum, overflow = addSaturated(sum, num)
+				if overflow {
+					complete = false
+					break
+				}
 				validCount++
 			}
 			if validCount == len(neighborNodes) && validCount > 0 {
@@ -822,7 +829,8 @@ func resolveNodeInputs(model *schema.OntologyModel, fullGraph *graph, allSteps [
 		}
 		resolved[name] = firstVal
 	}
-	return resolved, complete
+	basis.complete = complete
+	return resolved, basis
 }
 
 func evalActionPrecondition(expr string, node Node, verdicts map[string]NodeRuleVerdict) (bool, string) {
@@ -899,7 +907,7 @@ func evalActionPrecondition(expr string, node Node, verdicts map[string]NodeRule
 	return b, ""
 }
 
-func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle *ontologyAssetBundle, fullGraph *graph, allSteps []step, facility Node, finance *schema.GraphReasoningFinance) int64 {
+func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle *ontologyAssetBundle, fullGraph GraphView, allSteps []step, finance *schema.GraphReasoningFinance) (int64, bool) {
 	var limitFn *functions.Definition
 	if finance.LimitFunction != "" {
 		for i := range bundle.CalcFunctions {
@@ -907,6 +915,9 @@ func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle
 				limitFn = &bundle.CalcFunctions[i]
 				break
 			}
+		}
+		if limitFn == nil || eval == nil || len(limitFn.Spec.Outputs) != 1 {
+			return 0, false
 		}
 	}
 	steps := filterStepsByRelations(allSteps, []string{finance.MitigationRelation})
@@ -916,7 +927,7 @@ func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle
 		if seen[st.next] {
 			continue
 		}
-		asset, ok := fullGraph.nodes[st.next]
+		asset, ok := fullGraph.node(st.next)
 		if !ok || asset.EntityType != finance.MitigantEntity {
 			continue
 		}
@@ -924,10 +935,16 @@ func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle
 		appraised, okA := toInt64(asset.Properties[finance.MitigantValueProperty])
 		capBps, okC := toInt64(asset.Properties[finance.MitigantCapProperty])
 		if !okA || appraised <= 0 {
-			continue
+			return 0, false
 		}
-		if !okC || capBps <= 0 {
+		if !okC {
+			if _, present := asset.Properties[finance.MitigantCapProperty]; present {
+				return 0, false
+			}
 			capBps = finance.DefaultCapBps
+		}
+		if capBps < 0 || capBps > 10000 {
+			return 0, false
 		}
 		var assetLimit int64
 		if eval != nil && limitFn != nil {
@@ -935,21 +952,30 @@ func computeEffectiveMitigationLimit(ctx context.Context, eval Evaluator, bundle
 				finance.MitigantValueProperty: appraised,
 				finance.MitigantCapProperty:   capBps,
 			})
-			if err == nil {
-				if v, ok := toInt64(out[limitFn.Spec.Outputs[0].Name]); ok {
-					assetLimit = v
-				}
+			if err != nil {
+				return 0, false
+			}
+			assetLimit, ok = toInt64(out[limitFn.Spec.Outputs[0].Name])
+			if !ok || assetLimit < 0 {
+				return 0, false
+			}
+		} else {
+			var err error
+			assetLimit, err = scaled(appraised, capBps, 10000)
+			if err != nil {
+				return 0, false
 			}
 		}
-		if assetLimit == 0 {
-			assetLimit, _ = scaled(appraised, capBps, 10000)
+		var overflow bool
+		totalLimit, overflow = addSaturated(totalLimit, assetLimit)
+		if overflow {
+			return 0, false
 		}
-		totalLimit, _ = addSaturated(totalLimit, assetLimit)
 	}
-	return totalLimit
+	return totalLimit, len(seen) > 0
 }
 
-func buildActionSuggestedParams(ctx context.Context, eval Evaluator, model *schema.OntologyModel, bundle *ontologyAssetBundle, fullGraph *graph, allSteps []step, act schema.ActionDef, node Node) map[string]any {
+func buildActionSuggestedParams(ctx context.Context, eval Evaluator, model *schema.OntologyModel, bundle *ontologyAssetBundle, fullGraph GraphView, allSteps []step, act schema.ActionDef, node Node) map[string]any {
 	params := map[string]any{}
 	switch act.ID {
 	case "confirm_collateral_ltv_margin":
@@ -958,7 +984,10 @@ func buildActionSuggestedParams(ctx context.Context, eval Evaluator, model *sche
 			break
 		}
 		finance.WarnBps, finance.BreachBps, finance.DefaultCapBps = cmp.Or(finance.WarnBps, defaultWarnBps), cmp.Or(finance.BreachBps, defaultBreachBps), cmp.Or(finance.DefaultCapBps, defaultWarnBps)
-		effectiveLimit := computeEffectiveMitigationLimit(ctx, eval, bundle, fullGraph, allSteps, node, finance)
+		effectiveLimit, ok := computeEffectiveMitigationLimit(ctx, eval, bundle, fullGraph, allSteps, finance)
+		if !ok {
+			return params
+		}
 		nominal, _ := toInt64(node.Properties["nominal_amount_fen"])
 		currentMargin, _ := toInt64(node.Properties["margin_ratio_bps"])
 		adjusted := effectiveLimit
@@ -1059,8 +1088,8 @@ func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *s
 		outPort := fn.Spec.Outputs[0]
 		outType := outPort.Type
 		formula := strings.TrimSpace(fn.Implementation.Source)
-		inputs, complete := resolveNodeInputs(model, fullGraph, nodeSteps, node, inputNames, nil)
-		metric := NodeFunctionMetric{
+		inputs, basis := resolveNodeInputs(model, fullGraph, nodeSteps, node, inputNames, nil)
+		metric := NodeFunctionMetric{basis: basis, version: fn.Spec.Version,
 			FunctionID: fn.Spec.ID,
 			Name:       cmp.Or(fn.Spec.Name, fn.Spec.ID),
 			OutputKey:  outPort.Name,
@@ -1070,7 +1099,7 @@ func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *s
 			Formula:    formula,
 			Inputs:     inputs,
 		}
-		if complete && svc.eval != nil {
+		if basis.complete && svc.eval != nil {
 			outputs, err := svc.eval.EvaluateFunction(ctx, bundle.Namespace, fn, inputs)
 			if err == nil {
 				rawVal := outputs[outPort.Name]
@@ -1095,8 +1124,8 @@ func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *s
 		if !ruleApplicableToEntity(model, node.EntityType, r.Meta) {
 			continue
 		}
-		inputs, complete := resolveNodeInputs(model, fullGraph, nodeSteps, node, r.Meta.Inputs, r.Meta.JoinedRelations)
-		verdict := NodeRuleVerdict{
+		inputs, basis := resolveNodeInputs(model, fullGraph, nodeSteps, node, r.Meta.Inputs, r.Meta.JoinedRelations)
+		verdict := NodeRuleVerdict{basis: basis,
 			RuleID:     r.Meta.ID,
 			Name:       r.Meta.Name,
 			Version:    r.Meta.Version,
@@ -1110,7 +1139,7 @@ func (svc *Service) enrichNodeWithAdj(ctx context.Context, scope Scope, model *s
 		case !r.Executable:
 			verdict.State = "inactive_draft"
 			verdict.Summary = "规则草稿尚未激活发布，仅供建模预审，不参与阻断判决"
-		case !complete:
+		case !basis.complete:
 			verdict.State = "missing_evidence"
 			verdict.Summary = "缺证停算：缺少必填实体属性或唯一关联事实，禁止按 0 折叠放行"
 			hasMissing = true
@@ -1198,7 +1227,7 @@ func shortViolationBadge(rule SkeletonRuleMeta, metrics []NodeFunctionMetric) st
 		for _, m := range metrics {
 			if m.FunctionID == "calc_collateral_ltv_bps" && m.State == "computed" {
 				if bps, ok := toInt64(m.Value); ok {
-					return fmt.Sprintf("阻断: LTV %.0f%%", float64(bps)/100.0)
+					return "阻断: LTV " + strings.TrimSuffix(big.NewRat(bps, 100).FloatString(2), ".00") + "%"
 				}
 			}
 		}

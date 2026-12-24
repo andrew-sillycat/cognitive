@@ -5,7 +5,7 @@ import (
 	"sync"
 
 	foundrygateway "dintal.io/harvest/foundry/gateway"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 type pipelineRuntimeGatewayStore struct {

@@ -12,7 +12,7 @@ type CollectorStore interface {
 	List(ctx context.Context) ([]Collector, error)
 }
 
-// MemCollectorStore 内存实现。MySQL/SQLite 适配器后续排期。
+// MemCollectorStore 内存实现。
 type MemCollectorStore struct {
 	mu sync.RWMutex
 	m  map[string]Collector

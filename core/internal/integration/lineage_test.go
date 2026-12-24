@@ -8,7 +8,7 @@ import (
 	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/foundry/lineage"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 保留旧 cognitive/lineage_prefixes_compat.go 的契约值，不扩大生产 API。

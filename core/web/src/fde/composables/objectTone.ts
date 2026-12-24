@@ -11,6 +11,7 @@ export type OntologyResourceKind =
   | 'action'
   | 'function'
   | 'journey'
+  | 'blueprint'
   | 'group'
 
 export const objectPalette = {
@@ -43,6 +44,7 @@ const resourceTones: Record<Exclude<OntologyResourceKind, 'object'>, string> = {
   action: '#d97706',
   function: '#7c3aed',
   journey: '#059669',
+  blueprint: '#1d4ed8',
   group: '#4f46e5',
 }
 
@@ -64,6 +66,7 @@ export const ontologyIconPaths: Record<string, string> = {
   action: 'M14 2 4 14h7l-1 8 10-12h-7Z',
   function: 'M14 4c-3-2-5 0-5.5 3L6 18c-.5 3-2 4-4 3M4 11h8M14 12l7 8M21 12l-7 8',
   journey: 'M6 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM18 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM8.5 4.5H16a3.75 3.75 0 0 1 0 7.5H8a3.75 3.75 0 0 0 0 7.5h7.5',
+  blueprint: 'M3 4h18v16H3zM3 9h18M3 15h18M9 4v16M15 4v16',
   group: 'M3 6h6l2 2h10v12H3zM3 12h18',
 }
 

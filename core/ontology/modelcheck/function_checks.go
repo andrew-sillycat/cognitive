@@ -3,7 +3,7 @@ package modelcheck
 import (
 	"strconv"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func checkFunctionIDs(m *schema.OntologyModel, r *ModelValidationReport) map[string]struct{} {

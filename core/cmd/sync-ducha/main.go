@@ -1,4 +1,4 @@
-// Command sync-ducha 从督查源库（ducha_system PostgreSQL）同步实例数据到认知中心 ontology 库。
+// Command sync-ducha 从督查源库（ducha_system Supabase）同步实例数据到认知中心 ontology 库。
 //
 // 按 model_pack ontology.yaml 的 bound_mappings.field_map 做字段映射，
 // 通过 ontology registry 接口写入 entity 表。幂等（基于 GUID 做 UPSERT）。
@@ -11,22 +11,20 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"github.com/jackc/pgx/v5"
 	"log"
 	"os"
 	"strings"
 	"time"
 
-	_ "github.com/jackc/pgx/v5/stdlib"
-
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
-	pgstore "dintal.io/ontology/store/postgres"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
+	pgstore "github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase/connection"
 )
 
 const (
-	defaultSrcDSN = "postgres://postgres@127.0.0.1:5432/ducha_system?sslmode=disable"
-	defaultDstDSN = "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable"
 	defaultModel  = "model_packs/ducha/ontology.yaml"
 	defaultTenant = ""
 )
@@ -41,8 +39,8 @@ type tableMapping struct {
 }
 
 func main() {
-	srcDSN := flag.String("src-dsn", envOr("SYNC_SRC_DSN", defaultSrcDSN), "Source database (ducha_system) DSN")
-	dstDSN := flag.String("dst-dsn", envOr("SYNC_DST_DSN", defaultDstDSN), "Destination database (dintal-ontology) DSN")
+	srcDSN := os.Getenv("SYNC_SOURCE_SUPABASE_DB_URL")
+	dstDSN := os.Getenv("SUPABASE_DB_URL")
 	modelPath := flag.String("model", envOr("SYNC_MODEL", defaultModel), "Path to ontology.yaml")
 	tenantID := flag.String("tenant", envOr("SYNC_TENANT", defaultTenant), "Tenant ID for synced entities")
 	dryRun := flag.Bool("dry-run", false, "Print SQL without executing")
@@ -58,13 +56,13 @@ func main() {
 
 	ctx := context.Background()
 
-	srcDB, err := sql.Open(pgstore.DriverName, *srcDSN)
+	srcDB, err := connection.Open(ctx, srcDSN, "")
 	if err != nil {
 		log.Fatalf("open source db: %v", err)
 	}
 	defer srcDB.Close()
 
-	dstDB, err := sql.Open(pgstore.DriverName, *dstDSN)
+	dstDB, err := pgstore.Open(ctx, dstDSN)
 	if err != nil {
 		log.Fatalf("open dest db: %v", err)
 	}
@@ -74,8 +72,7 @@ func main() {
 	for _, m := range mappings {
 		n, err := syncTable(ctx, srcDB, dstDB, m, *tenantID, *dryRun)
 		if err != nil {
-			log.Printf("ERROR sync %s → %s: %v", m.SourceTable, m.EntityType, err)
-			continue
+			log.Fatalf("sync %s → %s: %v", m.SourceTable, m.EntityType, err)
 		}
 		if n > 0 {
 			log.Printf("synced %s → %s: %d rows", m.SourceTable, m.EntityType, n)
@@ -86,7 +83,7 @@ func main() {
 	// 同步关系
 	relCount, err := syncRelations(ctx, srcDB, dstDB, model, *tenantID, *dryRun)
 	if err != nil {
-		log.Printf("ERROR sync relations: %v", err)
+		log.Fatalf("sync relations: %v", err)
 	}
 
 	log.Printf("done: %d entities, %d relations synced", totalSynced, relCount)
@@ -95,7 +92,7 @@ func main() {
 // buildMappings 从 model_pack 的 bound_mappings 解析所有 ds-ducha-01 的表映射。
 // 只同步 ds-ducha-01（督查编码系统本库），其余（组织人事系统、AI审核等）不从本库拉。
 func buildMappings(model *schema.OntologyModel) []tableMapping {
-	// 源库表名映射（ontology.yaml descriptor.object → 实际 MySQL 表名）
+	// 源库表名映射（ontology.yaml descriptor.object → Supabase 源表名）
 	objectToTable := map[string]string{
 		"DC_SPECIAL_ITEM":   "DC_THIRD_SPECIALITEM",
 		"DC_TASK":           "DC_THIRD_SPECIALITEMTASK",
@@ -197,14 +194,20 @@ func syncTable(ctx context.Context, srcDB, dstDB *sql.DB, m tableMapping, tenant
 		colSet["UNIT_GUID"] = true
 	}
 
-	query := fmt.Sprintf("SELECT %s FROM %s", strings.Join(cols, ", "), m.SourceTable)
+	// Supabase folds unquoted column names to lower case. Keep the
+	// original model names for rowMap and quote all source identifiers.
+	quoted := make([]string, len(cols))
+	for i, name := range cols {
+		quoted[i] = pgx.Identifier{strings.ToLower(name)}.Sanitize()
+	}
+	query := fmt.Sprintf("SELECT %s FROM %s", strings.Join(quoted, ", "), pgx.Identifier{strings.ToLower(m.SourceTable)}.Sanitize())
 	rows, err := srcDB.QueryContext(ctx, query)
 	if err != nil {
 		return 0, fmt.Errorf("query %s: %w", m.SourceTable, err)
 	}
 	defer rows.Close()
 
-	columns, _ := rows.Columns()
+	columns := cols
 	count := 0
 
 	for rows.Next() {
@@ -254,7 +257,10 @@ func syncTable(ctx context.Context, srcDB, dstDB *sql.DB, m tableMapping, tenant
 		// identity fields
 		identityFields := map[string]any{m.IdentityCol: id}
 
-		propsJSON, _ := json.Marshal(props)
+		propsJSON, err := json.Marshal(props)
+		if err != nil {
+			return count, err
+		}
 		identJSON, _ := json.Marshal(identityFields)
 		contentHash := fmt.Sprintf("%x", sha256.Sum256(propsJSON))[:16]
 
@@ -265,7 +271,7 @@ func syncTable(ctx context.Context, srcDB, dstDB *sql.DB, m tableMapping, tenant
 		}
 
 		// UPSERT
-		_, err := sqlutil.ExecPostgres(ctx, dstDB, `
+		res, err := sqlutil.ExecPostgres(ctx, dstDB, `
 			INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props, content_hash, seq, lifecycle_state, schema_version, fetched_at)
 			VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'active', '1.0', ?)
 			ON CONFLICT (id) DO UPDATE SET
@@ -274,9 +280,13 @@ func syncTable(ctx context.Context, srcDB, dstDB *sql.DB, m tableMapping, tenant
 				lifecycle_state = 'active',
 				fetched_at = EXCLUDED.fetched_at,
 				updated_at = NOW()
+            WHERE entity.tenant_id = EXCLUDED.tenant_id AND entity.entity_type = EXCLUDED.entity_type
 		`, id, m.EntityType, tenantID, m.SourceKey, identJSON, propsJSON, contentHash, time.Now())
 		if err != nil {
 			return count, fmt.Errorf("upsert %s id=%s: %w", m.EntityType, id, err)
+		}
+		if n, err := res.RowsAffected(); err != nil || n != 1 {
+			return count, fmt.Errorf("upsert %s rejected: object identity outside target scope", m.EntityType)
 		}
 		count++
 	}
@@ -319,20 +329,20 @@ func syncRelations(ctx context.Context, srcDB, dstDB *sql.DB, model *schema.Onto
 	count := 0
 	for _, spec := range specs {
 		rows, err := sqlutil.QueryPostgres(ctx, dstDB, `
-			SELECT id, props->>? as fk_val
+			SELECT id, props->>CAST(? AS text) as fk_val
 			FROM entity
 			WHERE entity_type = ? AND tenant_id = ?
-			  AND props->>? IS NOT NULL
+			  AND props->>CAST(? AS text) IS NOT NULL
 		`, spec.fkField, spec.toType, tenantID, spec.fkField)
 		if err != nil {
-			log.Printf("warning: query relations for %s: %v", spec.relType, err)
-			continue
+			return count, fmt.Errorf("query relations for %s: %w", spec.relType, err)
 		}
 
 		for rows.Next() {
 			var childID, parentID string
 			if err := rows.Scan(&childID, &parentID); err != nil {
-				continue
+				rows.Close()
+				return count, err
 			}
 			if parentID == "" || parentID == "null" {
 				continue
@@ -352,10 +362,14 @@ func syncRelations(ctx context.Context, srcDB, dstDB *sql.DB, model *schema.Onto
 				ON CONFLICT (relation_id) DO NOTHING
 			`, relID, tenantID, parentID, spec.relType, childID)
 			if err != nil {
-				log.Printf("warning: upsert relation %s: %v", relID, err)
-				continue
+				rows.Close()
+				return count, fmt.Errorf("upsert relation %s: %w", relID, err)
 			}
 			count++
+		}
+		if err := rows.Err(); err != nil {
+			rows.Close()
+			return count, err
 		}
 		rows.Close()
 	}

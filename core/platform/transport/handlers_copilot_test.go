@@ -2,7 +2,6 @@ package transport
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -11,21 +10,22 @@ import (
 	"strings"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const conversationsPath = "/api/copilot/conversations"
 
 func copilotDeps(t *testing.T, file string, model copilot.Model, relations ...schema.RelationDef) Deps {
 	t.Helper()
-	db, err := sql.Open("sqlite", file)
+	db, err := testsupabase.Open(t, file)
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -36,7 +36,7 @@ func copilotDeps(t *testing.T, file string, model copilot.Model, relations ...sc
 	if err != nil {
 		t.Fatal(err)
 	}
-	design, err := ontologydesign.New(t.Context(), db, "sqlite", snap)
+	design, err := ontologydesign.New(t.Context(), db, snap)
 	if err != nil {
 		t.Fatal(err)
 	}

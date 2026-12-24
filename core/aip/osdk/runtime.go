@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 	"slices"
 	"strings"
 
@@ -17,8 +18,8 @@ import (
 	"dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/logicassets"
 	scope "dintal.io/harvest/foundry/osdk"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
 )
 
 type Runtime struct {
@@ -61,21 +62,22 @@ func (runtime *Runtime) Open(ctx context.Context, cred scope.Credential, preview
 }
 
 type Request struct {
-	ObjectSet *query.ObjectSet `json:"objectSet,omitempty"`
-	Kind      string           `json:"kind"`
-	Object    string           `json:"objectType"`
-	ID        string           `json:"primaryKey"`
-	Target    string           `json:"targetId"`
-	Link      string           `json:"linkName"`
-	Size      *int             `json:"pageSize"`
-	Token     string           `json:"pageToken"`
-	API       string           `json:"apiName"`
-	Rule      string           `json:"ruleId"`
-	Action    string           `json:"actionId"`
-	Params    map[string]any   `json:"parameters"`
-	Inputs    map[string]any   `json:"inputs"`
-	Mode      string           `json:"mode"`
-	Key       string           `json:"-"`
+	Graph     *oag.QueryRequest `json:"graph,omitempty"`
+	ObjectSet *query.ObjectSet  `json:"objectSet,omitempty"`
+	Kind      string            `json:"kind"`
+	Object    string            `json:"objectType"`
+	ID        string            `json:"primaryKey"`
+	Target    string            `json:"targetId"`
+	Link      string            `json:"linkName"`
+	Size      *int              `json:"pageSize"`
+	Token     string            `json:"pageToken"`
+	API       string            `json:"apiName"`
+	Rule      string            `json:"ruleId"`
+	Action    string            `json:"actionId"`
+	Params    map[string]any    `json:"parameters"`
+	Inputs    map[string]any    `json:"inputs"`
+	Mode      string            `json:"mode"`
+	Key       string            `json:"-"`
 }
 type Page struct {
 	Data []instances.ScopedObject `json:"data"`
@@ -124,6 +126,11 @@ func (session *Session) Call(ctx context.Context, req Request) (any, error) {
 		req.Key = ""
 	}
 	switch req.Kind {
+	case "graph_query":
+		if req.Graph == nil || session.Preview && req.Graph.WantsEvidence() {
+			return nil, scope.Denied
+		}
+		return session.Store.QueryGraph(ctx, session.ResolvedApplication, session.Cred, *req.Graph)
 	case "object_set":
 		if !session.Cred.Has("objects:read") || req.ObjectSet == nil {
 			return nil, scope.Denied
@@ -207,7 +214,11 @@ func (session *Session) traversal(kind, id, name string) (instances.Selection, e
 	for _, link := range session.Catalog.Links {
 		peers, reverse := link.Peers(kind, name)
 		if len(peers) > 0 {
-			return instances.Selection{Types: peers, StartType: kind, StartID: id, Relation: link.Key, Reverse: reverse}, nil
+			members, err := session.Store.LinkReader(session.Cred.Tenant, session.ResolvedApplication)
+			if err != nil {
+				return instances.Selection{}, err
+			}
+			return instances.Selection{Executor: members, Types: peers, StartType: kind, StartID: id, Relation: link.Key, Reverse: reverse}, nil
 		}
 	}
 	return instances.Selection{}, scope.Denied

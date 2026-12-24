@@ -1,7 +1,6 @@
 package transport
 
 import (
-	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -9,16 +8,16 @@ import (
 	"io"
 	"mime"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"dintal.io/harvest/aip/copilot"
 	aipfunction "dintal.io/harvest/aip/function"
-	"dintal.io/harvest/aip/logicruntime"
-	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func writeGraphResult(w http.ResponseWriter, r *http.Request, out any, err error) {
@@ -32,7 +31,7 @@ func writeGraphResult(w http.ResponseWriter, r *http.Request, out any, err error
 		writeJSONStatus(w, 499, map[string]string{"message": "请求已取消"})
 	case errors.Is(err, sql.ErrNoRows):
 		fail(404, "对象、对象集或子图不存在或无权访问")
-	case errors.Is(err, graphreasoning.ErrConflict):
+	case errors.Is(err, graphreasoning.ErrConflict), errors.Is(err, graphreasoning.ErrScenarioInputChanged):
 		fail(409, err.Error())
 	case errors.Is(err, query.ErrInvalid), errors.Is(err, query.ErrGroups):
 		fail(400, "关系探索参数无效")
@@ -154,7 +153,15 @@ func (s *server) handleGraphInstances(w http.ResponseWriter, r *http.Request) {
 			rev = parsed
 		}
 		rootID := strings.TrimSpace(r.URL.Query().Get("rootId"))
-		out, err := svc.HydrateGraph(r.Context(), scope, id, rev, rootID)
+		at, err := graphreasoning.BusinessTime(r.URL.Query().Get("as_of"))
+		if err != nil {
+			writeGraphResult(w, r, nil, err)
+			return
+		}
+		if at.IsZero() {
+			at = time.Now().UTC()
+		}
+		out, err := svc.HydrateGraphAt(r.Context(), scope, id, rev, rootID, at)
 		writeGraphResult(w, r, out, err)
 		return
 	}
@@ -177,6 +184,42 @@ func (s *server) handleGraphInstances(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	out, err := svc.SaveGraph(r.Context(), scope, req.Graph, req.Action == "archive")
+	writeGraphResult(w, r, out, err)
+}
+
+func (s *server) handleGraphScenarioInputs(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	reader, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
+	svc := s.deps.GraphReasoning
+	if svc == nil {
+		writeJSONStatus(w, 503, map[string]string{"message": "关系探索服务未启用"})
+		return
+	}
+	// Never turn a malformed or misspelled canvas scope into tenant-wide access.
+	q, err := url.ParseQuery(r.URL.RawQuery)
+	if err != nil {
+		writeGraphResult(w, r, nil, query.ErrInvalid)
+		return
+	}
+	for key, values := range q {
+		switch key {
+		case "scopeNodeId":
+			continue
+		case "id", "entityType", "preset", "as_of":
+			if len(values) == 1 {
+				continue
+			}
+		}
+		writeGraphResult(w, r, nil, query.ErrInvalid)
+		return
+	}
+	out, err := svc.ScenarioInputs(r.Context(), objectScope(reader), graphreasoning.ScenarioInputsRequest{
+		ID: q.Get("id"), EntityType: q.Get("entityType"), Preset: q.Get("preset"),
+		AsOf: q.Get("as_of"), ScopeNodeIDs: q["scopeNodeId"],
+	})
 	writeGraphResult(w, r, out, err)
 }
 
@@ -231,67 +274,4 @@ func (s *server) handleGraphNodeSearch(w http.ResponseWriter, r *http.Request) {
 		r.URL.Query().Get("interface"),
 	)
 	writeGraphResult(w, r, map[string]any{"nodes": nodes}, err)
-}
-
-type graphEvaluator struct {
-	functions *functions.Service
-	runtime   *logicruntime.Runtime
-}
-
-func (adapter graphEvaluator) EvaluateFunction(ctx context.Context, namespace string, def functions.Definition, inputs map[string]any) (map[string]any, error) {
-	if adapter.functions == nil {
-		return nil, query.ErrInvalid
-	}
-	values := make(map[string]any, len(inputs))
-	for k, v := range inputs {
-		switch typed := v.(type) {
-		case int64:
-			v = float64(typed)
-		case int:
-			v = float64(typed)
-		}
-		values[k] = v
-	}
-	run, err := aipfunction.EvaluateDefinition(ctx, adapter.functions, namespace, def, values)
-	if err != nil {
-		if adapter.functions.ValidateValues(ctx, namespace, def.Spec.Inputs, values) == nil {
-			run, err = aipfunction.Evaluate(ctx, def.Spec, values)
-		}
-	}
-	if err != nil || run == nil {
-		return nil, cmp.Or(err, query.ErrInvalid)
-	}
-	return run.Outputs, nil
-}
-
-func (adapter graphEvaluator) EvaluateRule(ctx context.Context, namespace, ruleID, version, actor string, inputs map[string]any) (bool, error) {
-	if adapter.runtime == nil {
-		return false, query.ErrInvalid
-	}
-	values := make(map[string]any, len(inputs))
-	for k, v := range inputs {
-		switch typed := v.(type) {
-		case int64:
-			v = float64(typed)
-		case int:
-			v = float64(typed)
-		}
-		values[k] = v
-	}
-	run, err := adapter.runtime.RunPinned(ctx, namespace, ruleID, version, actor, values, false)
-	if err != nil {
-		return false, err
-	}
-	if run == nil || run.Status != "completed" || (version != "" && run.Version != version) {
-		return false, query.ErrInvalid
-	}
-	out := run.Output
-	if obj, ok := out.(map[string]any); ok {
-		out = obj["matched"]
-	}
-	matched, ok := out.(bool)
-	if !ok {
-		return false, query.ErrInvalid
-	}
-	return matched, nil
 }

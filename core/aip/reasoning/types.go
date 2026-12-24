@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 type Goal string

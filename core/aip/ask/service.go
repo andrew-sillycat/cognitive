@@ -11,9 +11,6 @@ import (
 )
 
 // QAIndexRecord 是问答索引一行，后端无关。
-// 旧实现直接复用 ontology store/mysql.QAIndexRecord，使 QAIndexWriter 与 mysql 后端耦合；
-// 认知中心切 sqlite 后改为本地类型，由各后端装配层（cmd 层薄适配器）在 mysql/sqlite
-// 的同名 record 之间翻译。字段与两侧 store 的 QAIndexRecord 逐字一致。
 type QAIndexRecord struct {
 	TraceID    string
 	TenantID   string

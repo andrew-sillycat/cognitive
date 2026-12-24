@@ -14,8 +14,8 @@ const (
 	Relation Kind = "relation"
 )
 
-// A relation with an empty property denotes the edge itself. Its only edit
-// is exclusion (nil). A property edit must preserve the existing scalar type.
+// An empty property excludes a relation or backing object from a projection.
+// A property edit must preserve the existing scalar type.
 type Target struct {
 	Kind     Kind
 	ID       string

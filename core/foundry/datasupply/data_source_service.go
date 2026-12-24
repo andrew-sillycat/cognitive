@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // DataSourceService 数据源注册表服务 — B-01/B-02 端点数据。

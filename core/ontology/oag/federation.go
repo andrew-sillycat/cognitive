@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const (
@@ -189,7 +189,7 @@ func (s *Service) resolvePlanEntityTypes(ctx context.Context, request QueryReque
 	if len(types) == 0 {
 		for _, objectID := range request.Target.ObjectIDs {
 			entity, err := s.registry.Get(ctx, objectID)
-			if err != nil || entity == nil {
+			if err != nil || entity == nil || !tenantAllowed(entity.TenantID, request.Constraints.TenantID) {
 				continue
 			}
 			if _, duplicate := seen[entity.EntityType]; duplicate {
@@ -305,6 +305,21 @@ func (s *Service) executeFederatedPlan(ctx context.Context, request QueryRequest
 		if selectedInline[step.EntityType] == nil {
 			selectedInline[step.EntityType] = map[string]struct{}{}
 		}
+		if s.currentModel != nil && !explicitSelection {
+			// An active release may drop an inline field while older data is
+			// still in the ledger. Resolve the visible fields once per type.
+			def := s.ontology.EntityTypes[step.EntityType]
+			if err := def.NormalizeObjectFeatures(); err != nil {
+				return nil, nil, err
+			}
+			for name, prop := range def.Properties {
+				prop.NormalizeFederatedFeature()
+				if prop.Carrier == schema.CarrierInline && prop.Scope != "type" {
+					selectedInline[step.EntityType][name] = struct{}{}
+				}
+			}
+			continue
+		}
 		for _, feature := range step.Features {
 			selectedInline[step.EntityType][feature] = struct{}{}
 		}
@@ -315,7 +330,7 @@ func (s *Service) executeFederatedPlan(ctx context.Context, request QueryRequest
 	order := make([]string, 0, len(entities))
 	for _, entity := range entities {
 		entity.NormalizeFeatureStorage()
-		view := objectView(entity, selectedInline[entity.EntityType], explicitSelection)
+		view := objectView(entity, selectedInline[entity.EntityType], explicitSelection || s.currentModel != nil)
 		view.SchemaReleaseRef = firstNonEmpty(entity.SchemaReleaseRef, plan.ReleaseRef)
 		entityByID[entity.ID] = entity
 		viewByID[entity.ID] = &view

@@ -11,9 +11,9 @@ import (
 	"dintal.io/harvest/aip/intent/planner"
 	"dintal.io/harvest/aip/kmclient"
 	"dintal.io/harvest/aip/trace"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ensure interface compliance

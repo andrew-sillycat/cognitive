@@ -2,7 +2,10 @@
 // to Cognitive's HTTP application layer.
 package authn
 
-import "context"
+import (
+	"context"
+	"strings"
+)
 
 // Principal is the authenticated caller derived from a verified OIDC token.
 // TenantID, OrgID and Subject are security boundaries and must never be filled
@@ -22,6 +25,24 @@ type Principal struct {
 	// particular Action or object instance.
 	ActionScopes []string `json:"action_scopes,omitempty"`
 	ObjectScopes []string `json:"object_scopes,omitempty"`
+}
+
+// AllowsAction applies optional resource restrictions in addition to route
+// permissions, tenant, branch and reviewer checks. Empty claims are unrestricted.
+func (p Principal) AllowsAction(action, kind, id string) bool {
+	matches := func(scopes []string, ref string) bool {
+		if len(scopes) == 0 {
+			return true
+		}
+		for _, scope := range scopes {
+			scope = strings.TrimSpace(scope)
+			if scope == "*" || scope == ref || strings.HasSuffix(scope, ":*") && strings.HasPrefix(ref, strings.TrimSuffix(scope, "*")) {
+				return true
+			}
+		}
+		return false
+	}
+	return action != "" && kind != "" && id != "" && matches(p.ActionScopes, action) && matches(p.ObjectScopes, kind+":"+id)
 }
 
 // HasRole reports whether the verified principal has a Keycloak realm role.

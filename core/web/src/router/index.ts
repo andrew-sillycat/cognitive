@@ -103,6 +103,16 @@ const routes: RouteRecordRaw[] = [
         redirect: { name: 'CognitiveAiWorkbench' }
       },
       {
+        path: 'solution-designer',
+        name: 'CognitiveSolutionDesigner',
+        component: () => import('@/fde/views/BusinessBlueprintsView.vue')
+      },
+      {
+        path: 'ontology/blueprints',
+        name: 'CognitiveBusinessBlueprints',
+        redirect: to => ({ name: 'CognitiveSolutionDesigner', query: to.query })
+      },
+      {
         path: 'ontology/definitions',
         name: 'CognitiveOntologyDefinitionLibrary',
         component: () => import('@/fde/views/OntologyDefinitionLibraryView.vue')
@@ -249,10 +259,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'map/entity/:entityType/property/:propertyKey',
         name: 'CognitivePropertyDetail',
-        redirect: to => ({
-          name: 'CognitiveOntologyDesign',
-          query: { copilotEntity: String(to.params.entityType), property: String(to.params.propertyKey) }
-        })
+        component: () => import('@/fde/views/PropertyDetailPlaceholderView.vue')
       },
       {
         path: 'map/entity/:entityType/sources/file/:assetId',

@@ -1,17 +1,18 @@
 package sceneview
 
 import (
-	"database/sql"
 	"errors"
 	"os"
 	"slices"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func sampleService(t *testing.T) (*Service, *snapshot.Live) {
@@ -24,14 +25,18 @@ func sampleService(t *testing.T) (*Service, *snapshot.Live) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	db.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = db.Close() })
 	live := snapshot.NewLive(m)
-	s, err := New(t.Context(), db, "sqlite", live)
+	if err := supabase.Migrate(t.Context(), db); err != nil {
+		t.Fatal(err)
+	}
+	s, err := New(t.Context(), db, live)
 	if err != nil {
 		t.Fatal(err)
 	}

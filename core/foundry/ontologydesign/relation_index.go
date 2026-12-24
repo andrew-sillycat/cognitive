@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Build one reverse index per draft. Reading a list must not run the full

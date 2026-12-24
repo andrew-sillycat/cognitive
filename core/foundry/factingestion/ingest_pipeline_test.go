@@ -11,7 +11,7 @@ import (
 
 	"dintal.io/harvest/foundry/pipeline"
 	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestIngestPipelineDefinition_EditSaveValidate(t *testing.T) {

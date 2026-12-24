@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"fmt"
 	"time"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // ChunkBinding 把稳定业务 ID 映射到 RAGFlow 内部 ID。
@@ -22,11 +24,11 @@ type ChunkBinding struct {
 }
 
 type BindingStore struct {
-	db *sql.DB
+	db *sqlutil.DB
 }
 
 func NewBindingStore(ctx context.Context, db *sql.DB) (*BindingStore, error) {
-	s := &BindingStore{db: db}
+	s := &BindingStore{db: sqlutil.Wrap(db)}
 	if err := s.migrate(ctx); err != nil {
 		return nil, err
 	}

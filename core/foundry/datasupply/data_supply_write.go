@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // --- T-005-B 数据供给写操作 E-08~E-12 ---

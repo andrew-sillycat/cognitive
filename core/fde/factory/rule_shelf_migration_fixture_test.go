@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // factory_validation_test.go 的真实经济增长方案 fixture；迁自 cognitive/rule_shelf_fixture_test.go。

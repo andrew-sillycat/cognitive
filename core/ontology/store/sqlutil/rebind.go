@@ -3,38 +3,9 @@ package sqlutil
 import (
 	"context"
 	"database/sql"
-	"fmt"
 	"strconv"
 	"strings"
 )
-
-// Dialect 表示关系型持久化后端方言（生产 PostgreSQL + 本地/单测 SQLite）。
-type Dialect string
-
-const (
-	DialectPostgres Dialect = "postgres"
-	DialectSQLite   Dialect = "sqlite"
-)
-
-// DetectDialect 通过检查 database/sql 驱动类型名无网络往返地识别方言，避免在 PostgreSQL 服务端产生探测报错日志。
-func DetectDialect(db *sql.DB) Dialect {
-	if db == nil {
-		return DialectPostgres
-	}
-	driverType := strings.ToLower(fmt.Sprintf("%T", db.Driver()))
-	if strings.Contains(driverType, "sqlite") {
-		return DialectSQLite
-	}
-	return DialectPostgres
-}
-
-// Rebind 按目标方言将 SQL 中的 ? 占位符转换为对应引擎格式（SQLite 保留 ?，PostgreSQL 转换为 $1, $2, ...）。
-func Rebind(dialect Dialect, query string) string {
-	if dialect == DialectSQLite {
-		return query
-	}
-	return RebindPostgres(query)
-}
 
 // RebindPostgres 词法安全地将 SQL 语句中字面量/标识符/注释之外的 ? 顺序替换为 PostgreSQL 的 $1, $2, ...。
 // 若需输出字面量问号运算符（不推荐，建议优先使用 jsonb_exists 函数），可书写 ?? 转义为单个 ?。
@@ -188,39 +159,28 @@ func QueryRowPostgres(ctx context.Context, ex Executor, query string, args ...an
 	return ex.QueryRowContext(ctx, RebindPostgres(query), args...)
 }
 
-// DB 是方言自适应的 *sql.DB 包装器：SQLite 下保留 ?，PostgreSQL 下自动重绑定为 $1..$N。
+// DB 是Supabase SQL的 *sql.DB 包装器，自动重绑定为 $1..$N。
 type DB struct {
-	raw     *sql.DB
-	dialect Dialect
+	raw *sql.DB
 }
 
-// Wrap 构造方言自适应数据库包装器。
+// Wrap 构造Supabase SQL数据库包装器。
 func Wrap(db *sql.DB) *DB {
-	return &DB{raw: db, dialect: DetectDialect(db)}
+	return &DB{raw: db}
 }
 
-// WrapWithDialect 按指定方言构造包装器（"sqlite" 为 SQLite，其余按 PostgreSQL 重绑定）。
-func WrapWithDialect(db *sql.DB, dialect string) *DB {
-	d := DialectPostgres
-	if dialect == string(DialectSQLite) {
-		d = DialectSQLite
-	}
-	return &DB{raw: db, dialect: d}
-}
-
-func (w *DB) Raw() *sql.DB     { return w.raw }
-func (w *DB) Dialect() Dialect { return w.dialect }
+func (w *DB) Raw() *sql.DB { return w.raw }
 
 func (w *DB) ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error) {
-	return w.raw.ExecContext(ctx, Rebind(w.dialect, query), args...)
+	return w.raw.ExecContext(ctx, RebindPostgres(query), args...)
 }
 
 func (w *DB) QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error) {
-	return w.raw.QueryContext(ctx, Rebind(w.dialect, query), args...)
+	return w.raw.QueryContext(ctx, RebindPostgres(query), args...)
 }
 
 func (w *DB) QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row {
-	return w.raw.QueryRowContext(ctx, Rebind(w.dialect, query), args...)
+	return w.raw.QueryRowContext(ctx, RebindPostgres(query), args...)
 }
 
 func (w *DB) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) {
@@ -228,27 +188,25 @@ func (w *DB) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Tx{raw: tx, dialect: w.dialect}, nil
+	return &Tx{raw: tx}, nil
 }
 
-// Tx 是方言自适应的 *sql.Tx 包装器。
+// Tx 是Supabase SQL的 *sql.Tx 包装器。
 type Tx struct {
-	raw     *sql.Tx
-	dialect Dialect
+	raw *sql.Tx
 }
 
 func (t *Tx) ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error) {
-	return t.raw.ExecContext(ctx, Rebind(t.dialect, query), args...)
+	return t.raw.ExecContext(ctx, RebindPostgres(query), args...)
 }
 
 func (t *Tx) QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error) {
-	return t.raw.QueryContext(ctx, Rebind(t.dialect, query), args...)
+	return t.raw.QueryContext(ctx, RebindPostgres(query), args...)
 }
 
 func (t *Tx) QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row {
-	return t.raw.QueryRowContext(ctx, Rebind(t.dialect, query), args...)
+	return t.raw.QueryRowContext(ctx, RebindPostgres(query), args...)
 }
 
-func (t *Tx) Dialect() Dialect { return t.dialect }
-func (t *Tx) Commit() error    { return t.raw.Commit() }
-func (t *Tx) Rollback() error  { return t.raw.Rollback() }
+func (t *Tx) Commit() error   { return t.raw.Commit() }
+func (t *Tx) Rollback() error { return t.raw.Rollback() }

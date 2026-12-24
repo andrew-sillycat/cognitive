@@ -2,21 +2,21 @@ package entityworkbench
 
 import (
 	"context"
-	"database/sql"
 	"path/filepath"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestSQLEntityTypeProposalStorePersistsAcrossReopen(t *testing.T) {
 	ctx := context.Background()
 	dbPath := filepath.Join(t.TempDir(), "entity-proposals.db")
-	db, err := sql.Open("sqlite", dbPath)
+	db, err := testsupabase.Open(t, dbPath)
+
 	if err != nil {
 		t.Fatal(err)
 	}
-	store, err := NewSQLEntityTypeProposalStore(ctx, db, PipelineStoreSQLite)
+	store, err := NewSQLEntityTypeProposalStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -31,12 +31,13 @@ func TestSQLEntityTypeProposalStorePersistsAcrossReopen(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reopenedDB, err := sql.Open("sqlite", dbPath)
+	reopenedDB, err := testsupabase.Open(t, dbPath)
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer reopenedDB.Close()
-	reopened, err := NewSQLEntityTypeProposalStore(ctx, reopenedDB, PipelineStoreSQLite)
+	reopened, err := NewSQLEntityTypeProposalStore(ctx, reopenedDB)
 	if err != nil {
 		t.Fatal(err)
 	}

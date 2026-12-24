@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // EntityUsage describes a downstream ontology or application asset referencing
@@ -35,6 +35,13 @@ type ViewSummary struct {
 type ViewStore interface {
 	InspectViews(ctx context.Context, tenant, org string, active, candidate *schema.OntologyModel) ([]ViewSummary, error)
 	CarryForwardViews(ctx context.Context, tenant, org string, active, candidate *schema.OntologyModel) (int, error)
+}
+
+// SolutionViewProvisioner is an optional capability of ViewStore that compiles
+// and publishes executable multi-stage SceneView workbenches when a Solution
+// Designer blueprint is published.
+type SolutionViewProvisioner interface {
+	ProvisionSolutionViews(ctx context.Context, tenant, org string, model *schema.OntologyModel) ([]string, error)
 }
 
 func (s *Service) WithViewStore(v ViewStore) *Service {

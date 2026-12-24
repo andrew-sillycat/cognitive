@@ -14,8 +14,8 @@ import (
 
 	"dintal.io/harvest/foundry/instances"
 	scope "dintal.io/harvest/foundry/osdk"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type Edit struct {

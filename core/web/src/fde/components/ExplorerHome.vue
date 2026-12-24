@@ -1456,6 +1456,8 @@ html[data-theme='dark'] .layout {
 /* Main Workspace */
 .workspace {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   padding: 14px 18px 24px;
   background: var(--canvas);
 }
@@ -1540,7 +1542,10 @@ html[data-theme='dark'] .layout {
 
 /* STAGE 1: CLEAN HOME HUB */
 .home-hub {
-  max-width: 1160px;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+  align-content: start;
   padding: 8px 10px;
   display: grid;
   gap: 16px;
@@ -1751,7 +1756,9 @@ html[data-theme='dark'] .layout {
 
 /* STAGE 2: SINGLE-ROW TOKEN QUERY BAR + TABLE + PREVIEW */
 .list-workspace {
-  display: grid;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
@@ -2051,10 +2058,11 @@ html[data-theme='dark'] .layout {
 
 /* Split Data Table + Preview Panel */
 .split-pane {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
   gap: 12px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .split-pane.no-preview {

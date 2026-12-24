@@ -1,17 +1,17 @@
 package ontologydesign
 
 import (
-	"database/sql"
 	"errors"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func exampleModel() *schema.OntologyModel {
@@ -26,13 +26,14 @@ func exampleModel() *schema.OntologyModel {
 
 func openStore(t *testing.T, path string, snap snapshot.Provider) *Service {
 	t.Helper()
-	db, err := sql.Open("sqlite", path)
+	db, err := testsupabase.Open(t, path)
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	db.SetMaxOpenConns(1)
 	t.Cleanup(func() { _ = db.Close() })
-	s, err := New(t.Context(), db, "sqlite", snap)
+	s, err := New(t.Context(), db, snap)
 	if err != nil {
 		t.Fatal(err)
 	}

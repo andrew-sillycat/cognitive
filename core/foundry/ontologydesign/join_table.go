@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/datasupply/domain"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type datasetWriter interface {

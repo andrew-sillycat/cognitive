@@ -24,7 +24,9 @@ func compact(text string) string {
 }
 
 var (
-	pathIntent   = regexp.MustCompile(`^(?:从|查|查看|查询).+(?:到|至).+|路径|最短路|几跳|怎么连|怎么关联|如何关联|如何连接|什么关系|有何关系|有关系吗|之间的关系|什么联系|什么关联|关联链|关系链|怎么到|怎么联系|有何关联|有什么联系`)
+	explainRuleIntent = regexp.MustCompile(`为什么.*(?:标红|违规|超限|阻断|拦截|告警|未评估|未通过|通过)|(?:标红|违规|超限|阻断|红线|规则命中|规则判定).*(?:原因|依据|为什么|怎么算)|解释规则|规则为什么`)
+	verifyLinkIntent  = regexp.MustCompile(`算进去了[吗么]?|计入了[吗么]?|算入.*了[吗么]?|有没有算进去|有没有计入|核查关系依据|凭什么说.*(?:拥有|持有|担保|抵押)|这笔(?:担保|关系|抵押|合同).*(?:算|计入|有效|依据)`)
+	pathIntent        = regexp.MustCompile(`^(?:从|查|查看|查询).+(?:到|至).+|路径|最短路|几跳|怎么连|怎么关联|如何关联|如何连接|什么关系|有何关系|有关系吗|之间的关系|什么联系|什么关联|关联链|关系链|怎么到|怎么联系|有何关联|有什么联系`)
 	cycleIntent  = regexp.MustCompile(`互保|闭环|担保环|循环担保|环形担保|担保圈`)
 	traceIntent  = regexp.MustCompile(`股权穿透|穿透股权|穿透一下|穿透分析|股东|持股|受益比例|股权结构|实际控制人|穿透|股权比例|[0-9]%怎么来|[0-9]%怎么算`)
 	expandIntent = regexp.MustCompile(`展开|扩展关联|探索关联|关联对象|关联了谁|关联了哪些|邻居|一度关系|对外担保了|担保了谁|担保了哪些|直接关联|关联企业|有哪些关联|有哪些关系`)
@@ -36,6 +38,10 @@ var (
 
 func guessSkill(text string) string {
 	switch {
+	case explainRuleIntent.MatchString(text):
+		return explainRule
+	case verifyLinkIntent.MatchString(text):
+		return verifyLinkBasis
 	case pathIntent.MatchString(text):
 		return findPaths
 	case cycleIntent.MatchString(text):
@@ -234,6 +240,38 @@ func objectTerms(text string, d GraphSkill) []string {
 			text = text[:i]
 		}
 		return []string{trimName(strings.TrimSpace(text))}
+	case explainRule:
+		text = explainRuleIntent.ReplaceAllString(text, " ")
+		if i := strings.Index(text, " "); i > 0 {
+			text = text[:i]
+		}
+		cleaned := trimName(strings.TrimSpace(text))
+		if cleaned == "" || hasAny(cleaned, "调到", "降至", "涨到", "下调") {
+			return nil
+		}
+		return []string{cleaned}
+	case verifyLinkBasis:
+		if regexp.MustCompile(`^(?:这笔|这条|该笔|该条|选中的|当前)(?:对外担保|担保|关系|抵押|关联|合同)?`).MatchString(text) {
+			return nil
+		}
+		cleaned := regexp.MustCompile(`(?:这笔|这条|该笔|该条)?(?:有没有|是否)?(?:算进去了|计入了|算入|计入|核查关系依据|有效|的依据).*$`).ReplaceAllString(text, "")
+		cleaned = strings.TrimPrefix(cleaned, "凭什么说")
+		cleaned = strings.TrimSpace(cleaned)
+		if cleaned == "" || slices.Contains([]string{"担保", "关系", "合同", "抵押", "关联"}, cleaned) {
+			return nil
+		}
+		for _, verb := range []string{"拥有", "持有", "担保了", "担保", "抵押给", "抵押"} {
+			if before, after, ok := strings.Cut(cleaned, verb); ok && trimName(before) != "" && trimName(after) != "" {
+				return []string{trimName(before), trimName(after)}
+			}
+		}
+		pair := splitRE.Split(cleaned, 2)
+		if len(pair) == 2 && trimName(pair[0]) != "" && trimName(pair[1]) != "" {
+			return []string{trimName(pair[0]), trimName(pair[1])}
+		}
+		if t := trimName(cleaned); t != "" {
+			return []string{t}
+		}
 	}
 	return nil
 }

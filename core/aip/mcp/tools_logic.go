@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // tools_logic.go —— 把本体里的确定性 Logic 暴露成 MCP tool（对位 Palantir AIP 的 Ontology Function）。

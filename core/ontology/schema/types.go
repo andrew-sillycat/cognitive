@@ -36,7 +36,8 @@ type OntologyModel struct {
 	// It is deliberately absent from the meta-model registry and JSON contracts.
 	LegacyScenarioPolicies []LegacyScenarioPolicyDef `yaml:"capabilities,omitempty" json:"-"`
 	Orchestrations         []OrchestrationDef        `yaml:"orchestrations,omitempty"` // 旧模型兼容读取，不是 Journey/Workflow 替代
-	Journeys               []JourneyDef              `yaml:"journeys,omitempty"`       // 业务场景定义（改造一期）
+	Journeys               []JourneyDef              `yaml:"journeys,omitempty"`       // 智能体旅程运行契约（存量兼容）
+	Blueprints             []BlueprintDef            `yaml:"blueprints,omitempty" json:"blueprints,omitempty"`
 	Provenance             []ProvenanceEntry         `yaml:"provenance,omitempty"`
 	Dictionaries           []DictionaryDef           `yaml:"dictionaries,omitempty"` // 术语库受控编码表(每包自带一份) — 见 [本体契约/术语库整改]
 	EvidenceNodes          []EvidenceNodeDef         `yaml:"evidence_nodes,omitempty"`

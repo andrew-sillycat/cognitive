@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // TestEntityTypeLifecycleSummary 验证全局三态聚合读真实字段（非启发式）。

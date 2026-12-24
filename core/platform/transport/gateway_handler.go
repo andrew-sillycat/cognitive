@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	foundrygateway "dintal.io/harvest/foundry/gateway"
-	"dintal.io/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 )
 
 // --- /api/objects 通用 CRUD Gateway ---

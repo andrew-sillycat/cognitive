@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 平台不变式 I-6（写只经 Action，未声明即拒绝）的强制点测试。

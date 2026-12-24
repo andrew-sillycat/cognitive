@@ -1,8 +1,19 @@
-// Build a new disposable SQLite database from the embedded synthetic ledger only.
+// Build a new disposable Supabase project from the embedded synthetic ledger only.
 package main
 
 import (
 	"context"
+	"embed"
+	"encoding/csv"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"log"
+	"maps"
+	"os"
+	"slices"
+	"strings"
+
 	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/datasupply/domain"
@@ -17,20 +28,11 @@ import (
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
-	"embed"
-	"encoding/csv"
-	"encoding/json"
-	"flag"
-	"fmt"
-	"log"
-	"maps"
-	"os"
-	"slices"
-	"strings"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase/connection"
 )
 
 //go:embed *.csv
@@ -770,10 +772,10 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 	}
 	testRes, err := aipfunction.TestDefinition(ctx, fnSvc, ns, aipfunction.TestRequest{
 		Definition: *savedLtv,
-		Inputs:     map[string]any{"exposure_amount_fen": float64(4500000000), "appraised_value_fen": float64(6000000000)},
+		Inputs:     map[string]any{"exposure_amount_fen": int64(4500000000), "appraised_value_fen": int64(6000000000)},
 	})
 	check(err)
-	if testRes.Outputs["ltv_bps"] != float64(7500) {
+	if testRes.Outputs["ltv_bps"] != int64(7500) {
 		log.Fatalf("unexpected seeded function test output: %#v", testRes.Outputs)
 	}
 	return doc
@@ -821,7 +823,15 @@ func seedSceneViews(ctx context.Context, service *sceneview.Service) {
 	}
 }
 
-func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant string) {
+func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant string, testReopen bool) {
+	// Explicit regression fixture for legacy saved graphs. Interactive previews start empty.
+	var saved []graphreasoning.SavedScenario
+	if testReopen {
+		saved = []graphreasoning.SavedScenario{
+			{ID: "SCEN_PLANT_HAIRCUT_25", Name: "一号厂房估值折价 -25%", ShockKind: "collateral", EntityID: "ASSET-A", Property: "appraised_value_fen", DeltaPctBps: -2500, MaxHops: 3},
+			{ID: "SCEN_GROUP_CONTAGION", Name: "青川集团违约沿担保环传染", ShockKind: "contagion", EntityID: "ORG-B", MaxHops: 3},
+		}
+	}
 	scope := objectset.Scope{Tenant: tenant, Org: "demo", User: "system", DataTenant: tenant}
 	_, err := svc.SaveGraph(ctx, scope, graphreasoning.GraphInstance{
 		ID:          "GRAPH_QINGCHUAN_RING_DD",
@@ -834,10 +844,7 @@ func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant
 			{TargetID: "ORG-C", TargetKind: "node", Label: "连环互保传导节点，待核实对外或有负债", Tone: "warn"},
 			{TargetID: "FIN-A", TargetKind: "node", Label: "本笔敞口 4,500 万，重点监控押品折价红线", Tone: "danger"},
 		},
-		Scenarios: []graphreasoning.SavedScenario{
-			{ID: "SCEN_PLANT_HAIRCUT_25", Name: "一号厂房估值折价 -25%", ShockKind: "collateral", EntityID: "ASSET-A", Property: "appraised_value_fen", DeltaPctBps: -2500, MaxHops: 3},
-			{ID: "SCEN_GROUP_CONTAGION", Name: "青川集团违约沿担保环传染", ShockKind: "contagion", EntityID: "ORG-B", MaxHops: 3},
-		},
+		Scenarios: saved,
 	}, false)
 	check(err)
 
@@ -864,6 +871,7 @@ func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant
 func main() {
 	secondFacility := flag.Bool("second-facility", false, "Add a separate credit application secured by ASSET-A")
 	pilot := flag.Bool("case-pilot", false, "Require independent review of M78 for this isolated case model")
+	testReopen := flag.Bool("test-saved-scenarios", false, "Exercise reopening historical scenarios in browser tests")
 	flag.Parse()
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
@@ -872,7 +880,16 @@ func main() {
 		op := schema.DefaultHighRiskOperationalSpec()
 		op.CasePolicy.RequiredMaterials = []string{"M78"}
 		m.Operational = &op
-		m.MaterialCatalog = []schema.MaterialSpecDef{{Code: "M78", Name: "承租人放弃优先购买权承诺函", MaxAgeDays: 30}}
+		m.MaterialCatalog = []schema.MaterialSpecDef{{Code: "M41", Name: "融资敞口与保证金测算表", MaxAgeDays: 30}, {Code: "M78", Name: "承租人放弃优先购买权承诺函", MaxAgeDays: 30}}
+	}
+	// objects.csv provides a display name for each sample entity. Declare it
+	// in the fixture model so search and graph reads use the same projection.
+	for _, kind := range []string{"NaturalPerson", "CollateralAsset", "CreditFacility", "Organization"} {
+		if def, ok := m.EntityTypes[kind]; ok {
+			if _, exists := def.Properties["name"]; !exists {
+				def.Properties["name"] = schema.PropertyDef{Type: "text", Semantic: &schema.SemanticDef{Alias: "样例显示名称"}}
+			}
+		}
 	}
 	for index, relation := range m.Relations {
 		if relation.Type == "external_guarantee" {
@@ -914,22 +931,22 @@ func main() {
 			},
 		}
 	}
-	dir, err := os.MkdirTemp("", "credit-demo-")
-	check(err)
-	db, err := sqlite.Open(ctx, dir+"/demo.sqlite")
+	db, err := connection.OpenFixture(ctx, os.Getenv("COGNITIVE_FIXTURE_DB_URL"))
 	check(err)
 	defer db.Close()
-	check(sqlite.Migrate(ctx, db))
-	store := sqlite.NewRegistryStore(db)
+	dir, err := os.MkdirTemp("", "credit-demo-")
+	check(err)
+	check(supabase.Migrate(ctx, db))
+	store := supabase.NewRegistryStore(db)
 	repo := infrastructure.NewSQLDatasetRepo(db)
 	check(repo.Migrate(ctx))
 	logicStore, err := logicassets.NewStore(ctx, db)
 	check(err)
-	termStore, err := glossary.NewSQLiteSourceTermStore(ctx, db)
+	termStore, err := glossary.NewSupabaseSourceTermStore(ctx, db)
 	check(err)
 	fnSvc, err := functions.NewService(ctx, db, snapshot.NewLive(m))
 	check(err)
-	design, err := ontologydesign.New(ctx, db, "sqlite", snapshot.NewLive(m))
+	design, err := ontologydesign.New(ctx, db, snapshot.NewLive(m))
 	check(err)
 	design.WithRelationCatalog(repo)
 	tenant := creditScope.Tenant
@@ -1024,12 +1041,12 @@ func main() {
 	seedRuleLogicAssets(ctx, logicStore, creditScope.Namespace())
 	model, err := loader.Parse(raw)
 	check(err)
-	views, err := sceneview.New(ctx, db, "sqlite", snapshot.NewLive(model))
+	views, err := sceneview.New(ctx, db, snapshot.NewLive(model))
 	check(err)
 	seedSceneViews(ctx, views.WithAssets(fnSvc, logicStore))
 	setSvc, err := objectset.New(ctx, db, snapshot.NewLive(model))
 	check(err)
-	seedGraphInstances(ctx, graphreasoning.New(db, snapshot.NewLive(model), setSvc), tenant)
+	seedGraphInstances(ctx, graphreasoning.New(db, snapshot.NewLive(model), setSvc), tenant, *testReopen)
 	apps, err := osdk.NewStore(ctx, db, snapshot.NewLive(model), fnSvc, logicStore)
 	check(err)
 	_, err = apps.UpsertSeededApp(ctx, enterpriseNamespace(), osdk.Application{

@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LineageViewService 知识溯源视图投影层 — 把数据层（KnowledgeLineageService /

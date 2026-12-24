@@ -12,9 +12,9 @@ import (
 	"os"
 	"strings"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/modelcheck"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"gopkg.in/yaml.v3"
 )
 

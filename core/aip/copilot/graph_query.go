@@ -10,11 +10,11 @@ import (
 	"strings"
 
 	graph "dintal.io/harvest/foundry/graphreasoning"
-	"dintal.io/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
 )
 
 func (p *graphPlan) build(ctx context.Context, names []string) (graph.QueryRequest, string, string, error) {
-	q := graph.QueryRequest{Mode: p.task.Mode, Preset: p.task.Preset}
+	q := graph.QueryRequest{Mode: p.task.Mode, Preset: p.task.Preset, AsOf: p.page.AsOf}
 	page := p.page
 	ask := func(msg string) (graph.QueryRequest, string, string, error) { return q, "", msg, nil }
 	if page.CanvasOnly {

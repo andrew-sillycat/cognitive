@@ -2,18 +2,17 @@ package ragflow
 
 import (
 	"context"
-	"database/sql"
-	"path/filepath"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func newTestBindingStore(t *testing.T) *BindingStore {
 	t.Helper()
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "bindings.db"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
-		t.Fatalf("open sqlite: %v", err)
+		t.Fatalf("open supabase: %v", err)
 	}
 	t.Cleanup(func() { db.Close() })
 	store, err := NewBindingStore(context.Background(), db)

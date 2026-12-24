@@ -5,9 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // ObjectSets binds the caller's tenant to active instances of the current model.
@@ -16,13 +16,19 @@ func ObjectSets(db *sqlutil.DB, tenant string, m *schema.OntologyModel) query.Ex
 	catalog := query.Catalog{}
 	if m != nil {
 		for key, def := range m.EntityTypes {
-			t := query.Type{Label: cmp.Or(def.Alias, key), Fields: map[string]string{}, Links: []query.Traversal{}}
+			if err := def.NormalizeObjectFeatures(); err != nil {
+				continue
+			}
+			t := query.Type{Label: cmp.Or(def.Alias, key), Fields: map[string]string{}, Units: map[string]string{}, Links: []query.Traversal{}}
 			for k, p := range def.Properties {
 				if !query.FieldKey.MatchString(k) || p.Scope == "type" || p.Carrier == "ref" || p.BindingRef != "" || p.StructRef != "" {
 					continue
 				}
 				switch strings.ToLower(p.Type) {
-				case "int", "int64", "integer", "long", "float", "double", "number", "money_fen", "rate_bps":
+				case "money_fen", "rate_bps":
+					t.Fields[k] = "number"
+					t.Units[k] = strings.ToLower(p.Type)
+				case "int", "int64", "integer", "long", "float", "double", "number":
 					t.Fields[k] = "number"
 				case "boolean", "bool":
 					t.Fields[k] = "boolean"
@@ -32,9 +38,19 @@ func ObjectSets(db *sqlutil.DB, tenant string, m *schema.OntologyModel) query.Ex
 			}
 			catalog[key] = t
 		}
+		expand := func(single string, union []string) []string {
+			var result []string
+			for key := range catalog {
+				if m.RelationEndpointMatchesEntity(single, union, key) {
+					result = append(result, key)
+				}
+			}
+			slices.Sort(result)
+			return result
+		}
 		for _, rel := range m.Relations {
-			for _, a := range append(slices.Clone(rel.SourceTypes), rel.SourceEntity) {
-				for _, b := range append(slices.Clone(rel.TargetTypes), rel.TargetEntity) {
+			for _, a := range expand(rel.SourceEntity, rel.SourceTypes) {
+				for _, b := range expand(rel.TargetEntity, rel.TargetTypes) {
 					x, ok := catalog[a]
 					if !ok || rel.Type == "" {
 						continue

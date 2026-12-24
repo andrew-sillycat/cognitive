@@ -4,8 +4,8 @@ import (
 	"context"
 	"log"
 
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // RegisterReloadHook 注册本体热加载回调 — 本体变更时重建索引

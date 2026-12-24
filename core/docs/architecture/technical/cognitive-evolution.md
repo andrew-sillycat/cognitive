@@ -146,7 +146,7 @@ flowchart TB
 
 ### 5.1 模块与接口
 
-建议在 `aip/evolution` 放协调逻辑和小接口，在 `platform/transport` 做身份解析和请求校验，在 `cmd/cognitive` 装配存储、评测进程与原资产适配器。领域模块通过接口发出只读观察，避免反向依赖。沿用现有服务与数据库迁移方式。先实现 SQLite 隔离验证，共享部署前验 PostgreSQL。下表是拟定契约，未注册为现有 API。
+建议在 `aip/evolution` 放协调逻辑和小接口，在 `platform/transport` 做身份解析和请求校验，在 `cmd/cognitive` 装配存储、评测进程与原资产适配器。领域模块通过接口发出只读观察，避免反向依赖。沿用现有服务与数据库迁移方式。使用隔离的 Supabase 服务和原生 CypherLite 验证，部署前另核对项目权限。下表是拟定契约，未注册为现有 API。
 
 | 服务操作 | 输入来自哪里 | 服务端必须保证 |
 |---|---|---|
@@ -348,7 +348,7 @@ go test -count=1 ./cmd/cognitive -run '^(TestGraphReasoningCredit|TestBatch01Two
 
 | 依据 | 2026-12-19 核验结果 | 能说明的范围 |
 |---|---|---|
-| `TestGraphReasoningCredit` | 通过。四项均对比自动识别、手选及页面请求。全库 17 条路径、4 个对象与 5 条关系、73%、1 个闭环 | 使用产品处理器、SQLite 与合成授信图。身份从已认证边界注入。未覆盖真实登录和本次新设计的页面 |
+| `TestGraphReasoningCredit` | 通过。四项均对比自动识别、手选及页面请求。全库 17 条路径、4 个对象与 5 条关系、73%、1 个闭环 | 使用产品处理器、Supabase、CypherLite 与合成授信图。身份从已认证边界注入。未覆盖真实登录和本次新设计的页面 |
 | `TestBatch01TwoCases` 与 `TestBatch01TwoFacilities` | 通过。同一厂房关联两案或两笔授信，甲案提案不会扩散至乙案 | 维持既有案卷隔离要求，不能推导跨企业试用已经安全 |
 | DSH 多模型 | 重新统计历史观察表，未重新调用模型 | 只能产生实验假设。E5 必须重新运行并留存获准证据 |
 | `make check` | 通过，包括现有 Go 测试、静态检查与构建 | 验证当前代码，不能替代对拟建流程的验收 |

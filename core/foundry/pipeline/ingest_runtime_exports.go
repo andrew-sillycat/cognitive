@@ -6,7 +6,7 @@ import (
 
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 迁移期导出包装（Slice 2）。实现本体保持未导出，与 cognitive 迁出前一致；

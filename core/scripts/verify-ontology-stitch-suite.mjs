@@ -1,3 +1,4 @@
+import './supabase-preview.mjs'
 // End-to-end Playwright suite verifying the upgraded Ontology Manager modules:
 // Action Types, Interfaces, Shared Properties, Value Types, Functions, and Journeys.
 import assert from 'node:assert/strict'
@@ -20,7 +21,7 @@ const viteOrigin = 'http://127.0.0.1:' + (process.env.VITE_PORT || '5492')
 const work = await mkdtemp(join(tmpdir(), 'cognitive-stitch-suite-'))
 const serverBin = join(work, 'cognitive-server')
 execFileSync('go', ['build', '-trimpath', '-o', serverBin, './cmd/cognitive'], {
-  env: { ...process.env, CGO_ENABLED: '0' },
+  env: { ...process.env, CGO_ENABLED: '1' },
   stdio: 'inherit',
 })
 const seedDir = execFileSync('go', ['run', './scripts/testdata/credit'], {
@@ -38,8 +39,6 @@ const server = spawn(
   serverBin,
   [
     '-addr=' + new URL(apiOrigin).host,
-    '-store=sqlite',
-    '-sqlite-dsn=' + join(seedDir, 'demo.sqlite'),
     '-pipeline-artifacts=' + join(seedDir, 'pipeline'),
     '-document-extractor=disabled',
     '-llm-config=' + join(seedDir, 'absent.yml'),

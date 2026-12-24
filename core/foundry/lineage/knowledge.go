@@ -8,7 +8,7 @@ import (
 
 	"dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // KnowledgeLineageService 知识追溯服务 — 回答"这个对象字段/关系/逻辑候选凭什么存在"。

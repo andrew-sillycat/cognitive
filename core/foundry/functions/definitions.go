@@ -14,8 +14,8 @@ import (
 
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 var ErrInvalid = errors.New("invalid function contract")

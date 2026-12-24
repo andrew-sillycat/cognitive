@@ -16,14 +16,18 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/overlay"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	policy "github.com/andrew-sillycat/cognitive/core/ontology/store/graph"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 const (
 	maxScannedEdges  = 10000
 	maxSubgraphEdges = 1000
+	maxPreviewEdges  = 600
 	maxSeeds         = 300
 	nodeBatchSize    = 500
 	queryTimeout     = 8 * time.Second
@@ -48,65 +52,11 @@ func New(db *sql.DB, snap snapshot.Provider, sets *objectset.Service) *Service {
 }
 
 type graph struct {
+	delta     *OverlayGraphView
+	backing   overlay.State
 	nodes     map[string]Node
 	edges     []Edge
 	truncated bool
-}
-
-func (data *graph) clone() *graph {
-	clonedNodes := make(map[string]Node, len(data.nodes))
-	for id, n := range data.nodes {
-		cp := n
-		cp.Properties = maps.Clone(n.Properties)
-		if cp.Properties == nil {
-			cp.Properties = map[string]any{}
-		}
-		initNodeSlices(&cp)
-		clonedNodes[id] = cp
-	}
-	clonedEdges := make([]Edge, len(data.edges))
-	for i, e := range data.edges {
-		cp := e
-		cp.Properties = maps.Clone(e.Properties)
-		if cp.Properties == nil {
-			cp.Properties = map[string]any{}
-		}
-		clonedEdges[i] = cp
-	}
-	return &graph{
-		nodes:     clonedNodes,
-		edges:     clonedEdges,
-		truncated: data.truncated,
-	}
-}
-
-func (data *graph) restrictToNodes(allowedIDs []string) error {
-	if len(allowedIDs) == 0 {
-		return nil
-	}
-	cleaned, err := cleanIDs(allowedIDs, maxSeeds)
-	if err != nil {
-		return err
-	}
-	keep := make(map[string]bool, len(cleaned))
-	filteredNodes := make(map[string]Node, len(cleaned))
-	for _, id := range cleaned {
-		node, ok := data.nodes[id]
-		if !ok {
-			return sql.ErrNoRows
-		}
-		keep[id] = true
-		filteredNodes[id] = node
-	}
-	filteredEdges := make([]Edge, 0, len(data.edges))
-	for _, e := range data.edges {
-		if keep[e.From] && keep[e.To] {
-			filteredEdges = append(filteredEdges, e)
-		}
-	}
-	data.nodes = filteredNodes
-	data.edges = filteredEdges
-	return nil
 }
 
 func (svc *Service) model(scope Scope) (*schema.OntologyModel, error) {
@@ -135,15 +85,33 @@ func scalars(raw sql.NullString) (map[string]any, error) {
 	if !raw.Valid || strings.TrimSpace(raw.String) == "" || raw.String == `""` {
 		return props, nil
 	}
-	if err := json.Unmarshal([]byte(raw.String), &props); err != nil {
+	dec := json.NewDecoder(strings.NewReader(raw.String))
+	dec.UseNumber()
+	if err := dec.Decode(&props); err != nil {
 		return nil, err
 	}
+	return scalarValues(props), nil
+}
+func scalarValues(props map[string]any) map[string]any {
 	if props == nil {
-		return map[string]any{}, nil
+		return map[string]any{}
 	}
 	for key, value := range props {
+		if n, ok := value.(json.Number); ok {
+			if i, err := n.Int64(); err == nil && i >= -maxSafe && i <= maxSafe {
+				props[key] = i
+				continue
+			}
+			num, err := n.Float64()
+			if err != nil {
+				delete(props, key)
+				continue
+			}
+			value = num
+			props[key] = num
+		}
 		switch number := value.(type) {
-		case string, bool:
+		case string, bool, int64:
 		case float64:
 			if math.Abs(number) > maxSafe {
 				delete(props, key)
@@ -154,7 +122,30 @@ func scalars(raw sql.NullString) (map[string]any, error) {
 			delete(props, key)
 		}
 	}
-	return props, nil
+	return props
+}
+
+// Apply model exclusions before LIMIT. A hidden record must not occupy a
+// visible result slot or affect the truncation flag.
+func graphEntityTypes(model *schema.OntologyModel) []string {
+	names := make([]string, 0, len(model.EntityTypes))
+	for name := range model.EntityTypes {
+		if policy.AllowsEntity(model, name) {
+			names = append(names, name)
+		}
+	}
+	slices.Sort(names)
+	return names
+}
+
+func graphRelationTypes(model *schema.OntologyModel) []string {
+	names := make([]string, 0, len(model.Relations))
+	for _, r := range model.Relations {
+		if policy.AllowsRelation(r) {
+			names = append(names, r.Type)
+		}
+	}
+	return names
 }
 
 func relationLabels(model *schema.OntologyModel) map[string]string {
@@ -165,71 +156,49 @@ func relationLabels(model *schema.OntologyModel) map[string]string {
 	return labels
 }
 
-func scanEdgeRows(rows *sql.Rows, model *schema.OntologyModel) ([]Edge, error) {
-	labels := relationLabels(model)
-	edges := []Edge{}
-	for rows.Next() {
-		var edge Edge
-		var raw sql.NullString
-		if err := rows.Scan(&edge.ID, &edge.RelationType, &edge.From, &edge.To, &edge.Confidence, &raw); err != nil {
-			return nil, err
-		}
-		edge.Label = cmp.Or(labels[edge.RelationType], edge.RelationType)
-		edge.HumanOnly = model != nil && model.IsHumanOnlyRelation(edge.RelationType)
-		var err error
-		edge.Properties, err = scalars(raw)
-		if err != nil {
-			return nil, err
-		}
-		edges = append(edges, edge)
-	}
-	return edges, rows.Err()
-}
-
 // readEdges always applies visibility and scope before the scan budget.
 // nil scope is tenant-wide, a non-nil empty scope cannot match any edge.
 func readEdges(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, ids []string, incident bool, at time.Time, limit int) ([]Edge, error) {
+	return readProjection(ctx, tx, tenant, model, ids, incident, at, limit, nil)
+}
+
+func readProjection(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, ids []string, incident bool, at time.Time, limit int, capture *overlay.State) ([]Edge, error) {
 	if (ids != nil && len(ids) == 0) || limit <= 0 {
 		return []Edge{}, nil
 	}
-	text := `SELECT rel.relation_id,rel.relation_type,rel.from_entity_id,rel.to_entity_id,COALESCE(rel.confidence,0),rel.properties
- FROM entity_relation rel
- JOIN entity src ON src.id=rel.from_entity_id AND src.tenant_id=rel.tenant_id AND src.lifecycle_state='active'
- JOIN entity dst ON dst.id=rel.to_entity_id AND dst.tenant_id=rel.tenant_id AND dst.lifecycle_state='active'
- WHERE rel.tenant_id=? AND rel.lifecycle_state='active' AND rel.review_state='approved'`
-	args := []any{tenant}
-	if tx.Dialect() == sqlutil.DialectSQLite {
-		// Preserve microseconds for canonical UTC writes. Older rows use the
-		// SQLite datetime default, date-only strings or timestamps with offsets.
-		text += ` AND CASE WHEN length(rel.effective_from)=27 AND substr(rel.effective_from,27)='Z'
-    THEN rel.effective_from<=? ELSE julianday(rel.effective_from)<=julianday(?) END
-   AND (rel.effective_to IS NULL OR CASE WHEN length(rel.effective_to)=27 AND substr(rel.effective_to,27)='Z'
-    THEN rel.effective_to>? ELSE julianday(rel.effective_to)>julianday(?) END)`
-		stamp := at.UTC().Format("2006-01-02T15:04:05.000000Z")
-		args = append(args, stamp, stamp, stamp, stamp)
-	} else {
-		text += " AND rel.effective_from<=? AND (rel.effective_to IS NULL OR rel.effective_to>?)"
-		args = append(args, at, at)
-	}
-	if ids != nil {
-		in := "(?" + strings.Repeat(",?", len(ids)-1) + ")"
-		join := " AND "
-		if incident {
-			join = " OR "
-		}
-		text += " AND (rel.from_entity_id IN " + in + join + "rel.to_entity_id IN " + in + ")"
-		for range 2 {
-			for _, id := range ids {
-				args = append(args, id)
-			}
-		}
-	}
-	rows, err := tx.QueryContext(ctx, text+" ORDER BY rel.relation_id LIMIT ?", append(args, limit)...)
+	dependencies, hidden, err := loadBacking(ctx, tx, tenant, model, ids, incident, at)
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	return scanEdgeRows(rows, model)
+	if capture != nil {
+		*capture = dependencies
+	}
+	kinds := slices.DeleteFunc(graphRelationTypes(model), func(k string) bool { return slices.Contains(hidden, k) })
+	proj := oag.LiveProjection{Tenant: tenant, Model: model, At: at, Nodes: ids, Kinds: kinds, Incident: incident, Limit: limit}
+	result, err := proj.Read(ctx, tx)
+	if err != nil {
+		return nil, err
+	}
+	refs := make(map[string][]oag.EvidenceSummary)
+	for _, ev := range result.Evidence {
+		refs[ev.RelationID] = append(refs[ev.RelationID], ev)
+	}
+	labels := relationLabels(model)
+	edges := make([]Edge, 0, len(result.Relations))
+	for _, r := range result.Relations {
+		props := scalarValues(r.Properties)
+		edges = append(edges, Edge{ID: r.RelationID, RelationType: r.RelationType, From: r.FromObjectID, To: r.ToObjectID, Confidence: r.Confidence, Label: cmp.Or(labels[r.RelationType], r.RelationType), HumanOnly: model.IsHumanOnlyRelation(r.RelationType), Properties: props, Evidence: refs[r.RelationID], EvidenceMissing: r.EvidenceMissing})
+	}
+	if len(hidden) == 0 {
+		return edges, nil
+	}
+	folded, err := foldBacking(dependencies, model, at)
+	if err != nil {
+		return nil, err
+	}
+	edges = append(edges, folded...)
+	slices.SortFunc(edges, func(a, b Edge) int { return cmp.Compare(a.ID, b.ID) })
+	return edges[:min(len(edges), limit)], nil
 }
 
 // readIncidentNeighborhood loads active edges for 1-hop rule evaluation.
@@ -280,6 +249,7 @@ func describeNode(node Node, model *schema.OntologyModel) Node {
 }
 
 func scanNodeRows(rows *sql.Rows, model *schema.OntologyModel, target map[string]Node) error {
+	catalog := oag.ObjectSets(nil, "", model).Catalog
 	for rows.Next() {
 		var node Node
 		var raw sql.NullString
@@ -291,6 +261,8 @@ func scanNodeRows(rows *sql.Rows, model *schema.OntologyModel, target map[string
 		if err != nil {
 			return err
 		}
+		fields := catalog[node.EntityType].Fields
+		maps.DeleteFunc(node.Properties, func(name string, _ any) bool { _, visible := fields[name]; return !visible })
 		target[node.ID] = describeNode(node, model)
 	}
 	return rows.Err()
@@ -300,8 +272,8 @@ func readNodes(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema
 	nodes := map[string]Node{}
 	if preview {
 		rows, err := tx.QueryContext(ctx,
-			`SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active' ORDER BY id LIMIT 50`,
-			tenant,
+			`SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active' AND entity_type=ANY(?::text[]) ORDER BY id LIMIT 50`,
+			tenant, graphEntityTypes(model),
 		)
 		if err != nil {
 			return nil, err
@@ -315,13 +287,12 @@ func readNodes(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema
 	if len(ids) == 0 {
 		return nodes, nil
 	}
-	// Chunk IN (...) clauses to stay well within SQLite's 32,766 bind parameter ceiling.
+	// Chunk IN (...) clauses to stay well within the server parameter budget.
 	for start := 0; start < len(ids); start += nodeBatchSize {
 		batch := ids[start:min(start+nodeBatchSize, len(ids))]
-		text := `SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active' AND id IN (?` +
+		text := `SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active' AND entity_type=ANY(?::text[]) AND id IN (?` +
 			strings.Repeat(",?", len(batch)-1) + `)`
-		args := make([]any, 0, 1+len(batch))
-		args = append(args, tenant)
+		args := []any{tenant, graphEntityTypes(model)}
 		for _, id := range batch {
 			args = append(args, id)
 		}
@@ -402,8 +373,8 @@ func (svc *Service) SearchNodes(ctx context.Context, scope Scope, keyword, entit
 	}
 	defer tx.Rollback()
 
-	sqlText := `SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active'`
-	args := []any{scope.DataTenant}
+	sqlText := `SELECT id,entity_type,props FROM entity WHERE tenant_id=? AND lifecycle_state='active' AND entity_type=ANY(?::text[])`
+	args := []any{scope.DataTenant, graphEntityTypes(model)}
 	if len(allowedTypes) == 1 {
 		sqlText += ` AND entity_type=?`
 		args = append(args, allowedTypes[0])
@@ -468,6 +439,7 @@ type graphRead struct {
 	canvas     []string // nil means tenant-wide
 	at         time.Time
 	preview    *Overview
+	capture    *overlay.State
 }
 
 func (svc *Service) load(ctx context.Context, tenant string, model *schema.OntologyModel, r graphRead) (*graph, map[string]int, map[string]int, error) {
@@ -484,7 +456,7 @@ func readGraph(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema
 		r.at = time.Now().UTC()
 	}
 	preview := r.preview
-	edges, err := readEdges(ctx, tx, tenant, model, r.canvas, false, r.at, maxScannedEdges+1)
+	edges, err := readProjection(ctx, tx, tenant, model, r.canvas, false, r.at, maxScannedEdges+1, r.capture)
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -546,7 +518,11 @@ func readGraph(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema
 			return nil, nil, nil, sql.ErrNoRows
 		}
 	}
-	return &graph{nodes: nodes, edges: edges, truncated: truncated}, entityCounts, relCounts, nil
+	g := &graph{nodes: nodes, edges: edges, truncated: truncated}
+	if r.capture != nil {
+		g.backing = overlay.State{Backings: r.capture.Backings, Links: r.capture.Links, LinkEvidence: r.capture.LinkEvidence}
+	}
+	return g, entityCounts, relCounts, nil
 }
 
 func endpoints(single string, many []string) []string {
@@ -559,7 +535,7 @@ func endpoints(single string, many []string) []string {
 }
 
 func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string, model *schema.OntologyModel, edges []Edge) (map[string]int, map[string]int, error) {
-	rows, err := tx.QueryContext(ctx, `SELECT entity_type,COUNT(*) FROM entity WHERE tenant_id=? AND lifecycle_state='active' GROUP BY entity_type`, tenant)
+	rows, err := tx.QueryContext(ctx, `SELECT entity_type,COUNT(*) FROM entity WHERE tenant_id=? AND lifecycle_state='active' AND entity_type=ANY(?::text[]) GROUP BY entity_type`, tenant, graphEntityTypes(model))
 	if err != nil {
 		return nil, nil, err
 	}
@@ -576,7 +552,7 @@ func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string,
 	if err := rows.Err(); err != nil {
 		return nil, nil, err
 	}
-	for _, key := range slices.Sorted(maps.Keys(model.EntityTypes)) {
+	for _, key := range graphEntityTypes(model) {
 		out.EntityTypes = append(out.EntityTypes, EntityTypeMeta{key, cmp.Or(model.EntityTypes[key].Alias, key), counts[key]})
 	}
 	links := map[string]int{}
@@ -584,6 +560,9 @@ func (out *Overview) catalog(ctx context.Context, tx *sqlutil.Tx, tenant string,
 		links[edge.RelationType]++
 	}
 	for _, relation := range model.Relations {
+		if !policy.AllowsRelation(relation) {
+			continue
+		}
 		srcs, dsts := relationEndpoints(model, relation)
 		meta := RelationTypeMeta{Key: relation.Type, Label: cmp.Or(relation.Alias, relation.Type), Count: links[relation.Type],
 			SourceTypes: srcs, TargetTypes: dsts, WeightFields: []string{}}
@@ -638,6 +617,9 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 	if err != nil {
 		return nil, err
 	}
+	if err := data.projectTopology(ctx); err != nil {
+		return nil, err
+	}
 	out.Skeleton = bundle.Skeleton
 	if len(out.SeedNodes) == 0 {
 		for _, id := range slices.Sorted(maps.Keys(data.nodes)) {
@@ -669,13 +651,17 @@ func (svc *Service) Overview(ctx context.Context, scope Scope, canWrite bool) (*
 func (data *graph) subgraph(nodes, edges map[string]bool) Subgraph {
 	out := Subgraph{Nodes: []Node{}, Edges: []Edge{}, Truncated: data.truncated}
 	for _, id := range slices.Sorted(maps.Keys(nodes)) {
-		node := data.nodes[id]
+		node, _ := data.node(id)
 		initNodeSlices(&node)
 		out.Nodes = append(out.Nodes, node)
 	}
-	for _, edge := range data.edges {
+	for i := range data.edges {
+		edge := data.edgeAt(i)
+		if edge == nil {
+			continue
+		}
 		if nodes[edge.From] && nodes[edge.To] && (edges == nil || edges[edge.ID]) {
-			out.Edges = append(out.Edges, edge)
+			out.Edges = append(out.Edges, *edge)
 		}
 	}
 	return out

@@ -39,6 +39,8 @@ code_baseline: 2026-08-05 逐包核定
 | 50 演进 | 缺口总表、施工拓扑、成熟度 | 现在在哪、下一步去哪 |
 | 60 支撑面 | 不变式、运行契约、身份与租户 | 横切每一格的东西 |
 
+当前外部使用方通过 [Cognitive Ontology](../../../ontology/README.md) 引用 `github.com/andrew-sillycat/cognitive/core/ontology@v0.2.0`。下表记录历史基线。
+
 ## 代码基线（2026-08-05 逐包核定）
 
 | 项 | 值 |

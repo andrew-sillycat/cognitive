@@ -9,6 +9,8 @@ last_updated: 2026-07-18
 
 # dintal-harvest 数据获取引擎 — 架构设计
 
+> 存储部分保留当时的技术选型和实验背景。当前部署、开发与测试均以[统一存储规范](technical/supabase-cypherlite.md)为准。业务事实由 Supabase 保存，CypherLite 只读授权投影。
+
 > **交付架构提示（2026-08-04）**：本文件保留为 harvest/ontology 的底层引擎设计，回答数据获取、对象化和存储如何实现；平台产品、AI 设计、Logic Skill、Claw、评测和发布的上位边界以 [Cognitive 交付架构](平台/交付/README.md) 为准。本文中的 “DinTalClaw Runtime” 只表示一个可接入的执行端，不再表示 Cognitive 的唯一运行时。
 
 > 声明式、本体驱动的多模态数据采集引擎。业务语义按领域发布，通过 SemanticContract 与 CrossDomainLink 交换；模型包只负责装载兼容的领域版本和配套资源，引擎代码保持行业无关。Entity Registry 作为统一关联层，联邦管理 RAGFlow（语义检索）、GraphStore（知识图谱）、OBS（文件存储）三大底座。

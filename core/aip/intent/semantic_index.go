@@ -5,7 +5,7 @@ import (
 	"log"
 	"math"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Encoder 向量编码接口 — 由 provider.EmbeddingClient 实现

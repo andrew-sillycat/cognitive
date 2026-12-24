@@ -1,16 +1,17 @@
 package graphreasoning
 
 import (
-	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func industrialModel(declared bool) *schema.OntologyModel {
@@ -42,16 +43,17 @@ func industrialModel(declared bool) *schema.OntologyModel {
 func seedIndustrialModel(t *testing.T, model *schema.OntologyModel) *Service {
 	t.Helper()
 	ctx := t.Context()
-	db, err := sqlite.Open(ctx, filepath.Join(t.TempDir(), "reasoning.sqlite"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { db.Close() })
 	db.SetMaxOpenConns(1)
-	if err := sqlite.Migrate(ctx, db); err != nil {
+	if err := supabase.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	store := sqlite.NewRegistryStore(db)
+	store := supabase.NewRegistryStore(db)
 	const tenant = "synthetic-industrial"
 	for _, entity := range []struct{ id, kind, name string }{
 		{"IND-A", "Industry", "上游原料"}, {"IND-B", "Industry", "中游加工"}, {"IND-C", "Industry", "下游整机"},
@@ -78,7 +80,7 @@ func seedIndustrialModel(t *testing.T, model *schema.OntologyModel) *Service {
 		}
 	}
 	snap := snapshot.NewLive(model)
-	if _, err := sceneview.New(ctx, db, "sqlite", snap); err != nil {
+	if _, err := sceneview.New(ctx, db, snap); err != nil {
 		t.Fatal(err)
 	}
 	sets, err := objectset.New(ctx, db, snap)

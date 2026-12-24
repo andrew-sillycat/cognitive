@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // GatewayProposalApplier 实现 operational.DomainMutationApplier，

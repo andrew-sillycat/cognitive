@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"dintal.io/harvest/aip/trace"
-	pgstore "dintal.io/ontology/store/postgres"
+	pgstore "github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 // 运行时留痕的 cmd 适配器（T-020 Phase 2）：把 trace.RuleTrace/ActionLog 与 ontology

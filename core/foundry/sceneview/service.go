@@ -21,8 +21,8 @@ import (
 	"dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 var (
@@ -88,25 +88,28 @@ type Change struct {
 }
 
 type Service struct {
-	db        *sqlutil.DB
+	db        sqlutil.Executor
 	snap      snapshot.Provider
 	reader    *instances.ScopedReader
 	secret    []byte
 	functions *functions.Service
-	rules     *logicassets.Store
+	rules     *logicassets.Reader
 }
 
 func (s *Service) WithAssets(fn *functions.Service, rules *logicassets.Store) *Service {
 	configured := *s
-	configured.functions, configured.rules = fn, rules
+	configured.functions, configured.rules = fn, nil
+	if rules != nil {
+		configured.rules = rules.Reader
+	}
 	return &configured
 }
 
-func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider) (*Service, error) {
-	if db == nil || snap == nil || (dialect != "sqlite" && dialect != "postgres") {
-		return nil, errors.New("scene views require a model provider and sqlite/postgres store")
+func New(ctx context.Context, db *sql.DB, snap snapshot.Provider) (*Service, error) {
+	if db == nil || snap == nil {
+		return nil, errors.New("scene views require a model provider and Supabase store")
 	}
-	store := sqlutil.WrapWithDialect(db, dialect)
+	store := sqlutil.Wrap(db)
 	_, err := store.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS scene_view (
 		tenant_id TEXT NOT NULL, org_id TEXT NOT NULL, base_digest TEXT NOT NULL,
 		view_id TEXT NOT NULL, revision BIGINT NOT NULL, definition TEXT NOT NULL,
@@ -132,15 +135,6 @@ func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider
 		}
 	}
 	service := &Service{db: store, snap: snap, secret: []byte(secretText), reader: instances.NewScopedReader(db)}
-	if dialect == "sqlite" {
-		var count int
-		if err := store.QueryRowContext(ctx, `SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='entity'`).Scan(&count); err != nil {
-			return nil, err
-		}
-		if count == 0 {
-			service.reader = nil
-		}
-	}
 	return service, nil
 }
 

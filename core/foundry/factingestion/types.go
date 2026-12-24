@@ -3,7 +3,7 @@ package factingestion
 import (
 	"time"
 
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 type CandidateState string

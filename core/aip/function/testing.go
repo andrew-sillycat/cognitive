@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/functions"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 var ErrImplementationPending = errors.New("implementation pending: 执行器尚未绑定")

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Only project displayable schema fields. The model never receives source

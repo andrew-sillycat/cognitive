@@ -253,7 +253,7 @@ type ObservationStore interface {                    // :29
 }
 ```
 
-**五个接口全部只有 Memory 实现**：`ledger.go:34/81/109/128/182`。无 sqlite / mysql 实现 —— 进程重启即全部丢失。这是本格 P0 的直接成因。
+**五个接口全部只有 Memory 实现**：`ledger.go:34/81/109/128/182`。盘点时缺持久化实现 —— 进程重启即全部丢失。这是本格 P0 的直接成因。
 
 ### 4. 两个可插拔策略点
 
@@ -327,7 +327,7 @@ accepted → superseded   （被更可信的后续候选取代）
 
 ### 8. 四张持久表
 
-表定义在 `cognitive-ontology/store/sqlite/migrate.go`：
+表定义在 `ontology/store/supabase/migrate.go`：
 
 | 表 | 行号 | 主键 / 关键列 | I-4 相关性 |
 |---|---|---|---|
@@ -375,7 +375,7 @@ accepted → superseded   （被更可信的后续候选取代）
 
 | 优先 | # | 现状 | 目标 | 机械判据 |
 |---|---|---|---|---|
-| **P0** | G2-1 | 观测仅 Memory 存储（`ledger.go:128`），重启即失 | 观测持久化到 `property_observation` | 新增 sqlite 实现；写入后重启进程，按实体查询仍返回全部观测；表内行数 == 写入次数 |
+| **P0** | G2-1 | 观测仅 Memory 存储（`ledger.go:128`），重启即失 | 观测持久化到 `property_observation` | 新增 Supabase 实现；写入后重启进程，按实体查询仍返回全部观测；表内行数 == 写入次数 |
 | P1 | G5-1 | `HandoffRequest`（`types.go:211`）无 tenant_id | 交接协议携带租户 | 加字段并设为必填；空租户交接返回 error |
 | P1 | G2-5 | 账本与轨迹亦仅 Memory 实现 | 账本与轨迹持久化 | 重启后按交接 ID 可查完整链路 |
 | P1 | G5-5 | `Durable=false` 未强制阻止游标推进 | 未持久不得推进游标 | 构造 Durable=false，断言游标未推进且任务重投 |

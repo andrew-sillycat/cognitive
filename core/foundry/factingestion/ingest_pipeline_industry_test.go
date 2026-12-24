@@ -10,7 +10,7 @@ import (
 
 	"dintal.io/harvest/foundry/pipeline"
 	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
 )
 
 func TestIngestPipelineDefinition_UsesMatchingSolutionRuntimeTemplate(t *testing.T) {

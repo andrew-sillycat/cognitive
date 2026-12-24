@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LogicListService 提供 T-005C 逻辑工作台所需的完整逻辑列表。

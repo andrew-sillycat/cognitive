@@ -19,7 +19,7 @@ import (
 	"unicode/utf8"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const (

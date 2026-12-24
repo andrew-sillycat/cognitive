@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	ahocorasick "github.com/cloudflare/ahocorasick"
 )
 

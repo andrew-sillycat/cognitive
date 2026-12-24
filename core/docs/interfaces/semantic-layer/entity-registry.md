@@ -2,7 +2,7 @@
 
 > Context: Entity Registry
 > Owns: Entity instances, relation instances, quality state, instance counts, evidence refs
-> Code: `cognitive/instance.go`, `cognitive/instance_graph.go`, `cognitive/graph_traverse.go`, `ontology/oag`, `ontology/store/mysql`
+> Code: `cognitive/instance.go`, `cognitive/instance_graph.go`, `cognitive/graph_traverse.go`, `ontology/oag`, `ontology/store/supabase`
 
 ## Principles
 

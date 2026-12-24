@@ -2,7 +2,6 @@
   <section class="ds-workbench">
     <header class="wb-header">
       <div class="wb-heading">
-        <span class="wb-kicker">{{ t('cognitive.nav.shell.businessResources') }}</span>
         <h1>{{ t('cognitive.nav.shell.dataSourceWorkbench') }}</h1>
         <p>接入、采集调度与元数据画像三段合一，同一数据源上下文内切换，不再拆成平级导航。</p>
       </div>
@@ -89,28 +88,34 @@ function clearDatasource(): void {
 </script>
 
 <style lang="scss" scoped>
-.ds-workbench { min-height: 100vh; padding: 24px 32px 12px; color: var(--ink); }
+.ds-workbench {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--app-content-height, 100vh);
+  padding: 20px 28px 16px;
+  color: var(--ink);
+}
 .wb-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
-.wb-kicker { color: var(--source); font-size: 9px; font-weight: 900; letter-spacing: 0; }
-.wb-header h1 { margin: 4px 0 3px; color: #3f5c6b; font: 700 26px/1.15 system-ui, sans-serif; }
-.wb-header p { max-width: 680px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.wb-context { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 12px; border: 1px solid #dce3e6; border-radius: 7px; background: rgba(255, 255, 255, .72); }
-.wb-context.scoped { border-color: #cdbfa8; background: #fbf6ee; }
-.ctx-label { color: var(--faint); font-size: 9px; font-weight: 900; white-space: nowrap; }
-.wb-context code { max-width: 220px; overflow: hidden; color: #2563EB; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.ctx-all { color: #7f8c92; font-size: 10px; }
-.ctx-clear { padding: 2px 8px; border: 1px solid #ddd2c2; border-radius: 5px; background: #fff; color: #2563EB; font-size: 9px; font-weight: 800; cursor: pointer; }
-.ctx-clear:hover { background: #EFF6FF; }
+.wb-header h1 { margin: 0 0 4px; color: var(--ink); font: 700 22px/1.2 system-ui, sans-serif; }
+.wb-header p { max-width: 680px; margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.wb-context { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--line, #dce3e6); border-radius: 8px; background: var(--panel, #fff); }
+.wb-context.scoped { border-color: rgba(37, 99, 235, 0.35); background: rgba(37, 99, 235, 0.06); }
+.ctx-label { color: var(--muted); font-size: 11px; font-weight: 650; white-space: nowrap; }
+.wb-context code { max-width: 220px; overflow: hidden; color: #2563EB; font-size: 11.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.ctx-all { color: var(--muted); font-size: 11.5px; }
+.ctx-clear { padding: 2px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: #2563EB; font-size: 11px; font-weight: 650; cursor: pointer; }
+.ctx-clear:hover { border-color: #2563EB; }
 
-.wb-segments { display: inline-flex; gap: 2px; margin-bottom: 8px; padding: 4px; border: 1px solid #E5E7EB; border-radius: 9px; background: #F3F4F6; }
-.wb-segments button { min-width: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 14px; border: 0; border-radius: 6px; background: transparent; color: #6B7280; text-align: left; cursor: pointer; transition: background 120ms ease, color 120ms ease; }
-.wb-segments button b { font-size: 12px; font-weight: 850; }
-.wb-segments button small { color: #9b948c; font-size: 8px; }
-.wb-segments button:hover { background: #fff; color: #456b7d; }
-.wb-segments button.active { background: #fff; color: #456b7d; box-shadow: 0 2px 8px rgba(55, 42, 31, .07); }
-.wb-segments button.active small { color: #7d97a6; }
+.wb-segments { align-self: flex-start; display: inline-flex; gap: 3px; margin-bottom: 10px; padding: 4px; border: 1px solid var(--line, #E5E7EB); border-radius: 10px; background: rgba(148, 163, 184, 0.12); }
+.wb-segments button { min-width: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 14px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); text-align: left; cursor: pointer; transition: background 120ms ease, color 120ms ease; }
+.wb-segments button b { font-size: 12.5px; font-weight: 700; }
+.wb-segments button small { color: var(--muted); font-size: 11px; }
+.wb-segments button:hover { background: var(--panel, #fff); color: var(--ink); }
+.wb-segments button.active { background: var(--panel, #fff); color: #2563EB; }
+.wb-segments button.active small { color: var(--muted); }
 
-.wb-body { margin: 0 -32px; }
+.wb-body { flex: 1; display: flex; flex-direction: column; margin: 0 -28px; }
 
 @media (max-width: 720px) {
   .ds-workbench { padding: 16px 14px 8px; }

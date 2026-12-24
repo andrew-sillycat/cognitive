@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/ontology/changeset"
-	"dintal.io/ontology/overlay"
+	"github.com/andrew-sillycat/cognitive/core/ontology/changeset"
+	"github.com/andrew-sillycat/cognitive/core/ontology/overlay"
 )
 
 func TestFrozenBranches(t *testing.T) {
@@ -60,6 +60,18 @@ func TestFrozenBranches(t *testing.T) {
 	check(parent, 4500000000, 4500000000, 1)
 	check(child, 4500000000, 3150000000, 1)
 	check(sibling, 4500000000, 4500000000, 0)
+	selected, err := child.ReadSelected(scope, []string{"asset", "facility"}, []string{"asset"})
+	must(err)
+	if len(selected.Entities) != 1 || len(selected.Relations) != 0 || selected.Entities["asset"].Properties["value_fen"] != int64(4500000000) {
+		t.Fatal(selected)
+	}
+	selected.Entities["asset"].Properties["value_fen"] = int64(0)
+	if _, err := child.ReadSelected(scope, []string{"asset"}, nil); !errors.Is(err, overlay.ErrScope) {
+		t.Fatal("incomplete authorization")
+	}
+	if empty, err := child.ReadSelected(scope, []string{"asset", "facility"}, []string{}); err != nil || len(empty.Entities) > 0 {
+		t.Fatal(err)
+	}
 	got, err := child.Diff(scope)
 	must(err)
 	if !reflect.DeepEqual(got, []changeset.Delta{{Target: value, Before: int64(6000000000), After: int64(4500000000)}, {Target: exposure, Before: int64(4500000000), After: int64(3150000000)}}) {

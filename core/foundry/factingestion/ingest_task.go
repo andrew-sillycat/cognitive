@@ -107,7 +107,7 @@ const (
 	IngestModeModeling = "modeling"
 )
 
-// IngestTaskStore 任务持久化。测试用 Mem，生产走 SQLIngestTaskStore（PostgreSQL/SQLite）。
+// IngestTaskStore 任务持久化。测试用 Mem，生产走 SQLIngestTaskStore（Supabase）。
 type IngestTaskStore interface {
 	Create(ctx context.Context, t *IngestTask) error
 	Get(ctx context.Context, id string) (*IngestTask, error)

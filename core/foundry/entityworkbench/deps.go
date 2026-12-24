@@ -7,9 +7,9 @@ import (
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
 	platformerrors "dintal.io/harvest/platform/errors"
-	ontologyoag "dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	ontologyoag "github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // The entity workbench is a Foundry projection over published ontology and
@@ -20,8 +20,8 @@ type MappingStore = foundrydatasupply.MappingStore
 type ValidationError = platformerrors.ValidationError
 
 const (
-	PipelineStoreSQLite   = "sqlite"
-	PipelineStorePostgres = "postgres"
+
+
 )
 
 func newAgentDefaultConstraints(tenantID string, limit int) ontologyoag.Constraints {

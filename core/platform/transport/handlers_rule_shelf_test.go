@@ -10,7 +10,7 @@ import (
 	aiplogic "dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/foundry/catalog"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestRuleShelfHandlerReturnsServerPaginatedContract(t *testing.T) {

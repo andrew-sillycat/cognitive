@@ -1,20 +1,21 @@
 package ontologydesign
 
 import (
-	"database/sql"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func strPtr(v string) *string { return &v }
 
 func TestTermWeakBindingAndInterfaceLifecycle(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -28,7 +29,7 @@ func TestTermWeakBindingAndInterfaceLifecycle(t *testing.T) {
 		SharedProperties: []schema.InterfacePropDef{{Name: "audit_code", Type: "string", Required: true}},
 	}}
 	live := snapshot.NewLive(m)
-	s, err := New(t.Context(), db, "sqlite", live)
+	s, err := New(t.Context(), db, live)
 	if err != nil {
 		t.Fatal(err)
 	}

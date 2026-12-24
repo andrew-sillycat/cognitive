@@ -16,7 +16,7 @@ type DatasetQuery struct {
 }
 
 // IDatasetRepository 数据集仓储端口。
-// 实现经 ontology PostgreSQL/SQLite（守 CLAUDE.md：harvest 不直接操作 DB，经 store adapter）。
+// 实现经 ontology Supabase（守 CLAUDE.md：harvest 不直接操作 DB，经 store adapter）。
 type IDatasetRepository interface {
 	// Save 创建或更新一个 Dataset（按 ID upsert）。持久化前应通过 Validate。
 	Save(ctx context.Context, ds *domain.Dataset) error

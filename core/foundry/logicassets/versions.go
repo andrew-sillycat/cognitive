@@ -44,7 +44,7 @@ func (s *Store) SaveVersion(ctx context.Context, space, id, actor, version strin
 	return s.GetVersion(ctx, space, id, version)
 }
 
-func (s *Store) GetVersion(ctx context.Context, space, id, version string) (*Version, error) {
+func (s *Reader) GetVersion(ctx context.Context, space, id, version string) (*Version, error) {
 	var raw string
 	v := Version{Version: version}
 	if err := s.db.QueryRowContext(ctx, `SELECT payload,created_at,created_by FROM ontology_logic_version WHERE space_id=? AND id=? AND version=?`, space, id, version).Scan(&raw, &v.CreatedAt, &v.CreatedBy); err != nil {

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"dintal.io/ontology/modelcheck"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 var identifier = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]{0,127}$`)
@@ -60,7 +60,10 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 		return invalid("仅行动类型允许指定目标对象、参数、前置条件与写回效果")
 	}
 	if c.Kind != "journey" && (c.TrackedObjectType != "" || c.SubjectType != "" || c.Objective != "" || c.Reads != nil || c.Stages != nil || c.SuccessField != "" || c.SuccessValue != "") {
-		return invalid("仅业务旅程允许指定跟踪对象、业务目标与阶段定义")
+		return invalid("仅智能体旅程允许指定跟踪对象、业务目标与阶段定义")
+	}
+	if c.Kind != "blueprint" && c.Blueprint != nil {
+		return invalid("仅业务蓝图允许提交蓝图结构定义")
 	}
 	if c.RequiresApproval != nil && c.Kind != "action" && c.Kind != "journey" {
 		return invalid("仅行动类型或业务旅程允许指定审批门禁")
@@ -100,6 +103,8 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 		err = changeAction(m, c)
 	case "journey":
 		err = changeJourney(m, c)
+	case "blueprint":
+		err = s.changeBlueprint(ctx, d, c)
 	default:
 		return invalid("不支持的定义种类 %q", c.Kind)
 	}

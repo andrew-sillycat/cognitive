@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // CognitionGroup B-05 按数据源分组的认知列表。

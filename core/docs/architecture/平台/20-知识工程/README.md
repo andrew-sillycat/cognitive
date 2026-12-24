@@ -5,7 +5,7 @@ version: v2.0
 designed_at: 2026-08-05
 last_updated: 2026-08-05
 role: 自包含正文 — 元模型与查询面的唯一定义处
-code: cognitive-ontology（module dintal.io/ontology）
+code: core/ontology（module github.com/andrew-sillycat/cognitive/core/ontology）
 ---
 
 # 20 · 知识工程
@@ -20,7 +20,7 @@ code: cognitive-ontology（module dintal.io/ontology）
 
 ## 第一部分 · 本体内核与元模型契约
 
-代码位置：`cognitive-ontology`，module `dintal.io/ontology`，go 1.25.0
+本体模块位于 `core/ontology`。Go 1.25 及以上版本可按[发布说明](../../../../ontology/README.md)引用 `github.com/andrew-sillycat/cognitive/core/ontology@v0.2.0`。
 
 ### 1. 职责与边界
 
@@ -135,7 +135,7 @@ func (p *PropertyDef) NormalizeSemanticRole()             // types.go:544
 
 ### 6. L0 定义层持久表
 
-`store/sqlite/migrate.go` 建表（行号为建表语句起始行）：
+当前物理表定义见 §ontology/store/supabase/migrate.go§。以下是早期逻辑分组，表名和行号以现行迁移为准。
 
 | 表 | 行号 | 说明 |
 |---|---|---|
@@ -153,9 +153,9 @@ func (p *PropertyDef) NormalizeSemanticRole()             // types.go:544
 | `interface_def` / `interface_property` / `interface_implementation` | 283 / 290 / 300 | 接口与实现 |
 | `source_registry` | 310 | 源登记 |
 
-**双实现**：`store/sqlite/` 与 `store/mysql/` 并存，另有 `store/graph/`、`store/vecstore/`、`store/workspace/` 共五种。
+**当前实现**　由 §store/supabase/§ 保存业务事实，§store/graph/§ 定义投影资格，§store/cypherlite/§ 负责原生图查询。
 
-`migrate.go:12` 注明 sqlite 主路径直接 `CREATE TABLE IF NOT EXISTS` 写出最终形态，与 mysql 的迁移策略不同 —— **新增字段必须两边同时改，这是当前最容易漏的一处。**
+新增字段须在同一套迁移中验证新建、带数据升级和重复启动。
 
 五种存储实现并存本身是「存储可换」这一主张的证据：抽象已就位，不是设计意图而是既成事实。
 
@@ -168,7 +168,7 @@ func (p *PropertyDef) NormalizeSemanticRole()             // types.go:544
 | 注册期校验 | 已实现，覆盖六类检查 | 【代码】`modelcheck/` 6 文件 / 24 个 `check*` 函数 |
 | 实例期取值校验 | 已实现 | 【代码】`validation/engine.go:33` |
 | **零框架依赖** | **已守住** | 【代码】`go.mod` 直接依赖仅 `yaml.v3` |
-| 存储五实现 | 已实现 | 【代码】`store/{sqlite,mysql,graph,vecstore,workspace}/` |
+| 事实与图 | 已实现 | §store/supabase/§、§store/cypherlite/§ 和 §store/graph/§ |
 | 测试规模 | 41 测试文件 / 144 源文件 / 23429 行 | 【代码】文件统计 |
 
 **核定结论：本单元是全平台实现最完整的部分。** 缺口都不是 P0。
@@ -179,7 +179,7 @@ func (p *PropertyDef) NormalizeSemanticRole()             // types.go:544
 |---|---|---|---|---|
 | P1 | G1-2 | 多领域包共存时导出类型唯一性无强制 | 装载第二个包时冲突即拒绝 | `modelcheck` 增加跨 `DomainExportsDef` 的 apiName 唯一性检查；两个同名导出的包必须报 error |
 | P3 | G1-1 | `ValidationDef` 存在但多数属性未声明约束 | 关键属性必须有取值约束 | 统计 `Validation == nil` 比例，纳入校验报告并设阈值 |
-| P3 | G1-3 | sqlite 与 mysql 建表策略不同 | 两边 schema 一致 | 同一模型分别迁移两库，比对表与列集合 diff 为空 |
+| P3 | G1-3 | Supabase 升级风险 | 旧记录完整且可重复升级 | 对隔离模式新建、升级、重跑并核对记录和版本 |
 | P3 | G1-4 | `NormalizeXxx` 需手工调用 | 装载即规范化 | 在 `Kernel.Apply` 内统一调用，未调用时报错而非静默 |
 
 **G1-2 是「一个平台支撑 N 个场景」缺失的那一维** —— 装两个领域包会不会撞类型，目前没有机制回答。它同时是返工风险最高的一条：一旦有两个包在生产共存后才补强制，已有的重名类型需要数据迁移。

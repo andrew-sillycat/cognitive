@@ -1,6 +1,6 @@
 package projection
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // AffordanceView Agent 消费的可行动性视图
 type AffordanceView struct {

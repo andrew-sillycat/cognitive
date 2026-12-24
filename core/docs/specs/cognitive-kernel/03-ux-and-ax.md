@@ -20,7 +20,7 @@
 ### 2.1 AX 四条硬设计准则
 
 1. **纯 Typed JSON 业务对象信封（`ObjectEnvelope` · 屏蔽内部三元组与物理库包装）**
-   - Agent 与 `fde-workbench` 调 `oag:query` 或 `context:assemble` 拿到的永远是遵循 `@cognitive/protocol` 的标准富属性对象与关联路径 JSON（内聚 **双轴 `version`、三轨 `state`、RFC 7946 `GeoJSON + H3` 时空特征**），绝不返回底层 `fact_assertions` 三元组碎片、`PostGIS` 二进制 `WKB` 或 `Apache AGE` 原始 `agtype` 文本：
+   - Agent 与 `fde-workbench` 调 `oag:query` 或 `context:assemble` 拿到的永远是遵循 `@cognitive/protocol` 的标准富属性对象与关联路径 JSON（内聚 **双轴 `version`、三轨 `state`、RFC 7946 `GeoJSON + H3` 时空特征**），绝不返回底层 `fact_assertions` 三元组碎片、`PostGIS` 二进制 `WKB` 或 原生图句柄：
      ```json
      {
        "entity_type": "Enterprise",
@@ -106,12 +106,12 @@ sequenceDiagram
 
 #### 流 B：岗位与感知 Agent（Role / Perception AX · 端云双模同构）
 1. **步骤启动（`assemble_case_context`）**：一次调用拿回受控预算（默认 ≤ 4KB JSON）的本案三要素：`adopted_facts_summary`（已采信核心事实）、`missing_slots`（如对公尽调 27 个材料槽中尚未齐备的 3 项）、`applicable_logics`（当前阶段需满足的门限摘要）。
-2. **材料感知入图（`propose_facts`）**：提交 JSON 候选观测数组（每项必填 `evidence_anchors: [{doc_sha256, page, locator, literal_quote}]`）；通过硬核验后同事务写入三元组账本并投射进 `Apache AGE` 的 `case:<id>` 草稿图空间，返回新 `assertion_id` 列表。
+2. **材料感知入图（`propose_facts`）**：提交 JSON 候选观测数组（每项必填 `evidence_anchors: [{doc_sha256, page, locator, literal_quote}]`）；通过硬核验后先提交到账本，再按权限投影到 `CypherLite` 的 `case:<id>` 草稿图空间，返回新 `assertion_id` 列表。
 3. **图谱穿透、双时态切片与空间邻近探查（`query_oag` · 端云协议同构）**：
    - 常规查询传结构化 JSON（`get_object / traverse / penetration_compute / cycle_detect`），可直接附带**端云统一时空过滤器**：
      - `temporal_filter: { "as_of_valid_time": "...", "as_of_recorded_at": "..." }`（平台映射双时态切片，端侧映射 `CypherLite` `AT TIME`）；
-     - `spatial_filter: { "feature": "office_location", "op": "within_distance", "center": [121.5015, 31.2397], "meters": 100 }` 或 `"within_polygon"`（平台执行 `Apache AGE ⋈ PostGIS ST_DWithin/ST_Contains`，端侧执行 `H3` 网格邻域 + 球面精算）；
-   - 复杂拓扑模式传受控 `openCypher Core`（在浅 Copy 平台 `Apache AGE` 的 `global ∪ case:<id>` 图空间执行；在深 Copy 离线模式下，同一查询模板直接在端侧 `CypherLite` 本地 `.cyl` 图上执行）。
+     - `spatial_filter: { "feature": "office_location", "op": "within_distance", "center": [121.5015, 31.2397], "meters": 100 }` 或 `"within_polygon"`（平台执行 Supabase 空间筛选与 CypherLite 结果关联，端侧执行 `H3` 网格邻域 + 球面精算）；
+   - 复杂拓扑模式传受控 `openCypher Core`（在浅 Copy 平台 `CypherLite` 的 `global ∪ case:<id>` 图空间执行；在深 Copy 离线模式下，同一查询模板直接在端侧 `CypherLite` 本地 `.cyl` 图上执行）。
 4. **状态跃迁、算子求值与门禁预检（`transition_state` → `evaluate_logic` → `guard_action`）**：
    - 推进业务阶段必须显式调用 `transition_state`（必传 `expected_instance_rev` 与触发 `event`，严禁把 `business_state` 当普通属性调 `propose_facts` 覆盖）；
    - 定稿前调 `guard_action`，若返回 `pending_draft_count > 0`、`supply_state == "EXPIRED"` 或 `missing_evidence_slots` 非空，Agent 按返回的具体待核条目列表生成结构化人工复核请求。
@@ -141,7 +141,7 @@ sequenceDiagram
 - **三栏布局**：
   1. **左栏（包与版本谱系树）**：展示行业母包（如 `corporate-credit-dd-v1`）及其派生的客户 Overlay（如 `overlays/bank-dd-v1`），标注当前各生产/测试 `Channel` 指向的 `ReleaseRef` 与 `root_digest` 短哈希。
   2. **中栏上区（事理结晶光谱条 Crystallization Meter）**：直观显示当前 Release 中事理的演进比例（例：`Deterministic 结晶态 37 条 [78%]` · `Hybrid 混合态 4 条 [9%]` · `Reasoning 智能基线 6 条 [13%]`），点击任一分段过滤下方事理清单。
-  3. **中栏主区（属性图 Schema 与样例拓扑画布）**：渲染当前包在 `Apache AGE` 中的实体节点类型与有向关系边；节点卡片上直接标注属性来历分布（`declared / sourced / derived / stateful / none缺口`），未绑定供给源的边以虚线标识。
+  3. **中栏主区（属性图 Schema 与样例拓扑画布）**：渲染当前包在 `CypherLite` 中的实体节点类型与有向关系边；节点卡片上直接标注属性来历分布（`declared / sourced / derived / stateful / none缺口`），未绑定供给源的边以虚线标识。
   4. **右栏（下游岗位 View 与 `@cognitive/protocol` 引用矩阵）**：列出所有消费该底座的 `ViewSpec`（如 `fde-workbench` 编译的“对公客户经理初审 View”、“风险平行尽调 View”），标明交付模式（`浅 Copy 在线通道` vs `深 Copy .cogslice.json + CypherLite`）、绑定的 `@cognitive/protocol` 协议版本、当前锁定 `ReleaseRef` 及是否存在版本落后。
 
 #### 视图 2：语义 PR 评审台（Semantic PR & Sandbox Review —— 人类改动准入唯一主战场）
@@ -174,7 +174,7 @@ sequenceDiagram
        - `[AI草稿·待核 PENDING]`（琥珀色，阻断定稿放行）
        - `[人工已采信 ADOPTED · 工号/时间]`（绿，可展开查看 **AI 初稿 → 真人采信修改 Diff** 与原件页码定位）
        - `[人工手写 AUTHORED]`（深灰蓝）及 `[退回补证缺口]`（红，绑定具体待补材料槽）。
-  2. **右栏（`Apache AGE` `global ∪ case` 叠加关系子图 + 双时态滑块 + 空间围栏微视口）**：
+  2. **右栏（`CypherLite` `global ∪ case` 叠加关系子图 + 双时态滑块 + 空间围栏微视口）**：
      - **关系图模式**：以实线渲染全行已采信正式边（`global`），以高亮虚线渲染本案新感知的待核草稿边（`case:<id>`），直观标出穿透控制链比例与检测到的互保闭环；
      - **双时态时间轴控制条（Bitemporal Scrubber）**：支持切换 `当前最新` 或回拨 `业务有效时点（Valid Time）` / `历史认知时点（Recorded Time / tx_seq）`，重现终审签批当刻系统所见图景；
      - **空间邻近与围栏叠加层（GeoJSON Spatial Overlay）**：当检出空间风险信号（如 `100m` 同楼宇隐性关联企业共址、押品越出监管多边形围栏）时，可一键切换/分屏渲染标准 `GeoJSON` 空间落位卡片与距离标注。

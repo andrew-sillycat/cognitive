@@ -2,22 +2,21 @@ package factingestion
 
 import (
 	"context"
-	"database/sql"
 	"path/filepath"
 	"testing"
 
-	"dintal.io/harvest/foundry/pipeline"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestSQLIngestTaskStore_PersistsFullTaskAndIsolatesTenant(t *testing.T) {
 	ctx := context.Background()
 	databasePath := filepath.Join(t.TempDir(), "ingest-task-store.db")
-	db, err := sql.Open("sqlite", databasePath)
+	db, err := testsupabase.Open(t, databasePath)
+
 	if err != nil {
 		t.Fatal(err)
 	}
-	store, err := NewSQLIngestTaskStore(ctx, db, pipeline.PipelineStoreSQLite)
+	store, err := NewSQLIngestTaskStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -41,12 +40,13 @@ func TestSQLIngestTaskStore_PersistsFullTaskAndIsolatesTenant(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reopenedDB, err := sql.Open("sqlite", databasePath)
+	reopenedDB, err := testsupabase.Open(t, databasePath)
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer reopenedDB.Close()
-	reopened, err := NewSQLIngestTaskStore(ctx, reopenedDB, pipeline.PipelineStoreSQLite)
+	reopened, err := NewSQLIngestTaskStore(ctx, reopenedDB)
 	if err != nil {
 		t.Fatal(err)
 	}

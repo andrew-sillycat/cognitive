@@ -601,7 +601,7 @@ const levelOptions = [
 const techTypeMap: Record<string, { label: string; value: string }[]> = {
   db: [
     { label: 'MySQL', value: 'MySQL' },
-    { label: 'PostgreSQL', value: 'PostgreSQL' },
+    { label: 'Supabase', value: 'Supabase' },
     { label: 'Oracle', value: 'Oracle' },
     { label: 'SQL Server', value: 'SQL Server' },
     { label: 'ClickHouse', value: 'ClickHouse' }

@@ -17,6 +17,11 @@ const designRoot = "/api/cognitive/ontology-design"
 
 func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 	mux.HandleFunc("POST "+designRoot+"/join-tables", s.ontologyDesignHandler("", "generate-join"))
+	mux.HandleFunc("POST "+designRoot+"/blueprints/extract", s.ontologyDesignHandler("blueprint", "extract-blueprint"))
+	mux.HandleFunc("GET "+designRoot+"/blueprints/{key}/diagnose", s.ontologyDesignHandler("blueprint", "diagnose-blueprint"))
+	mux.HandleFunc("GET "+designRoot+"/blueprints/{key}/critique", s.ontologyDesignHandler("blueprint", "critique-solution"))
+	mux.HandleFunc("GET "+designRoot+"/blueprints/{key}/pack", s.ontologyDesignHandler("blueprint", "export-solution-pack"))
+	mux.HandleFunc("GET "+designRoot+"/solution-designer/references", s.ontologyDesignHandler("blueprint", "list-solution-references"))
 	mux.HandleFunc("GET "+designRoot, s.ontologyDesignHandler("", "read"))
 	mux.HandleFunc("GET "+designRoot+"/precheck", s.ontologyDesignHandler("", "precheck"))
 	mux.HandleFunc("POST "+designRoot+"/publish", s.ontologyDesignHandler("", "publish"))
@@ -31,6 +36,7 @@ func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 		"/actions":                     "action",
 		"/graph-templates":             "graph_template",
 		"/journeys":                    "journey",
+		"/blueprints":                  "blueprint",
 		"/relations":                   "relation",
 		"/structs":                     "struct",
 	} {
@@ -55,11 +61,12 @@ type precheckResponse struct {
 
 type publishResponse struct {
 	*ontologydesign.Document
-	CanWrite        bool   `json:"can_write"`
-	CanPublish      bool   `json:"can_publish"`
-	PreviousBase    string `json:"previous_base"`
-	PreviousVersion string `json:"previous_version"`
-	MigratedViews   int    `json:"migrated_views"`
+	CanWrite         bool     `json:"can_write"`
+	CanPublish       bool     `json:"can_publish"`
+	PreviousBase     string   `json:"previous_base"`
+	PreviousVersion  string   `json:"previous_version"`
+	MigratedViews    int      `json:"migrated_views"`
+	ProvisionedViews []string `json:"provisioned_views,omitempty"`
 }
 
 // A nil *string alone cannot distinguish an omitted PATCH field from JSON
@@ -99,8 +106,11 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 		}
 		canWrite := hasFactoryPermission(r, "factory:write")
 		canPublish := canWrite && hasOntologyPublishPermission(r) && service.CanPublish()
+		isReadOnlyAction := action == "read" || action == "precheck" || action == "extract-blueprint" ||
+			action == "diagnose-blueprint" || action == "critique-solution" || action == "export-solution-pack" ||
+			action == "list-solution-references"
 		if !hasFactoryPermission(r, "factory:read") ||
-			(action != "read" && action != "precheck" && !canWrite) ||
+			(!isReadOnlyAction && !canWrite) ||
 			(action == "publish" && !hasOntologyPublishPermission(r)) {
 			fail(http.StatusForbidden, "当前账号无权执行该本体操作。")
 			return
@@ -133,6 +143,83 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 				return
 			}
 			err = createErr
+		case "extract-blueprint":
+			if t, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); t != "application/json" {
+				fail(http.StatusUnsupportedMediaType, "请以 JSON 格式提交业务流程提取请求。")
+				return
+			}
+			var req ontologydesign.BlueprintExtractRequest
+			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(&req) != nil || decoder.Decode(new(any)) != io.EOF {
+				fail(http.StatusBadRequest, "请提供有效的业务流程描述。")
+				return
+			}
+			preview, extractErr := service.ExtractBlueprintFromProse(ctx, tenant, req)
+			if extractErr == nil {
+				writeJSONStatus(w, http.StatusOK, preview)
+				return
+			}
+			err = extractErr
+		case "diagnose-blueprint":
+			bpID := strings.TrimSpace(r.PathValue("key"))
+			revision := -1
+			if rawRev := strings.TrimSpace(r.URL.Query().Get("revision")); rawRev != "" {
+				parsed, parseErr := strconv.Atoi(rawRev)
+				if parseErr != nil || parsed < 0 {
+					fail(http.StatusBadRequest, "请提供有效的蓝图草稿修订号。")
+					return
+				}
+				revision = parsed
+			}
+			diag, diagErr := service.DiagnoseBlueprint(ctx, tenant, bpID, revision)
+			if diagErr == nil {
+				writeJSONStatus(w, http.StatusOK, diag)
+				return
+			}
+			err = diagErr
+		case "critique-solution":
+			bpID := strings.TrimSpace(r.PathValue("key"))
+			revision := -1
+			if rawRev := strings.TrimSpace(r.URL.Query().Get("revision")); rawRev != "" {
+				parsed, parseErr := strconv.Atoi(rawRev)
+				if parseErr != nil || parsed < 0 {
+					fail(http.StatusBadRequest, "请提供有效的方案草稿修订号。")
+					return
+				}
+				revision = parsed
+			}
+			critique, critErr := service.CritiqueSolution(ctx, tenant, org, bpID, revision)
+			if critErr == nil {
+				writeJSONStatus(w, http.StatusOK, critique)
+				return
+			}
+			err = critErr
+		case "list-solution-references":
+			writeJSONStatus(w, http.StatusOK, map[string]any{
+				"references": service.ListReferenceSolutions(ctx, tenant),
+			})
+			return
+		case "export-solution-pack":
+			bpID := strings.TrimSpace(r.PathValue("key"))
+			base := strings.TrimSpace(r.URL.Query().Get("base"))
+			revision := -1
+			if rawRev := strings.TrimSpace(r.URL.Query().Get("revision")); rawRev != "" {
+				parsed, parseErr := strconv.Atoi(rawRev)
+				if parseErr != nil || parsed < 0 {
+					fail(http.StatusBadRequest, "导出方案包前请确认有效的修订号。")
+					return
+				}
+				revision = parsed
+			}
+			packBytes, filename, packErr := service.ExportSolutionPack(ctx, tenant, org, bpID, base, revision)
+			if packErr == nil {
+				w.Header().Set("Content-Type", "application/yaml; charset=utf-8")
+				w.Header().Set("Content-Disposition", `attachment; filename="`+filename+`"`)
+				_, _ = w.Write(packBytes)
+				return
+			}
+			err = packErr
 		case "precheck":
 			base := r.URL.Query().Get("base")
 			revision := 0
@@ -174,12 +261,13 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 			})
 			if pubErr == nil {
 				writeJSONStatus(w, http.StatusOK, publishResponse{
-					Document:        outcome.Document,
-					CanWrite:        canWrite,
-					CanPublish:      canPublish,
-					PreviousBase:    outcome.PreviousBase,
-					PreviousVersion: outcome.PreviousVersion,
-					MigratedViews:   outcome.MigratedViews,
+					Document:         outcome.Document,
+					CanWrite:         canWrite,
+					CanPublish:       canPublish,
+					PreviousBase:     outcome.PreviousBase,
+					PreviousVersion:  outcome.PreviousVersion,
+					MigratedViews:    outcome.MigratedViews,
+					ProvisionedViews: outcome.ProvisionedViews,
 				})
 				return
 			}

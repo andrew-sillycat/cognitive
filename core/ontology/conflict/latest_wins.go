@@ -3,7 +3,7 @@ package conflict
 import (
 	"fmt"
 
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // LatestWins 最新值直接覆盖（仅限显式声明 latest_wins 的非高风险实体使用）。

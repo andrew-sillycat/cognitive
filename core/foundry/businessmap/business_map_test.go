@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestBusinessMapRelationsProjectChineseLabelsWithoutFakeCoverage(t *testing.T) {

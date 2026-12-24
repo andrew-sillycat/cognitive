@@ -1,22 +1,24 @@
 package transport
 
 import (
-	"database/sql"
 	"encoding/json"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestSceneViewsHTTP(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,7 +27,10 @@ func TestSceneViewsHTTP(t *testing.T) {
 	snap := snapshot.NewLive(&schema.OntologyModel{Domain: "other", Version: "1", EntityTypes: map[string]schema.EntityTypeDef{
 		"Company": {Properties: map[string]schema.PropertyDef{"id": {Type: "string"}, "name": {Type: "string"}}},
 	}})
-	service, err := sceneview.New(t.Context(), db, "sqlite", snap)
+	if err := supabase.Migrate(t.Context(), db); err != nil {
+		t.Fatal(err)
+	}
+	service, err := sceneview.New(t.Context(), db, snap)
 	if err != nil {
 		t.Fatal(err)
 	}

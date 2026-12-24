@@ -3,6 +3,7 @@ import { groupQuery, groupScope, type GroupScope } from './groups.api'
 
 export type OSDKPermission =
   | 'objects:read'
+  | 'evidence:read'
   | 'queries:execute'
   | 'rules:evaluate'
   | 'actions:validate'

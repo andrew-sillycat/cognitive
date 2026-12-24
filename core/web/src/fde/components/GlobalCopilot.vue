@@ -27,8 +27,15 @@
 
     <div ref="timeline" class="timeline" role="log" aria-label="对话记录" aria-live="polite">
       <p v-if="loading" class="note">正在读取我的会话…</p>
-      <div v-else-if="ready && !conversation && !pending" class="welcome">
-        <template v-if="skills.length">
+      <div v-else-if="ready && !conversation && !pending && !blueprintTurns.length" class="welcome">
+        <template v-if="blueprint">
+          <h3>业务蓝图受控起草与对账诊断</h3>
+          <p class="note">助手仅提供制度分拆预览与只读缺口诊断，不自动绑定生产物理表，也不自动发布生效本体。</p>
+          <button v-for="sk in blueprint.skills" :key="sk.id" type="button" @click="triggerBlueprintSkill(sk.id)">
+            <strong>{{ sk.id }} · {{ sk.label }}</strong>　<small>{{ sk.hint }}</small>
+          </button>
+        </template>
+        <template v-else-if="skills.length">
           <h3>想查哪些对象之间的关系？</h3>
           <p class="note">可以直接提问，或选择下方技能。结果会同步到当前画布。</p>
           <button v-for="item in skills" :key="skillKey(item)" type="button" @click="selectSkill(item)">
@@ -121,6 +128,33 @@
           <p class="answer">{{ turn.answer }}</p>
         </template>
       </article>
+      <article v-for="bTurn in blueprintTurns" :key="bTurn.id">
+        <p class="question">{{ bTurn.question }}</p>
+        <section class="report graph-report">
+          <small>方案设计器 · {{ bTurn.badge }} · 修订 r{{ bTurn.revision }}</small>
+          <p class="answer">{{ bTurn.answer }}</p>
+          <div v-if="bTurn.items?.length" class="graph-actions">
+            <button
+              v-for="(item, idx) in bTurn.items"
+              :key="idx"
+              type="button"
+              @click="blueprint?.locateFinding(item)"
+            >
+              定位 · {{ item.title }} ↗
+            </button>
+          </div>
+          <div v-if="bTurn.critiqueItems?.length" class="graph-actions">
+            <button
+              v-for="(cItem, cIdx) in bTurn.critiqueItems"
+              :key="cIdx"
+              type="button"
+              @click="blueprint?.locateCritique?.(cItem)"
+            >
+              评审定位 · {{ cItem.title }} ↗
+            </button>
+          </div>
+        </section>
+      </article>
       <article v-if="pending">
         <p class="question">{{ pending.length > 2000 ? pending.slice(0, 120) + '…' : pending }}</p>
         <div class="waiting">
@@ -154,6 +188,14 @@
         本轮将问题及当前已发布字段、证据和核对提示交给{{ modelLabel(modelName) || '模型' }}解读
       </label>
       <p v-if="graph?.blocked" class="scope-note">{{ graph.blocked }}</p>
+      <div v-else-if="blueprint" class="skill-context">
+        <span>方案设计 · {{ blueprint.blueprintName || '待新建草案' }} · {{ blueprint.dataGapCount ? `${blueprint.dataGapCount} 项供数缺口` : '供数已齐' }}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" :disabled="busy" @click="triggerBlueprintSkill('KB01')">AIP 起草</button>
+          <button v-if="blueprint.blueprintId" type="button" :disabled="busy" @click="triggerBlueprintSkill('KB02')">KB02 供数诊断</button>
+          <button v-if="blueprint.blueprintId" type="button" :disabled="busy" @click="triggerBlueprintSkill('KB03')">AIP Critic 评审</button>
+        </div>
+      </div>
       <div v-else-if="skills.length" class="skill-context">
         <span>关系探索 · {{ graphState?.canvasOnly ? '仅画布对象' : '全库' }}{{ graphState?.selected.length ? ' · 已选 ' + graphState.selected.length + ' 项' : '' }}</span>
         <button v-if="selectedSkill" type="button" :disabled="busy" @click="clearSkill">取消选择</button>
@@ -168,6 +210,8 @@
           </template>
           <GraphSkillObject @update:model-value="inputsEdited = true" v-else-if="selectedSkill.mode === 'cycles'" v-model="first" role-label="参与主体" placeholder="留空查全部闭环" />
           <GraphSkillObject @update:model-value="inputsEdited = true" v-else-if="selectedSkill.mode === 'penetrate'" v-model="first" role-label="目标企业" />
+          <GraphSkillObject @update:model-value="inputsEdited = true" v-else-if="selectedSkill.mode === 'explain_rule'" v-model="first" role-label="目标对象" placeholder="选择或输入要解释的对象" />
+          <GraphSkillObject @update:model-value="inputsEdited = true" v-else-if="selectedSkill.mode === 'verify_link'" v-model="first" role-label="关系或主体" placeholder="输入关系/合同编号或关联主体" />
           <GraphSkillObject @update:model-value="inputsEdited = true" v-else v-model="first" role-label="起点" :placeholder="graphState?.objectSet ? '留空使用当前对象集' : '名称或编号，也可在画布多选'" />
         </div>
         <textarea
@@ -211,6 +255,8 @@ import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef
 import { useRoute } from 'vue-router'
 import { copilotApi, CopilotError, type CopilotContext, type CopilotConversation, type CopilotModel, type CopilotSummary } from '../api/copilot.api'
 import { useGraphCopilot } from '../composables/graphCopilot'
+import { useBlueprintCopilot } from '../composables/blueprintCopilot'
+import type { BlueprintDiagnosticItem, SolutionCritiqueItem } from '../api/ontologyDesign.api'
 import GraphSkillObject from './GraphSkillObject.vue'
 import type { GraphSkill } from '../api/graphReasoning.api'
 import type { GraphPreview } from '../api/copilot.api'
@@ -275,6 +321,112 @@ const context = computed<CopilotContext | undefined>(() => {
 })
 const draftOnly = computed(() => attached.value && !!context.value?.kind.startsWith('draft_'))
 const graph = useGraphCopilot()
+const blueprint = useBlueprintCopilot()
+const blueprintTurns = ref<Array<{
+  id: string
+  question: string
+  badge: string
+  revision: number
+  answer: string
+  items?: BlueprintDiagnosticItem[]
+  critiqueItems?: SolutionCritiqueItem[]
+}>>([])
+
+async function triggerBlueprintSkill(skillId: 'KB01' | 'KB02' | 'KB03', customText?: string) {
+  const bp = blueprint.value
+  if (!bp || busy.value) return
+  if (skillId === 'KB01') {
+    const q = customText || '使用 AIP Architect 把业务制度拆成方案架构与人机分工预览'
+    pending.value = q
+    try {
+      const res = await bp.runDraftFromProse(customText)
+      blueprintTurns.value.push({
+        id: 'bp-' + Date.now(),
+        question: q,
+        badge: 'AIP Architect 只读起草预览',
+        revision: bp.revision,
+        answer: res.summary,
+      })
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : '方案草案提取失败，请检查输入说明。'
+    } finally {
+      pending.value = ''
+      draft.value = ''
+      void scrollToLatest()
+    }
+    return
+  }
+  if (skillId === 'KB03') {
+    const q = customText || '运行 AIP Critic 评审当前全栈方案架构、连线合法性与场景工作台就绪度'
+    if (!bp.blueprintId) {
+      blueprintTurns.value.push({
+        id: 'bp-' + Date.now(),
+        question: q,
+        badge: 'AIP Critic 提示',
+        revision: bp.revision,
+        answer: '当前尚未选择或保存方案草稿，请先载入参考方案或新建方案后再运行 AIP Critic 评审。',
+      })
+      draft.value = ''
+      void scrollToLatest()
+      return
+    }
+    pending.value = q
+    try {
+      const crit = await bp.runCritique()
+      const actionable = crit.items.filter(i => i.severity !== 'pass')
+      const summary = `方案「${crit.blueprint_name}」（r${crit.revision}）架构就绪度 ${crit.readiness_score}/100：阻断项 ${crit.blocking_count} 项、架构提示 ${crit.warning_count} 项、通过 ${crit.passed_count} 项（已部署活资源 ${crit.live_resource_count} 个，场景工作台状态：${crit.scene_view_status}）。${actionable.length ? actionable.map(i => `【${i.severity === 'blocking' ? '阻断' : '建议'}】${i.title}（${i.detail}）`).join('；') : '全栈契约已完备，可直接发布并打开可执行场景工作台。'}`
+      blueprintTurns.value.push({
+        id: 'bp-' + Date.now(),
+        question: q,
+        badge: 'AIP Critic 全栈架构评审',
+        revision: crit.revision,
+        answer: summary,
+        critiqueItems: actionable,
+      })
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : 'AIP Critic 架构评审失败，请刷新草稿后重试。'
+    } finally {
+      pending.value = ''
+      draft.value = ''
+      void scrollToLatest()
+    }
+    return
+  }
+  const q = customText || '检查当前蓝图还有哪些字段没接数据源、哪步缺复核门禁'
+  if (!bp.blueprintId) {
+    blueprintTurns.value.push({
+      id: 'bp-' + Date.now(),
+      question: q,
+      badge: 'KB02 诊断提示',
+      revision: bp.revision,
+      answer: '当前尚未保存业务蓝图草稿，请先在冷启动页确认生成蓝图草稿后再运行 KB02 供数缺口诊断。',
+    })
+    draft.value = ''
+    void scrollToLatest()
+    return
+  }
+  pending.value = q
+  try {
+    const diag = await bp.runDiagnose()
+    const summary = diag.data_gap_count === 0 && diag.governance_warnings === 0
+      ? `蓝图「${diag.blueprint_name}」（r${diag.revision}）四源供数已全部对齐（0 缺口），已过滤 ${diag.filtered_tables_count} 张未消费物理表，可直接点击右上角「预检并发布」。`
+      : `蓝图「${diag.blueprint_name}」（r${diag.revision}）检出 ${diag.data_gap_count} 项供数缺口（DataGap）${diag.governance_warnings ? `、${diag.governance_warnings} 项门禁提示` : ''}：${diag.items.map(i => `${i.stage_name || i.stage_id || ''}「${i.title}」（${i.detail}）`).join('；')}。点击下方按钮可直接高亮定位。`
+    blueprintTurns.value.push({
+      id: 'bp-' + Date.now(),
+      question: q,
+      badge: 'KB02 只读确定性诊断',
+      revision: diag.revision,
+      answer: summary,
+      items: diag.items,
+    })
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : '蓝图供数诊断失败，请刷新草稿后重试。'
+  } finally {
+    pending.value = ''
+    draft.value = ''
+    void scrollToLatest()
+  }
+}
 const graphState = computed(() => graph.value?.snapshot())
 const skills = computed(() => graph.value?.skills ?? [])
 const selectedKey = ref('')
@@ -361,6 +513,7 @@ async function scrollToLatest() {
 function newChat() {
   clearSkill()
   live.value = undefined
+  blueprintTurns.value = []
   clearScene()
   modelName.value = defaultModel.value
   conversation.value = undefined
@@ -454,6 +607,33 @@ async function refresh(id?: string) {
 }
 
 async function ask(text: string, reference?: CopilotContext) {
+  if (blueprint.value && !reference && text.trim()) {
+    const clean = text.trim()
+    if (/(所有表|全部表|全库).*导入|直接发布|自动发布|一键发布|自动绑表/.test(clean)) {
+      blueprintTurns.value.push({
+        id: 'bp-guard-' + Date.now(),
+        question: clean,
+        badge: '治理红线拦截',
+        revision: blueprint.value.revision,
+        answer: '拒绝自动全库导入与自动发布：平台采用「按业务蓝图实际消费字段按需认领」机制防止物理表膨胀，且金额/比率单位换算与生效本体切换须由数据工程师和发布负责人在「本体与供数投影」人工核对确认后执行。',
+      })
+      draft.value = ''
+      void scrollToLatest()
+      return
+    }
+    if (/(critic|评审|挑刺|连线合法|架构检查|偏离|drift|承载对象|工作台就绪)/i.test(clean)) {
+      await triggerBlueprintSkill('KB03', clean)
+      return
+    }
+    if (/(缺口|DataGap|没接|未接|数据源|供数|为什么不能发布|不能发布|门禁)/i.test(clean)) {
+      await triggerBlueprintSkill('KB02', clean)
+      return
+    }
+    if (/(拆成阶段|起草|生成蓝图|管理办法|作业指导书|人机分工)/.test(clean)) {
+      await triggerBlueprintSkill('KB01', clean)
+      return
+    }
+  }
   const page = reference ? undefined : graph.value
   const task = page ? selectedSkill.value : undefined
   if (page?.blocked || (!text.trim() && !task) || !canAsk.value) return
@@ -501,6 +681,8 @@ async function ask(text: string, reference?: CopilotContext) {
       clearSkill()
     } else if (reply.preview) {
       error.value = '查询期间画布条件已变化，保留本次回答，未更新画布。'
+    } else if (current && last?.skill?.status === 'complete') {
+      clearSkill()
     } else if (current && last?.skill?.status === 'clarify' && last.skill.id) {
       if (!task) selectSkill(last.skill)
       if (last.skill.endpoints) {

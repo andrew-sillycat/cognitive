@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 type stubExtractor struct{ intent ReasoningIntent }

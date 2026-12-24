@@ -2,16 +2,15 @@ package copilot
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"strings"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type chatFunc func(context.Context, string) (string, error)
@@ -20,7 +19,8 @@ func (f chatFunc) Chat(ctx context.Context, prompt string) (string, error) { ret
 
 func openCopilot(t *testing.T, model Model) (*Service, *snapshot.Live) {
 	t.Helper()
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -2,13 +2,13 @@ package governance
 
 import (
 	"context"
-	"database/sql"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestGovernanceClassificationRunUsesRealSourceObjects(t *testing.T) {
@@ -76,13 +76,14 @@ func TestGovernanceClassificationRunUsesRealSourceObjects(t *testing.T) {
 }
 
 func TestSQLGovernanceClassificationStorePersistsRunAndDecision(t *testing.T) {
-	db, err := sql.Open("sqlite", "file:classification-store?mode=memory&cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
 	ctx := context.Background()
-	store, err := NewSQLGovernanceClassificationStore(ctx, db, "sqlite")
+	store, err := NewSQLGovernanceClassificationStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}

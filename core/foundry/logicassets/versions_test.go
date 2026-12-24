@@ -7,6 +7,8 @@ import (
 	"errors"
 	"path/filepath"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestImmutableVersionsAndStructuredComparison(t *testing.T) {
@@ -14,7 +16,8 @@ func TestImmutableVersionsAndStructuredComparison(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "versions.db")
 	open := func() (*sql.DB, *Store) {
 		t.Helper()
-		db, err := sql.Open("sqlite", path)
+		db, err := testsupabase.Open(t, path)
+
 		if err != nil {
 			t.Fatal(err)
 		}

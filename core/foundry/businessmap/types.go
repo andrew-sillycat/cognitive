@@ -13,8 +13,8 @@ package businessmap
 
 import (
 	foundryanalysis "dintal.io/harvest/foundry/analysis"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // BusinessObjectCard 业务对象总览卡片 — 对应 §2.3.4。

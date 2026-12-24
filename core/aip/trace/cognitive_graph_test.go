@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestBuildCognitiveGraph_MetamodelOntologyQuestionClosure(t *testing.T) {

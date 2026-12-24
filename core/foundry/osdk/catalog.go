@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 	"maps"
 	"regexp"
 	"slices"
@@ -13,9 +14,9 @@ import (
 
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type Property struct {
@@ -464,7 +465,23 @@ func resolveAction(model *schema.OntologyModel, def schema.ActionDef, links []Li
 
 // Restrict predicates and intermediate hops as well as the returned columns.
 func (s *Store) ObjectSetReader(tenant string, app *ResolvedApplication) query.Executor {
-	reader := oag.ObjectSets(s.db, tenant, s.Model.CurrentModel())
+	return s.scopedReader(tenant, app, s.Model.CurrentModel())
+}
+
+// LinkReader uses the same model revision for application grants and graph
+// visibility. A publication during the request cannot mix two catalogs.
+func (s *Store) LinkReader(tenant string, app *ResolvedApplication) (query.Executor, error) {
+	model := s.Model.CurrentModel()
+	if model == nil || app == nil || model.Domain != app.Catalog.Domain || model.Version != app.Catalog.Version {
+		return query.Executor{}, Stale
+	}
+	reader := s.scopedReader(tenant, app, model)
+	reader.Catalog = oag.GraphCatalog(model, tenant, reader.Catalog)
+	return reader, nil
+}
+
+func (s *Store) scopedReader(tenant string, app *ResolvedApplication, model *schema.OntologyModel) query.Executor {
+	reader := oag.ObjectSets(s.db, tenant, model)
 	allowed := query.Catalog{}
 	for _, obj := range app.Catalog.Objects {
 		t, ok := reader.Catalog[obj.Key]
@@ -483,4 +500,42 @@ func (s *Store) ObjectSetReader(tenant string, app *ResolvedApplication) query.E
 	}
 	reader.Catalog = allowed
 	return reader
+}
+
+// QueryGraph pins the model for the full read. Apply the same application
+// catalog as ObjectSet at every hop, including intermediate nodes.
+func (s *Store) QueryGraph(ctx context.Context, app *ResolvedApplication, cred Credential, req oag.QueryRequest) (*oag.OAGQueryResult, error) {
+	if app == nil || app.App.ID != cred.AppID || cred.Tenant == "" || !cred.Has("objects:read") || len(app.Catalog.Links) == 0 || req.WantsEvidence() && !cred.Has("evidence:read") {
+		return nil, Denied
+	}
+	model := s.Model.CurrentModel()
+	if model == nil || model.Domain != app.Catalog.Domain || model.Version != app.Catalog.Version {
+		return nil, Stale
+	}
+	c := &req.Constraints
+	if c.TenantID != "" && c.TenantID != cred.Tenant || c.PermissionScope != "" && c.PermissionScope != oag.ScopeAgentDefault {
+		return nil, Denied
+	}
+	c.TenantID = cred.Tenant
+	c.PermissionScope = oag.ScopeAgentDefault
+	grant := s.scopedReader(cred.Tenant, app, model).Catalog
+	reg := supabase.NewRegistryStore(s.db.Raw())
+	out, err := oag.NewService(model, reg, reg).QueryApplicationGraph(ctx, grant, req)
+	if err == nil && out != nil {
+		out.DataScope = oag.DataScope{Origin: oag.OriginCentral, Range: oag.RangeApplication}
+	}
+	var problem *oag.QueryError
+	if errors.As(err, &problem) {
+		switch problem.Code {
+		case oag.ErrPermissionDenied:
+			return nil, Denied
+		case oag.ErrReleaseMismatch:
+			return nil, Stale
+		case oag.ErrRegistryUnavailable:
+			return nil, err
+		default:
+			return nil, Invalid(problem.Message)
+		}
+	}
+	return out, err
 }

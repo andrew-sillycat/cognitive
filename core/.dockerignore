@@ -19,8 +19,9 @@
 !cmd/**
 !internal/
 !internal/**
-!model_packs/
-!model_packs/**
+!scripts/
+scripts/**
+ontology/store/cypherlite/native/
 !skill_packs/
 !skill_packs/**
 !operator_packs/
@@ -35,6 +36,8 @@
 **/__pycache__
 **/.env*
 **/*.sqlite*
+**/*.cyl
+**/*.cyl-*
 **/config.yaml
 **/output
 **/pipeline_artifacts

@@ -7,8 +7,8 @@ import (
 
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // InstanceService 业务版图实例视图服务（§2.3.11 单实例 360°）。

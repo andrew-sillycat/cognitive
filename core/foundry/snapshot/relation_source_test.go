@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"dintal.io/harvest/foundry/datasupply/domain"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type testCatalog struct {
@@ -60,7 +60,7 @@ func TestRelationSourceSwitch(t *testing.T) {
 				t.Fatal(err)
 			}
 			catalog := &testCatalog{}
-			svc := NewModelPackService(newSQLiteTestDB(t), snap, filepath.Dir(dir)).WithRelationCatalog(catalog)
+			svc := NewModelPackService(newSupabaseTestDB(t), snap, filepath.Dir(dir)).WithRelationCatalog(catalog)
 			imp, err := svc.Import(t.Context(), &ImportRequest{Path: dir}, nil)
 			if err != nil {
 				t.Fatal(err)

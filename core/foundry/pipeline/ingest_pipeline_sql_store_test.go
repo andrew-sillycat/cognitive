@@ -2,20 +2,20 @@ package pipeline
 
 import (
 	"context"
-	"database/sql"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestSQLPipelineDefinitionStore_PersistsAndLocksRevision(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store, err := NewSQLPipelineDefinitionStore(ctx, db, PipelineStoreSQLite)
+	store, err := NewSQLPipelineDefinitionStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -40,7 +40,7 @@ func TestSQLPipelineDefinitionStore_PersistsAndLocksRevision(t *testing.T) {
 
 	// 经导出构造器在同一 DB 上“重开”存储（迁移幂等，不破坏已持久化数据），
 	// 替代原先直接构造未导出字段的方式，以兼容实现迁入 foundry/pipeline 后的封装。
-	reopened, err := NewSQLPipelineDefinitionStore(ctx, db, PipelineStoreSQLite)
+	reopened, err := NewSQLPipelineDefinitionStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}

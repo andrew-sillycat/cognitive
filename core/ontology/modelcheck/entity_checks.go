@@ -3,7 +3,7 @@ package modelcheck
 import (
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ValidateMapping 单独体检一条 SourceMapping（建模平台 Mapping API 写回前调用）。

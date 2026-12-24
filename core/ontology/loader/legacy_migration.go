@@ -3,7 +3,7 @@ package loader
 import (
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LegacyMigrationReport records what can be migrated mechanically and what

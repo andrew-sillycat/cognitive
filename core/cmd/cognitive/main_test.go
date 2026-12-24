@@ -2,8 +2,9 @@ package main
 
 import (
 	"context"
-	"path/filepath"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/km"
 	"dintal.io/harvest/aip/km/ragflow"
@@ -21,12 +22,15 @@ func TestBuildKnowledgeRAGRegistry_DisabledReturnsNil(t *testing.T) {
 }
 
 func TestBuildKnowledgeRAGRegistry_RagflowRegistersSinkAdapter(t *testing.T) {
-	dir := t.TempDir()
+	db, err := testsupabase.Open(t, "")
+	if err != nil {
+		t.Fatal(err)
+	}
 	cfg := kmRuntimeConfig{
 		Provider:       "ragflow",
 		RagflowBaseURL: "http://127.0.0.1:9380",
 		RagflowAPIKey:  "test-key",
-		BindingDBPath:  filepath.Join(dir, "bindings.db"),
+		BindingDB:      db,
 	}
 	reg, err := buildKnowledgeRAGRegistry(context.Background(), cfg)
 	if err != nil {

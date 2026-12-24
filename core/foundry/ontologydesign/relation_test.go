@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func relationText(value string) *string { return &value }
@@ -333,7 +333,7 @@ func TestRelationExistingLogicAndLegacyDraft(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err = s.db.Raw().Exec("INSERT INTO ontology_design_draft(tenant_id,base_digest,revision,definitions,changed_by) VALUES(?,?,7,?,?)", "a", base.Base, string(raw), "legacy"); err != nil {
+	if _, err = s.db.Raw().Exec("INSERT INTO ontology_design_draft(tenant_id,base_digest,revision,definitions,changed_by) VALUES($1,$2,7,$3,$4)", "a", base.Base, string(raw), "legacy"); err != nil {
 		t.Fatal(err)
 	}
 	d := read(t, s, "a")

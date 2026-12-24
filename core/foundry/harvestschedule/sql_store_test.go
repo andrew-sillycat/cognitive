@@ -2,14 +2,14 @@ package harvestschedule
 
 import (
 	"context"
-	"database/sql"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestSQLScheduleStorePersistsRichSchedule(t *testing.T) {
-	db, err := sql.Open("sqlite", "file:"+t.TempDir()+"/schedule.db")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -20,7 +20,7 @@ func TestSQLScheduleStorePersistsRichSchedule(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := ScheduleItem{
-		ID: "schedule-1", SrcID: "orders", SrcName: "订单库", SrcCat: "db", SrcType: "PostgreSQL",
+		ID: "schedule-1", SrcID: "orders", SrcName: "订单库", SrcCat: "db", SrcType: "Supabase",
 		Host: "orders.internal:5432", SrcStatus: "ok", TaskName: "元数据采集", TaskType: TaskTypeMetadataHarvest,
 		Mode: ModeCron, Enabled: true, Cron: "0 0 2 * * ?", Incr: IncrIncremental, Cursor: "updated_at",
 		Range: []string{"orders"}, Profile: true, DriftCheck: true, OnFail: OnFailRetry, RetryMax: 3,

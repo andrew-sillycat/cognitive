@@ -1,6 +1,6 @@
 package functions
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // ReadsObject matches explicit read ceilings only. Object-valued ports and
 // legacy free-text reads do not prove that the function queries an object.

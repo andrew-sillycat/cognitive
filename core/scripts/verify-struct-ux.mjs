@@ -1,4 +1,4 @@
-// Run against Vite (VITE_PORT) proxying the loopback SQLite demo with the
+// Run against Vite (VITE_PORT) proxying the loopback Supabase demo with the
 // corporate_credit_dd test pack. A fresh demo session writes one draft property.
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'

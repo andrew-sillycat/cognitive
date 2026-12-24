@@ -12,7 +12,7 @@ import (
 
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/sceneview"
-	"dintal.io/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
 )
 
 func objectScope(sc sceneview.Scope) objectset.Scope {

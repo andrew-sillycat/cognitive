@@ -3,22 +3,24 @@ package transport
 import (
 	"bytes"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestLegacyMigrationHTTPReadsAuthorizedSource(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +48,7 @@ func TestLegacyMigrationHTTPReadsAuthorizedSource(t *testing.T) {
 	}
 	source := functions.Definition{Spec: schema.FunctionSpec{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "old_function", Name: "旧计算", Version: "1.0.0"}, Inputs: []schema.FunctionPort{{Name: "amount", Type: "number", Required: true}}, Outputs: []schema.FunctionPort{{Name: "result", Type: "number"}}}, Implementation: functions.Implementation{Kind: "expression", Source: "amount * 2"}, Revision: 2}
 	raw, _ := json.Marshal(source)
-	if _, err = db.Exec(`INSERT INTO ontology_function_revision(namespace,id,version,revision,payload) VALUES(?,?,?,?,?)`, ns, source.Spec.ID, source.Spec.Version, source.Revision, string(raw)); err != nil {
+	if _, err = db.Exec(`INSERT INTO ontology_function_revision(namespace,id,version,revision,payload) VALUES($1,$2,$3,$4,$5)`, ns, source.Spec.ID, source.Spec.Version, source.Revision, string(raw)); err != nil {
 		t.Fatal(err)
 	}
 	call := func(principal authn.Principal, method, path string, body any, status int) []byte {

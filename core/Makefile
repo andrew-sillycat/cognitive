@@ -5,12 +5,30 @@ DSH_ROOT ?= ../../harness/deepseek-harness
 DSH_NODE ?= node
 
 .PHONY: build test vet layout layout-test archive-test check run image
+.PHONY: native
+native:
+	bash scripts/ensure-cypherlite.sh
+
+build test vet eval eval-supabase test-unit test-contract test-integration test-e2e test-industry test-localpack: native
+
 build:
 	mkdir -p bin
-	CGO_ENABLED=0 $(GO) build -trimpath -o bin/cognitive-server ./cmd/cognitive
+	CGO_ENABLED=1 $(GO) build -trimpath -o bin/cognitive-server ./cmd/cognitive
 
 test:
-	$(GO) test -count=1 ./ontology/... ./...
+	$(GO) test -p 3 -count=1 ./ontology/... ./...
+
+.PHONY: eval eval-supabase
+eval-supabase:
+	$(GO) test -count=1 -v -run '^TestSnapshotObjectSet$$' ./ontology/query
+	$(GO) test -count=1 -v -run '^TestRelationLookupReturnsRelations$$' ./ontology/oag
+	$(GO) test -count=1 -v -run '^Test(GuaranteeOSSAndOAG|OAGGuaranteeHTTP)$$' ./foundry/graphreasoning ./platform/transport
+	$(GO) test -count=1 -run '^TestSupabaseValidityAndAmounts$$' -v ./foundry/objectset
+	$(MAKE) eval
+
+eval:
+	$(GO) run ./cmd/cog-eval run --suite testing/evals \
+		--require commit:EV-REL-01,commit:EV-REL-02,commit:EV-REL-03,commit:EV-OBJLINK-01,preview:EV-EVAL-01,model:EV-MODEL-K04 $(ARGS)
 
 .PHONY: test-unit test-contract test-integration test-e2e test-industry test-localpack
 test-unit:

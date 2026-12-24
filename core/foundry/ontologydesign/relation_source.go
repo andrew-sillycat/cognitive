@@ -5,7 +5,7 @@ import (
 	"reflect"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func (s *Service) designDocument(ctx context.Context, d *draft) *Document {
@@ -14,6 +14,17 @@ func (s *Service) designDocument(ctx context.Context, d *draft) *Document {
 
 func (s *Service) designDocumentForScope(ctx context.Context, d *draft, tenant, org string) *Document {
 	doc := d.document()
+	liveViewMap := map[string]ViewSummary{}
+	var inspectedViews []ViewSummary
+	if s.views != nil && tenant != "" && org != "" {
+		if views, err := s.views.InspectViews(ctx, tenant, org, d.published, d.model); err == nil && len(views) > 0 {
+			inspectedViews = views
+			for _, v := range views {
+				liveViewMap[v.ID] = v
+			}
+		}
+	}
+	s.describeBlueprints(ctx, d, doc, liveViewMap)
 	_, doc.CanGenerateJoinTable = s.catalog.(datasetWriter)
 	checks := snapshot.CheckRelationSources(ctx, d.model, s.catalog)
 	for i, r := range doc.Relations {
@@ -21,30 +32,28 @@ func (s *Service) designDocumentForScope(ctx context.Context, d *draft, tenant, 
 			doc.Relations[i].SourceCheck = &check
 		}
 	}
-	if s.views != nil && tenant != "" && org != "" {
-		if views, err := s.views.InspectViews(ctx, tenant, org, d.published, d.model); err == nil && len(views) > 0 {
-			byEntity := map[string][]EntityUsage{}
-			for _, v := range views {
-				role := "视图草稿"
-				if v.Published {
-					role = "已发布视图"
-				}
-				if len(v.BrokenFields) > 0 {
-					role += " · 字段受影响"
-				}
-				byEntity[v.Entity] = append(byEntity[v.Entity], EntityUsage{
-					Kind:   "view",
-					Key:    v.ID,
-					Label:  v.Name,
-					Role:   role,
-					Fields: v.Fields,
-					Broken: v.BrokenFields,
-				})
+	if len(inspectedViews) > 0 {
+		byEntity := map[string][]EntityUsage{}
+		for _, v := range inspectedViews {
+			role := "视图草稿"
+			if v.Published {
+				role = "已发布视图"
 			}
-			for i := range doc.Entities {
-				if vu := byEntity[doc.Entities[i].Key]; len(vu) > 0 {
-					doc.Entities[i].Usages = append(vu, doc.Entities[i].Usages...)
-				}
+			if len(v.BrokenFields) > 0 {
+				role += " · 字段受影响"
+			}
+			byEntity[v.Entity] = append(byEntity[v.Entity], EntityUsage{
+				Kind:   "view",
+				Key:    v.ID,
+				Label:  v.Name,
+				Role:   role,
+				Fields: v.Fields,
+				Broken: v.BrokenFields,
+			})
+		}
+		for i := range doc.Entities {
+			if vu := byEntity[doc.Entities[i].Key]; len(vu) > 0 {
+				doc.Entities[i].Usages = append(vu, doc.Entities[i].Usages...)
 			}
 		}
 	}

@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 	"io"
 	"net/http"
 	"strconv"
@@ -13,7 +14,7 @@ import (
 	"dintal.io/harvest/aip/osdk"
 	scope "dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/osdk/artifact"
-	"dintal.io/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
 )
 
 func osdkResponse(writer http.ResponseWriter, status int, value any, err error) {
@@ -32,6 +33,9 @@ func osdkResponse(writer http.ResponseWriter, status int, value any, err error) 
 }
 func osdkBody(writer http.ResponseWriter, req *http.Request, dst any) bool {
 	decoder := json.NewDecoder(http.MaxBytesReader(writer, req.Body, 1<<20))
+	if _, graph := dst.(*oag.QueryRequest); graph {
+		decoder.UseNumber()
+	}
 	decoder.DisallowUnknownFields()
 	if decoder.Decode(dst) != nil || decoder.Decode(new(any)) != io.EOF {
 		osdkResponse(writer, 400, nil, scope.Invalid("请求 JSON 格式或字段不正确"))
@@ -165,6 +169,7 @@ func (server *server) controlOSDK(writer http.ResponseWriter, req *http.Request,
 func NewOSDKHandler(runtime *osdk.Runtime) http.Handler {
 	mux := http.NewServeMux()
 	routes := map[string]string{
+		"POST /graph/query":                                       "graph_query",
 		"POST /objectSets/query":                                  "object_set",
 		"GET /metadata":                                           "metadata",
 		"GET /objects/{objectType}":                               "list_objects",
@@ -189,7 +194,12 @@ func NewOSDKHandler(runtime *osdk.Runtime) http.Handler {
 				return
 			}
 			input := osdk.Request{Kind: kind, Object: req.PathValue("objectType"), ID: req.PathValue("primaryKey"), Link: req.PathValue("linkName"), API: req.PathValue("apiName"), Rule: req.PathValue("ruleId"), Action: req.PathValue("actionId"), Key: req.PathValue("idempotencyKey")}
-			if method == "POST" {
+			if kind == "graph_query" {
+				input.Graph = &oag.QueryRequest{}
+				if !osdkBody(writer, req, input.Graph) {
+					return
+				}
+			} else if method == "POST" {
 				var body struct {
 					ObjectSet  *query.ObjectSet `json:"objectSet"`
 					Parameters map[string]any   `json:"parameters"`

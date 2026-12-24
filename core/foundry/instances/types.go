@@ -5,8 +5,8 @@
 package instances
 
 import (
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // InstanceOverview 单实例 360° 概览 tab — 对应 §2.3.11 概览栏。

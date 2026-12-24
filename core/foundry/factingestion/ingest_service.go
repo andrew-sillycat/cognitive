@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/pipeline"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // IngestService 管理入图草稿、已发布管线及其执行记录。

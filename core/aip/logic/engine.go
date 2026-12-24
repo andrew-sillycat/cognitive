@@ -6,7 +6,7 @@ import (
 	"sort"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LogicEngine 事理引擎 —— 一次能力运行的规则批量执行器。

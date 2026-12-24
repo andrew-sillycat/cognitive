@@ -285,9 +285,9 @@
     <dialog v-if="editorOpen && draft" ref="modal" class="action-dialog" aria-labelledby="action-modal-title" @cancel.prevent="closeModal">
       <form :inert="saving" :aria-busy="saving" @submit.prevent="submitForm">
         <header class="modal-head">
-          <div>
-            <div class="kicker">共享草稿 · 修订 {{ draft.revision }}</div>
+          <div class="modal-title-inline">
             <h2 id="action-modal-title">{{ form.action === 'update' ? `编辑行动契约 · ${form.key}` : '新建行动类型契约' }}</h2>
+            <span class="actor-pill">共享草稿 · 修订 {{ draft.revision }}</span>
           </div>
           <button type="button" class="close-btn" aria-label="关闭" :disabled="saving" @click="closeModal">×</button>
         </header>
@@ -534,7 +534,7 @@ import {
   type PublishOntologyResponse,
 } from '../api/ontologyDesign.api'
 import { knownObjectKinds, objectTone } from '../composables/objectTone'
-import { resourceCountsKey } from '../composables/ontologyNavigation'
+import { definitionCountsKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from './ListPagination.vue'
@@ -551,6 +551,7 @@ interface SimInstance {
 const route = useRoute()
 const message = useMessage()
 const context = computed(() => workspaceQuery(route.query))
+const defCounts = inject(definitionCountsKey)
 const resourceCounts = inject(resourceCountsKey, {})
 
 const draft = shallowRef<OntologyDraft>()
@@ -908,7 +909,7 @@ async function submitForm() {
       groupScope(route.query),
     )
     draft.value = saved
-    resourceCounts.actions = (saved.actions ?? []).length
+    syncOntologyDraftCounts(saved, defCounts, resourceCounts)
     selectedKey.value = targetKey
     editorOpen.value = false
     message.success(`行动契约已保存 · 修订 ${saved.revision}`)
@@ -928,7 +929,7 @@ async function confirmDelete(act: DesignAction) {
       groupScope(route.query),
     )
     draft.value = saved
-    resourceCounts.actions = (saved.actions ?? []).length
+    syncOntologyDraftCounts(saved, defCounts, resourceCounts)
     message.success(`已从草稿移除行动「${act.label}」 · 修订 ${saved.revision}`)
   } catch (reason) {
     message.error(reason instanceof Error ? reason.message : '移除行动失败。')
@@ -938,7 +939,7 @@ async function confirmDelete(act: DesignAction) {
 function onPublished(next: PublishOntologyResponse) {
   publishingDraft.value = false
   draft.value = next
-  resourceCounts.actions = (next.actions ?? []).length
+  syncOntologyDraftCounts(next, defCounts, resourceCounts)
   message.success(`生效本体已更新至 ${next.version} · 基线 ${next.base.slice(0, 8)}`)
 }
 
@@ -953,7 +954,7 @@ async function load() {
     ])
     if (ontRes.status === 'fulfilled') {
       draft.value = ontRes.value
-      resourceCounts.actions = (ontRes.value.actions ?? []).length
+      syncOntologyDraftCounts(ontRes.value, defCounts, resourceCounts)
     } else {
       throw ontRes.reason
     }
@@ -1013,6 +1014,8 @@ onMounted(load)
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   container-type: inline-size;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
@@ -1172,14 +1175,20 @@ html[data-theme='dark'] .btn.primary { color: #0f172a; }
 .notice.err { color: var(--danger); }
 
 /* Master-Detail Workspace */
-.catalog { margin-top: 14px; }
+.catalog { margin-top: 14px; flex: 1; display: flex; flex-direction: column; }
+.empty-box { flex: 1; align-content: center; }
 .workspace-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
 }
-.catalog-rail { display: grid; gap: 10px; min-width: 0; }
+.catalog-rail { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.catalog-rail :deep(nav), .catalog-rail > :last-child { margin-top: auto; }
+.detail-panel { display: flex; flex-direction: column; }
+.stage-section:last-child { flex: 1; align-content: start; }
+.modal-title-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .action-card {
   display: grid;
   gap: 5px;

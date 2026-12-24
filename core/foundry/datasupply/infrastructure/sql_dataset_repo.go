@@ -9,7 +9,7 @@ import (
 
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/ports"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // SQLDatasetRepo persists the dataset catalog and its immutable profile

@@ -1,13 +1,5 @@
-# 迁移验证（2026-09-21）
+# 服务部署复核
 
-- `make check` 通过：两个模块 go vet、全部 go test、CGO_ENABLED=0 构建。
-- 本地二进制使用临时 SQLite 启动，GET /healthz 返回 200 ok。
-- `make image` 通过，镜像 cognitive:local。
-- 镜像使用临时 SQLite 启动，GET /healthz 返回 200 ok；测试容器已停止并移除。
-- `GOWORK=off go list -m dintal.io/ontology` 正确解析到 ../ontology。
-- `git diff --check` 通过。
-- 本地 Git 历史接续旧归档 HEAD cd5690c；未提交、推送或修改旧归档历史。
+按[存储与图查询规范](../docs/architecture/technical/supabase-cypherlite.md)准备私有模式、原件库、模型包及后端凭据。开发机运行 `make check`、`make eval-supabase`、`make web-check` 和 `make web-build`。真实镜像部署需独立执行 `make image`，按[部署说明](../README.md#部署)挂载模型并验证进程、健康检查、认证、跨租户隔离和受控写回执。
 
-迁移前 backend 测试因缺失 doc-providers/schema-extractor/run 失败；本次从旧归档复制该提取器后通过。其他 doc-providers 能力没有按需启用，不能据此推断 OCR/MinerU 可用。
-
-只验证了 SQLite 基础服务及现有自动化测试；未连接生产 MySQL、LLM、CRM 或身份系统。CI 配置已生成，尚未远程执行。其他项目、研究资料和原有业务数据库保留原位置，旧产物归档清单见 migration-2026-09-21.json。
+本地数据库验收只使用临时 Supabase 服务，不验证生产实例、外部身份、Storage API 或生产数据迁移。上线前请单独验证目标环境的备份恢复、原件校验和授权撤回。历史搬迁清单保留在 `migration-2026-09-21.json`。

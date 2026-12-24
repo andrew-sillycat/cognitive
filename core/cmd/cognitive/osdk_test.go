@@ -13,6 +13,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/aip/logicruntime"
 	runtime "dintal.io/harvest/aip/osdk"
 	"dintal.io/harvest/foundry/functions"
@@ -22,11 +24,11 @@ import (
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/store/sqlite"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func TestOSDKRouting(t *testing.T) {
@@ -50,7 +52,8 @@ func TestOSDKCredit(t *testing.T) {
 	}
 	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
 	cmd.Dir = "../.."
-	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir())
+	dsn := testsupabase.DSN(t, "credit")
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir(), "COGNITIVE_FIXTURE_DB_URL="+dsn)
 	cmd.Stderr = os.Stderr
 	raw, err := cmd.Output()
 	must(err)
@@ -58,7 +61,7 @@ func TestOSDKCredit(t *testing.T) {
 	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
 	must(err)
 	snap := snapshot.NewLive(model)
-	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	db, err := supabase.Open(ctx, dsn)
 	must(err)
 	defer db.Close()
 	sql := sqlutil.Wrap(db)
@@ -283,7 +286,7 @@ func TestOSDKCredit(t *testing.T) {
 	send("POST", action, token, execute, "order", 200, "REJECTED")
 	other, second, err := store.Issue(ctx, osdk.Credential{Tenant: "other", Namespace: ns, AppID: appID, Subject: "other", Name: "tenant2", Permissions: osdk.Permissions}, 1)
 	must(err)
-	entities := sqlite.NewRegistryStore(db)
+	entities := supabase.NewRegistryStore(db)
 	must(entities.Put(ctx, &registry.Entity{ID: "OTHER", EntityType: "Organization", TenantID: other.Tenant, Props: map[string]any{"name": "other"}, LifecycleState: registry.LifecycleActive}))
 	for range 10 {
 		for _, caller := range []string{token, second} {

@@ -254,7 +254,7 @@
                 Model Pack · 模型包内置只读（通过 target_bindings.dict_ref 消费）
               </span>
               <span v-else class="status-tag ready">
-                Workspace · SQLite / PostgreSQL 持久化可编辑
+                Workspace · Supabase 持久化可编辑
               </span>
             </div>
 
@@ -1307,6 +1307,8 @@ onMounted(() => {
   --danger: #dc2626;
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
@@ -1562,10 +1564,15 @@ html[data-theme='dark'] .btn.primary {
 
 .catalog-section {
   margin-top: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .empty-box {
   margin-top: 14px;
+  flex: 1;
+  align-content: center;
   padding: 32px 18px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1584,9 +1591,10 @@ html[data-theme='dark'] .btn.primary {
 /* ── Master-Detail Workspace (Dictionaries) ── */
 .workspace-grid {
   margin-top: 14px;
+  flex: 1;
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
 }
 .catalog-rail {

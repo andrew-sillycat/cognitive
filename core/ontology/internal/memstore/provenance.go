@@ -5,7 +5,7 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"dintal.io/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
 )
 
 // ProvenanceStore 内存实现

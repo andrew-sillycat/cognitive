@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 func TestInstanceGraphReturnsRelationFiltersAndStableInstanceFields(t *testing.T) {

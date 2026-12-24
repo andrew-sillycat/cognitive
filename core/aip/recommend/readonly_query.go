@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	foundryoag "dintal.io/harvest/foundry/oag"
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 // oagReadOnlyQuery 把 OAGClient 适配成 recommend.ReadOnlyQuery（L2 数据画像探针的只读数据访问）。

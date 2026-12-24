@@ -2,7 +2,15 @@ import { cognitiveFetch } from './cognitiveFetch'
 import type { GraphQueryRequest, GraphQueryResponse, GraphSkill } from './graphReasoning.api'
 
 type GraphOptions = Pick<GraphQueryRequest, 'sourceId' | 'targetId' | 'preset' | 'direction' | 'relations' | 'maxHops' | 'thresholdBps'>
+export interface GraphScenarioContext {
+  stage?: string
+  request?: GraphQueryRequest
+  ruleId?: string
+  linkId?: string
+}
+
 export interface GraphPage {
+  as_of?: string
   domain: string
   version: string
   graphId?: string
@@ -10,6 +18,8 @@ export interface GraphPage {
   canvasOnly: boolean
   canvas?: string[]
   selected: string[]
+  selectedEdge?: string
+  scenario?: GraphScenarioContext
   paths: GraphOptions
   expand: GraphOptions
   analysis: GraphOptions

@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/supplyruntime"
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 func TestEvidenceScoreDeterministic(t *testing.T) {

@@ -178,7 +178,20 @@ export interface GraphNode {
   candidateActions?: NodeActionCandidate[]
 }
 
+export interface RelationEvidence {
+  evidence_id: string
+  relation_id: string
+  document_id: string
+  source_id?: string
+  locator: string
+  verified: boolean
+  sha256?: string
+}
+
 export interface GraphEdge {
+  backingSources?: Array<{ contractId: string; sourceRelationId: string; targetRelationId: string }>
+  evidence?: RelationEvidence[]
+  evidenceMissing?: boolean
   id: string
   relationType: string
   label: string
@@ -209,9 +222,16 @@ export interface GraphAnnotation {
 }
 
 export interface GraphSavedScenario {
+  canvasOnly?: boolean
   id: string
   name: string
-  shockKind: 'collateral' | 'property' | 'contagion'
+  shockKind: 'collateral' | 'property' | 'contagion' | 'relation'
+  preset?: string
+  overrideValue?: number
+  relationShock?: GraphRelationShockInput
+  relationAnchorId?: string
+  disabledEdgeIds?: string[]
+  excludedBackingIds?: string[]
   entityId?: string
   objectSet?: {
     id: string
@@ -366,7 +386,7 @@ export interface GraphSkill {
   functionId?: string
   functionVersion?: string
   id: string
-  mode: Exclude<GraphReasoningMode, 'simulate'>
+  mode: Exclude<GraphReasoningMode, 'simulate'> | 'explain_rule' | 'verify_link'
   label: string
   hint: string
   preset?: string
@@ -444,11 +464,20 @@ export interface GraphPenetrationReport {
   holders: GraphPenetrationHolder[]
 }
 
-export interface GraphShockInput {
-  entityId: string
+interface NumericEdit {
   property: string
+  expectedValue?: number
   deltaPctBps?: number
   overrideValue?: number
+}
+
+export interface GraphShockInput extends NumericEdit {
+  entityId: string
+}
+
+export interface GraphRelationShockInput extends NumericEdit {
+  edgeId?: string
+  contractId?: string
 }
 
 export interface GraphActionSimulationInput {
@@ -524,10 +553,33 @@ export interface GraphActionProposal {
   sceneViewId?: string
 }
 
+export interface GraphDerivationStep {
+  id: string
+  key: { site: string; operator_id: string; target_id: string; item?: string; relation_ids?: string[]; contract_ids?: string[] }
+  version: string
+  status: 'evaluated' | 'missing_input' | 'short_circuited' | 'unevaluated'
+  reason?: string
+  inputs?: Record<string, { type: string; value: string; source?: string; from?: {step_id: string; port: string} }>
+  outputs?: Record<string, { type: string; value: string }>
+  evidence_ids?: string[]
+}
+
+export interface GraphScenarioChange {
+  key: GraphDerivationStep['key']
+  port: string
+  before: { type: string; value: string }
+  after: { type: string; value: string }
+}
+
 export interface GraphSimulationStageSnapshot {
+  state: 'evaluated' | 'unevaluated'
+  changes?: GraphScenarioChange[]
+  derivation?: { run_id: string; as_of: string; steps: GraphDerivationStep[] }
   stage: 'baseline' | 'shocked' | 'remediated' | string
   label: string
   applied: boolean
+  cycleAmplified?: boolean
+  cycleCount?: number
   applicableFacilityCount: number
   atRiskExposureFen: number
   totalCollateralFen: number
@@ -538,6 +590,7 @@ export interface GraphSimulationStageSnapshot {
 }
 
 export interface GraphSimulationReport {
+  state: 'evaluated' | 'unevaluated'
   readOnly: boolean
   shockSummary: string
   actionSummary?: string
@@ -553,6 +606,7 @@ export interface GraphSimulationReport {
 }
 
 export interface GraphQueryRequest {
+  as_of?: string
   anchorId?: string
   mode: GraphReasoningMode
   preset?: string
@@ -570,11 +624,17 @@ export interface GraphQueryRequest {
   weightField?: string
   thresholdBps?: number
   shock?: GraphShockInput
+  relationShock?: GraphRelationShockInput
   disabledEdgeIds?: string[]
+  excludedBackingIds?: string[]
   actionSimulation?: GraphActionSimulationInput
 }
 
 export interface GraphQueryResponse {
+  dependencyIncomplete?: boolean
+  displayTruncated?: boolean
+  as_of?: string
+  baseline?: { snapshotId: string }
   functionRun?: {
     id: string
     version: string
@@ -636,6 +696,29 @@ export async function graphOverview(signal?: AbortSignal): Promise<GraphOverview
   return parseGraphJson<GraphOverview>(res, '无法加载关系探索总览')
 }
 
+export interface GraphScenarioInputs {
+  propertyHint?: string
+  backingObjects?: Record<string, GraphNode>
+  relationProperties?: Record<string, SkeletonPropertyMeta[]>
+  as_of: string
+  modelVersion: string
+  node: GraphNode
+  properties: SkeletonPropertyMeta[]
+  graph: GraphData
+}
+
+export async function graphScenarioInputs(
+  id: string, entityType: string, preset: string, scope: string[] | undefined,
+  asOf: string | undefined, signal: AbortSignal
+): Promise<GraphScenarioInputs> {
+  const params = new URLSearchParams({ id, preset })
+  if (entityType) params.set('entityType', entityType)
+  if (asOf) params.set('as_of', asOf)
+  for (const nodeId of scope ?? []) params.append('scopeNodeId', nodeId)
+  const res = await cognitiveFetch(`/api/cognitive/graph-reasoning/scenario-inputs?${params}`, { signal })
+  return parseGraphJson<GraphScenarioInputs>(res, '无法读取可推演的属性和关系')
+}
+
 export async function graphNeighborhood(id: string, entityType: string, signal: AbortSignal): Promise<GraphData> {
   const params = new URLSearchParams({ id, entityType })
   const res = await cognitiveFetch(`/api/cognitive/graph-reasoning/neighborhood?${params}`, { method: 'GET', signal })
@@ -650,6 +733,25 @@ export async function graphQuery(body: GraphQueryRequest, signal?: AbortSignal):
     signal
   })
   return parseGraphJson<GraphQueryResponse>(res, '关系探索执行失败')
+}
+
+export async function relationEvidence(ids: string[], version: string, at: string | undefined, signal: AbortSignal) {
+  const res = await cognitiveFetch('/api/cognitive/oag/query', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      release_ref: version,
+      query_type: 'evidence_lookup',
+      target: { relation_ids: ids },
+      constraints: { as_of: at, limit: ids.length }
+    }),
+    signal
+  })
+  const { result } = await parseGraphJson<{ result: {
+    relations?: { relation_id: string; evidence_missing?: boolean }[]
+    evidence?: RelationEvidence[]
+  } }>(res, '无法核对关系依据')
+  return result
 }
 
 export async function previewGraphTemplate(template: GraphReasoningPreset, targetId: string) {

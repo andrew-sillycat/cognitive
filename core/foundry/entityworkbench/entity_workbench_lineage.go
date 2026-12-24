@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LineageGraphResponse B-07 来历图谱响应。

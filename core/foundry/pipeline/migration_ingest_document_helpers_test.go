@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestSchemaBoundChatDocumentExtractor_BindsCandidateToKnownChunkEvidence(t *testing.T) {

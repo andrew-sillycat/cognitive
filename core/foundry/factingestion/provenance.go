@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/supplyruntime"
-	"dintal.io/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
 )
 
 func MapProvenance(entityID, propertyName string, ctx supplyruntime.ProvenanceContext, createdAt time.Time) (*provenance.Provenance, error) {

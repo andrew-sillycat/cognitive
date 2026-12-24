@@ -950,7 +950,8 @@ async function sync(command?: Parameters<typeof sceneCatalog>[1]) {
     const data = await sceneCatalog(context.signal, command)
     if (context.signal.aborted) return
     const previous = catalog.value
-    const id = command ? data.changed_id || command.id : current.value?.id
+    const requestedViewId = typeof route.query.view === 'string' && route.query.view ? route.query.view : undefined
+    const id = command ? data.changed_id || command.id : current.value?.id || requestedViewId
     const next = data.views.find(v => v.id === id)
     catalog.value = data
     draft.value = undefined

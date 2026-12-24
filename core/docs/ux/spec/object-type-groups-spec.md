@@ -66,7 +66,7 @@ Groups 是扁平、多对多关系，没有 parent_id。一个定义可不分组
 
 术语、对象、值类型列表接受 `group=id1,id2` 或 `group=ungrouped`。对象先过滤再分页。
 
-分组使用现有 SQL 连接，新增 ontology_group、ontology_group_member；Value Type 新增 ontology_value_type。启动建表，无演示种子和无静默内存回退。实际自动化测试使用 SQLite；MySQL 使用兼容 DDL，未在本轮运行 MySQL 集成环境。
+分组使用现有 SQL 连接，新增 ontology_group、ontology_group_member；Value Type 新增 ontology_value_type。启动建表，无演示种子和无静默内存回退。当前自动化测试在隔离的 Supabase 服务中执行。
 
 namespace 来自可信身份的 TenantID + OrgID，以及 scope、workspace_id。scope 为 enterprise（默认）、domain、project；后两者必须提供 workspace_id。注册空间彼此隔离，不能通过 body/query 伪造租户。读写沿用现有 ontology/factory 权限，修改分组要求创建者或管理员；PATCH/DELETE 校验 Revision。
 

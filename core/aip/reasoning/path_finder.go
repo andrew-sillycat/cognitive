@@ -1,6 +1,6 @@
 package reasoning
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // PathFinder 从本体关系定义中寻找两个 EntityType 之间的最短路径。
 // 用于补全 intent 的 TargetObjects 链路——用户只说了起点和终点，中间跳由此推导。

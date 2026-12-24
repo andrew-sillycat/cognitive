@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // BuildUsageIndex 扫描整个 OntologyModel，构建反向引用索引。

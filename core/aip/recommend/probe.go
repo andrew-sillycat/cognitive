@@ -11,7 +11,7 @@ package recommend
 import (
 	"context"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ProbeKind 区分探针的计算模型（规格 §5）。

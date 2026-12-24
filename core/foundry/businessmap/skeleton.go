@@ -7,8 +7,8 @@ import (
 
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // SkeletonService 业务版图骨架视图服务（§2.3.4 / §2.3.5）。

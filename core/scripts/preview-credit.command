@@ -3,6 +3,10 @@
 set -euo pipefail
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 cd "$(dirname "$0")/.."
+if [[ "${COGNITIVE_PREVIEW_CHILD:-}" != 1 ]]; then
+  bash scripts/ensure-cypherlite.sh
+  exec go run ./scripts/testdata/withsupabase bash scripts/preview-credit.command "$@"
+fi
 for port in 5492 5493; do
   if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null; then
     echo "端口 $port 已占用，请先检查已有预览。" >&2
@@ -17,9 +21,9 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM HUP
-CGO_ENABLED=0 go build -trimpath -o "$work/server" ./cmd/cognitive
+CGO_ENABLED=1 go build -trimpath -o "$work/server" ./cmd/cognitive
 d=$(TMPDIR="$work" go run ./scripts/testdata/credit)
-COGNITIVE_AUTH_MODE=disabled "$work/server" -addr=127.0.0.1:5493 -osdk-demo-tenant=synthetic-credit -store=sqlite -sqlite-dsn="$d/demo.sqlite" \
+COGNITIVE_AUTH_MODE=disabled "$work/server" -addr=127.0.0.1:5493 -osdk-demo-tenant=synthetic-credit \
   -pipeline-artifacts="$d/pipeline" -document-extractor=disabled -llm-config="$d/absent.yml" -model-pack="$d/ontology.yaml" & api=$!
 cd web
 VITE_CREDIT_DEMO=1 VITE_WEB_PC_MOCK_AUTH=1 COGNITIVE_LOCAL_SERVICE=http://127.0.0.1:5493 \

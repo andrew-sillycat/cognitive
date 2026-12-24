@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/pipeline"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func (s *IngestService) ListPipelineOperators() []pipeline.OperatorDescriptor {

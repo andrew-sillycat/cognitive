@@ -3,8 +3,8 @@ package instances
 import (
 	"context"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 与 foundry/businessmap/skeleton_test.go 的测试 fixture 同源，迁自 cognitive/skeleton_test.go。

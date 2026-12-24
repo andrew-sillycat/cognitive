@@ -1,0 +1,59 @@
+suite_digest: sha256:60daccffbc695c072657cb99ad474feb09f31fc6f834043159590e2d619de303
+package: backed.ontology.yaml
+package_digest: sha256:4fcd1948ce54c3792a3869a6018784bf265940aeaf269d80977b9a7c5821200e
+as_of: '2026-12-20T00:00:00Z'
+actor: {tenant: test-bank, org: branch, role: case_owner, user: alice, reviewer: bob}
+fixture:
+  rules:
+    - {id: RULE_NAME_REQUIRED, version: "1.0.0", host: Organization, field: name, expression: "name == ''"}
+  entities:
+    - {id: ORG, type: Organization, name: 南京沃天}
+    - {id: PERSON, type: NaturalPerson, name: 赵建立}
+    - {id: BANK, type: Organization, name: 南京银行}
+    - {id: PATENT, type: CollateralAsset, name: 专利押品}
+    - {id: G1, type: GuaranteeCommitment, name: 担保合同甲, start: '2024-01-01T00:00:00Z', amount: 3000000000}
+    - {id: G2, type: GuaranteeCommitment, name: 担保合同乙, start: '2024-01-01T00:00:00Z', amount: 5000000000}
+    - {id: G3, type: GuaranteeCommitment, name: 反向担保, start: '2024-01-01T00:00:00Z', amount: 1000000000}
+  relations:
+    - {id: SHARE, type: equity_ownership, from: PERSON, to: ORG, start: '2024-01-01T00:00:00Z', share: 6100}
+    - {id: G1-guarantor, type: guarantor, from: G1, to: PERSON, start: '2024-01-01T00:00:00Z'}
+    - {id: G1-borrower, type: borrower, from: G1, to: ORG, start: '2024-01-01T00:00:00Z'}
+    - {id: G1-creditor, type: creditor, from: G1, to: BANK, start: '2024-01-01T00:00:00Z'}
+    - {id: G1-pledged, type: pledged, from: G1, to: PATENT, start: '2024-01-01T00:00:00Z'}
+    - {id: G2-guarantor, type: guarantor, from: G2, to: PERSON, start: '2024-01-01T00:00:00Z'}
+    - {id: G2-borrower, type: borrower, from: G2, to: ORG, start: '2024-01-01T00:00:00Z'}
+    - {id: G2-creditor, type: creditor, from: G2, to: BANK, start: '2024-01-01T00:00:00Z'}
+    - {id: G2-pledged, type: pledged, from: G2, to: PATENT, start: '2024-01-01T00:00:00Z'}
+    - {id: G3-guarantor, type: guarantor, from: G3, to: ORG, start: '2024-01-01T00:00:00Z'}
+    - {id: G3-borrower, type: borrower, from: G3, to: PERSON, start: '2024-01-01T00:00:00Z'}
+    - {id: G3-creditor, type: creditor, from: G3, to: BANK, start: '2024-01-01T00:00:00Z'}
+    - {id: G3-pledged, type: pledged, from: G3, to: PATENT, start: '2024-01-01T00:00:00Z'}
+  cases: {CASE-A: ORG}
+  canvas: [PERSON, ORG]
+eval_cases:
+  - id: EV-OBJLINK-01
+    group: commit
+    steps:
+      - {op: fold, as_of: '2026-01-01T00:00:00Z', from: PERSON, to: ORG, contributors: [G1, G2], amount: 8000000000}
+      - {op: cycles, as_of: '2026-01-01T00:00:00Z', cycles: 1, members: ['rel_backed:external_guarantee:PERSON:ORG', 'rel_backed:external_guarantee:ORG:PERSON']}
+      - {op: terminate, case: CASE-A, action: release_commitment, target: G1, end: '2026-06-01T00:00:00Z'}
+      - {op: fold, from: PERSON, to: ORG, contributors: [G2], amount: 5000000000}
+      - {op: cycles, cycles: 1, members: ['rel_backed:external_guarantee:PERSON:ORG', 'rel_backed:external_guarantee:ORG:PERSON']}
+      - {op: terminate, case: CASE-A, action: release_commitment, target: G2, end: '2026-10-01T00:00:00Z'}
+      - {op: fold, from: PERSON, to: ORG, contributors: [], amount: 0}
+      - {op: cycles, cycles: 0}
+      - {op: fold, as_of: '2026-01-01T00:00:00Z', from: PERSON, to: ORG, contributors: [G1, G2], amount: 8000000000}
+      - {op: cycles, as_of: '2026-01-01T00:00:00Z', cycles: 1, members: ['rel_backed:external_guarantee:PERSON:ORG', 'rel_backed:external_guarantee:ORG:PERSON']}
+  - id: EV-EVAL-01
+    group: preview
+    fanout: 10001
+    steps:
+      - {op: paths, from: PERSON, to: ORG, paths: 1, members: ['rel_backed:external_guarantee:PERSON:ORG']}
+      - {op: penetrate, target: ORG, holder: PERSON, bps: 6100}
+      - {op: rule, target: ORG, rule: RULE_NAME_REQUIRED, version: "1.0.0", verdict: pass}
+      - {op: cycles, cycles: 1, members: ['rel_backed:external_guarantee:PERSON:ORG', 'rel_backed:external_guarantee:ORG:PERSON']}
+      - {op: fold, from: PERSON, to: ORG, contributors: [G1, G2], amount: 8000000000}
+      - {op: fork, target: G1, before: true, after: false, from: PERSON, to: ORG, contributors: [G2], amount: 5000000000}
+      - {op: fork, target: G1, field: business_state, before: active, after: terminated, from: PERSON, to: ORG, contributors: [G2], amount: 5000000000}
+      - {op: fork, target: G2, field: amount_fen, before: 5000000000, after: 1000000000, from: PERSON, to: ORG, contributors: [G1, G2], amount: 4000000000}
+      - {op: self_check}

@@ -33,7 +33,7 @@ parent: ../00-纲领/2026-12-19-Cognitive企业智能体操作系统-评审稿.m
 
 ### 空库登记首位客户的实验
 
-直接调用产品 `ObjectGateway`、`RegistryGatewayAdapter` 和新迁移的 SQLite 文件。输入为最小 Customer 定义及合成客户号 C001，未接入外部 CRM。普通模型未启用尽调提案策略。复验源码在文末。
+直接调用产品 `ObjectGateway`、`RegistryGatewayAdapter` 和已迁移的隔离 Supabase 数据库。输入为最小 Customer 定义及合成客户号 C001，未接入外部 CRM。普通模型未启用尽调提案策略。复验源码在文末。
 
 | 操作 | 当日实测 | CRM 应达到的行为 |
 |---|---|---|
@@ -41,11 +41,11 @@ parent: ../00-纲领/2026-12-19-Cognitive企业智能体操作系统-评审稿.m
 | 再次调用创建，同号改名 | 仍返回新建成功，库中只有一行，名称已替换，版本仍为 1 | 同一操作重试返回原回执，另一笔同号创建应冲突 |
 | 属性不变，只将业务状态从 new 改为 active | 调用未报错，重读仍为 new、版本 1 | 合法迁移须推进版本并产生事件，非法迁移须明确拒绝 |
 
-代码解释了这两个差距。[创建](../../../foundry/gateway/object_gateway.go#L215)调用写入或覆盖，始终返回新建结果。[SQLite](../../../ontology/store/sqlite/registry.go#L23)和[PostgreSQL](../../../ontology/store/postgres/registry.go#L20)均按 ID 冲突更新。[更新](../../../foundry/gateway/object_gateway.go#L320)先比较属性摘要，单独变化的状态没有进入该比较。此实验验证了 SQLite 组件行为，未运行生产接口、外部认证或 PostgreSQL。
+代码解释了这两个差距。[创建](../../../foundry/gateway/object_gateway.go#L215)调用写入或覆盖，始终返回新建结果。[Supabase](../../../ontology/store/supabase/registry.go#L20)按 ID 冲突更新。[更新](../../../foundry/gateway/object_gateway.go#L320)先比较属性摘要，单独变化的状态没有进入该比较。此实验验证了隔离的 Supabase 组件行为，未调用生产接口或外部认证服务。
 
 ### 既有能力回归
 
-本次重跑[关系探索三入口](../../../cmd/cognitive/graph_skills_test.go)与[同厂房两案](../../../cmd/cognitive/batch01_test.go)。授信样例全库仍得到 17 条路径、展开 4 个对象与 5 条关系、持股 73%、一个互保环。仅画布时不向外展开。两笔授信共用厂房和同授信两案都只生成一份甲案提案，未核验材料阻断封签，乙案保持原状。测试使用实际处理器和 SQLite，身份从已认证边界传入。详见[试点记录](../00-纲领/2026-12-17-第0、1批实施与验证.md)。
+本次重跑[关系探索三入口](../../../cmd/cognitive/graph_skills_test.go)与[同厂房两案](../../../cmd/cognitive/batch01_test.go)。授信样例全库仍得到 17 条路径、展开 4 个对象与 5 条关系、持股 73%、一个互保环。仅画布时不向外展开。两笔授信共用厂房和同授信两案都只生成一份甲案提案，未核验材料阻断封签，乙案保持原状。测试使用实际处理器和隔离的 Supabase，身份从已认证边界传入。详见[试点记录](../00-纲领/2026-12-17-第0、1批实施与验证.md)。
 
 ## 2. 系统怎样分工
 
@@ -280,7 +280,7 @@ sequenceDiagram
 | 试验 | 可核实结果 | 当日状态 |
 |---|---|---|
 | 空库首位客户、第二次登记、状态单改 | 重启可读，同号冲突不覆盖，允许的状态改变只生效一次 | 重读通过，后两项暴露差距 |
-| 两个经理并发改同一版本，不同租户创建同号客户 | 一个版本只有一次成功。租户间互不可见且均能保留同号客户 | 待实现后在 SQLite、PostgreSQL 和真实登录下分别验收 |
+| 两个经理并发改同一版本，不同租户创建同号客户 | 一个版本只有一次成功。租户间互不可见且均能保留同号客户 | 待实现后在 Supabase 和真实登录下分别验收 |
 | 同一报价经页面和助手预览，提交后调岗或改价 | 折扣与证据一致，旧人不能批，旧确认不复用，无人可批时不越权 | 待建设 |
 | 签约提交后立即停机，在交付入库后丢失回执，再重复投递 | 一个有效待办，按原号可查。无接收证据不能标为送达，失败订阅独立恢复 | 待实接交付队列 |
 | 范围缩小、人工撤权、模型超时、停用 DSH | 旧上下文不复用，不产生额外工具调用，原生交易仍可用 | 查图有本地回归，外部隔离待联调 |
@@ -308,6 +308,7 @@ sequenceDiagram
 ```sh
 go test -count=1 ./cmd/cognitive -run '^(TestGraphReasoningCredit|TestBatch01TwoCases|TestBatch01TwoFacilities)$' -v
 (
+  make native || exit 1
   tmp=$(mktemp -d) || exit 1
   trap 'rm -f "$tmp/customer.go" && rmdir "$tmp"' EXIT
   awk '/^```go$/ {copy=1; next} /^```$/ {copy=0} copy' docs/architecture/technical/enterprise-agent-os.md > "$tmp/customer.go"
@@ -321,13 +322,12 @@ package main
 import (
 	"context"
 	"fmt"
-	"os"
-	"path/filepath"
 
 	"dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func must(e error) {
@@ -337,10 +337,9 @@ func must(e error) {
 }
 func main() {
 	ctx := context.Background()
-	dir, e := os.MkdirTemp("", "cognitive-native-")
+	dsn, stop, e := testsupabase.Start(ctx)
 	must(e)
-	defer os.RemoveAll(dir)
-	file := filepath.Join(dir, "company.sqlite")
+	defer func(){must(stop())}()
 	model := &schema.OntologyModel{Version: "1.0.0", EntityTypes: map[string]schema.EntityTypeDef{
 		"Customer": {States: schema.EntityStatesDef{Values: []string{"new", "active"}, Default: "new"},
 			IdentityFields: []string{"number"}, Properties: map[string]schema.PropertyDef{
@@ -348,10 +347,10 @@ func main() {
 			}}}}
 	var id string
 	for _, name := range []string{"首家客户", "同号再次登记"} {
-		db, e := sqlite.Open(ctx, file)
+		db, e := supabase.Open(ctx, dsn)
 		must(e)
-		must(sqlite.Migrate(ctx, db))
-		store := sqlite.NewRegistryStore(db)
+		must(supabase.Migrate(ctx, db))
+		store := supabase.NewRegistryStore(db)
 		if id != "" {
 			rec, e := store.Get(ctx, id)
 			must(e)

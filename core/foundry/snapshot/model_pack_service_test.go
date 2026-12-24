@@ -8,9 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
-	sqlitestore "dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 // Build a minimal, writable pack without relying on developer-installed assets.
@@ -49,17 +51,18 @@ entities: [Organization]
 	return dir
 }
 
-// newSQLiteTestDB 起一个内存 SQLite 库并迁移好认知中心 schema。
-func newSQLiteTestDB(t *testing.T) *sql.DB {
+// newSupabaseTestDB 在隔离 Supabase 服务中开辟独立模式并迁移好认知中心 schema。
+func newSupabaseTestDB(t *testing.T) *sql.DB {
 	t.Helper()
 	ctx := context.Background()
-	db, err := sqlitestore.Open(ctx, "file:test_t025?mode=memory&cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
-		t.Fatalf("sqlite open: %v", err)
+		t.Fatalf("supabase open: %v", err)
 	}
 	t.Cleanup(func() { db.Close() })
-	if err := sqlitestore.Migrate(ctx, db); err != nil {
-		t.Fatalf("sqlite migrate: %v", err)
+	if err := supabase.Migrate(ctx, db); err != nil {
+		t.Fatalf("supabase migrate: %v", err)
 	}
 	return db
 }
@@ -84,7 +87,7 @@ func TestT025_ModelPackFlow(t *testing.T) {
 func checkPackFlow(t *testing.T, dir string) {
 	t.Helper()
 	ctx := context.Background()
-	db := newSQLiteTestDB(t)
+	db := newSupabaseTestDB(t)
 
 	snap := NewLive(loadModelOnce(t, dir))
 	svc := NewModelPackService(db, snap, filepath.Dir(dir)) // repoRoot = model_packs/
@@ -211,7 +214,7 @@ func TestT025_SwitchRejectsUnloadable(t *testing.T) {
 func checkRejectedSwitch(t *testing.T, dir string) {
 	t.Helper()
 	ctx := context.Background()
-	db := newSQLiteTestDB(t)
+	db := newSupabaseTestDB(t)
 
 	snap := NewLive(loadModelOnce(t, dir))
 	svc := NewModelPackService(db, snap, filepath.Dir(dir))

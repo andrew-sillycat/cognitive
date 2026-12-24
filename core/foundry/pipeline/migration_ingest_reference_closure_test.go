@@ -9,8 +9,8 @@ import (
 
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *testing.T) {

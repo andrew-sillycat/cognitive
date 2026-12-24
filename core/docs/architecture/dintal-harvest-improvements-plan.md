@@ -7,6 +7,8 @@ date: 2026-05-20
 
 # dintal-harvest 三项架构改进实施方案
 
+> 存储部分保留当时的技术选型和实验背景。当前部署、开发与测试均以[统一存储规范](technical/supabase-cypherlite.md)为准。业务事实由 Supabase 保存，CypherLite 只读授权投影。
+
 针对架构批判中提出的三个核心缺陷，设计落地改进方案。
 
 ---

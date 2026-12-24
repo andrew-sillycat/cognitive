@@ -16,8 +16,8 @@ import (
 
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 	"gopkg.in/yaml.v3"
 )
 
@@ -28,47 +28,48 @@ var (
 )
 
 type Change struct {
-	GraphTemplate *schema.GraphReasoningPreset `json:"graph_template,omitempty"`
-	Base           string        `json:"base"`
-	Revision       int           `json:"revision"`
-	Action         string        `json:"action"`
-	Kind           string        `json:"kind"`
-	Owner          string        `json:"owner,omitempty"`
-	Key            string        `json:"key"`
-	Label          string        `json:"label,omitempty"`
-	Description    string        `json:"description,omitempty"`
-	PrimaryKey     string        `json:"primary_key,omitempty"`
-	PrimaryType    string        `json:"primary_type,omitempty"`
-	PrimaryDisplay string        `json:"primary_display,omitempty"`
-	DataSource     string        `json:"data_source,omitempty"`
-	Properties     []Property    `json:"properties,omitempty"`
-	Type           string        `json:"type,omitempty"`
-	StructRef      string        `json:"struct_ref,omitempty"`
-	TermRef        *string       `json:"term_ref,omitempty"`
-	ValueTypeRef     *string           `json:"value_type_ref,omitempty"`     // Retired(A+): 仅用于显式拦截报错
-	ValueTypeVersion *string           `json:"value_type_version,omitempty"` // Retired(A+): 仅用于显式拦截报错
-	Fields           []StructField     `json:"fields,omitempty"`
-	SharedProperties  []SharedProperty        `json:"shared_properties,omitempty"`
-	PropertyBindings  map[string]string       `json:"property_bindings,omitempty"`
-	TargetEntity      string                  `json:"target_entity,omitempty"`
-	SkillID           string                  `json:"skill_id,omitempty"`
-	RequiresApproval  *bool                   `json:"requires_approval,omitempty"`
-	AllowedActorKinds []string                `json:"allowed_actor_kinds,omitempty"`
-	Parameters        []ActionParameter       `json:"parameters,omitempty"`
-	Preconditions     []string                `json:"preconditions,omitempty"`
-	Effects           []ActionEffect          `json:"effects,omitempty"`
-	StateTransitions  []ActionStateTransition `json:"state_transitions,omitempty"`
-	TrackedObjectType string                  `json:"tracked_object_type,omitempty"`
-	SubjectType       string                  `json:"subject_type,omitempty"`
-	Objective         string                  `json:"objective,omitempty"`
-	Reads             []string                `json:"reads,omitempty"`
-	SuccessField      string                  `json:"success_field,omitempty"`
-	SuccessValue      string                  `json:"success_value,omitempty"`
-	Stages            []JourneyStage          `json:"stages,omitempty"`
-	Required          bool                    `json:"required,omitempty"`
-	Source         string        `json:"source,omitempty"`
-	Target         string        `json:"target,omitempty"`
-	Cardinality    string        `json:"cardinality,omitempty"`
+	GraphTemplate     *schema.GraphReasoningPreset `json:"graph_template,omitempty"`
+	Base              string                       `json:"base"`
+	Revision          int                          `json:"revision"`
+	Action            string                       `json:"action"`
+	Kind              string                       `json:"kind"`
+	Owner             string                       `json:"owner,omitempty"`
+	Key               string                       `json:"key"`
+	Label             string                       `json:"label,omitempty"`
+	Description       string                       `json:"description,omitempty"`
+	PrimaryKey        string                       `json:"primary_key,omitempty"`
+	PrimaryType       string                       `json:"primary_type,omitempty"`
+	PrimaryDisplay    string                       `json:"primary_display,omitempty"`
+	DataSource        string                       `json:"data_source,omitempty"`
+	Properties        []Property                   `json:"properties,omitempty"`
+	Type              string                       `json:"type,omitempty"`
+	StructRef         string                       `json:"struct_ref,omitempty"`
+	TermRef           *string                      `json:"term_ref,omitempty"`
+	ValueTypeRef      *string                      `json:"value_type_ref,omitempty"`     // Retired(A+): 仅用于显式拦截报错
+	ValueTypeVersion  *string                      `json:"value_type_version,omitempty"` // Retired(A+): 仅用于显式拦截报错
+	Fields            []StructField                `json:"fields,omitempty"`
+	SharedProperties  []SharedProperty             `json:"shared_properties,omitempty"`
+	PropertyBindings  map[string]string            `json:"property_bindings,omitempty"`
+	TargetEntity      string                       `json:"target_entity,omitempty"`
+	SkillID           string                       `json:"skill_id,omitempty"`
+	RequiresApproval  *bool                        `json:"requires_approval,omitempty"`
+	AllowedActorKinds []string                     `json:"allowed_actor_kinds,omitempty"`
+	Parameters        []ActionParameter            `json:"parameters,omitempty"`
+	Preconditions     []string                     `json:"preconditions,omitempty"`
+	Effects           []ActionEffect               `json:"effects,omitempty"`
+	StateTransitions  []ActionStateTransition      `json:"state_transitions,omitempty"`
+	TrackedObjectType string                       `json:"tracked_object_type,omitempty"`
+	SubjectType       string                       `json:"subject_type,omitempty"`
+	Objective         string                       `json:"objective,omitempty"`
+	Reads             []string                     `json:"reads,omitempty"`
+	SuccessField      string                       `json:"success_field,omitempty"`
+	SuccessValue      string                       `json:"success_value,omitempty"`
+	Stages             []JourneyStage             `json:"stages,omitempty"`
+	Blueprint          *schema.BlueprintDef       `json:"blueprint,omitempty"`
+	Required           bool                       `json:"required,omitempty"`
+	Source            string                       `json:"source,omitempty"`
+	Target            string                       `json:"target,omitempty"`
+	Cardinality       string                       `json:"cardinality,omitempty"`
 	// Older editors omit the extended relation fields. Distinguish omissions
 	// from explicit false, empty names and empty property/identity lists.
 	AdjudicationMode   *string                    `json:"adjudication_mode,omitempty"`
@@ -84,42 +85,46 @@ type Change struct {
 }
 
 type Document struct {
-	GraphTemplates []schema.GraphReasoningPreset `json:"graph_templates"`
-	AddedTemplates []string `json:"added_templates,omitempty"`
-	ChangedTemplates []string `json:"changed_templates,omitempty"`
-	CanGenerateJoinTable  bool       `json:"can_generate_join_table,omitempty"`
-	RelationPolicyEnabled bool       `json:"relation_policy_enabled"`
-	ObjectWizard          bool       `json:"object_wizard"`
-	RelationDesign        bool       `json:"relation_design"`
-	RelationAxes          bool       `json:"relation_axes"`
-	RelationContract      bool       `json:"relation_contract"`
-	SampleModel           bool       `json:"sample_model,omitempty"`
-	Domain                string     `json:"domain"`
-	Version               string     `json:"version"`
-	Base                  string     `json:"base"`
-	Revision              int        `json:"revision"`
-	Entities              []Entity    `json:"entities"`
-	Relations             []Relation  `json:"relations"`
-	Structs               []Struct    `json:"structs"`
-	Interfaces            []Interface `json:"interfaces"`
-	Actions               []Action    `json:"actions"`
-	Journeys              []Journey   `json:"journeys"`
-	RemovedStructs        []string    `json:"removed_structs"`
-	RemovedInterfaces     []string    `json:"removed_interfaces"`
-	RemovedActions        []string    `json:"removed_actions"`
-	RemovedJourneys       []string    `json:"removed_journeys"`
-	RemovedEntities       []string    `json:"removed_entities"`
-	RemovedRelations      []string    `json:"removed_relations"`
-	Dirty                 bool        `json:"dirty"`
+	GraphTemplates        []schema.GraphReasoningPreset `json:"graph_templates"`
+	AddedTemplates        []string                      `json:"added_templates,omitempty"`
+	ChangedTemplates      []string                      `json:"changed_templates,omitempty"`
+	CanGenerateJoinTable  bool                          `json:"can_generate_join_table,omitempty"`
+	RelationPolicyEnabled bool                          `json:"relation_policy_enabled"`
+	ObjectWizard          bool                          `json:"object_wizard"`
+	RelationDesign        bool                          `json:"relation_design"`
+	RelationAxes          bool                          `json:"relation_axes"`
+	RelationContract      bool                          `json:"relation_contract"`
+	SampleModel           bool                          `json:"sample_model,omitempty"`
+	Domain                string                        `json:"domain"`
+	Version               string                        `json:"version"`
+	Base                  string                        `json:"base"`
+	Revision              int                           `json:"revision"`
+	Entities              []Entity                      `json:"entities"`
+	Relations             []Relation                    `json:"relations"`
+	Structs               []Struct                      `json:"structs"`
+	Interfaces            []Interface                   `json:"interfaces"`
+	Actions               []Action                      `json:"actions"`
+	Journeys              []Journey                     `json:"journeys"`
+	Blueprints            []BlueprintView               `json:"blueprints"`
+	AvailableDatasets     []CatalogDatasetView          `json:"available_datasets,omitempty"`
+	CatalogTablesTotal    int                           `json:"catalog_tables_total"`
+	RemovedStructs        []string                      `json:"removed_structs"`
+	RemovedInterfaces     []string                      `json:"removed_interfaces"`
+	RemovedActions        []string                      `json:"removed_actions"`
+	RemovedJourneys       []string                      `json:"removed_journeys"`
+	RemovedBlueprints     []string                      `json:"removed_blueprints"`
+	RemovedEntities       []string                      `json:"removed_entities"`
+	RemovedRelations      []string                      `json:"removed_relations"`
+	Dirty                 bool                          `json:"dirty"`
 }
 
 type Entity struct {
-	Key            string        `json:"key"`
-	Label          string        `json:"label"`
-	Description    string        `json:"description"`
-	PrimaryKeys    []string      `json:"primary_keys"`
-	PrimaryDisplay string        `json:"primary_display,omitempty"`
-	DataSource     string        `json:"data_source,omitempty"`
+	Key            string                   `json:"key"`
+	Label          string                   `json:"label"`
+	Description    string                   `json:"description"`
+	PrimaryKeys    []string                 `json:"primary_keys"`
+	PrimaryDisplay string                   `json:"primary_display,omitempty"`
+	DataSource     string                   `json:"data_source,omitempty"`
 	Properties     []Property               `json:"properties"`
 	Implements     []EntityInterfaceBinding `json:"implements,omitempty"`
 	Usages         []EntityUsage            `json:"usages,omitempty"`
@@ -198,9 +203,9 @@ func (s *Service) WithRelationCatalog(c snapshot.RelationCatalog) *Service {
 	return s
 }
 
-func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider) (*Service, error) {
-	if db == nil || snap == nil || (dialect != "sqlite" && dialect != "postgres") {
-		return nil, errors.New("ontology design requires a snapshot and sqlite/postgres store")
+func New(ctx context.Context, db *sql.DB, snap snapshot.Provider) (*Service, error) {
+	if db == nil || snap == nil {
+		return nil, errors.New("ontology design requires a snapshot and Supabase store")
 	}
 	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_design_draft (
 		tenant_id TEXT NOT NULL, base_digest TEXT NOT NULL, revision BIGINT NOT NULL,
@@ -211,19 +216,25 @@ func New(ctx context.Context, db *sql.DB, dialect string, snap snapshot.Provider
 	if err != nil {
 		return nil, fmt.Errorf("create ontology draft store: %w", err)
 	}
-	return &Service{db: sqlutil.WrapWithDialect(db, dialect), snap: snap}, nil
+	return &Service{db: sqlutil.Wrap(db), snap: snap}, nil
 }
 
 // Only the editable sections are stored. Other declarations (including
 // legacy policies omitted by JSON) are always taken from the same pinned base.
 type definitions struct {
-	GraphReasoning *schema.GraphReasoningDef
-	Entities   map[string]schema.EntityTypeDef
-	Relations  []schema.RelationDef
-	Structs    map[string]schema.StructTypeDef
-	Interfaces []schema.InterfaceDef
-	Actions    []schema.ActionDef
-	Journeys   []schema.JourneyDef
+	Governance      *schema.GovernanceDef
+	Operational     *schema.OperationalSpecDef
+	GraphReasoning  *schema.GraphReasoningDef
+	Entities        map[string]schema.EntityTypeDef
+	Relations       []schema.RelationDef
+	Structs         map[string]schema.StructTypeDef
+	Interfaces      []schema.InterfaceDef
+	Actions         []schema.ActionDef
+	Journeys        []schema.JourneyDef
+	Blueprints      []schema.BlueprintDef
+	MaterialCatalog []schema.MaterialSpecDef
+	SlotProfiles    []schema.SlotProfileDef
+	Logic           []schema.LogicDef
 }
 
 type draft struct {
@@ -279,6 +290,24 @@ func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
 	if defs.Journeys != nil {
 		d.model.Journeys = defs.Journeys
 	}
+	if defs.Blueprints != nil {
+		d.model.Blueprints = defs.Blueprints
+	}
+	if defs.MaterialCatalog != nil {
+		d.model.MaterialCatalog = defs.MaterialCatalog
+	}
+	if defs.SlotProfiles != nil {
+		d.model.SlotProfiles = defs.SlotProfiles
+	}
+	if defs.Logic != nil {
+		d.model.Logic = defs.Logic
+	}
+	if defs.Governance != nil {
+		d.model.Governance = defs.Governance
+	}
+	if defs.Operational != nil {
+		d.model.Operational = defs.Operational
+	}
 	return d, nil
 }
 
@@ -320,13 +349,19 @@ func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, 
 		}
 	}
 	raw, err := json.Marshal(definitions{
-		GraphReasoning: d.model.GraphReasoning,
-		Entities:   d.model.EntityTypes,
-		Relations:  d.model.Relations,
-		Structs:    d.model.StructTypes,
-		Interfaces: nonNilInterfaces(d.model.Interfaces),
-		Actions:    nonNilActions(d.model.Actions),
-		Journeys:   nonNilJourneys(d.model.Journeys),
+		Governance:      d.model.Governance,
+		Operational:     d.model.Operational,
+		GraphReasoning:  d.model.GraphReasoning,
+		Entities:        d.model.EntityTypes,
+		Relations:       d.model.Relations,
+		Structs:         d.model.StructTypes,
+		Interfaces:      nonNilInterfaces(d.model.Interfaces),
+		Actions:         nonNilActions(d.model.Actions),
+		Journeys:        nonNilJourneys(d.model.Journeys),
+		Blueprints:      nonNilBlueprints(d.model.Blueprints),
+		MaterialCatalog: nonNilSlice(d.model.MaterialCatalog),
+		SlotProfiles:    nonNilSlice(d.model.SlotProfiles),
+		Logic:           nonNilSlice(d.model.Logic),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("encode ontology draft: %w", err)

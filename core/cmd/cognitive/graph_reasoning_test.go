@@ -1,6 +1,7 @@
 package main
 
 import (
+	"database/sql"
 	"encoding/json"
 	"errors"
 	"net/http/httptest"
@@ -12,6 +13,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/functions"
@@ -21,14 +24,17 @@ import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/overlay"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/store/sqlite"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/derivation"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/overlay"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/scenario"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
-func TestGraphReasoningCredit(t *testing.T) {
+func openCreditGraph(t testing.TB) (*sql.DB, *snapshot.Live, transport.Deps) {
+	t.Helper()
 	ctx := t.Context()
 	must := func(err error) {
 		t.Helper()
@@ -38,7 +44,8 @@ func TestGraphReasoningCredit(t *testing.T) {
 	}
 	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
 	cmd.Dir = "../.."
-	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir())
+	dsn := testsupabase.DSN(t, "credit")
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir(), "COGNITIVE_FIXTURE_DB_URL="+dsn)
 	cmd.Stderr = os.Stderr
 	raw, err := cmd.Output()
 	must(err)
@@ -46,11 +53,10 @@ func TestGraphReasoningCredit(t *testing.T) {
 	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
 	must(err)
 	snap := snapshot.NewLive(model)
-	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	db, err := supabase.Open(ctx, dsn)
 	must(err)
-	defer db.Close()
+	t.Cleanup(func() { db.Close() })
 	db.SetMaxOpenConns(1)
-	store := sqlutil.Wrap(db)
 	sets, err := objectset.New(ctx, db, snap)
 	must(err)
 	fnSvc, err := functions.NewService(ctx, db, snap)
@@ -73,6 +79,20 @@ func TestGraphReasoningCredit(t *testing.T) {
 		LocalBrowserDemo: true,
 		OSDKDemoTenant:   tenant,
 	}
+	return db, snap, deps
+}
+
+func TestGraphReasoningCredit(t *testing.T) {
+	ctx := t.Context()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	db, snap, deps := openCreditGraph(t)
+	store, model := sqlutil.Wrap(db), snap.CurrentModel()
+	tenant, sets := deps.PilotTenant, deps.ObjectSets
 	handler := transport.NewHandler(deps)
 	alice := authn.Principal{TenantID: tenant, OrgID: "demo", Subject: "alice", Permissions: []string{"factory:read", "factory:write"}}
 	bob := alice
@@ -110,10 +130,17 @@ func TestGraphReasoningCredit(t *testing.T) {
 		}
 		return result
 	}
-	changes := func() int {
-		var total int
-		must(store.QueryRowContext(ctx, `SELECT total_changes()`).Scan(&total))
-		return total
+	changes := func() string {
+		var state string
+		must(db.QueryRowContext(ctx, `SELECT jsonb_build_array(
+        (SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM entity e),
+        (SELECT jsonb_agg(to_jsonb(r) ORDER BY relation_id) FROM entity_relation r),
+        (SELECT count(*) FROM action_log),
+        (SELECT count(*) FROM action_receipt),
+        (SELECT count(*) FROM action_outbox),
+        (SELECT count(*) FROM op_change_proposal),
+        (SELECT count(*) FROM entity_provenance))::text`).Scan(&state))
+		return state
 	}
 	before := changes()
 	var overview graphreasoning.Overview
@@ -124,10 +151,10 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if len(overview.Skeleton.EntityTypes) != 5 || len(overview.Skeleton.Interfaces) != 2 || len(overview.Skeleton.Relations) != 12 || len(overview.Skeleton.Functions) != 3 || len(overview.Skeleton.Rules) != 4 || len(overview.Skeleton.Actions) != 3 {
 		t.Fatalf("unexpected ontology skeleton: %+v", overview.Skeleton)
 	}
-	if len(overview.ReasoningPresets) != 3 || overview.ReasoningPresets[0].ID != "equity_penetration" || overview.ReasoningPresets[0].Label != "股权穿透" || len(overview.ReasoningPresets[0].Verification.BasisLabels) != 3 || overview.ReasoningPresets[1].ID != "guarantee_cycles" || len(overview.ReasoningPresets[1].Variants) != 2 || overview.ReasoningPresets[2].ID != "credit_sandbox" || len(overview.ReasoningPresets[2].Scenarios) != 2 || overview.ReasoningPresets[2].Finance == nil || overview.ReasoningPresets[2].Finance.BreachBps != 8500 {
+	if len(overview.ReasoningPresets) != 3 || overview.ReasoningPresets[0].ID != "equity_penetration" || overview.ReasoningPresets[0].Label != "股权穿透" || len(overview.ReasoningPresets[0].Verification.BasisLabels) != 3 || overview.ReasoningPresets[1].ID != "guarantee_cycles" || len(overview.ReasoningPresets[1].Variants) != 2 || overview.ReasoningPresets[2].ID != "credit_sandbox" || len(overview.ReasoningPresets[2].Scenarios) != 0 || overview.ReasoningPresets[2].Finance == nil || overview.ReasoningPresets[2].Finance.BreachBps != 8500 {
 		t.Fatalf("unexpected reasoning presets: %+v", overview.ReasoningPresets)
 	}
-	for _, fragment := range []string{`"targetTypes":["Organization"]`, `"relationMode":"exclusive"`, `"weightFields":["share_bps","beneficial_bps"]`, `"amountFields":["amount_fen","guarantee_amount_fen"]`, `"verifiedMatch":"穿透达阈值 · 与人工实控一致"`, `"pickHint":"单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消"`, `"measured":"连环互保环"`, `"cycleRelation":"external_guarantee"`, `"scenarios":[{"id":"collateral_haircut"`, `"deltaPctBps":-2500`, `"exposureEntity":"CreditFacility"`, `"stageBaseline":"现状基线"`, `"cycleBanner":"检测到三角互保闭环`} {
+	for _, fragment := range []string{`"targetTypes":["Organization"]`, `"relationMode":"exclusive"`, `"weightFields":["share_bps","beneficial_bps"]`, `"amountFields":["amount_fen","guarantee_amount_fen"]`, `"verifiedMatch":"穿透达阈值 · 与人工实控一致"`, `"pickHint":"单击画布中的企业作为穿透目标 · 也可在上方搜索 · Esc 取消"`, `"measured":"连环互保环"`, `"cycleRelation":"external_guarantee"`, `"exposureEntity":"CreditFacility"`, `"stageBaseline":"现状基线"`, `"cycleBanner":"检测到三角互保闭环`} {
 		if !strings.Contains(first, fragment) {
 			t.Fatalf("overview must expose the reasoning preset contract %s: %.600s", fragment, first)
 		}
@@ -233,6 +260,61 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if strings.Contains(rawRemediated, ":null") {
 		t.Fatalf("unexpected null in remediated simulation json: %.1200s", rawRemediated)
 	}
+	if !strings.Contains(rawRemediated, `"derivation":`) {
+		t.Errorf("missing exact computation record for scenario")
+	}
+	var otherBps graphreasoning.QueryResponse
+	send(alice, `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2549},"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}`, "application/json", 200, &otherBps)
+	if f := otherBps.Simulation.FacilityImpacts[0]; f.AfterState != "breach" || f.AfterLtvBps != 7046 || f.AfterCollateral != 4470600000 || otherBps.Simulation.Stages[2].AggregateLtvBps != 7046 || f.ShockedLtvBps != 10066 || otherBps.Simulation.Stages[1].AggregateLtvBps != f.ShockedLtvBps {
+		t.Fatalf("49 basis points lost: %+v", f)
+	}
+	bare := graphreasoning.New(db, snap, sets)
+	withoutRule, err := bare.Query(ctx, graphreasoning.Scope{Tenant: tenant, DataTenant: tenant, Org: "demo", User: "alice"}, graphreasoning.QueryRequest{Mode: "simulate", SeedIDs: []string{"ASSET-A"}, MaxHops: 1})
+	must(err)
+	if !withoutRule.DependencyIncomplete || withoutRule.Simulation.State != "unevaluated" || len(withoutRule.Simulation.FacilityImpacts) != 1 || withoutRule.Simulation.FacilityImpacts[0].BeforeState != "unevaluated" {
+		t.Fatalf("missing declared rule caused arithmetic fallback: %+v", withoutRule.Simulation)
+	}
+	for _, stage := range withoutRule.Simulation.Stages {
+		if len(stage.Changes) != 0 {
+			t.Fatal("incomplete scenario returned output changes")
+		}
+	}
+	for _, result := range []*graphreasoning.QueryResponse{&remediatedResp, &otherBps} {
+		var previous *graphreasoning.SimulationStageSnapshot
+		for i, stage := range result.Simulation.Stages {
+			rec := stage.Derivation
+			if rec == nil || rec.Validate() != nil || rec.Stage != stage.Stage || rec.Actor != "alice" || rec.ModelVersion != model.Version {
+				t.Fatalf("invalid stage %s evidence: %+v", stage.Stage, rec)
+			}
+			sites := map[string]bool{}
+			for _, s := range rec.Steps {
+				sites[s.Key.Site] = true
+				if s.Key.Site != "function" && s.Key.Site != "rule" {
+					continue
+				}
+				if len(s.Key.RelationIDs) == 0 || s.Key.TargetID != "FIN-A" || s.Status != "evaluated" || s.Inputs["appraised_value_fen"].From == nil {
+					t.Fatalf("no dependency: %+v", s)
+				}
+				for _, prior := range rec.Steps {
+					if prior.ID == s.Inputs["appraised_value_fen"].From.StepID && prior.Key.Site != s.Key.Site+".inputs" {
+						t.Fatal("false function -> rule dependency")
+					}
+				}
+				if i == 2 && s.Inputs["exposure_amount_fen"].From == nil {
+					t.Fatal("action has no source")
+				}
+				if previous != nil {
+					if previous.Derivation.RunID != rec.RunID || !slices.ContainsFunc(previous.Derivation.Steps, func(step derivation.DerivationStep) bool { return step.Key.Equal(s.Key) }) {
+						t.Fatal("stages not structurally aligned")
+					}
+				}
+			}
+			if !sites["function"] || !sites["rule"] || sites["assumption"] != (i > 0) || sites["action_preview"] != (i == 2) {
+				t.Fatal(sites)
+			}
+			previous = &stage
+		}
+	}
 	remediated := remediatedResp.Simulation
 	if remediated == nil || len(remediated.FacilityImpacts) != 1 {
 		t.Fatalf("remediated facility: %+v", remediated)
@@ -247,11 +329,54 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if len(simulation.Stages) != 3 || !simulation.Stages[0].Applied || !simulation.Stages[1].Applied || simulation.Stages[2].Applied {
 		t.Fatalf("expected baseline+shocked applied and remediated unapplied without action: %+v", simulation.Stages)
 	}
+	if simulation.Stages[2].Derivation != nil || len(simulation.Stages[2].Changes) != 0 {
+		t.Fatal("an unused action slot must not record an execution")
+	}
 	if len(remediated.Stages) != 3 || !remediated.Stages[2].Applied ||
 		remediated.Stages[0].AggregateLtvBps != 7500 || remediated.Stages[1].AggregateLtvBps != 10000 || remediated.Stages[2].AggregateLtvBps != 7000 ||
 		remediated.Stages[0].FacilityBreachCount != 1 || remediated.Stages[1].FacilityBreachCount != 1 || remediated.Stages[2].FacilityBreachCount != 0 {
 		t.Fatalf("expected 3-stage aggregate snapshots (7500->10000->7000): %+v", remediated.Stages)
 	}
+	t.Run("scenario changes", func(t *testing.T) {
+		check := func(st graphreasoning.SimulationStageSnapshot, op, port, typ, from, to string) {
+			t.Helper()
+			if !slices.ContainsFunc(st.Changes, func(c scenario.Change) bool {
+				return c.Key.OperatorID == op && c.Key.TargetID == "FIN-A" && len(c.Key.RelationIDs) > 0 &&
+					c.Port == port && c.Before == (derivation.Value{Type: typ, Text: from}) && c.After == (derivation.Value{Type: typ, Text: to})
+			}) {
+				t.Fatalf("missing %s %s -> %s in %s: %+v", port, from, to, st.Stage, st.Changes)
+			}
+		}
+		check(remediated.Stages[1], "calc_collateral_ltv_bps", "ltv_bps", "rate_bps", "7500", "10000")
+		check(remediated.Stages[2], "calc_collateral_ltv_bps", "ltv_bps", "rate_bps", "10000", "7000")
+		check(remediated.Stages[2], "RULE_FACILITY_COLLATERAL_LTV", "matched", "boolean", "true", "false")
+		check(otherBps.Simulation.Stages[2], "calc_collateral_ltv_bps", "ltv_bps", "rate_bps", "10066", "7046")
+		if slices.ContainsFunc(otherBps.Simulation.Stages[2].Changes, func(c scenario.Change) bool { return c.Port == "matched" }) {
+			t.Fatal("25.49% shock did not resolve the violation")
+		}
+		if rawIncomplete, err := json.Marshal(withoutRule); err != nil || strings.Contains(string(rawIncomplete), "cycleCount") || strings.Contains(string(rawIncomplete), "cycleAmplified") {
+			t.Fatalf("incomplete simulation must omit cycle counts on wire: %s %v", rawIncomplete, err)
+		}
+		combinedRingBreak := run(`{"mode":"simulate","seedIds":["ASSET-A","ORG-B"],"shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500},"disabledEdgeIds":["` + ring.EdgeIDs[2] + `"]}`).Simulation
+		if combinedRingBreak == nil || combinedRingBreak.CycleAmplified ||
+			!combinedRingBreak.Stages[0].CycleAmplified || combinedRingBreak.Stages[0].CycleCount != 1 ||
+			combinedRingBreak.Stages[1].CycleAmplified || combinedRingBreak.Stages[1].CycleCount != 0 {
+			t.Fatalf("expected baseline ring=1 and shocked ring=0: %+v", combinedRingBreak)
+		}
+		check(combinedRingBreak.Stages[1], "calc_collateral_ltv_bps", "ltv_bps", "rate_bps", "7500", "10000")
+		for _, want := range []struct{ port, typ, from, to string }{
+			{"cycle_amplified", "boolean", "true", "false"},
+			{"cycle_count", "integer", "1", "0"},
+		} {
+			if !slices.ContainsFunc(combinedRingBreak.Stages[1].Changes, func(c scenario.Change) bool {
+				return c.Key.Site == "topology" && c.Key.OperatorID == "cycle_detection" && len(c.Key.RelationIDs) == 0 &&
+					c.Port == want.port && c.Before == (derivation.Value{Type: want.typ, Text: want.from}) && c.After == (derivation.Value{Type: want.typ, Text: want.to})
+			}) {
+				t.Fatalf("missing topology change %+v in %+v", want, combinedRingBreak.Stages[1].Changes)
+			}
+		}
+		t.Logf("FIN-A 抵押率 %d → %d → %d bps，%s → %s → %s", remFac.BeforeLtvBps, remFac.ShockedLtvBps, remFac.AfterLtvBps, remFac.BeforeState, remFac.ShockedState, remFac.AfterState)
+	})
 	if !slices.ContainsFunc(remediated.RuleTransitions, func(rt graphreasoning.RuleTransition) bool {
 		return rt.NodeID == "FIN-A" && rt.RuleID == "RULE_FACILITY_COLLATERAL_LTV" && rt.BeforeState == "violation" && rt.ShockedState == "violation" && rt.AfterState == "pass" && rt.ResolvedByAction
 	}) {
@@ -269,12 +394,12 @@ func TestGraphReasoningCredit(t *testing.T) {
 		t.Fatalf("action-only preview must use the original valuation: %+v", noShock)
 	}
 	var exposure int64
-	must(store.QueryRowContext(ctx, `SELECT json_extract(props,'$.exposure_amount_fen') FROM entity WHERE id='FIN-A'`).Scan(&exposure))
+	must(store.QueryRowContext(ctx, `SELECT (props->>'exposure_amount_fen')::bigint FROM entity WHERE id='FIN-A'`).Scan(&exposure))
 	if exposure != 4500000000 {
 		t.Fatal("preview changed the facility")
 	}
 	var original int64
-	must(store.QueryRowContext(ctx, `SELECT json_extract(props,'$.appraised_value_fen') FROM entity WHERE tenant_id=? AND id=?`, tenant, "ASSET-A").Scan(&original))
+	must(store.QueryRowContext(ctx, `SELECT (props->>'appraised_value_fen')::bigint FROM entity WHERE tenant_id=? AND id=?`, tenant, "ASSET-A").Scan(&original))
 	if original != 6000000000 || changes() != before {
 		t.Fatal("read-only queries mutated the database")
 	}
@@ -294,7 +419,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 		if r := run(cycles); r.Truncated || len(r.Cycles) != 1 || !slices.Equal(r.Cycles[0].EdgeIDs, ring.EdgeIDs) {
 			t.Fatal("missing initial scoped cycle")
 		}
-		changed, err := db.ExecContext(ctx, "UPDATE entity_relation SET effective_from='2020-01-01',effective_to='2021-01-01' WHERE tenant_id=? AND relation_type='external_guarantee' AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'", tenant)
+		changed, err := sqlutil.Wrap(db).ExecContext(ctx, "UPDATE entity_relation SET effective_from='2020-01-01',effective_to='2021-01-01' WHERE tenant_id=? AND relation_type='external_guarantee' AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'", tenant)
 		must(err)
 		num, err := changed.RowsAffected()
 		must(err)
@@ -306,14 +431,37 @@ func TestGraphReasoningCredit(t *testing.T) {
 			t.Errorf("expired relation: %d cycles, truncated=%t", len(expired.Cycles), expired.Truncated)
 		}
 		t.Logf("K04 with one expired approved edge count=%d truncated=%v", len(expired.Cycles), expired.Truncated)
-		_, err = db.ExecContext(ctx, "UPDATE entity_relation SET effective_to=NULL WHERE tenant_id=? AND relation_type='external_guarantee' AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'", tenant)
+		_, err = sqlutil.Wrap(db).ExecContext(ctx, "UPDATE entity_relation SET effective_to=NULL WHERE tenant_id=? AND relation_type='external_guarantee' AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'", tenant)
 		must(err)
 		for _, id := range []string{"TEMP-1", "TEMP-2"} {
-			_, err = db.ExecContext(ctx, "INSERT INTO entity(id,entity_type,tenant_id,identity_fields,props,lifecycle_state) VALUES(?,'Organization',?,'{}','{}','active')", id, tenant)
+			_, err = sqlutil.Wrap(db).ExecContext(ctx, "INSERT INTO entity(id,entity_type,tenant_id,identity_fields,props,lifecycle_state) VALUES(?,'Organization',?,'{}','{}','active')", id, tenant)
 			must(err)
 		}
-		_, err = db.ExecContext(ctx, "WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<10000) INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties) SELECT printf('!extra-%05d',n),?,'TEMP-1','external_guarantee','TEMP-2','approved','active',datetime('2010-01-01', '+'||n||' seconds'),'{}' FROM ids", tenant)
+		_, err = sqlutil.Wrap(db).ExecContext(ctx, "WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<10000) INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties) SELECT '!extra-' || lpad(n::text,5,'0'),?,'TEMP-1','external_guarantee','TEMP-2','approved','active',timestamptz '2010-01-01 UTC' + n * interval '1 second','{}' FROM ids", tenant)
 		must(err)
+		const remedy = `{"mode":"simulate","shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500},"actionSimulation":{"actionId":"confirm_collateral_ltv_margin","targetId":"FIN-A","parameters":{"adjusted_exposure_fen":3150000000,"supplement_margin_bps":3700}}}`
+		checkIncomplete := func(body string) {
+			t.Helper()
+			var out graphreasoning.QueryResponse
+			raw := send(alice, body, "application/json", 200, &out)
+			report := out.Simulation
+			if !strings.Contains(raw, `"dependencyIncomplete":true`) || report == nil || len(report.Stages) != 3 || len(report.FacilityImpacts) != 1 || len(report.ActionProposals) != 0 || len(report.RuleTransitions) != 0 {
+				t.Errorf("incomplete dependencies produced decisions: %+v", report)
+				return
+			}
+			f := report.FacilityImpacts[0]
+			if f.BeforeState != "unevaluated" || f.ShockedState != "unevaluated" || f.AfterState != "unevaluated" || strings.Contains(raw, `"afterCollateralFen":`) || strings.Contains(raw, `"aggregateLtvBps":`) {
+				t.Errorf("missing collateral rendered as a number or verdict: %+v", f)
+			}
+		}
+		checkLocal := func() {
+			t.Helper()
+			out := run(remedy)
+			if out.DependencyIncomplete || out.Truncated || out.Simulation == nil || len(out.Simulation.FacilityImpacts) != 1 || !reflect.DeepEqual(out.Simulation.FacilityImpacts[0], remFac) {
+				t.Errorf("unrelated relations displaced a required input: %+v", out.Simulation.FacilityImpacts)
+			}
+		}
+		checkLocal()
 		after := run(paths)
 		if after.Truncated || !reflect.DeepEqual(original.Paths, after.Paths) || !reflect.DeepEqual(original.Graph.Edges, after.Graph.Edges) {
 			t.Fatalf("unrelated rows displaced the paths: %v", after.Paths)
@@ -328,8 +476,13 @@ func TestGraphReasoningCredit(t *testing.T) {
 		if r := run(`{"mode":"cycles","anchorId":"TEMP-1","scopeNodeIds":["TEMP-1","TEMP-2"]}`); r.Truncated || len(r.Cycles) != 0 {
 			t.Error("exact scan budget was marked incomplete")
 		}
-		if r := run(`{"mode":"expand","seedIds":["TEMP-1"],"scopeNodeIds":["TEMP-1","TEMP-2"],"maxHops":1}`); !r.Truncated || len(r.Graph.Edges) != 600 || len(r.Warnings) == 0 {
+		if r := run(`{"mode":"expand","seedIds":["TEMP-1"],"scopeNodeIds":["TEMP-1","TEMP-2"],"maxHops":1}`); !r.Truncated || !r.DisplayTruncated || r.DependencyIncomplete || len(r.Graph.Edges) != 600 || len(r.Warnings) == 0 {
 			t.Errorf("display budget: %d edges truncated=%t", len(r.Graph.Edges), r.Truncated)
+		}
+		// Compute on all edges first. Only the visual projection may be paged.
+		displayOnly := run(`{"mode":"simulate","seedIds":["TEMP-1"],"maxHops":1}`)
+		if !displayOnly.DisplayTruncated || displayOnly.DependencyIncomplete || displayOnly.Simulation.State != "evaluated" || len(displayOnly.Graph.Edges) != 600 {
+			t.Errorf("display limit leaked into computation: %d edges, incomplete=%t", len(displayOnly.Graph.Edges), displayOnly.DependencyIncomplete)
 		}
 		if r := run(`{"mode":"cycles","anchorId":"ORG-B"}`); !r.Truncated || len(r.Warnings) == 0 {
 			t.Error("global scan must report an incomplete result")
@@ -340,24 +493,45 @@ func TestGraphReasoningCredit(t *testing.T) {
 		if c.Preview == nil || !c.Preview.Result.Truncated || !turn.Skill.Truncated || !strings.Contains(turn.Answer, "不足以排除闭环") || strings.Contains(turn.Answer, "0 个闭环") {
 			t.Errorf("incomplete graph presented as definitive: %s", turn.Answer)
 		}
-		_, err = db.ExecContext(ctx, "UPDATE entity_relation SET relation_id='z' || relation_id WHERE relation_id LIKE '!extra-%'")
+		_, err = sqlutil.Wrap(db).ExecContext(ctx, "UPDATE entity_relation SET relation_id='z' || relation_id WHERE relation_id LIKE '!extra-%'")
 		must(err)
 		if r := run(paths); r.Truncated || !reflect.DeepEqual(original.Paths, r.Paths) {
 			t.Errorf("changing the sort order of unrelated edges changed the paths: %v", r.Paths)
 		}
+		checkLocal()
+		// A second collateral is outside the one-hop preview but contributes to FIN-A.
+		_, err = store.ExecContext(ctx, `INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties) VALUES ('extra-shop',?,'ASSET-B','facility_mitigation','FIN-A','approved','active','2010-01-01','{}')`, tenant)
+		must(err)
+		short := strings.Replace(remedy, `"mode":"simulate"`, `"mode":"simulate","maxHops":1`, 1)
+		// The canvas cannot fetch or reveal ASSET-B, or certify a partial denominator.
+		checkIncomplete(strings.Replace(short, `"maxHops":1`, `"maxHops":1,"scopeNodeIds":["ASSET-A","FIN-A"]`, 1))
+		shared := run(short)
+		if shared.Truncated || len(shared.Simulation.FacilityImpacts) != 1 || shared.Simulation.FacilityImpacts[0].AfterCollateral != 6900000000 || shared.Simulation.FacilityImpacts[0].AfterState != "pass" {
+			t.Errorf("missing second collateral: %+v", shared.Simulation.FacilityImpacts)
+		}
+		_, err = store.ExecContext(ctx, `UPDATE entity SET props=props-'lien_rank' WHERE id='ASSET-B'`)
+		must(err)
+		checkIncomplete(short)
+		_, err = store.ExecContext(ctx, `UPDATE entity SET props=props || '{"lien_rank":2}'::jsonb WHERE id='ASSET-B'; DELETE FROM entity_relation WHERE relation_id='extra-shop'`)
+		must(err)
 		partial := run(`{"mode":"penetrate","targetId":"ORG-A","sourceId":"PER-A","preset":"equity_penetration"}`)
 		if !partial.Truncated || partial.Penetration == nil || len(partial.Penetration.Holders) != 1 || partial.Penetration.Holders[0].VerificationState != "incomplete" {
 			t.Fatal("K03 must withhold its verification verdict on a partial scan")
 		}
+		// Oversubscribe the required reverse lookup, not the source.
+		_, err = store.ExecContext(ctx, `UPDATE entity_relation SET from_entity_id='ORG-B',relation_type='facility_mitigation',to_entity_id='FIN-A' WHERE relation_id LIKE 'z!extra-%'`)
+		must(err)
+		checkIncomplete(short)
+		checkIncomplete(`{"mode":"simulate","maxHops":1,"shock":{"entityId":"ASSET-A","property":"appraised_value_fen","deltaPctBps":-2500}}`)
 		// Move the same edges inside the saved canvas. Never freeze a partial baseline.
-		_, err = db.ExecContext(ctx, `UPDATE entity_relation SET from_entity_id='ORG-A',to_entity_id='ORG-B' WHERE relation_id LIKE 'z!extra-%'`)
+		_, err = sqlutil.Wrap(db).ExecContext(ctx, `UPDATE entity_relation SET from_entity_id='ORG-A',relation_type='external_guarantee',to_entity_id='ORG-B' WHERE relation_id LIKE 'z!extra-%'`)
 		must(err)
 		scope := graphreasoning.Scope{Tenant: tenant, Org: "demo", User: "alice", DataTenant: tenant}
 		ref := graphreasoning.CanvasRef{GraphID: page.GraphID, Revision: page.Revision}
 		if b, err := deps.GraphService().FreezeGraph(ctx, scope, ref); b != nil || !errors.Is(err, overlay.ErrSnapshot) {
 			t.Fatalf("over-budget snapshot: branch=%v err=%v", b != nil, err)
 		}
-		_, err = db.ExecContext(ctx, `DELETE FROM entity_relation WHERE relation_id LIKE 'z!extra-%'; DELETE FROM entity WHERE id IN ('TEMP-1','TEMP-2')`)
+		_, err = sqlutil.Wrap(db).ExecContext(ctx, `DELETE FROM entity_relation WHERE relation_id LIKE 'z!extra-%'; DELETE FROM entity WHERE id IN ('TEMP-1','TEMP-2')`)
 		must(err)
 	})
 	scope := objectset.Scope{Tenant: tenant, DataTenant: tenant, Org: "demo", User: "alice"}
@@ -379,10 +553,10 @@ func TestGraphReasoningCredit(t *testing.T) {
 		send(other, body, media, 404, nil)
 		send(alice, strings.Replace(body, `"revision":1`, `"revision":2`, 1), media, 404, nil)
 	}
-	_, err = store.ExecContext(ctx, `UPDATE entity SET lifecycle_state='archived' WHERE id='ORG-C';
+	_, err = store.ExecContext(ctx, `UPDATE entity SET lifecycle_state='deprecated' WHERE id='ORG-C';
 		UPDATE entity SET tenant_id='other' WHERE id='PER-A';
 		UPDATE entity_relation SET review_state='pending' WHERE relation_type='credit_obligation';
-		UPDATE entity_relation SET lifecycle_state='archived' WHERE relation_type='consolidation';
+		UPDATE entity_relation SET lifecycle_state='deprecated' WHERE relation_type='consolidation';
 		UPDATE entity_relation SET tenant_id='other' WHERE relation_type='equity_ownership'`)
 	must(err)
 	filtered := run(`{"mode":"expand","seedIds":["ORG-A"],"maxHops":1}`)
@@ -401,7 +575,7 @@ func TestGraphReasoningCredit(t *testing.T) {
 	}
 	_, err = store.ExecContext(ctx, `WITH RECURSIVE nums(num) AS (SELECT 1 UNION ALL SELECT num+1 FROM nums WHERE num<10001)
 		INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties)
-		SELECT 'edge-'||num,?,'ORG-A','external_guarantee','ORG-B','approved','active',datetime('2011-01-01','+'||num||' seconds'),CASE WHEN num%2=0 THEN '' ELSE NULL END FROM nums`, tenant)
+		SELECT 'edge-'||num,?,'ORG-A','external_guarantee','ORG-B','approved','active',timestamptz '2011-01-01 UTC' + num * interval '1 second',CASE WHEN num%2=0 THEN '{}'::jsonb ELSE NULL END FROM nums`, tenant)
 	must(err)
 	var large graphreasoning.Overview
 	send(alice, "", "", 200, &large)

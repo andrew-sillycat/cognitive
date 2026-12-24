@@ -2,24 +2,25 @@ package glossary
 
 import (
 	"context"
-	"database/sql"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // TestMoziCE9B_StandardCodeStrictFormatAndTermBindings 验杀【墨子】CE-9B：standard_code 强格式校验与贯标落标清单追溯。
 func TestMoziCE9B_StandardCodeStrictFormatAndTermBindings(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
 
-	store, err := NewSQLiteSourceTermStore(ctx, db)
+	store, err := NewSupabaseSourceTermStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}

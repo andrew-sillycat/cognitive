@@ -12,18 +12,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // TestMoziGlossaryV2_BlindCounterExamples 逐条验杀【墨子】针对术语词典 v2 盲推的 GCE-1 ~ GCE-5 必挂边界反例。
 func TestMoziGlossaryV2_BlindCounterExamples(t *testing.T) {
 	ctx := context.Background()
-	dbFile := filepath.Join(t.TempDir(), "glossary_mozi.sqlite")
+	dbFile := filepath.Join(t.TempDir(), "glossary_mozi")
 
 	model := &schema.OntologyModel{
 		Version: "1.0.0",
@@ -41,12 +42,13 @@ func TestMoziGlossaryV2_BlindCounterExamples(t *testing.T) {
 	}
 
 	openStack := func() (*sql.DB, *glossary.SourceGlossaryService, http.Handler) {
-		db, err := sql.Open("sqlite", dbFile)
+		db, err := testsupabase.Open(t, dbFile)
+
 		if err != nil {
 			t.Fatal(err)
 		}
 		db.SetMaxOpenConns(1)
-		termStore, err := glossary.NewSQLiteSourceTermStore(ctx, db)
+		termStore, err := glossary.NewSupabaseSourceTermStore(ctx, db)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -257,7 +259,7 @@ func TestMoziGlossaryV2_BlindCounterExamples(t *testing.T) {
 			t.Fatalf("GCE-3 step 3: ListTerms(server) returned stale item: %+v", ltOld.Items)
 		}
 
-		// 关闭并重开 SQLite 验证真持久化非内存态
+		// 关闭并重开 Supabase 验证真持久化非内存态
 		_ = db.Close()
 		db, svc, h = openStack()
 		reopened, err := svc.GetTerm(ctx, t5.ID)

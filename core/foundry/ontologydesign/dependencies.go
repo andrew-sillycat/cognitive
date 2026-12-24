@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // dependency supplements structural modelcheck (which checks for dangling

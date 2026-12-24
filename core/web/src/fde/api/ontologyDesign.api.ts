@@ -97,6 +97,457 @@ export interface DesignJourney extends Definition {
   changed: boolean
 }
 
+export type BlueprintLane = 'human' | 'agent' | 'system'
+export type BlueprintActivityKind =
+  | 'entry'
+  | 'adjudicate'
+  | 'gate'
+  | 'extract_proposal'
+  | 'assist_readonly'
+  | 'sync_ledger'
+  | 'guard_rule'
+  | 'seal_commit'
+export type BlueprintEdgeKind = 'flow' | 'proposal' | 'branch' | 'return'
+export type BlueprintAnchorMode = 'matter' | 'subject'
+export type BlueprintSupplySource = '' | 'unbound' | 'table' | 'doc' | 'action' | 'input'
+
+export interface BlueprintEntitySpec {
+  key: string
+  label: string
+  description?: string
+  primary_key?: string
+  primary_display?: string
+  role?: 'tracked' | 'subject' | 'participant' | 'bridge' | string
+}
+
+export interface BlueprintRelationSpec {
+  key: string
+  label: string
+  description?: string
+  source_entity: string
+  target_entity: string
+  cardinality: string
+  forward_label?: string
+  reverse_label?: string
+  backing_entity?: string
+  backing_entity_label?: string
+  stage_id?: string
+}
+
+export interface BlueprintMaterialSpec {
+  code: string
+  name: string
+  category?: string
+  target_entity?: string
+  max_age_days?: number
+  slot_bound?: boolean
+  required?: boolean
+  stage_id?: string
+}
+
+export interface BlueprintElementRef {
+  kind?: 'property' | 'deliverable' | 'material' | string
+  entity?: string
+  entity_label?: string
+  property?: string
+  label: string
+  property_type?: string
+  material_code?: string
+}
+
+export interface BlueprintActivityDef {
+  id: string
+  lane: BlueprintLane
+  kind: BlueprintActivityKind
+  name: string
+  role?: string
+  description?: string
+  input_materials?: string[]
+  check_items?: BlueprintElementRef[]
+  outputs?: BlueprintElementRef[]
+  action_id?: string
+  maker_activity_id?: string
+  max_returns?: number
+  sync_dataset?: string
+  rule_id?: string
+  rule_intent?: string
+  rule_expr?: string
+  source_excerpt?: string
+}
+
+export interface BlueprintStageDef {
+  id: string
+  order?: number
+  name: string
+  goal?: string
+  activities: BlueprintActivityDef[]
+}
+
+export interface BlueprintEdgeDef {
+  id: string
+  kind: BlueprintEdgeKind
+  from_activity_id: string
+  to_activity_id: string
+  label?: string
+  condition?: string
+  max_returns?: number
+}
+
+export interface BlueprintSupplyBinding {
+  id: string
+  target_kind: 'property' | 'material' | string
+  entity?: string
+  entity_label?: string
+  property?: string
+  label: string
+  property_type?: string
+  required?: boolean
+  material_code?: string
+  stage_id?: string
+  activity_id?: string
+  supply_source?: BlueprintSupplySource
+  dataset?: string
+  column?: string
+  unit_transform?: string
+  doc_material_code?: string
+  slot_bound?: boolean
+  adjudicator_role?: string
+  action_ref?: string
+}
+
+export type SolutionNodeTier = 'concept' | 'component' | 'resource'
+export type SolutionNodeCategory =
+  | 'dataset'
+  | 'material'
+  | 'object'
+  | 'link'
+  | 'function_rule'
+  | 'agent'
+  | 'scene_view'
+  | 'action'
+  | 'user_group'
+  | 'external_system'
+
+export interface SolutionArchGroupDef {
+  id: string
+  name: string
+  layer?: string
+  description?: string
+}
+
+export interface SolutionArchNodeDef {
+  id: string
+  tier: SolutionNodeTier
+  category: SolutionNodeCategory
+  group_id?: string
+  label: string
+  description?: string
+  resource_ref?: string
+  stage_id?: string
+  ai_draft?: boolean
+  verified?: boolean
+}
+
+export interface SolutionArchEdgeDef {
+  id: string
+  from_node_id: string
+  to_node_id: string
+  label?: string
+  conceptual?: boolean
+}
+
+export interface SolutionResourceNavTarget {
+  route: string
+  query?: Record<string, string>
+  label: string
+}
+
+export interface BlueprintCompiledSceneView {
+  id: string
+  name: string
+  entity: string
+  entity_label: string
+  perspective_count: number
+  stage_names: string[]
+  action_ids: string[]
+  status: 'planned' | 'live' | 'drift' | string
+  broken_fields?: string[]
+  nav_target: SolutionResourceNavTarget
+}
+
+export interface SolutionArchGroupView {
+  id: string
+  name: string
+  layer: string
+  description: string
+  node_count: number
+}
+
+export interface SolutionArchNodeView {
+  id: string
+  tier: SolutionNodeTier
+  category: SolutionNodeCategory
+  group_id: string
+  column: number
+  label: string
+  subtitle: string
+  description?: string
+  resource_ref?: string
+  health: 'live' | 'planned' | 'gap' | 'drift' | 'ai_unverified' | string
+  ai_draft?: boolean
+  verified?: boolean
+  custom?: boolean
+  stage_id?: string
+  metrics?: string[]
+  nav_target?: SolutionResourceNavTarget
+}
+
+export interface SolutionArchEdgeView {
+  id: string
+  from_node_id: string
+  to_node_id: string
+  label?: string
+  kind: string
+  conceptual?: boolean
+  valid: boolean
+  invalid_reason?: string
+  custom?: boolean
+}
+
+export interface SolutionArchGraphView {
+  groups: SolutionArchGroupView[]
+  nodes: SolutionArchNodeView[]
+  edges: SolutionArchEdgeView[]
+  concept_count: number
+  component_count: number
+  live_resource_count: number
+  drift_node_count: number
+  invalid_edge_count: number
+  unverified_ai_count: number
+}
+
+export interface SolutionCritiqueItem {
+  id: string
+  dimension: 'edge_validity' | 'data_supply' | 'governance_sod' | 'ontology_modeling' | 'executable_sceneview' | 'runtime_drift' | string
+  severity: 'blocking' | 'warning' | 'pass' | string
+  title: string
+  detail: string
+  recommendation?: string
+  target_tab?: 'arch' | 'swimlane' | 'projection' | string
+  node_id?: string
+  edge_id?: string
+  stage_id?: string
+  binding_id?: string
+}
+
+export interface SolutionCritiqueReport {
+  blueprint_id: string
+  blueprint_name: string
+  revision: number
+  readiness_score: number
+  ready_to_publish: boolean
+  blocking_count: number
+  warning_count: number
+  passed_count: number
+  data_gap_count: number
+  invalid_edge_count: number
+  drift_node_count: number
+  unverified_ai_count: number
+  live_resource_count: number
+  scene_view_status: string
+  items: SolutionCritiqueItem[]
+}
+
+export interface ReferenceSolutionTemplate {
+  id: string
+  name: string
+  version: string
+  source_kind: 'repo_solution_pack' | 'builtin_pattern' | string
+  manifest_path?: string
+  industry: string
+  summary: string
+  scenarios: string[]
+  tags: string[]
+  domain: string
+  blueprint: BlueprintDef
+}
+
+export interface BlueprintDef {
+  id: string
+  name: string
+  description?: string
+  solution_ref?: string
+  solution_version?: string
+  source_doc_name?: string
+  source_prose?: string
+  concurrency_question?: string
+  anchor_mode?: BlueprintAnchorMode
+  tracked_entity?: string
+  tracked_entity_label?: string
+  subject_entity?: string
+  subject_entity_label?: string
+  check_catalog?: boolean
+  entities?: BlueprintEntitySpec[]
+  relations?: BlueprintRelationSpec[]
+  materials?: BlueprintMaterialSpec[]
+  stages: BlueprintStageDef[]
+  edges: BlueprintEdgeDef[]
+  supply_bindings: BlueprintSupplyBinding[]
+  arch_groups?: SolutionArchGroupDef[]
+  arch_nodes?: SolutionArchNodeDef[]
+  arch_edges?: SolutionArchEdgeDef[]
+}
+
+export interface CatalogColumnView {
+  name: string
+  type: string
+  sample?: string
+}
+
+export interface CatalogDatasetView {
+  id: string
+  name: string
+  kind: string
+  row_count: number
+  columns: CatalogColumnView[]
+}
+
+export interface BlueprintCompiledEntityView {
+  key: string
+  label: string
+  role: string
+  primary_key: string
+  scoped_property_count?: number
+  scoped_properties?: string[]
+  property_count: number
+  properties: string[]
+  shared_with_base?: boolean
+  trace_stages: string[]
+}
+
+export interface BlueprintCompiledRelationView {
+  key: string
+  label: string
+  source_entity: string
+  target_entity: string
+  cardinality: string
+  backing_entity?: string
+  backing_entity_label?: string
+  stage_id?: string
+}
+
+export interface BlueprintCompiledMaterialView {
+  code: string
+  name: string
+  target_entity?: string
+  max_age_days?: number
+  slot_bound: boolean
+  slot_id?: string
+  stage_id?: string
+}
+
+export interface BlueprintCompiledActionView {
+  key: string
+  label: string
+  target_entity: string
+  maker_role?: string
+  checker_role?: string
+  requires_approval: boolean
+  allowed_actors: string[]
+  stage_id?: string
+}
+
+export interface BlueprintCompiledRuleView {
+  id: string
+  name: string
+  intent: string
+  expression: string
+  applies_to: string
+  governs?: string[]
+  stage_id?: string
+}
+
+export interface BlueprintSupplyItemView extends BlueprintSupplyBinding {
+  stage_name?: string
+  is_gap: boolean
+  gap_reason?: string
+}
+
+export interface BlueprintView extends BlueprintDef {
+  status?: 'added' | 'modified' | 'published' | string
+  changed: boolean
+  data_gap_count: number
+  stage_gap_counts: Record<string, number>
+  catalog_tables_total: number
+  claimed_tables_count: number
+  filtered_tables_count: number
+  claimed_tables?: string[]
+  compiled_entities: BlueprintCompiledEntityView[]
+  compiled_relations: BlueprintCompiledRelationView[]
+  compiled_materials: BlueprintCompiledMaterialView[]
+  compiled_actions: BlueprintCompiledActionView[]
+  compiled_rules: BlueprintCompiledRuleView[]
+  compiled_scene_views?: BlueprintCompiledSceneView[]
+  arch_graph?: SolutionArchGraphView
+  supply_items: BlueprintSupplyItemView[]
+}
+
+export interface BlueprintExtractRequest {
+  id?: string
+  name?: string
+  source_doc_name?: string
+  prose: string
+  anchor_mode?: BlueprintAnchorMode
+  check_catalog: boolean
+}
+
+export interface BlueprintAnchorOption {
+  mode: BlueprintAnchorMode
+  label: string
+  explanation: string
+}
+
+export interface BlueprintCitation {
+  stage_id: string
+  stage_name: string
+  activity_id: string
+  excerpt: string
+}
+
+export interface BlueprintExtractResponse {
+  blueprint: BlueprintDef
+  disambiguation_question: string
+  anchor_options: BlueprintAnchorOption[]
+  catalog_tables_total: number
+  matched_tables_count: number
+  data_gap_count: number
+  citations: BlueprintCitation[]
+}
+
+export interface BlueprintDiagnosticItem {
+  kind: 'data_gap' | 'governance_warning' | string
+  severity: 'blocking' | 'warning' | string
+  stage_id?: string
+  stage_name?: string
+  activity_id?: string
+  binding_id?: string
+  title: string
+  detail: string
+}
+
+export interface BlueprintDiagnosticReport {
+  blueprint_id: string
+  blueprint_name: string
+  revision: number
+  ready_to_publish: boolean
+  data_gap_count: number
+  governance_warnings: number
+  catalog_tables_total: number
+  claimed_tables_count: number
+  filtered_tables_count: number
+  items: BlueprintDiagnosticItem[]
+}
+
 export interface DesignStruct extends Definition {
   fields: StructField[]
   builtin: boolean
@@ -206,15 +657,19 @@ export interface OntologyDraft {
   interfaces: DesignInterface[]
   actions: DesignAction[]
   journeys: DesignJourney[]
+  blueprints: BlueprintView[]
+  available_datasets?: CatalogDatasetView[]
+  catalog_tables_total?: number
   removed_structs: string[]
   removed_interfaces: string[]
   removed_actions: string[]
   removed_journeys: string[]
+  removed_blueprints: string[]
   removed_entities: string[]
   removed_relations: string[]
 }
 
-export type Kind = 'entity' | 'property' | 'relation' | 'struct' | 'interface' | 'entity_interface' | 'action' | 'journey'
+export type Kind = 'entity' | 'property' | 'relation' | 'struct' | 'interface' | 'entity_interface' | 'action' | 'journey' | 'blueprint'
 export type Edit = RelationOptions & {
   action: 'create' | 'update' | 'delete'
   kind: Kind
@@ -248,6 +703,7 @@ export type Edit = RelationOptions & {
   success_field?: string
   success_value?: string
   stages?: JourneyStage[]
+  blueprint?: BlueprintDef
   required?: boolean
   source?: string
   target?: string
@@ -292,6 +748,10 @@ async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> 
     doc.journeys = []
     doc.removed_journeys = []
   }
+  if (doc && doc.blueprints === undefined && doc.removed_blueprints === undefined) {
+    doc.blueprints = []
+    doc.removed_blueprints = []
+  }
   if (!doc?.base || !Array.isArray(doc.entities) || !Array.isArray(doc.relations) || !Array.isArray(doc.structs)) {
     throw new Error('未收到本体草稿，请检查服务端版本。')
   }
@@ -333,6 +793,7 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command, scope?: G
       : edit.kind === 'interface' ? '/interfaces'
       : edit.kind === 'action' ? '/actions'
       : edit.kind === 'journey' ? '/journeys'
+      : edit.kind === 'blueprint' ? '/blueprints'
       : edit.kind === 'entity_interface' ? '/entities/' + encodeURIComponent(edit.owner!) + '/interfaces'
       : '/entities/' + encodeURIComponent(edit.owner!) + '/properties'
     if (edit.action !== 'create') {
@@ -359,7 +820,7 @@ export function saveGraphTemplate({ base, revision }: OntologyDraft, item: Graph
 }
 
 export interface DraftDiffItem {
-  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey' | 'graph_template'
+  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey' | 'blueprint' | 'graph_template'
   action: 'added' | 'modified' | 'deleted'
   key: string
   label: string
@@ -406,6 +867,7 @@ export interface PublishOntologyResponse extends OntologyDraft {
   previous_base: string
   previous_version: string
   migrated_views: number
+  provisioned_views?: string[]
 }
 
 export async function precheckOntologyDraft({ base, revision }: OntologyDraft): Promise<PrecheckReport> {
@@ -436,7 +898,49 @@ export async function publishOntologyDraft({ base, revision }: OntologyDraft, ve
     doc.journeys = []
     doc.removed_journeys = []
   }
+  if (doc && doc.blueprints === undefined && doc.removed_blueprints === undefined) {
+    doc.blueprints = []
+    doc.removed_blueprints = []
+  }
   return doc
+}
+
+export async function extractBlueprintFromProse(req: BlueprintExtractRequest): Promise<BlueprintExtractResponse> {
+  const reply = await request('/blueprints/extract', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(req),
+  })
+  return reply.json()
+}
+
+export async function diagnoseBlueprint(key: string, revision?: number): Promise<BlueprintDiagnosticReport> {
+  const qs = revision !== undefined && revision >= 0 ? '?' + new URLSearchParams({ revision: String(revision) }) : ''
+  const reply = await request('/blueprints/' + encodeURIComponent(key) + '/diagnose' + qs)
+  return reply.json()
+}
+
+export async function critiqueSolution(key: string, revision?: number): Promise<SolutionCritiqueReport> {
+  const qs = revision !== undefined && revision >= 0 ? '?' + new URLSearchParams({ revision: String(revision) }) : ''
+  const reply = await request('/blueprints/' + encodeURIComponent(key) + '/critique' + qs)
+  return reply.json()
+}
+
+export async function listSolutionReferences(): Promise<ReferenceSolutionTemplate[]> {
+  const reply = await request('/solution-designer/references')
+  const payload = await reply.json()
+  return Array.isArray(payload?.references) ? payload.references : []
+}
+
+export async function downloadSolutionPack(key: string, { base, revision }: OntologyDraft) {
+  const qs = '?' + new URLSearchParams({ base, revision: String(revision) })
+  const reply = await request('/blueprints/' + encodeURIComponent(key) + '/pack' + qs)
+  if (!reply.headers.get('Content-Type')?.includes('yaml')) throw new Error('未收到方案包 YAML 文件。')
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(await reply.blob())
+  link.download = `solution-pack-${key}.yaml`
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }
 
 export async function downloadOntologyDraft({ base, revision }: OntologyDraft) {

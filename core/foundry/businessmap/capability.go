@@ -9,7 +9,7 @@ import (
 	foundryanalysis "dintal.io/harvest/foundry/analysis"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // CapabilityService 平台自省族分析。Phase 1 只落 ontology-health。

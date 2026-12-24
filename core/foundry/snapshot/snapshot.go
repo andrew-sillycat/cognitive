@@ -7,7 +7,7 @@ package snapshot
 import (
 	"sync/atomic"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const (

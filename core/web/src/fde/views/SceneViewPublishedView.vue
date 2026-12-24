@@ -162,6 +162,7 @@
           :sample="queueSample"
           :can-execute-actions="canExecuteActions"
           :detail-loading="detailLoading"
+          :handoff-action="handoffProposal"
           mode="full"
           :use-published="true"
           :show-builder-links="false"
@@ -209,6 +210,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
+import { sanitizeHandoffParameters } from '../composables/sceneNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import {
   SceneError,
@@ -234,6 +236,25 @@ const viewId = computed(() => String(route.params.viewId || ''))
 const baseParam = computed(() => String(route.query.base || ''))
 const revisionParam = computed(() => Number(route.query.revision || 0))
 const requestedRecordParam = computed(() => typeof route.query.record === 'string' ? route.query.record.trim() : '')
+
+const handoffProposal = computed(() => {
+  const actionId = typeof route.query.handoffAction === 'string' ? route.query.handoffAction.trim() : ''
+  if (!actionId) return undefined
+  let parameters: Record<string, string | number | boolean> = {}
+  if (typeof route.query.handoffParams === 'string' && route.query.handoffParams.trim()) {
+    try {
+      const parsed = JSON.parse(route.query.handoffParams)
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        parameters = sanitizeHandoffParameters(parsed as Record<string, unknown>)
+      }
+    } catch {
+      parameters = {}
+    }
+  }
+  const sourceGraphId = typeof route.query.sourceGraphId === 'string' ? route.query.sourceGraphId.trim() : undefined
+  const sourceRevision = typeof route.query.sourceRevision === 'string' ? route.query.sourceRevision.trim() : undefined
+  return { actionId, parameters, sourceGraphId, sourceRevision }
+})
 
 const loading = ref(false)
 const fatalError = ref('')

@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/functions"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type Origin struct {
@@ -143,7 +143,7 @@ func (s *Store) ImportLegacy(ctx context.Context, space, actor string, definitio
 	if !versionPattern.MatchString(version) || len(version) > 80 {
 		version = "0.0.0-legacy." + o.Digest[:12]
 	}
-	tx, err := s.db.BeginTx(ctx, nil)
+	tx, err := s.pool.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
 	}

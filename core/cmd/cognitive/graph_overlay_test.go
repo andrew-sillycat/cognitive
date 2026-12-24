@@ -7,13 +7,15 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
+
 	"dintal.io/harvest/aip/function"
 	graph "dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/changeset"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/overlay"
-	"dintal.io/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/changeset"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/overlay"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
 )
 
 // Use the migrated credit database, stored canvas, actual Function registrations
@@ -34,7 +36,18 @@ func checkCreditBranches(t *testing.T, db *sql.DB, svc *graph.Service, snap *sna
 		_, err := ops.CreateCase(ctx, &operational.DDCase{ID: r.CaseID, SubjectEntityID: "ASSET-A", OwnerActorID: scope.User, TenantID: scope.Tenant, BranchOrgID: scope.Org})
 		must(err)
 	}
-	changes := func() int { var n int; must(db.QueryRowContext(ctx, "SELECT total_changes()").Scan(&n)); return n }
+	changes := func() string {
+		var state string
+		must(db.QueryRowContext(ctx, `SELECT jsonb_build_array(
+        (SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM entity e),
+        (SELECT jsonb_agg(to_jsonb(r) ORDER BY relation_id) FROM entity_relation r),
+        (SELECT count(*) FROM action_log),
+        (SELECT count(*) FROM action_receipt),
+        (SELECT count(*) FROM action_outbox),
+        (SELECT count(*) FROM op_change_proposal),
+        (SELECT count(*) FROM entity_provenance))::text`).Scan(&state))
+		return state
+	}
 	before := changes()
 	base, err := svc.FreezeGraph(ctx, scope, ref)
 	must(err)
@@ -160,15 +173,44 @@ func checkCreditBranches(t *testing.T, db *sql.DB, svc *graph.Service, snap *sna
 	}) {
 		t.Fatalf("frozen preview: %+v", f)
 	}
+	fine, err := svc.QueryBranch(ctx, scope, base, graph.QueryRequest{Mode: "simulate", Shock: &graph.ShockSpec{EntityID: "ASSET-A", Property: "appraised_value_fen", DeltaPctBps: -2549}, ActionSimulation: &graph.ActionSimulationSpec{ActionID: "confirm_collateral_ltv_margin", TargetID: "FIN-A", Parameters: map[string]any{"adjusted_exposure_fen": int64(3150000000), "supplement_margin_bps": int64(3700)}}})
+	must(err)
+	if f := fine.Simulation.FacilityImpacts[0]; f.AfterState != "breach" || f.AfterLtvBps != 7046 || fine.Simulation.Stages[1].AggregateLtvBps != 10066 || fine.Baseline.SnapshotID != preview.Baseline.SnapshotID || !fine.Simulation.Stages[2].Derivation.SameScope(*preview.Simulation.Stages[2].Derivation) {
+		t.Fatal("frozen basis-point precision lost", f)
+	}
 	if before != changes() {
-		t.Fatal("graph freeze, fork or preview wrote to SQLite")
+		t.Fatal("graph freeze, fork or preview wrote to Supabase")
+	}
+	// Narrowing a frozen view must not lose required inputs silently.
+	single := graph.QueryRequest{Mode: "simulate", SeedIDs: []string{"ASSET-A"}, ScopeNodeIDs: []string{"ASSET-A"}}
+	r, err := svc.QueryBranch(ctx, scope, base, single)
+	must(err)
+	if !r.DependencyIncomplete || r.Simulation.State != "unevaluated" {
+		t.Error("frozen canvas narrowed past a required financing dependency")
+	}
+	_, err = sqlutil.Wrap(db).ExecContext(ctx, `INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,review_state,lifecycle_state,effective_from,properties) VALUES ('outside-shop',?,'ASSET-B','facility_mitigation','FIN-A','approved','active','2010-01-01','{}')`, scope.DataTenant)
+	must(err)
+	partial, err := svc.FreezeGraph(ctx, scope, ref)
+	must(err)
+	_, err = db.ExecContext(ctx, "DELETE FROM entity_relation WHERE relation_id='outside-shop'")
+	must(err)
+	full := graph.QueryRequest{Mode: "simulate", SeedIDs: []string{"ASSET-A"}}
+	r, err = svc.QueryBranch(ctx, scope, partial, full)
+	must(err)
+	if !r.DependencyIncomplete || r.Simulation.State != "unevaluated" {
+		t.Error("frozen view silently used a partial denominator")
+	}
+	r, err = svc.QueryBranch(ctx, scope, base, full)
+	must(err)
+	if r.DependencyIncomplete || r.Simulation.State != "evaluated" {
+		t.Error("later changes affected an earlier frozen view")
 	}
 	// Change the actual edge after freezing. The parent and restored reads
 	// still contain the original evidence and never use a live fallback.
-	_, err = db.ExecContext(ctx, "UPDATE entity_relation SET review_state='pending' WHERE relation_id=?", edgeID)
+	_, err = sqlutil.Wrap(db).ExecContext(ctx, "UPDATE entity_relation SET review_state='pending' WHERE relation_id=?", edgeID)
 	must(err)
 	defer func() {
-		_, err := db.ExecContext(ctx, "UPDATE entity_relation SET review_state='approved' WHERE relation_id=?", edgeID)
+		_, err := sqlutil.Wrap(db).ExecContext(ctx, "UPDATE entity_relation SET review_state='approved' WHERE relation_id=?", edgeID)
 		must(err)
 	}()
 	refreshed, err := svc.FreezeGraph(ctx, scope, ref)
@@ -185,12 +227,12 @@ func checkCreditBranches(t *testing.T, db *sql.DB, svc *graph.Service, snap *sna
 		}
 	}
 	// Historical inputs stay fixed, but the authority to open a case does not.
-	_, err = db.ExecContext(ctx, "UPDATE op_dd_case SET subject_entity_id='ORG-A' WHERE tenant_id=? AND id=?", scope.Tenant, ref.CaseID)
+	_, err = sqlutil.Wrap(db).ExecContext(ctx, "UPDATE op_dd_case SET subject_entity_id='ORG-A' WHERE tenant_id=? AND id=?", scope.Tenant, ref.CaseID)
 	must(err)
 	if _, err := svc.RestoreGraph(ctx, scope, ref, id, raw); !errors.Is(err, overlay.ErrScope) {
 		t.Fatalf("changed case subject accepted: %v", err)
 	}
-	_, err = db.ExecContext(ctx, "UPDATE op_dd_case SET subject_entity_id='ASSET-A', owner_actor_id='bob' WHERE tenant_id=? AND id=?", scope.Tenant, ref.CaseID)
+	_, err = sqlutil.Wrap(db).ExecContext(ctx, "UPDATE op_dd_case SET subject_entity_id='ASSET-A', owner_actor_id='bob' WHERE tenant_id=? AND id=?", scope.Tenant, ref.CaseID)
 	must(err)
 	if _, err := svc.QueryBranch(ctx, scope, base, cycles); !errors.Is(err, overlay.ErrScope) {
 		t.Fatalf("previous case owner retained access: %v", err)

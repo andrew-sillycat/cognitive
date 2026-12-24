@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"math/big"
 	"regexp"
 	"slices"
 	"strconv"
@@ -220,20 +221,21 @@ func ValidateScalarValue(typeName string, val any, validation *ValidationDef) er
 	t := strings.TrimSpace(typeName)
 
 	var (
-		hasNum bool
-		numF   float64
-		hasStr bool
-		strV   string
+		hasNum   bool
+		intValue *int64
+		numF     float64
+		hasStr   bool
+		strV     string
 	)
 
 	switch t {
-	case ValueTypeMoneyFen, "integer", "int", "int64", "long":
+	case ValueTypeMoneyFen, ValueTypeRateBps, "integer", "int", "int64", "long":
 		iv, err := parseStrictInt64(val)
 		if err != nil {
 			return fmt.Errorf("%s expects int64 integer: %w", t, err)
 		}
-		hasNum, numF = true, float64(iv)
-	case ValueTypeRateBps, ValueTypeDecimal, "float", "double", "number":
+		hasNum, intValue = true, &iv
+	case ValueTypeDecimal, "float", "double", "number":
 		fv, err := parseStrictNumber(val)
 		if err != nil {
 			return fmt.Errorf("%s expects finite number: %w", t, err)
@@ -307,13 +309,24 @@ func ValidateScalarValue(typeName string, val any, validation *ValidationDef) er
 	if validation == nil {
 		return nil
 	}
+	within := func(bound float64, minimum bool) bool {
+		if !hasNum || math.IsInf(bound, 0) || math.IsNaN(bound) {
+			return false
+		}
+		if intValue != nil {
+			// Compare the schema bound with the original integer, even beyond 2^53.
+			c := big.NewRat(*intValue, 1).Cmp(new(big.Rat).SetFloat64(bound))
+			return minimum && c >= 0 || !minimum && c <= 0
+		}
+		return minimum && numF >= bound || !minimum && numF <= bound
+	}
 	if validation.Min != nil {
-		if !hasNum || numF < *validation.Min {
+		if !within(*validation.Min, true) {
 			return fmt.Errorf("value violates minimum constraint %v", *validation.Min)
 		}
 	}
 	if validation.Max != nil {
-		if !hasNum || numF > *validation.Max {
+		if !within(*validation.Max, false) {
 			return fmt.Errorf("value violates maximum constraint %v", *validation.Max)
 		}
 	}
@@ -440,16 +453,16 @@ func parseStrictNumber(val any) (float64, error) {
 // --- 目标同构映射契约（TargetBindings）与封闭白名单 normalizer ---
 
 var allowedNormalizers = map[string]struct{}{
-	"trim":             {},
-	"upper":            {},
-	"lower":            {},
-	"yuan_to_fen":      {},
-	"wan_to_fen":       {},
-	"parse_cn_amount":  {},
-	"parse_cny_upper":  {},
-	"pct_to_bps":       {},
-	"yyyymmdd":         {},
-	"iso_date":         {},
+	"trim":            {},
+	"upper":           {},
+	"lower":           {},
+	"yuan_to_fen":     {},
+	"wan_to_fen":      {},
+	"parse_cn_amount": {},
+	"parse_cny_upper": {},
+	"pct_to_bps":      {},
+	"yyyymmdd":        {},
+	"iso_date":        {},
 }
 
 // ValidNormalizer 校验映射规范化算子是否在平台封闭白名单内。

@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"dintal.io/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
 )
 
 func TestFederatedObjectExampleRemainsValid(t *testing.T) {

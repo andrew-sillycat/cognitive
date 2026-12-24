@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Executor 执行已审核通过的 SchemaPlan

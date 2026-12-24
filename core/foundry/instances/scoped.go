@@ -6,12 +6,15 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
+	"time"
 
-	sets "dintal.io/ontology/query"
-	"dintal.io/ontology/store/sqlutil"
+	sets "github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
-type ScopedReader struct{ db *sqlutil.DB }
+type ScopedReader struct{ db sqlutil.Executor }
+
+func ReadIn(tx *sqlutil.Tx) *ScopedReader { return &ScopedReader{tx} }
 
 func NewScopedReader(db *sql.DB) *ScopedReader { return &ScopedReader{sqlutil.Wrap(db)} }
 
@@ -59,12 +62,27 @@ func (reader *ScopedReader) Select(ctx context.Context, sel Selection) ([]Scoped
 		args = append(args, sel.ID)
 	}
 	if sel.Relation != "" {
-		start, end := "edge.from_entity_id", "edge.to_entity_id"
+		// Keep keyset pagination and object deduplication. The exact same OSS hop
+		// used by ObjectSet also enforces endpoint types and validity here.
+		direction := "outgoing"
 		if sel.Reverse {
-			start, end = end, start
+			direction = "incoming"
 		}
-		query += ` AND EXISTS (SELECT 1 FROM entity_relation edge JOIN entity origin ON origin.id=` + start + ` AND origin.tenant_id=edge.tenant_id WHERE edge.tenant_id=obj.tenant_id AND ` + end + `=obj.id AND edge.lifecycle_state='active' AND edge.review_state='approved' AND edge.relation_type=? AND origin.id=? AND origin.entity_type=? AND origin.lifecycle_state='active')`
-		args = append(args, sel.Relation, sel.StartID, sel.StartType)
+		if sel.Executor.AsOf.IsZero() {
+			sel.Executor.AsOf = time.Now().UTC()
+		}
+		var selectors []string
+		for _, peer := range sel.Types {
+			hop := sets.Traversal{RelationType: sel.Relation, Direction: direction, TargetType: peer}
+			set := sets.ObjectSet{EntityType: sel.StartType, IDs: []string{sel.StartID}, Traversals: []sets.Traversal{hop}}
+			sub, values, err := sel.Executor.Membership(&set, sel.Tenant, peer)
+			if err != nil {
+				return nil, err
+			}
+			selectors = append(selectors, "obj.id IN ("+sub+")")
+			args = append(args, values...)
+		}
+		query += " AND (" + strings.Join(selectors, " OR ") + ")"
 	}
 	rows, err := reader.db.QueryContext(ctx, query+` ORDER BY obj.id LIMIT ?`, append(args, sel.Limit)...)
 	if err != nil {

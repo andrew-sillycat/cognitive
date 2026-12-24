@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // GetEntityWorkbenchProjection 聚合投影 — 把 Ontology Model、Source Binding、

@@ -8,7 +8,7 @@ import (
 	"dintal.io/harvest/foundry/datasupply"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 // TwinNode 业务孪生总览图节点 — 一个 EntityType 在图谱里的呈现。

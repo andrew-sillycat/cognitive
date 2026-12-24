@@ -6,7 +6,7 @@
 // imports remain source-compatible during the migration.
 package semantic
 
-import "dintal.io/ontology/fact"
+import "github.com/andrew-sillycat/cognitive/core/ontology/fact"
 
 type (
 	Layer          = fact.Layer

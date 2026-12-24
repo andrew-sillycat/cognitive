@@ -8,10 +8,10 @@ import (
 
 	"dintal.io/harvest/foundry/evidence"
 	"dintal.io/harvest/foundry/factingestion"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
-// evidenceStoreAdapter 持有 *sql.DB 实现 evidence.Store（通过 sqlutil 自适应 SQLite 与 PostgreSQL 占位符）。
+// evidenceStoreAdapter 持有 *sql.DB 实现 evidence.Store（使用 Supabase 参数绑定）。
 type evidenceStoreAdapter struct {
 	db *sql.DB
 }

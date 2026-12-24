@@ -8,7 +8,7 @@ import (
 	"context"
 	"fmt"
 
-	ontologyoag "dintal.io/ontology/oag"
+	ontologyoag "github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 // Client is the minimum read contract consumed by Foundry projections and AIP
@@ -26,5 +26,9 @@ func (c ServiceClient) BusinessGraphQuery(ctx context.Context, req ontologyoag.Q
 	if c.Service == nil {
 		return nil, fmt.Errorf("oag service is nil")
 	}
-	return c.Service.Query(ctx, req)
+	result, err := c.Service.Query(ctx, req)
+	if err == nil && result != nil {
+		result.DataScope = ontologyoag.DataScope{Origin: ontologyoag.OriginCentral, Range: ontologyoag.RangeTenant}
+	}
+	return result, err
 }

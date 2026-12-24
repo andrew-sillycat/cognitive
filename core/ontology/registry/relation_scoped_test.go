@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"dintal.io/ontology/internal/memstore"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/internal/memstore"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 func TestComputeScopedRelationID_BasicAndBackwardCompat(t *testing.T) {

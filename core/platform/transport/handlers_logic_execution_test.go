@@ -3,17 +3,19 @@ package transport
 import (
 	"bytes"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http/httptest"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/logicassets"
 )
 
 func TestLogicActivationAndExecutionHTTP(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -3,17 +3,54 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  check:
+  ontology-release:
+    if: startsWith(github.ref, 'refs/tags/core/ontology/v')
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: core/ontology
+    env:
+      GOWORK: 'off'
+      CYPHERLITE_SRC: ${{ github.workspace }}/.deps/CypherLite
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Epsilondelta-ai/CypherLite
+          ref: 581d3b1451ca8c0e7c8dfc2b05db3d6ffc48ac50
+          path: .deps/CypherLite
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          cache-dependency-path: core/ontology/go.sum
+      - run: docker pull supabase/postgres:17.6.1.136
+      - run: go mod tidy -diff
+      - run: bash scripts/cypherlite/with-native.sh -- go vet ./...
+      - run: bash scripts/cypherlite/with-native.sh -- go test -count=1 ./...
+  check:
+    if: "!startsWith(github.ref, 'refs/tags/core/ontology/v')"
+    runs-on: ubuntu-latest
+    env:
+      CYPHERLITE_SRC: ${{ github.workspace }}/.deps/CypherLite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Epsilondelta-ai/CypherLite
+          ref: 581d3b1451ca8c0e7c8dfc2b05db3d6ffc48ac50
+          path: .deps/CypherLite
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26.x'
           cache-dependency-path: |
             core/ontology/go.sum
             core/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: docker pull supabase/postgres:17.6.1.136
       - run: make check
+      - run: make eval-supabase

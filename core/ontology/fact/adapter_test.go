@@ -4,7 +4,7 @@ import "testing"
 
 func TestBuiltinAdaptersSatisfyContract(t *testing.T) {
 	adapters := BuiltinAdapters()
-	if len(adapters) != 2 {
+	if len(adapters) != 1 {
 		t.Fatalf("got %d adapters", len(adapters))
 	}
 	for _, adapter := range adapters {

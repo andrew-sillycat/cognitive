@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"dintal.io/harvest/aip/logic"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // capDryRunModel 构造一个含 capability + rule_set + 路由规则的最小模型。

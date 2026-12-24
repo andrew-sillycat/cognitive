@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // CapabilityRuntime 能力运行时编排器 —— 串起一次完整的能力执行闭环。

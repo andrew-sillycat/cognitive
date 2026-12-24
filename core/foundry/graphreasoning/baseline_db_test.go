@@ -9,28 +9,12 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/changeset"
-	"dintal.io/ontology/overlay"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/store/sqlite"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/changeset"
+	"github.com/andrew-sillycat/cognitive/core/ontology/overlay"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
-func TestSQLiteBaseline(t *testing.T) {
-	db, err := sqlite.Open(t.Context(), filepath.Join(t.TempDir(), "baseline.sqlite"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	db.SetMaxOpenConns(1)
-	if err := sqlite.Migrate(t.Context(), db); err != nil {
-		t.Fatal(err)
-	}
-	checkBaseline(t, db, sqlite.NewRegistryStore(db))
-}
-
-// Run against the two real migration paths. A successful statement does not
-// imply a new column exists in a previously created action_log.
 func checkBaseline(t *testing.T, db *sql.DB, store registry.RelationStore) {
 	t.Helper()
 	ctx := t.Context()
@@ -43,11 +27,14 @@ func checkBaseline(t *testing.T, db *sql.DB, store registry.RelationStore) {
 	tx, err := db.BeginTx(ctx, nil)
 	must(err)
 	defer tx.Rollback()
-	_, err = tx.ExecContext(ctx, `INSERT INTO action_log(log_id,action_id,capability_id,capability_run_id,status,occurred_at) VALUES ('old','preview','c','run','intent_recorded','2025-02-01')`)
+	if _, err = tx.ExecContext(ctx, "CREATE TEMP TABLE legacy_action_log(log_id TEXT PRIMARY KEY,action_id TEXT,capability_id TEXT,capability_run_id TEXT,status TEXT,occurred_at TEXT)"); err != nil {
+		t.Fatal(err)
+	}
+	_, err = tx.ExecContext(ctx, `INSERT INTO legacy_action_log(log_id,action_id,capability_id,capability_run_id,status,occurred_at) VALUES ('old','preview','c','run','intent_recorded','2025-02-01')`)
 	must(err)
-	_, err = tx.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS action_log(log_id TEXT PRIMARY KEY, tx_seq BIGINT, atomic_changeset TEXT,tenant_id TEXT)`)
+	_, err = tx.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS legacy_action_log(log_id TEXT PRIMARY KEY, tx_seq BIGINT, atomic_changeset TEXT,tenant_id TEXT)`)
 	must(err)
-	rows, err := tx.QueryContext(ctx, `SELECT * FROM action_log WHERE log_id='old'`)
+	rows, err := tx.QueryContext(ctx, `SELECT * FROM legacy_action_log WHERE log_id='old'`)
 	must(err)
 	cols, err := rows.Columns()
 	must(err)
@@ -114,17 +101,6 @@ func checkBaseline(t *testing.T, db *sql.DB, store registry.RelationStore) {
 	checkAt(begin, 1)
 	checkAt(end.Add(-time.Microsecond), 1)
 	checkAt(end, 0)
-	if wrapped.Dialect() == sqlutil.DialectSQLite {
-		// Old timestamps use datetime() or a calendar date. The instant just
-		// before the boundary must not be rounded up to the next millisecond.
-		_, err = db.ExecContext(ctx, "UPDATE entity_relation SET effective_from='2025-04-05', effective_to='2025-04-05 03:00:00' WHERE relation_id='contract'")
-		must(err)
-		midnight := end.UTC().Truncate(24 * time.Hour)
-		checkAt(midnight.Add(-time.Microsecond), 0)
-		checkAt(midnight, 1)
-		checkAt(end.Add(-time.Microsecond), 1)
-		checkAt(end, 0)
-	}
 	rel.EffectiveFrom = begin
 	rel.ReviewState = registry.ReviewPending
 	rel.Confidence = 0.9

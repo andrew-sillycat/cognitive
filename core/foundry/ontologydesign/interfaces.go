@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type SharedProperty struct {

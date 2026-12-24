@@ -133,7 +133,7 @@ E 分级与成熟度 L 分级是两个维度，不要混用：**L 回答「建�
 
 **强制点与现状**：**E0** —— 这是核定后从 E1 下调的一条，且成因与原记录不同。
 
-原记「观测表是否只追加、有无拆分操作未核实」。核实结果：**表结构完全正确。** `property_observation`（`cognitive-ontology/store/sqlite/migrate.go:391`）是 `id AUTOINCREMENT` 追加式，带 `(entity_id, prop, observed_at)` 时序索引，与持权威值的 `property_cell`（`:373`，主键 `(entity_id, prop)`，带 `revision`）严格分离。**设计层面 I-4 是成立的。**
+[Supabase 迁移](../../../../ontology/store/supabase/migrate.go)使用 §property_observation§ 追加观测，以 §(entity_id, prop, observed_at)§ 建索引。§property_cell§ 单独保存当前值与修订号。须在写入与重读时验证两类记录的用途。
 
 真实缺口是两条：
 

@@ -10,7 +10,7 @@ import (
 	"dintal.io/harvest/aip/logic"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // CapabilityDryRunService 能力级 dry-run —— 把一个业务能力的 rule_set 跑完整条链:

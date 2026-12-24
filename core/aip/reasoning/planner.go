@@ -3,9 +3,9 @@ package reasoning
 import (
 	"fmt"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type Planner struct {

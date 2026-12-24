@@ -7,8 +7,8 @@ import (
 
 	"dintal.io/harvest/fde/review"
 	"dintal.io/harvest/fde/schema_plan"
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func testModel() *schema.OntologyModel {

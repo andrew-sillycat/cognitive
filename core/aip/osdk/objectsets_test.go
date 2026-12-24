@@ -3,22 +3,25 @@ package osdk
 import (
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	scope "dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func TestObjectSetApplicationScope(t *testing.T) {
 	ctx := t.Context()
-	db, err := sqlite.Open(ctx, ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	if err = sqlite.Migrate(ctx, db); err != nil {
+	if err = supabase.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
 	model := &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"A": {Properties: map[string]schema.PropertyDef{"label": {}, "secret": {}}}, "B": {}}}

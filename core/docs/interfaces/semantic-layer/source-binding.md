@@ -2,7 +2,7 @@
 
 > Context: Source Binding
 > Owns: data source, source object, source field, binding, identity map, field map, coverage, sync metadata
-> Code: `cognitive/mapping.go`, `cognitive/source_supply.go`, `cognitive/data_source.go`, `cognitive/data_supply.go`, `ontology/store/mysql` binding stores
+> Code: `cognitive/mapping.go`, `cognitive/source_supply.go`, `cognitive/data_source.go`, `cognitive/data_supply.go`, `ontology/store/supabase` binding stores
 
 ## Principles
 

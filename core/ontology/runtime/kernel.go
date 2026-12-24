@@ -6,10 +6,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/modelcheck"
-	"dintal.io/ontology/projection"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/projection"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Snapshot 一次原子加载的本体快照（不可变）

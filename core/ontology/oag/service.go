@@ -5,23 +5,40 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type Service struct {
-	ontology  *schema.OntologyModel
-	registry  registry.RegistryStore
-	relations registry.RelationStore
-	resolvers map[string]FeatureResolver
+	graphGrant   query.Catalog
+	currentModel func() *schema.OntologyModel
+	ontology     *schema.OntologyModel
+	registry     registry.RegistryStore
+	relations    registry.RelationStore
+	resolvers    map[string]FeatureResolver
 }
 
 func NewService(ontology *schema.OntologyModel, registryStore registry.RegistryStore, relationStore registry.RelationStore) *Service {
 	return &Service{ontology: ontology, registry: registryStore, relations: relationStore, resolvers: map[string]FeatureResolver{}}
 }
 
+// NewLiveService captures the active package once per request, including hot swaps.
+func NewLiveService(current func() *schema.OntologyModel, reg registry.RegistryStore, rel registry.RelationStore) *Service {
+	s := NewService(current(), reg, rel)
+	s.currentModel = current
+	return s
+}
+
 func (s *Service) Query(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
+	if s.currentModel != nil {
+		bound := *s
+		bound.ontology = s.currentModel()
+		s = &bound
+	}
+	if req.Target.CaseID != "" || req.Target.EnterpriseID != "" || req.Constraints.AsOfMs != 0 || req.Constraints.ValidAtEpoch != "" || req.Query.Cypher != "" || req.Query.CypherParams != nil {
+		return nil, &QueryError{Code: ErrInvalidConstraint, Message: "scope requires a domain adapter"}
+	}
 	req = normalizeRequest(req)
 	if err := validateQueryConstraints(req.Constraints); err != nil {
 		return nil, err
@@ -34,16 +51,13 @@ func (s *Service) Query(ctx context.Context, req QueryRequest) (*OAGQueryResult,
 	switch req.QueryType {
 	case QueryObjectLookup, QueryObjectSearch, QueryReviewQuery:
 		return s.queryObjects(ctx, req)
-	case QueryRelationLookup, QueryNeighborhood:
-		return s.queryRelations(ctx, req)
-	case QueryGraphTraverse:
-		return s.queryGraphTraverse(ctx, req)
+	case QueryRelationLookup, QueryNeighborhood, QueryEvidenceLookup, QueryExplain, QueryGraphTraverse:
+		return s.readGraph(ctx, req)
 	case QuerySchemaLookup:
 		return s.querySchemaLookup(req)
 	case QuerySchemaMeta:
 		return s.querySchemaMeta(req)
-	case QueryEvidenceLookup, QueryExplain:
-		return nil, &QueryError{Code: ErrUnsupportedQuery, Message: string(req.QueryType)}
+
 	default:
 		return nil, &QueryError{Code: ErrInvalidQueryType, Message: string(req.QueryType)}
 	}
@@ -95,7 +109,10 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 	var warnings []Warning
 	resultSetPartial := false
 	entityTypes := req.Target.EntityTypes
-	if req.QueryType == QueryObjectLookup && len(req.Target.ObjectIDs) > 0 {
+	if req.Target.EntityTypes != nil && len(req.Target.EntityTypes) == 0 || req.Target.ObjectIDs != nil && len(req.Target.ObjectIDs) == 0 {
+		return &OAGQueryResult{}, nil
+	}
+	if req.QueryType == QueryObjectLookup && req.Target.ObjectIDs != nil {
 		for _, id := range req.Target.ObjectIDs {
 			entity, err := s.registry.Get(ctx, id)
 			if err != nil {
@@ -114,7 +131,7 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 		}
 	} else {
 		match := func(entity *registry.Entity) bool {
-			return s.matchesInlineFilters(entity, req.Query.Filters) && (req.Query.Text == "" || matchesText(entity, req.Query.Text))
+			return s.matchesInlineFilters(entity, req.Query.Filters) && (req.Query.Text == "" || s.matchesText(entity, req.Query.Text))
 		}
 		if s.hasExternalFilters(req) {
 			// External predicates are evaluated later, after resolving feature values.
@@ -191,31 +208,6 @@ func containsString(values []string, wanted string) bool {
 	return false
 }
 
-func (s *Service) queryRelations(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
-	states, err := allowedLifecycleStates(req)
-	if err != nil {
-		return nil, err
-	}
-	var result []BusinessRelationView
-	for _, state := range states {
-		filter := registry.RelationFilter{TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: req.Constraints.Limit}
-		if len(req.Target.RelationTypes) > 0 {
-			filter.RelationType = req.Target.RelationTypes[0]
-		}
-		if len(req.Target.ObjectIDs) > 0 {
-			filter.FromEntityID = req.Target.ObjectIDs[0]
-		}
-		relations, err := s.relations.QueryRelations(ctx, filter)
-		if err != nil {
-			return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
-		}
-		for _, relation := range relations {
-			result = append(result, relationView(relation))
-		}
-	}
-	return &OAGQueryResult{Relations: capRelations(result, req.Constraints.Limit)}, nil
-}
-
 func allowedLifecycleStates(req QueryRequest) ([]registry.LifecycleState, error) {
 	if len(req.Constraints.LifecycleStates) == 0 {
 		return []registry.LifecycleState{registry.LifecycleActive}, nil
@@ -243,9 +235,20 @@ func tenantAllowed(entityTenant, requestTenant string) bool {
 	return requestTenant == "" || entityTenant == requestTenant
 }
 
-func matchesText(entity *registry.Entity, text string) bool {
+func (s *Service) matchesText(entity *registry.Entity, text string) bool {
 	text = strings.ToLower(text)
-	for _, value := range entity.Props {
+	def := s.ontology.EntityTypes[entity.EntityType]
+	for field, value := range entity.Props {
+		if s.currentModel != nil {
+			prop, ok := def.Properties[field]
+			if !ok {
+				prop, ok = def.Features[field]
+			}
+			prop.NormalizeFederatedFeature()
+			if !ok || prop.Carrier != schema.CarrierInline || prop.Scope == "type" {
+				continue
+			}
+		}
 		if strings.Contains(strings.ToLower(toString(value)), text) {
 			return true
 		}
@@ -259,7 +262,7 @@ func toString(value any) string {
 
 func objectView(entity *registry.Entity, selected map[string]struct{}, explicitSelection bool) BusinessObjectView {
 	view := BusinessObjectView{
-		ObjectID: entity.ID, ObjectType: entity.EntityType, LifecycleState: entity.LifecycleState,
+		ObjectID: entity.ID, ObjectType: entity.EntityType, Layer: "L3_INSTANCE", LifecycleState: entity.LifecycleState,
 		PrimaryProps: map[string]any{}, SchemaReleaseRef: entity.SchemaReleaseRef,
 	}
 	if !explicitSelection {
@@ -278,36 +281,9 @@ func objectView(entity *registry.Entity, selected map[string]struct{}, explicitS
 	return view
 }
 
-func relationView(relation *registry.RelationInstance) BusinessRelationView {
-	return BusinessRelationView{RelationID: relation.ID, RelationType: relation.RelationType, FromObjectID: relation.FromEntityID, ToObjectID: relation.ToEntityID, RunID: relation.RunID, ReviewState: relation.ReviewState, LifecycleState: relation.LifecycleState, Confidence: relation.Confidence, ProvenanceRefs: relation.ProvenanceRefs}
-}
-
 func capObjects(objects []BusinessObjectView, limit int) []BusinessObjectView {
 	if len(objects) > limit {
 		return objects[:limit]
 	}
 	return objects
-}
-
-func capRelations(relations []BusinessRelationView, limit int) []BusinessRelationView {
-	if len(relations) > limit {
-		return relations[:limit]
-	}
-	return relations
-}
-
-func (s *Service) queryGraphTraverse(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
-	if req.Traversal == nil {
-		return nil, &QueryError{Code: ErrInvalidQueryType, Message: "graph_traverse requires traversal plan"}
-	}
-	executor := NewTraversalExecutor(s.registry, s.relations)
-	traversal, err := executor.Execute(ctx, *req.Traversal, req.Constraints)
-	if err != nil {
-		return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
-	}
-	result := &OAGQueryResult{Traversal: traversal}
-	if traversal.Truncated {
-		result.Warnings = append(result.Warnings, Warning{Code: "traversal_truncated", Message: "result set exceeded fan-out limit"})
-	}
-	return result, nil
 }

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestLoadPackAndBuildUsageIndex_PolymorphicAndDerivationRoundTrip(t *testing.T) {

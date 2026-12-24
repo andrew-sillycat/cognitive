@@ -13,6 +13,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/functions"
@@ -21,12 +23,12 @@ import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func TestSceneViewM1(t *testing.T)          { runSceneView(t, false, false) }
@@ -50,7 +52,8 @@ func runSceneView(t *testing.T, pilot, secondFacility bool) {
 		cmd.Args = append(cmd.Args, "-second-facility")
 	}
 	cmd.Dir = "../.."
-	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir())
+	dsn := testsupabase.DSN(t, "credit")
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir(), "COGNITIVE_FIXTURE_DB_URL="+dsn)
 	cmd.Stderr = os.Stderr
 	raw, err := cmd.Output()
 	must(err)
@@ -58,14 +61,14 @@ func runSceneView(t *testing.T, pilot, secondFacility bool) {
 	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
 	must(err)
 	snap := snapshot.NewLive(model)
-	db, err := sqlite.Open(ctx, filepath.Join(dir, "demo.sqlite"))
+	db, err := supabase.Open(ctx, dsn)
 	must(err)
 	defer db.Close()
 	fn, err := functions.NewService(ctx, db, snap)
 	must(err)
 	rules, err := logicassets.NewStore(ctx, db)
 	must(err)
-	views, err := sceneview.New(ctx, db, "sqlite", snap)
+	views, err := sceneview.New(ctx, db, snap)
 	must(err)
 	assistant, err := copilot.New(ctx, db, snap, nil)
 	must(err)
@@ -173,7 +176,7 @@ func runSceneView(t *testing.T, pilot, secondFacility bool) {
 	send(user, next+"x", nil, "", 400, nil)
 	send(user, next+"&q=ASSET", nil, "", 400, nil)
 	// Multi-replica / restart check: a second Service sharing the same DB must validate pageToken signed by the first replica.
-	viewsReplica, err := sceneview.New(ctx, db, "sqlite", snap)
+	viewsReplica, err := sceneview.New(ctx, db, snap)
 	must(err)
 	replicaHandler := transport.NewHandler(transport.Deps{SceneViews: viewsReplica, Functions: fn, LogicAssets: rules, LogicRuntime: &logicruntime.Runtime{Store: rules}, Operational: ops, Copilot: assistant, LocalBrowserDemo: true, OSDKDemoTenant: "synthetic-credit"})
 	replicaReq := httptest.NewRequest("GET", root+next, nil)
@@ -218,8 +221,8 @@ func runSceneView(t *testing.T, pilot, secondFacility bool) {
 	input := sceneview.ActionInput{Parameters: map[string]any{"supplement_margin_bps": 3000, "adjusted_exposure_fen": 4000000000}}
 	if pilot {
 		checkTwoCases(t, handler, send, user, admin, record, action, requests, pin, input, secondFacility)
-		if secondFacility && os.Getenv("COGNITIVE_RESTORE_DRILL") == "1" {
-			checkBatchRestore(t, dir)
+		if secondFacility {
+			checkBatchRestart(t, dir)
 		}
 		return
 	}
@@ -238,7 +241,7 @@ func runSceneView(t *testing.T, pilot, secondFacility bool) {
 	send(user, action+"apply"+pin, first, "..", 422, nil)
 	changed := sceneview.ActionInput{Parameters: map[string]any{"supplement_margin_bps": 1}, PreflightToken: first.PreflightToken}
 	send(user, action+"apply"+pin, changed, "changed", 409, nil)
-	store := sqlite.NewRegistryStore(db)
+	store := supabase.NewRegistryStore(db)
 	target, err := store.Get(ctx, "FIN-A")
 	must(err)
 	target.InlineValues["exposure_amount_fen"] = registry.FeatureValue{Value: 4400000000}

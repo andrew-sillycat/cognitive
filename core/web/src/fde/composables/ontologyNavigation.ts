@@ -3,15 +3,50 @@ import type { InjectionKey, ShallowRef } from 'vue'
 import type { LocationQuery, RouteLocationNormalizedLoaded } from 'vue-router'
 
 type Category = 'entity' | 'relation' | 'struct'
-export type OntologySection = Category | 'shared' | 'interfaces' | 'properties' | 'glossary' | 'groups' | 'overview' | 'logic' | 'actions' | 'functions' | 'journeys'
+export type OntologySection = Category | 'blueprints' | 'shared' | 'interfaces' | 'properties' | 'glossary' | 'groups' | 'overview' | 'logic' | 'actions' | 'functions' | 'journeys'
 
 // The sidebar reflects only the open editor's draft, never a second fetch or cached counts from another model.
 export type DefinitionCounts = Record<Category, number>
 export const definitionCountsKey: InjectionKey<ShallowRef<DefinitionCounts | undefined>> = Symbol('definitionCounts')
 
 // Only show counts reported by the corresponding model or workspace, never inferred from draft field names.
-export type ResourceCounts = Partial<Record<'interfaces' | 'shared' | 'glossary' | 'groups' | 'logic' | 'actions' | 'functions' | 'journeys', number>>
+export type ResourceCounts = Partial<Record<'blueprints' | 'properties' | 'interfaces' | 'shared' | 'glossary' | 'groups' | 'logic' | 'actions' | 'functions' | 'journeys', number>>
 export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceCounts')
+
+export interface DraftCountSource {
+  entities: Array<{ properties: unknown[] }>
+  relations: unknown[]
+  structs: unknown[]
+  blueprints?: unknown[]
+  interfaces?: Array<{ shared_properties?: unknown[] }>
+  actions?: unknown[]
+  journeys?: unknown[]
+}
+
+export function syncOntologyDraftCounts(
+  doc: DraftCountSource | undefined,
+  counts?: ShallowRef<DefinitionCounts | undefined>,
+  resources?: ResourceCounts,
+) {
+  if (!doc) return
+  if (counts) {
+    counts.value = {
+      entity: doc.entities.length,
+      relation: doc.relations.length,
+      struct: doc.structs.length,
+    }
+  }
+  if (resources) {
+    resources.properties = doc.entities.reduce((sum, e) => sum + e.properties.length, 0)
+    if (Array.isArray(doc.blueprints)) resources.blueprints = doc.blueprints.length
+    if (Array.isArray(doc.interfaces)) {
+      resources.interfaces = doc.interfaces.length
+      resources.shared = doc.interfaces.reduce((sum, it) => sum + (it.shared_properties?.length ?? 0), 0)
+    }
+    if (Array.isArray(doc.actions)) resources.actions = doc.actions.length
+    if (Array.isArray(doc.journeys)) resources.journeys = doc.journeys.length
+  }
+}
 
 export function emptyCatalogFilters(base = '') {
   return {

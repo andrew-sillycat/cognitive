@@ -3,9 +3,9 @@ package integration_test
 import (
 	"testing"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/projection"
-	"dintal.io/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/projection"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
 )
 
 // 演示：宿主进程（DinTalClaw）如何注入和使用 ontology

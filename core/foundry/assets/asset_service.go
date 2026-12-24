@@ -7,7 +7,7 @@ import (
 
 	"dintal.io/harvest/foundry/snapshot"
 	platformerrors "dintal.io/harvest/platform/errors"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // --- 资产完整性查询 + 上传绑定 ---

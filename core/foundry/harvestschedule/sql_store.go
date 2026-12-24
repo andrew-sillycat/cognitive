@@ -8,11 +8,11 @@ import (
 	"sort"
 	"time"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // SQLScheduleStore persists the rich harvest schedule contract as JSON while
-// keeping the table schema independent from the PostgreSQL/SQLite dialect.
+// keeping the table schema independent from the deployment configuration.
 type SQLScheduleStore struct {
 	db *sqlutil.DB
 }

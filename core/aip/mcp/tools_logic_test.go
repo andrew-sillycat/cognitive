@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // fakeLogicEval 实现 LogicToolEvaluator，回声入参 + 固定输出，便于断言。

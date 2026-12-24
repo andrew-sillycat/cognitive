@@ -3,7 +3,7 @@ package entityworkbench
 import (
 	"context"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // memMappingStore 供迁移后的 patch_cognition_test.go 使用，保留完整 CRUD/audit 行为。

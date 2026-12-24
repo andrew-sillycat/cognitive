@@ -4,31 +4,13 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
+	foundryoag "dintal.io/harvest/foundry/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
-
-// probeFakeOAG 模拟真实 oag.Service 的可用性面：
-//   - object_lookup/object_search/review_query → objects
-//   - relation_lookup/neighborhood             → relations
-//   - evidence_lookup/explain                  → ErrUnsupportedQuery（声明未实现）
-type probeFakeOAG struct{}
-
-func (probeFakeOAG) BusinessGraphQuery(_ context.Context, req oag.QueryRequest) (*oag.OAGQueryResult, error) {
-	switch req.QueryType {
-	case oag.QueryObjectLookup, oag.QueryObjectSearch, oag.QueryReviewQuery:
-		return &oag.OAGQueryResult{Objects: []oag.BusinessObjectView{
-			{ObjectID: "o1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive},
-		}}, nil
-	case oag.QueryRelationLookup, oag.QueryNeighborhood:
-		return &oag.OAGQueryResult{Relations: []oag.BusinessRelationView{
-			{RelationID: "r1", RelationType: "produces"},
-		}}, nil
-	case oag.QueryEvidenceLookup, oag.QueryExplain:
-		return nil, &oag.QueryError{Code: oag.ErrUnsupportedQuery, Message: string(req.QueryType)}
-	}
-	return nil, &oag.QueryError{Code: oag.ErrInvalidQueryType, Message: string(req.QueryType)}
-}
 
 func TestPlatformCapabilitiesUnprobedWhenNoOAG(t *testing.T) {
 	svc := NewPlatformCapabilityService(staticSnapshot{model: newTestModel()}, nil)
@@ -60,9 +42,31 @@ func TestPlatformCapabilitiesUnprobedWhenNoOAG(t *testing.T) {
 	}
 }
 
-func TestPlatformCapabilitiesProbedExposesUnsupported(t *testing.T) {
-	svc := NewPlatformCapabilityService(staticSnapshot{model: newTestModel()}, probeFakeOAG{})
-
+func TestPlatformCapabilitiesFromApprovedRelation(t *testing.T) {
+	ctx := t.Context()
+	db, err := testsupabase.Open(t, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err = supabase.Migrate(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	reg := supabase.NewRegistryStore(db)
+	model := newTestModel()
+	for id, typ := range map[string]string{"brand": "Brand", "car": "VehicleTrim"} {
+		if err = reg.Put(ctx, &registry.Entity{ID: id, TenantID: "t1", EntityType: typ, LifecycleState: registry.LifecycleActive}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	p := &provenance.Provenance{EntityID: "r1", Origin: provenance.Origin{SourceID: "catalog", RawItemID: "doc", EvidenceLocator: "p1"}}
+	if err = supabase.NewProvenanceStore(db).Record(ctx, p); err != nil {
+		t.Fatal(err)
+	}
+	if err = reg.PutRelation(ctx, &registry.RelationInstance{ID: "r1", TenantID: "t1", FromEntityID: "brand", ToEntityID: "car", RelationType: "produces", LifecycleState: registry.LifecycleActive, ReviewState: registry.ReviewApproved, ProvenanceRefs: []int64{p.ID}}); err != nil {
+		t.Fatal(err)
+	}
+	svc := NewPlatformCapabilityService(staticSnapshot{model: model}, foundryoag.ServiceClient{Service: oag.NewService(model, reg, reg)})
 	view, err := svc.GetPlatformCapabilities(context.Background(), GetPlatformCapabilitiesRequest{TenantID: "t1"})
 	if err != nil {
 		t.Fatalf("GetPlatformCapabilities() error = %v", err)
@@ -76,13 +80,11 @@ func TestPlatformCapabilitiesProbedExposesUnsupported(t *testing.T) {
 		byID[c.ID] = c
 	}
 
-	// evidence_lookup / explain：OAG 声明但未实现 → 实测必须如实标 unsupported。
 	for _, id := range []string{string(oag.QueryEvidenceLookup), string(oag.QueryExplain)} {
-		if byID[id].Status != PlatformCapabilityUnsupported {
-			t.Fatalf("%s status = %s, want unsupported", id, byID[id].Status)
+		if byID[id].Status != PlatformCapabilityAvailable || byID[id].ProbeSampleCount != 1 {
+			t.Fatalf("probe %s: %+v", id, byID[id])
 		}
 	}
-
 	// object_search：实测可用并返回样本。
 	search := byID[string(oag.QueryObjectSearch)]
 	if search.Status != PlatformCapabilityAvailable {
@@ -98,9 +100,8 @@ func TestPlatformCapabilitiesProbedExposesUnsupported(t *testing.T) {
 		t.Fatalf("neighborhood probe = (%s, %d), want (available, 1)", nb.Status, nb.ProbeSampleCount)
 	}
 
-	// 5 个实现的原语应计入 TotalAvailable。
-	if view.TotalAvailable != 5 {
-		t.Fatalf("TotalAvailable = %d, want 5", view.TotalAvailable)
+	if view.TotalAvailable != len(oagCapabilitySpecs) {
+		t.Fatalf("unexpected capabilities: %+v", view)
 	}
 }
 

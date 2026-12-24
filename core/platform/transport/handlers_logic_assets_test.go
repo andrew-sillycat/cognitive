@@ -3,19 +3,20 @@ package transport
 import (
 	"bytes"
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/platform/authn"
-	_ "modernc.org/sqlite"
 )
 
 func TestSharedLogicDraftHTTP(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}

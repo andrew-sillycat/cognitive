@@ -11,7 +11,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 	"github.com/google/uuid"
 )
 
@@ -61,7 +61,7 @@ type Actor struct {
 }
 type Service struct{ db *sqlutil.DB }
 
-// NewService uses portable SQL for SQLite and PostgreSQL. No synthetic groups or
+// NewService uses Supabase. No synthetic groups or
 // category-derived memberships are inserted during server startup.
 func NewService(ctx context.Context, db *sql.DB) (*Service, error) {
 	for _, ddl := range []string{
@@ -95,7 +95,7 @@ func (s *Service) List(ctx context.Context, ns string) ([]Group, error) {
 	if err != nil {
 		return nil, err
 	}
-	// Close the group cursor before reading members, including single-connection SQLite.
+	// Close the group cursor before reading members.
 	members, err := s.db.QueryContext(ctx, `SELECT group_id,asset_kind,asset_id,asset_version FROM ontology_group_member WHERE namespace=? ORDER BY group_id,asset_kind,asset_id,asset_version`, ns)
 	if err != nil {
 		return nil, err

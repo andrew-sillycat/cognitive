@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ActionExecutor 动作执行器 —— 串行消费 LogicEngine 吐出的 action_ref。

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 // handleGraphTraverse POST /api/cognitive/graph/traverse
@@ -18,6 +18,10 @@ func (s *server) handleGraphTraverse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	scope, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
 	var body struct {
 		Traversal oag.TraversalPlan `json:"traversal"`
 	}
@@ -30,7 +34,7 @@ func (s *server) handleGraphTraverse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result, err := s.deps.GraphTraverse.Traverse(r.Context(), body.Traversal, TenantID(r.Context()))
+	result, err := s.deps.GraphTraverse.Traverse(r.Context(), body.Traversal, objectScope(scope).DataTenant)
 	if err != nil {
 		writeEWResponse(w, nil, err)
 		return

@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	aipfunction "dintal.io/harvest/aip/function"
+	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/platform/authn"
 )
@@ -60,7 +61,7 @@ func (s *server) sceneViewScope(w http.ResponseWriter, r *http.Request) (scenevi
 		writeJSONStatus(w, 403, map[string]string{"message": "当前账号无权读取组织数据。"})
 		return sceneview.Scope{}, false
 	}
-	scope.Evaluator = sceneEvaluator{s}
+	scope.Evaluator = sceneEvaluator{server: s}
 	return scope, true
 }
 
@@ -177,7 +178,10 @@ func (s *server) handlePublishedScene(w http.ResponseWriter, r *http.Request) {
 	}
 	pub.CanExecuteActions = canExecute && s.deps.Operational != nil && pub.View.Source == "instances"
 	if pilot {
-		pub.RequireExistingCase(s.deps.Operational)
+		principal, verified := authn.PrincipalFromContext(ctx)
+		pub.RequireExistingCase(s.deps.Operational, func(action, kind, id string) bool {
+			return verified && humanCaseActor(principal) && principal.AllowsAction(action, kind, id)
+		})
 	}
 	recordID, actionID := r.PathValue("recordId"), r.PathValue("actionId")
 	var response any
@@ -227,6 +231,13 @@ func (s *server) handlePublishedScene(w http.ResponseWriter, r *http.Request) {
 	case sceneRequest:
 		response, err = pub.Request(ctx, s.deps.Operational, r.PathValue("requestKey"), "")
 	case sceneValidate, sceneApply:
+		if pilot {
+			principal, verified := authn.PrincipalFromContext(r.Context())
+			if !verified || !humanCaseActor(principal) || !principal.AllowsAction(actionID, pub.View.Entity, recordID) {
+				fail(403, "当前账号无权对该对象提交行动。")
+				return
+			}
+		}
 		if media, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); media != "application/json" {
 			fail(415, "请使用 JSON 提交行动参数。")
 			return
@@ -255,7 +266,10 @@ func (s *server) handlePublishedScene(w http.ResponseWriter, r *http.Request) {
 	writeJSONStatus(w, status, response)
 }
 
-type sceneEvaluator struct{ server *server }
+type sceneEvaluator struct {
+	server *server
+	rules  *logicassets.Reader
+}
 
 func (adapter sceneEvaluator) Evaluate(ctx context.Context, namespace, actor string, option sceneview.CheckOption, inputs map[string]any, persist bool) (sceneview.Evaluation, error) {
 	deps := adapter.server.deps
@@ -284,7 +298,14 @@ func (adapter sceneEvaluator) Evaluate(ctx context.Context, namespace, actor str
 		return sceneview.Evaluation{Value: run.Outputs[definition.Spec.Outputs[0].Name]}, nil
 	}
 	if option.Kind == "rule" && deps.LogicRuntime != nil {
-		run, err := deps.LogicRuntime.RunPinned(ctx, namespace, option.Ref, option.Version, actor, values, persist)
+		var run *logicassets.Run
+		var err error
+		if adapter.rules != nil {
+			run, err = deps.LogicRuntime.RunTransactionalRule(ctx, adapter.rules, namespace, option.Ref, option.Version, actor, values)
+
+		} else {
+			run, err = deps.LogicRuntime.RunPinned(ctx, namespace, option.Ref, option.Version, actor, values, persist)
+		}
 		if err != nil {
 			return sceneview.Evaluation{}, err
 		}

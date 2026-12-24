@@ -4,7 +4,7 @@
 
 ## 定位
 
-Cognitive 负责企业语义、事实、规则、证据和业务准入。Harvest 负责采集与推理编排，Ontology 提供知识访问。Cognitive 服务端维护个人会话并接入模型。DSH 可按授权执行 Agent 任务。`dintal.io/harvest` 与 `dintal.io/ontology` 是现有 Go 模块名。
+Cognitive 负责企业语义、事实、规则、证据和业务准入。Harvest 负责采集与推理编排，Ontology 提供知识访问。Cognitive 服务端维护个人会话并接入模型。DSH 可按授权执行 Agent 任务。`dintal.io/harvest` 与 `github.com/andrew-sillycat/cognitive/core/ontology` 是现有 Go 模块名。
 
 ## 核心约束总纲
 
@@ -47,7 +47,7 @@ DSH 通过获准的 HTTP/MCP 接口消费 Cognitive 能力。工作台通过具�
 - 查询原语（按 identity/props 过滤）
 
 ```
-dintal.io/ontology
+github.com/andrew-sillycat/cognitive/core/ontology
 ├── model.go          # OntologyModel, EntityTypeDef, PropertyDef
 ├── entity.go         # Entity, Query, QualityState
 ├── provenance.go     # Provenance, ProvenanceMutation
@@ -73,7 +73,7 @@ dintal.io/ontology
 
 ```
 dintal-harvest/                      # 历史目录示意，当前模块名为 dintal.io/harvest
-├── go.mod                           # require dintal.io/ontology
+├── go.mod                           # require github.com/andrew-sillycat/cognitive/core/ontology
 ├── engine.go                        # Engine interface + impl
 ├── crawler/                         # rod + HTTP 采集器
 │   ├── crawler.go                   # Crawler interface

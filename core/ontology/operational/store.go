@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // SealDigestFunc 在持有案卷排他行锁（FOR UPDATE / 全局写锁）且已断言零阻断问题单、零未决提案后，
@@ -21,7 +21,7 @@ import (
 type SealDigestFunc func(ddCase *DDCase, artifacts []*DocumentArtifact, issues []*IssueAlert, proposals []*ChangeProposal) (string, error)
 
 // Store 抽象平台独立作业运营对象空间（Operational Namespace）持久化接口。
-// 所有子对象写入与状态变更均先在同一事务内锁定所属案卷行（PostgreSQL FOR SHARE / SQLite 写锁），
+// 所有子对象写入与状态变更均先在同一事务内锁定所属案卷行（PostgreSQL FOR SHARE），
 // SealCaseAtomic 对案卷行加排他锁（FOR UPDATE）后在锁内重读三类子对象、校验清零并计算摘要，彻底消除并发封签竞态（MA-1）。
 type Store interface {
 	InsertCase(ctx context.Context, c *DDCase) error
@@ -499,7 +499,7 @@ func cloneProposal(p *ChangeProposal) *ChangeProposal {
 	return &cp
 }
 
-// --- SQLStore（PostgreSQL FOR SHARE / FOR UPDATE 行锁 + SQLite 事务写锁，彻底消除 MA-1 封签并发竞态）---
+// --- SQLStore（PostgreSQL FOR SHARE / FOR UPDATE 行锁，彻底消除 MA-1 封签并发竞态）---
 
 type SQLStore struct {
 	db *sqlutil.DB
@@ -512,35 +512,8 @@ func NewSQLStore(db *sql.DB) *SQLStore {
 // lockUnsealedCaseForChildWrite 在事务内锁定所属案卷行，确保在事务提交前 SealCaseAtomic (FOR UPDATE) 无法并发封签（MA-1）。
 func (s *SQLStore) lockUnsealedCaseForChildWrite(ctx context.Context, tx *sqlutil.Tx, tenantID, caseID string) error {
 	var status string
-	if s.db.Dialect() == sqlutil.DialectPostgres {
-		err := tx.QueryRowContext(ctx,
-			`SELECT status FROM op_dd_case WHERE tenant_id = ? AND id = ? FOR SHARE`,
-			tenantID, caseID,
-		).Scan(&status)
-		if err == sql.ErrNoRows {
-			return ErrCaseNotFound
-		}
-		if err != nil {
-			return err
-		}
-		if status == schema.CaseStatusSealed {
-			return ErrCaseSealed
-		}
-		return nil
-	}
-	// SQLite: 通过无副作用条件 UPDATE 将事务立即升级为写锁，串行化其他写者与封签事务。
-	res, err := tx.ExecContext(ctx,
-		`UPDATE op_dd_case SET updated_at = updated_at WHERE tenant_id = ? AND id = ? AND status <> ?`,
-		tenantID, caseID, schema.CaseStatusSealed,
-	)
-	if err != nil {
-		return err
-	}
-	if affected, aErr := res.RowsAffected(); aErr == nil && affected == 1 {
-		return nil
-	}
-	err = tx.QueryRowContext(ctx,
-		`SELECT status FROM op_dd_case WHERE tenant_id = ? AND id = ?`,
+	err := tx.QueryRowContext(ctx,
+		`SELECT status FROM op_dd_case WHERE tenant_id = ? AND id = ? FOR SHARE`,
 		tenantID, caseID,
 	).Scan(&status)
 	if err == sql.ErrNoRows {
@@ -549,38 +522,34 @@ func (s *SQLStore) lockUnsealedCaseForChildWrite(ctx context.Context, tx *sqluti
 	if err != nil {
 		return err
 	}
-	return ErrCaseSealed
+	if status == schema.CaseStatusSealed {
+		return ErrCaseSealed
+	}
+	return nil
 }
 
-// lockUnsealedCaseForSeal 在事务内对案卷行加排他锁（PostgreSQL FOR UPDATE / SQLite 写锁），阻塞一切并发子对象写入（MA-1）。
+// lockUnsealedCaseForSeal 在事务内对案卷行加排他锁（PostgreSQL FOR UPDATE），阻塞一切并发子对象写入（MA-1）。
 func (s *SQLStore) lockUnsealedCaseForSeal(ctx context.Context, tx *sqlutil.Tx, tenantID, caseID string) (*DDCase, error) {
-	if s.db.Dialect() == sqlutil.DialectPostgres {
-		row := tx.QueryRowContext(ctx,
-			`SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
-			 FROM op_dd_case WHERE tenant_id = ? AND id = ? FOR UPDATE`,
-			tenantID, caseID,
-		)
-		c, err := scanCase(row)
-		if err == sql.ErrNoRows {
-			return nil, ErrCaseNotFound
-		}
-		if err != nil {
-			return nil, err
-		}
-		if c.Status == schema.CaseStatusSealed {
-			return nil, ErrCaseSealed
-		}
-		return c, nil
-	}
-	if err := s.lockUnsealedCaseForChildWrite(ctx, tx, tenantID, caseID); err != nil {
+	dd, err := s.lockCase(ctx, tx, tenantID, caseID)
+	if err != nil {
 		return nil, err
 	}
-	row := tx.QueryRowContext(ctx,
-		`SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
-		 FROM op_dd_case WHERE tenant_id = ? AND id = ?`,
-		tenantID, caseID,
-	)
-	return scanCase(row)
+	if dd.Status == schema.CaseStatusSealed {
+		return nil, ErrCaseSealed
+	}
+	return dd, nil
+}
+
+// A sealed case still permits reading an authorized, already committed receipt.
+func (s *SQLStore) lockCase(ctx context.Context, tx *sqlutil.Tx, tenantID, caseID string) (*DDCase, error) {
+	query := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
+ FROM op_dd_case WHERE tenant_id=? AND id=?`
+	query += " FOR UPDATE"
+	dd, err := scanCase(tx.QueryRowContext(ctx, query, tenantID, caseID))
+	if err == sql.ErrNoRows {
+		return nil, ErrCaseNotFound
+	}
+	return dd, err
 }
 
 func (s *SQLStore) InsertCase(ctx context.Context, c *DDCase) error {
@@ -682,7 +651,7 @@ func (s *SQLStore) SealCaseAtomic(ctx context.Context, tenantID, caseID string, 
 		return nil, err
 	}
 
-	artifacts, err := queryCaseArtifacts(ctx, tx, tenantID, caseID)
+	artifacts, err := ReadCaseArtifacts(ctx, tx, tenantID, caseID)
 	if err != nil {
 		return nil, err
 	}
@@ -842,10 +811,10 @@ func (s *SQLStore) GetArtifact(ctx context.Context, tenantID, artifactID string)
 }
 
 func (s *SQLStore) ListCaseArtifacts(ctx context.Context, tenantID, caseID string) ([]*DocumentArtifact, error) {
-	return queryCaseArtifacts(ctx, s.db, tenantID, caseID)
+	return ReadCaseArtifacts(ctx, s.db, tenantID, caseID)
 }
 
-func queryCaseArtifacts(ctx context.Context, q sqlutil.Executor, tenantID, caseID string) ([]*DocumentArtifact, error) {
+func ReadCaseArtifacts(ctx context.Context, q sqlutil.Executor, tenantID, caseID string) ([]*DocumentArtifact, error) {
 	rows, err := q.QueryContext(ctx,
 		`SELECT id, tenant_id, case_id, material_code, content_hash, storage_uri, CAST(collected_at AS TEXT), CAST(expires_at AS TEXT), status, COALESCE(CAST(metadata_json AS TEXT),'{}'), COALESCE(CAST(reuse_authorized_cases AS TEXT),'[]'), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
 		 FROM op_document_artifact WHERE tenant_id = ? AND case_id = ? ORDER BY id`,
@@ -1076,6 +1045,16 @@ func (s *SQLStore) ClaimOrResumeProposal(ctx context.Context, tenantID, proposal
 		return false, err
 	}
 
+	// A bound proposal can only be accepted with a transaction-scoped grant.
+	if nextStatus == schema.ProposalStatusApplying {
+		var bound bool
+		if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM action_proposal WHERE tenant_id=? AND proposal_id=?)", tenantID, proposalID).Scan(&bound); err != nil {
+			return false, err
+		}
+		if bound {
+			return false, ErrProposalStateConflict
+		}
+	}
 	ts := formatTime(at)
 	res, err := tx.ExecContext(ctx,
 		`UPDATE op_change_proposal
@@ -1150,7 +1129,10 @@ func (s *SQLStore) CompleteAcceptedProposal(ctx context.Context, tenantID, propo
 }
 
 func (s *SQLStore) GetProposal(ctx context.Context, tenantID, proposalID string) (*ChangeProposal, error) {
-	row := s.db.QueryRowContext(ctx,
+	return getProposal(ctx, s.db, tenantID, proposalID)
+}
+func getProposal(ctx context.Context, q sqlutil.Executor, tenantID, proposalID string) (*ChangeProposal, error) {
+	row := q.QueryRowContext(ctx,
 		`SELECT id, tenant_id, case_id, target_kind, target_type, target_entity_id, COALESCE(CAST(identity_fields AS TEXT),'{}'), relation_from_id, relation_to_id, COALESCE(CAST(patch_props AS TEXT),'{}'), COALESCE(CAST(source_anchors AS TEXT),'[]'), COALESCE(CAST(artifact_ids AS TEXT),'[]'), blocking, proposed_by_kind, proposed_by_id, status, adjudicated_by_kind, adjudicated_by_id, adjudication_note, applied_object_id, applied_version, CAST(created_at AS TEXT), CAST(adjudicated_at AS TEXT)
 		 FROM op_change_proposal WHERE tenant_id = ? AND id = ?`,
 		tenantID, proposalID,

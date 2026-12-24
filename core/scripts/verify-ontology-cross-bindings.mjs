@@ -1,3 +1,4 @@
+import './supabase-preview.mjs'
 // End-to-end Playwright verification for A+ Orthogonalized Type System & Cross-Resource Bindings:
 // 1. Verify /cognitive/data-standards smoothly redirects to /cognitive/glossary?tab=compliance & glossary compliance view
 // 2. Bind Object Type property to built-in domain scalar (credit_code) + weak glossary term_ref in OntologyDesignEditor
@@ -21,7 +22,7 @@ if (shots) await mkdir(shots, { recursive: true })
 const work = await mkdtemp(join(tmpdir(), 'cognitive-cross-bindings-e2e-'))
 const serverBin = join(work, 'cognitive-server')
 execFileSync('go', ['build', '-trimpath', '-o', serverBin, './cmd/cognitive'], {
-  env: { ...process.env, CGO_ENABLED: '0' },
+  env: { ...process.env, CGO_ENABLED: '1' },
   stdio: 'inherit',
 })
 const seedDir = execFileSync('go', ['run', './scripts/testdata/credit'], {
@@ -39,8 +40,6 @@ const server = spawn(
   serverBin,
   [
     '-addr=' + new URL(apiOrigin).host,
-    '-store=sqlite',
-    '-sqlite-dsn=' + join(seedDir, 'demo.sqlite'),
     '-pipeline-artifacts=' + join(seedDir, 'pipeline'),
     '-document-extractor=disabled',
     '-llm-config=' + join(seedDir, 'absent.yml'),

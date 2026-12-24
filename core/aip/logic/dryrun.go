@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LogicDryRunService 提供单条事理规则的模拟执行（dry-run）。

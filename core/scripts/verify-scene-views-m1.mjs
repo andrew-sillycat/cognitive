@@ -1,3 +1,4 @@
+import './supabase-preview.mjs'
 // End-to-end Playwright + API verification suite for M1 Scene Views:
 // Configured Object Views (1-hop Perspectives, 3-state Deterministic Checks, Evidence Anchors, Governed Human Actions) + Published Inbox Workbench.
 import assert from 'node:assert/strict'
@@ -53,7 +54,7 @@ await mkdir(screenshotDir, { recursive: true })
 
 const serverBin = join(work, 'cognitive-server')
 execFileSync('go', ['build', '-trimpath', '-o', serverBin, './cmd/cognitive'], {
-  env: { ...process.env, CGO_ENABLED: '0' },
+  env: { ...process.env, CGO_ENABLED: '1' },
   stdio: 'inherit'
 })
 const seedDir = execFileSync('go', ['run', './scripts/testdata/credit'], {
@@ -79,8 +80,6 @@ const server = spawn(
   serverBin,
   [
     `-addr=127.0.0.1:${apiPort}`,
-    '-store=sqlite',
-    `-sqlite-dsn=${join(seedDir, 'demo.sqlite')}`,
     `-pipeline-artifacts=${join(seedDir, 'pipeline')}`,
     '-document-extractor=disabled',
     `-llm-config=${join(seedDir, 'absent.yml')}`,

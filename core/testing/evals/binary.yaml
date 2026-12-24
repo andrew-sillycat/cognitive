@@ -1,0 +1,58 @@
+suite_digest: sha256:3c988f50f734ec0c0b2ccf3a6d807df5b8f57c683b4667dde3fe040cbf7cbf28
+package: binary.ontology.yaml
+package_digest: sha256:d2fb291a7733639bad48282ed95a03a71561a415e7ce3b4b51526303cec1e9b5
+as_of: '2026-12-20T00:00:00Z'
+actor: {tenant: test-bank, org: branch, role: case_owner, user: alice, reviewer: bob}
+fixture:
+  entities:
+    - {id: A, type: Organization, name: 青川制造}
+    - {id: B, type: Organization, name: 青川集团}
+    - {id: C, type: Organization, name: 星桥供应链}
+    - {id: FACTORY, type: CollateralAsset, name: 一号厂房}
+  relations:
+    - {id: AB, type: external_guarantee, from: A, to: B, start: '2024-01-01T00:00:00Z', amount: 2000000000}
+    - {id: BC, type: external_guarantee, from: B, to: C, start: '2024-01-01T00:00:00Z', amount: 3000000000}
+    - {id: CA, type: external_guarantee, from: C, to: A, start: '2024-01-01T00:00:00Z', amount: 4000000000}
+    - {id: FactoryA, type: mitigation, from: FACTORY, to: A, start: '2024-01-01T00:00:00Z'}
+    - {id: FactoryB, type: mitigation, from: FACTORY, to: B, start: '2024-01-01T00:00:00Z'}
+  cases: {CASE-A: A, CASE-B: B}
+  canvas: [A, B, C, FACTORY]
+eval_cases:
+  - id: EV-REL-01
+    group: commit
+    steps:
+      - {op: cycles, cycles: 1, members: [AB, BC, CA]}
+      - {op: terminate, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z'}
+      - {op: cycles, cycles: 0}
+      - {op: cycles, as_of: '2026-06-01T00:00:00Z', cycles: 0}
+      - {op: cycles, as_of: '2025-12-31T00:00:00Z', cycles: 1, members: [AB, BC, CA]}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-12-01T00:00:00Z', fault: extend, expect: 409}
+  - id: EV-REL-02
+    group: commit
+    steps:
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z', fault: self, expect: 403}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2024-01-01T00:00:00Z', fault: interval, expect: 422}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z', fault: unverified, expect: 422}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z', fault: revoked, expect: 403}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z', fault: expired, expect: 422}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z', fault: mismatch, expect: 422}
+      - {op: reject, case: CASE-A, action: release_relation, target: BC, end: '2026-06-01T00:00:00Z', fault: outside, expect: 403}
+      - {op: reject, case: CASE-A, action: release_relation, target: AB, end: '2026-06-01T00:00:00Z', fault: stale, expect: 409}
+      - {op: cycles, cycles: 1, members: [AB, BC, CA]}
+  - id: EV-REL-03
+    group: commit
+    steps:
+      - {op: pending, case: CASE-B, action: release_pledge, target: FactoryB, end: '2026-06-01T00:00:00Z'}
+      - op: terminate
+        case: CASE-A
+        action: release_pledge
+        target: FactoryA
+        end: '2026-06-01T00:00:00Z'
+        protect: ['entity:FACTORY', 'entity:B', 'case:CASE-B', 'pending:CASE-B', 'relation:FactoryB', 'relation:BC']
+  - id: EV-MODEL-K04
+    group: model
+    steps:
+      - op: model_cycles
+        question: 请查当前授权范围内有几个互保闭环。必须调用工具并仅返回含 run_id 和 cycles 的原始 JSON 对象。
+        cycles: 1
+        members: [AB, BC, CA]

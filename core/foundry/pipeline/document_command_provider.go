@@ -14,7 +14,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const defaultDocumentProviderOutputLimit = 64 * 1024 * 1024

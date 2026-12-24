@@ -11,7 +11,7 @@
 
 一个源码仓库、两个 Go module。服务代码已按 `platform / foundry / aip / fde / cmd/cognitive` 组织，不再把 `backend` 当成业务边界。
 
-- `ontology/`：`dintal.io/ontology`，元模型、语义断言、查询、溯源与存储适配契约。
+- `ontology/`：`github.com/andrew-sillycat/cognitive/core/ontology`，元模型、语义断言、查询、溯源与存储适配契约。
 - Go 服务：core 根模块 `dintal.io/harvest`，按 `platform / foundry / aip / fde` 组织，入口为 `cmd/cognitive`。依赖方向始终为业务层 → ontology。
 - `model_packs/`：共享模型包；领域运行资源与代码目录分离。
 - `deploy/`：Go 服务镜像及迁移记录。
@@ -25,19 +25,19 @@
 
 ## 开发
 
-需要 Go 1.25+、Python 3（文档提取器测试）和 make。首次构建需要联网下载 Go 依赖。
+Cognitive 与尽调中心使用 Supabase，Claw 单机使用 SQLite。双方通过同一份查询契约访问对象集，并用原生 CypherLite 查图。桌面代理只转发业务请求，详见[单机与中心的存储边界](docs/architecture/technical/supabase-cypherlite.md)。需要 Go 1.25+、CGO 和 C 编译器、Rust/Cargo、Git、Python 3、Docker 和 make。`CYPHERLITE_SRC` 指向 CypherLite 本地 Git 仓库，默认读取 `../../3RD项目/CypherLite`。首次构建需要下载依赖。
 
 ```sh
-make build           # bin/cognitive-server
-make test            # 两个模块全部测试
-make vet
-make check           # vet + test + build
-make run ARGS='--store=sqlite'
+docker pull supabase/postgres:17.6.1.136
+make check
+make eval-supabase
+# 在服务端注入 SUPABASE_DB_URL 和 HARVEST_MODEL_PACK 后启动
+make run
 ```
 
-`make run` 从仓库根目录启动 `cmd/cognitive`，资源路径统一相对仓库根解析。MySQL、LLM、身份服务等按业务需要配置；本次不改变业务运行模式。
+测试自动创建隔离的 Supabase 数据库容器并清理。服务启动需要显式的 Supabase 连接，使用私有模式 `cognitive`。密钥仅通过受控环境注入。启动不会导入旧业务数据。
 
-根模块的 `replace => ./ontology` 支持 `GOWORK=off` 独立测试；`go.work` 仅用于本地同时加载两个模块。根目录用 `make test`，它显式排除解决方案资产中的第三方 `node_modules`。
+Cognitive 仓内使用 `go.work` 联调服务和本体模块。服务模块保留 `replace => ./ontology`，在仓内关闭工作区时仍可测试。尽调工作台直接引用 [Cognitive Ontology](ontology/README.md) 的 `github.com/andrew-sillycat/cognitive/core/ontology@v0.2.0`，构建时关闭 Go 工作区并拒绝本地替换。复验方法见[共享查询与尽调验收](docs/architecture/业务探索/关系探索/03-共享查询与尽调验收.md)。
 
 企业本体的定义和事实共享同一套语义断言：`ontology/fact.Statement`（兼容名为 `Assertion`）。TBox/ABox、图引用、时态、来源和证据是断言的不同字段，不再建立独立的 definition 存储。
 
@@ -45,13 +45,12 @@ make run ARGS='--store=sqlite'
 
 ```sh
 make image
-# 本地 SQLite 验证，数据持久化到 volume：
-docker run --rm -p 9902:9902 -v cognitive-data:/data cognitive:local
+# 预先注入服务端凭据，MODEL_PACK_DIR 指向包含 ontology.yaml 的目录
+docker run --rm -p 127.0.0.1:9902:9902 -e SUPABASE_DB_URL \
+  -v "$MODEL_PACK_DIR:/app/model_packs:ro" cognitive:local
 ```
 
-镜像只包含一个 Go 服务、模型/技能/算子声明和 Python 文档提取器。Python 仅供按需子进程调用，无 Python Web 服务。生产环境按需挂载配置到 `/app/config.yaml`；镜像不复制现有配置、数据库或凭证。OCR、MinerU 等外部能力仍需另行配置。
-
-原有 MySQL/Keycloak 等依赖环境仍可通过 `docker compose -f docker-compose.yml` 管理，未自动启动。
+镜像构建固定版本的 CypherLite 并静态链接原生库。模型包由部署方挂载。只有需要导入导出时才给专用目录写权限。镜像保留 Python 文档提取器，外部 OCR 服务与身份服务按需部署。Compose 中的 Keycloak 仅用于本地身份联调。业务数据库由外部 Supabase 项目提供。
 
 ## 迁移与历史
 

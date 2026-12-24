@@ -3,7 +3,7 @@ package loader
 import (
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // TestMergeOrchestrationsParsesPipeline 验证编排解析 + on_block_fail 归一。

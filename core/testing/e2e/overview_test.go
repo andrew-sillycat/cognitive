@@ -9,8 +9,8 @@ import (
 
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 )
 
 func TestReferenceOverviewHTTP(t *testing.T) {

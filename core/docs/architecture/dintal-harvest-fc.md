@@ -8,6 +8,8 @@ last_updated: 2026-05-29
 
 # dintal-harvest 代码功能完备度
 
+> 存储部分保留当时的技术选型和实验背景。当前部署、开发与测试均以[统一存储规范](technical/supabase-cypherlite.md)为准。业务事实由 Supabase 保存，CypherLite 只读授权投影。
+
 > 按架构定义的 10 个模块逐一列出关键功能，对照当前代码实现打分。
 >
 > **状态符号**：✓ 已实现 · ◐ 部分实现 · ✗ 未实现

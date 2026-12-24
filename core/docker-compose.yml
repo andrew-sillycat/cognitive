@@ -1,22 +1,5 @@
 name: cognitive
 services:
-  mysql:
-    image: mysql:8.0
-    environment:
-      MYSQL_ROOT_PASSWORD: harvest_root
-      MYSQL_DATABASE: dintal_harvest
-      MYSQL_USER: harvest
-      MYSQL_PASSWORD: harvest_pass
-    ports:
-      - "13306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
   redis:
     image: redis:7-alpine
     ports:
@@ -39,39 +22,17 @@ services:
     volumes:
       - minio_data:/data
 
-  # Keycloak 身份库独立于 Cognitive 业务库，避免账号生命周期与本体数据耦合。
-  keycloak-db:
-    profiles: ["identity"]
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: keycloak
-      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak_dev_password}
-    volumes:
-      - keycloak_db_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
-
+  # 本地身份联调使用 Keycloak 开发模式，业务数据由外部 Supabase 项目提供。
   keycloak:
     profiles: ["identity"]
     image: quay.io/keycloak/keycloak:26.2.5
     command: start-dev --import-realm
     environment:
-      KC_DB: postgres
-      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
-      KC_DB_USERNAME: keycloak
-      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak_dev_password}
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       KC_HEALTH_ENABLED: "true"
       KC_METRICS_ENABLED: "true"
       KC_HOSTNAME_STRICT: "false"
-    depends_on:
-      keycloak-db:
-        condition: service_healthy
     ports:
       - "18080:8080"
       - "19090:9000"
@@ -90,6 +51,4 @@ services:
       DOC_ENGINE: elasticsearch
 
 volumes:
-  mysql_data:
   minio_data:
-  keycloak_db_data:

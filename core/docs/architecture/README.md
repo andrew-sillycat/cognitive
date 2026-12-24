@@ -1,18 +1,20 @@
 ---
 title: 架构目录与治理规则
 status: Active
-version: v1.14
+version: v1.17
 designed_at: 2026-07-17
-last_updated: 2026-12-20
+last_updated: 2026-12-23
 ---
 
 # 架构目录
 
 > **Cognitive — Enterprise Agent OS**　[整体产品与技术架构评审稿 v0.4](00-纲领/2026-12-20-Cognitive整体产品与技术架构-评审稿.md)（2026-12-20，待评审）。结合 16 个项目与隔离实验，从一份超时的报价说明 Design、Run、Evolve 怎样协作，哪些能力自研、复用或借鉴，以及首批交付的验收条件。
 
-> **工程架构**　[内核、工作环境与应用的分工和迁移 v0.3](technical/engineering-architecture.md) · [基线与反例复现](technical/engineering-architecture-evidence.md) · [内核 ActionLog、openCypher Core 与图投影同步](technical/action-log-and-graph-sync.md)（2026-12-20，待评审）。第 3 节用互保核查说明 [SAG2 文档检索和业务图查询](technical/engineering-architecture.md#sag2-和图数据库各自连接什么)的分工，专题稿统一了四格 `ActionLog(tx_seq)` 账本、`Apache AGE / Memgraph / CypherLite` 三端查询公约及单向同步边界；第 8 节说明图库如何对照验证和分批启用。保留标准方案与独立应用的划分、迁移、回退和四项架构验证。
+> **工程架构**　[内核、工作环境与应用的分工和迁移 v0.3](technical/engineering-architecture.md) · [基线与反例复现](technical/engineering-architecture-evidence.md) · [内核 ActionLog、openCypher Core 与图投影同步](technical/action-log-and-graph-sync.md)（2026-12-20，待评审）。第 3 节用互保核查说明 [SAG2 文档检索和业务图查询](technical/engineering-architecture.md#sag2-和图数据库各自连接什么)的分工，四格 `ActionLog(tx_seq)` 与[Supabase 账本和 CypherLite 图投影](technical/supabase-cypherlite.md)共用受控写入与查询资格。保留标准方案与独立应用的划分、迁移、回退和四项架构验证。
 
-> **情景推演与业务评测**　[四项契约与 Batch 0、1A 验收](technical/overlay-eval-scenario-spec.md)覆盖只读基线、动作提交、关系有效期和独立评测。
+> **情景推演与业务评测**　[情景推演交互设计](业务探索/关系探索/04-情景推演交互设计.md)用厂房估值、解除担保和流贷测算展示如何修改假设、对照结果、追查计算依据。[四项契约与 Batch 0、1A 验收](technical/overlay-eval-scenario-spec.md)覆盖只读基线、动作提交、关系有效期和独立评测。
+
+> **业务结果的推导与复算**　[押品与流贷的共享推演引擎](technical/derivation-and-scenario.md#25-共享推演引擎)说明本地联调与正式构建的区别。[第 5 节](technical/derivation-and-scenario.md#5-推演怎样读图和计算)说明持久化事实图、GraphView、Overlay 和独立 CypherLite 计算区域如何协作。[复验步骤](technical/derivation-and-scenario.md#74-怎样复核本次结果)覆盖一号厂房和流贷缺口。
 
 > **首客场景与专项设计**　[产品稿 v0.3](00-纲领/2026-12-20-Cognitive整体产品架构-评审稿.md) · [首客方案 v0.2](00-纲领/2026-12-19-Cognitive企业智能体操作系统-评审稿.md) · [技术架构与执行边界](technical/enterprise-agent-os.md)。保留产品定位、报价审批、合同交接、软件演进与可重复实验的专项依据。
 
@@ -36,7 +38,7 @@ last_updated: 2026-12-20
 
 | 应用 | 现有依据 | 按新模板的覆盖情况 |
 |---|---|---|
-| 本体管理 | [本体设计](05-本体/README.md)、[Journey 退役与迁移](05-本体/13-Journey退役与业务状态迁移.md)、[业务逻辑](06-业务逻辑/README.md)、[设计器说明](../../foundry/ontologydesign/README.md) | 实体状态机与旧旅程迁移待评审。现有设计器仍可编辑旧定义 |
+| 本体管理 | [本体设计](05-本体/README.md)、[业务蓝图驱动本体注入](05-本体/14-业务蓝图驱动本体注入与供数对账规格.md)、[Journey 退役与迁移](05-本体/13-Journey退役与业务状态迁移.md)、[业务逻辑](06-业务逻辑/README.md)、[设计器说明](../../foundry/ontologydesign/README.md) | 新增面向人的「业务蓝图（Blueprints）」作为左栏首项上游注入入口（与旧 `Journey` 解耦）；实体状态机与旧旅程迁移待评审 |
 | 业务探索 | [对象集](../../foundry/objectset/README.md)、[关系探索](业务探索/关系探索/README.md) | 关系探索已接入查找路径、展开关联、股权穿透、互保闭环四项助手技能。对象探索待补。流程探索、空间探索在[导航](../../web/src/fde/layout/CognitiveCenterLayout.vue)中标为待规划 |
 | 场景视图 | [办事流程](../ux/spec/2026-12-16-scene-views/prd.md)、[已发布记录核对](../../aip/copilot/README.md) | 已有专用助手入口，待统一描述记录、证据和行动确认 |
 | 资源目录 | [数据接入](01-数据接入/00-数据接入总览.md)、[目录说明](../../foundry/catalog/README.md) | 待区分资源查找、接入诊断与连接变更 |

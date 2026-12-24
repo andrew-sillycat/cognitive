@@ -22,7 +22,12 @@ func (s *server) handleInstanceGraph(w http.ResponseWriter, r *http.Request) {
 	depth, _ := strconv.Atoi(q.Get("depth"))
 	limit, _ := strconv.Atoi(q.Get("limit"))
 
+	scope, ok := s.sceneViewScope(w, r)
+	if !ok {
+		return
+	}
 	req := instances.InstanceGraphRequest{
+		TenantID:   objectScope(scope).DataTenant,
 		Domain:     q.Get("domain"),
 		EntityType: q.Get("entity_type"),
 		Depth:      depth,

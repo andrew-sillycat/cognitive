@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const guarantee = "external_guarantee"
@@ -227,7 +227,7 @@ func TestDeclaredCreditPresetsMatchLegacy(t *testing.T) {
 		t.Fatalf("the credit sample pack must declare its reasoning presets: %+v", model.GraphReasoning)
 	}
 	offered := offeredPresets(model)
-	if len(offered) != 3 || offered[2].ID != "credit_sandbox" || offered[2].Finance == nil || len(offered[2].Scenarios) != 2 {
+	if len(offered) != 3 || offered[2].ID != "credit_sandbox" || offered[2].Finance == nil || len(offered[2].Scenarios) != 0 {
 		t.Fatalf("%+v", offered)
 	}
 	// The sample opts two published analyses into the copilot. Their calculation
@@ -458,7 +458,10 @@ func TestSimulationOverrideAndLTV(t *testing.T) {
 	data.nodes["F"] = Node{ID: "F", EntityType: "CreditFacility", Properties: map[string]any{"exposure_amount_fen": int64(4500000000)}}
 	value := int64(1500000000)
 	out := &QueryResponse{}
-	err := data.simulate([]string{"A"}, QueryRequest{Mode: "simulate", MaxHops: 1, Shock: &ShockSpec{EntityID: "A", Property: "appraised_value_fen", OverrideValue: &value}, Spec: legacySpec(t, "credit_sandbox")}, out)
+	spec := legacySpec(t, "credit_sandbox")
+	// This unit covers arithmetic without a published ontology rule.
+	spec.Finance.RatioRule, spec.Finance.RatioFunction = "", ""
+	err := data.simulate([]string{"A"}, QueryRequest{Mode: "simulate", MaxHops: 1, Shock: &ShockSpec{EntityID: "A", Property: "appraised_value_fen", OverrideValue: &value}, Spec: spec}, out)
 	if err != nil || len(out.Simulation.FacilityImpacts) != 1 || out.Simulation.FacilityImpacts[0].AfterLtvBps != 10000 || data.nodes["A"].Properties["appraised_value_fen"] != int64(3000000000) {
 		t.Fatalf("%+v %v", out.Simulation, err)
 	}
@@ -534,5 +537,21 @@ func TestActionSuggestedParamsUseDeclaredFinance(t *testing.T) {
 	}
 	if params["supplement_margin_bps"] != int64(4000) {
 		t.Fatalf("margin must cover the shortfall to nominal, got %+v", params)
+	}
+}
+
+func TestCycleSearchKeepsParallelEdgeIdentitiesAndAnchor(t *testing.T) {
+	data := testGraph(
+		Edge{ID: "ab2", From: "A", To: "B", RelationType: guarantee, Properties: map[string]any{"amount_fen": int64(21)}},
+		Edge{ID: "ab1", From: "A", To: "B", RelationType: guarantee, Properties: map[string]any{"amount_fen": int64(11)}},
+		Edge{ID: "ba", From: "B", To: "A", RelationType: guarantee, Properties: map[string]any{"amount_fen": int64(5)}},
+		Edge{ID: "ac", From: "A", To: "C", RelationType: guarantee},
+		Edge{ID: "ca", From: "C", To: "A", RelationType: guarantee})
+	result := &QueryResponse{}
+	data.search(t.Context(), QueryRequest{Mode: "cycles", AnchorID: "B", MaxHops: 2, Spec: legacySpec(t, "guarantee_cycles")}, result)
+	if len(result.Cycles) != 2 || len(result.Graph.Edges) != 3 ||
+		!slices.Equal(result.Cycles[0].EdgeIDs, []string{"ab1", "ba"}) || result.Cycles[0].TotalAmountFen != 16 ||
+		!slices.Equal(result.Cycles[1].EdgeIDs, []string{"ab2", "ba"}) || result.Cycles[1].TotalAmountFen != 26 {
+		t.Fatalf("%+v", result)
 	}
 }

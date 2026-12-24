@@ -9,9 +9,9 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/modelcheck"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // InstallInput 安装输入
@@ -35,7 +35,7 @@ type InstallReport struct {
 	AlreadyInstalled bool
 }
 
-// upsertClause 生成 PostgreSQL 与 SQLite 通用的标准 SQL ON CONFLICT (<target>) DO UPDATE SET col=EXCLUDED.col 子句。
+// upsertClause 生成 Supabase 的 SQL ON CONFLICT (<target>) DO UPDATE SET col=EXCLUDED.col 子句。
 func upsertClause(conflictTarget string, setCols []string, literals ...string) string {
 	parts := make([]string, 0, len(setCols)+len(literals))
 	for _, c := range setCols {
@@ -45,8 +45,8 @@ func upsertClause(conflictTarget string, setCols []string, literals ...string) s
 	return "ON CONFLICT (" + conflictTarget + ") DO UPDATE SET " + strings.Join(parts, ", ")
 }
 
-func execDialect(ctx context.Context, ex sqlutil.Executor, d sqlutil.Dialect, query string, args ...any) (sql.Result, error) {
-	return ex.ExecContext(ctx, sqlutil.Rebind(d, query), args...)
+func execStatement(ctx context.Context, ex sqlutil.Executor, query string, args ...any) (sql.Result, error) {
+	return ex.ExecContext(ctx, sqlutil.RebindPostgres(query), args...)
 }
 
 func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*InstallReport, error) {
@@ -57,7 +57,6 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 		return nil, fmt.Errorf("install: %w", err)
 	}
 	m := in.Manifest
-	d := sqlutil.DetectDialect(db)
 
 	report := &InstallReport{
 		Name:          m.Name,
@@ -73,7 +72,7 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 
 	var existing string
 	err := db.QueryRowContext(ctx,
-		sqlutil.Rebind(d, `SELECT content_hash FROM model_pack WHERE name=? AND version=?`),
+		sqlutil.RebindPostgres(`SELECT content_hash FROM model_pack WHERE name=? AND version=?`),
 		m.Name, m.Version,
 	).Scan(&existing)
 	if err != nil && err != sql.ErrNoRows {
@@ -97,46 +96,46 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 	}
 	defer tx.Rollback()
 
-	if err := writeSchemaVersion(ctx, tx, d, m, in.Model, in.ContentHash); err != nil {
+	if err := writeSchemaVersion(ctx, tx, m, in.Model, in.ContentHash); err != nil {
 		return nil, fmt.Errorf("schema_version: %w", err)
 	}
-	if err := writeModelPack(ctx, tx, d, report); err != nil {
+	if err := writeModelPack(ctx, tx, report); err != nil {
 		return nil, fmt.Errorf("model_pack: %w", err)
 	}
-	if err := writeEntityTypes(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeEntityTypes(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("entity_type_def: %w", err)
 	}
-	if err := writeStructTypes(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeStructTypes(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("struct_type_def: %w", err)
 	}
-	if err := writeInterfaces(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeInterfaces(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("interface_def: %w", err)
 	}
-	if err := writeMaterialCatalog(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeMaterialCatalog(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("material_spec_def: %w", err)
 	}
-	if err := writeSlotProfiles(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeSlotProfiles(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("slot_profile_def: %w", err)
 	}
-	if err := writeOperationalSpec(ctx, tx, d, m, in.Model, m.Version); err != nil {
+	if err := writeOperationalSpec(ctx, tx, m, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("operational_spec_def: %w", err)
 	}
-	if err := writeRelations(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeRelations(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("relation_type_def: %w", err)
 	}
-	if err := writeLogic(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeLogic(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("logic_def: %w", err)
 	}
-	if err := writeSourceMappings(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeSourceMappings(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("source_mapping_def: %w", err)
 	}
-	if err := writeStorageBindings(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeStorageBindings(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("storage_binding_def: %w", err)
 	}
-	if err := writeActions(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeActions(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("action_def: %w", err)
 	}
-	if err := writeEvidenceNodes(ctx, tx, d, in.Model, m.Version); err != nil {
+	if err := writeEvidenceNodes(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("evidence_node_def: %w", err)
 	}
 
@@ -146,7 +145,7 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 	return report, nil
 }
 
-func writeSchemaVersion(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *Manifest, model *schema.OntologyModel, hash string) error {
+func writeSchemaVersion(ctx context.Context, tx *sql.Tx, m *Manifest, model *schema.OntologyModel, hash string) error {
 	summary := map[string]any{
 		"industry":          m.Industry,
 		"model_pack_type":   m.ModelPackType,
@@ -157,7 +156,7 @@ func writeSchemaVersion(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *M
 		"action_count":      len(model.Actions),
 	}
 	upsert := upsertClause("version", []string{"domain", "ontology_hash", "changes_summary"})
-	_, err := execDialect(ctx, tx, d,
+	_, err := execStatement(ctx, tx,
 		`INSERT INTO schema_version (version, domain, ontology_hash, changes_summary)
 		 VALUES (?, ?, ?, ?) `+upsert,
 		m.Version, slugDomain(m), hash, mustJSON(summary),
@@ -165,11 +164,11 @@ func writeSchemaVersion(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *M
 	return err
 }
 
-func writeModelPack(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, r *InstallReport) error {
+func writeModelPack(ctx context.Context, tx *sql.Tx, r *InstallReport) error {
 	upsert := upsertClause("id",
 		[]string{"content_hash", "model_pack_type", "entity_count", "relation_count", "rule_count", "action_count"},
 		"status='installed'")
-	_, err := execDialect(ctx, tx, d,
+	_, err := execStatement(ctx, tx,
 		`INSERT INTO model_pack (id, name, domain, version, status, content_hash, model_pack_type, entity_count, relation_count, rule_count, action_count)
 		 VALUES (?, ?, ?, ?, 'installed', ?, ?, ?, ?, ?, ?) `+upsert,
 		r.PackID, r.Name, "", r.Version, r.ContentHash, "l1_solution_package",
@@ -178,7 +177,7 @@ func writeModelPack(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, r *Insta
 	return err
 }
 
-func writeEntityTypes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeEntityTypes(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	entityUpsert := upsertClause("name",
 		[]string{"object_kind", "alias", "description", "nl_definition", "identity_fields", "conflict_strategy", "storage_primary", "storage_attachments", "object_views", "projections", "property_groups", "schema_version"})
 	propUpsert := upsertClause("entity_type,name",
@@ -187,7 +186,7 @@ func writeEntityTypes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sch
 		if err := td.NormalizeObjectFeatures(); err != nil {
 			return fmt.Errorf("entity %s: %w", name, err)
 		}
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO entity_type_def (name, object_kind, alias, description, nl_definition, domain, identity_fields, conflict_strategy, storage_primary, storage_attachments, object_views, projections, property_groups, schema_version)
 			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+entityUpsert,
 			name, defaultStr(td.ObjectKind, schema.ObjectKindEntity), td.Alias, td.Description, td.NLDefinition, m.Domain,
@@ -199,7 +198,7 @@ func writeEntityTypes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sch
 		}
 		for pname, pd := range td.Properties {
 			pd.NormalizeFederatedFeature()
-			_, err := execDialect(ctx, tx, d,
+			_, err := execStatement(ctx, tx,
 				`INSERT INTO property_def (entity_type, name, type, struct_ref, supply_kind, supply_descriptor, truth_policy, carrier, shape, modality, cardinality, temporality, binding_ref, projections, required, description, display_label, validation, schema_version)
 				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+propUpsert,
 				name, pname, pd.Type, pd.StructRef, defaultStr(pd.Supply.Kind, schema.SupplyDeclared), mustJSON(pd.Supply.Descriptor), mustJSON(pd.TruthPolicy), pd.Carrier, pd.Shape,
@@ -214,14 +213,14 @@ func writeEntityTypes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sch
 	return nil
 }
 
-func writeOperationalSpec(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, _ *Manifest, model *schema.OntologyModel, version string) error {
+func writeOperationalSpec(ctx context.Context, tx *sql.Tx, _ *Manifest, model *schema.OntologyModel, version string) error {
 	spec, ok := model.EffectiveOperationalSpec()
 	if !ok {
 		return nil
 	}
 	domain := defaultStr(model.Domain, "default")
 	upsert := upsertClause("domain", []string{"case_policy", "artifact_policy", "issue_policy", "proposal_policy", "schema_version"})
-	_, err := execDialect(ctx, tx, d,
+	_, err := execStatement(ctx, tx,
 		`INSERT INTO operational_spec_def (domain, case_policy, artifact_policy, issue_policy, proposal_policy, schema_version)
 		 VALUES (?,?,?,?,?,?) `+upsert,
 		domain, mustJSON(spec.CasePolicy), mustJSON(spec.ArtifactPolicy), mustJSON(spec.IssuePolicy), mustJSON(spec.ProposalPolicy), version,
@@ -229,11 +228,11 @@ func writeOperationalSpec(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, _ 
 	return err
 }
 
-func writeRelations(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeRelations(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause("type",
 		[]string{"alias", "description", "link_kind", "source_entity", "source_types", "target_entity", "target_types", "cardinality", "direction", "forward_label", "reverse_label", "identity_props", "truth_policy", "discovery_mode", "discovery_rule", "derivation", "properties", "projections", "schema_version"})
 	for _, r := range m.Relations {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO relation_type_def (type, alias, description, link_kind, source_entity, source_types, target_entity, target_types, cardinality, direction, forward_label, reverse_label, identity_props, truth_policy, discovery_mode, discovery_rule, derivation, properties, projections, schema_version)
 			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+upsert,
 			r.Type, r.Alias, r.Description,
@@ -256,11 +255,11 @@ func writeRelations(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schem
 	return nil
 }
 
-func writeLogic(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeLogic(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause("id",
 		[]string{"name", "description", "intent", "logic_type", "resolution_kind", "supply_kind", "supply_descriptor", "expression", "model_ref", "workflow_ref", "applies_to", "trigger_on", "on_conflict", "priority", "strength", "scope_json", "reads_json", "writes_json", "condition_json", "evidence_json", "trace_json", "governs_json", "effective_from", "effective_until", "approver_role", "schema_version"})
 	for _, l := range m.Logic {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO logic_def (id, name, description, intent, logic_type, resolution_kind, supply_kind, supply_descriptor, expression, model_ref, workflow_ref, applies_to, trigger_on, on_conflict, priority, strength, scope_json, reads_json, writes_json, condition_json, evidence_json, trace_json, governs_json, effective_from, effective_until, approver_role, schema_version)
 			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+upsert,
 			l.ID, l.Name, l.Description, l.Intent, l.LogicType,
@@ -277,12 +276,12 @@ func writeLogic(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.On
 	return nil
 }
 
-func writeSourceMappings(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeSourceMappings(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause("entity_type,mapping_key",
 		[]string{"binds_entity", "descriptor", "field_map", "field_proofs", "identity_map", "schema_version"})
 	for ename, td := range m.EntityTypes {
 		for _, bs := range td.BoundMappings {
-			_, err := execDialect(ctx, tx, d,
+			_, err := execStatement(ctx, tx,
 				`INSERT INTO source_mapping_def (entity_type, mapping_key, binds_entity, descriptor, field_map, field_proofs, identity_map, schema_version)
 				 VALUES (?,?,?,?,?,?,?,?) `+upsert,
 				ename, bs.Key, defaultStr(bs.BindsEntity, ename),
@@ -296,13 +295,13 @@ func writeSourceMappings(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *
 	return nil
 }
 
-func writeStructTypes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeStructTypes(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	if len(m.StructTypes) == 0 {
 		return nil
 	}
 	upsert := upsertClause("name", []string{"alias", "description", "fields", "schema_version"})
 	for name, st := range m.StructTypes {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO struct_type_def (name, alias, description, fields, schema_version)
 			 VALUES (?,?,?,?,?) `+upsert,
 			name, st.Alias, st.Description, mustJSON(st.Fields), version,
@@ -314,7 +313,7 @@ func writeStructTypes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sch
 	return nil
 }
 
-func writeInterfaces(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeInterfaces(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	if len(m.Interfaces) == 0 {
 		return nil
 	}
@@ -322,14 +321,14 @@ func writeInterfaces(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sche
 	propUpsert := upsertClause("interface_name,name", []string{"type", "struct_ref", "semantic_role", "required"})
 	implUpsert := upsertClause("interface_name,entity_type", []string{"property_bindings"})
 	for _, iface := range m.Interfaces {
-		if _, err := execDialect(ctx, tx, d,
+		if _, err := execStatement(ctx, tx,
 			`INSERT INTO interface_def (name, alias, description, schema_version) VALUES (?,?,?,?) `+ifaceUpsert,
 			iface.Name, iface.Alias, iface.Description, version,
 		); err != nil {
 			return fmt.Errorf("interface %s: %w", iface.Name, err)
 		}
 		for _, sp := range iface.SharedProperties {
-			if _, err := execDialect(ctx, tx, d,
+			if _, err := execStatement(ctx, tx,
 				`INSERT INTO interface_property (interface_name, name, type, struct_ref, semantic_role, required) VALUES (?,?,?,?,?,?) `+propUpsert,
 				iface.Name, sp.Name, sp.Type, sp.StructRef, sp.SemanticRole, sp.Required,
 			); err != nil {
@@ -337,7 +336,7 @@ func writeInterfaces(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sche
 			}
 		}
 		for _, impl := range iface.Implementations {
-			if _, err := execDialect(ctx, tx, d,
+			if _, err := execStatement(ctx, tx,
 				`INSERT INTO interface_implementation (interface_name, entity_type, property_bindings) VALUES (?,?,?) `+implUpsert,
 				iface.Name, impl.EntityType, mustJSON(impl.PropertyBindings),
 			); err != nil {
@@ -348,13 +347,13 @@ func writeInterfaces(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sche
 	return nil
 }
 
-func writeMaterialCatalog(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeMaterialCatalog(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	if len(m.MaterialCatalog) == 0 {
 		return nil
 	}
 	upsert := upsertClause("code", []string{"name", "category", "max_age_days", "authority_level", "description", "schema_version"})
 	for _, mat := range m.MaterialCatalog {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO material_spec_def (code, name, category, max_age_days, authority_level, description, schema_version)
 			 VALUES (?,?,?,?,?,?,?) `+upsert,
 			mat.Code, mat.Name, mat.Category, mat.MaxAgeDays, mat.AuthorityLevel, mat.Description, version,
@@ -366,14 +365,14 @@ func writeMaterialCatalog(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m 
 	return nil
 }
 
-func writeSlotProfiles(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeSlotProfiles(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	if len(m.SlotProfiles) == 0 {
 		return nil
 	}
 	upsert := upsertClause("id",
 		[]string{"name", "description", "target_kind", "target_ref", "relation_endpoint", "role_filter", "required_materials", "optional_materials", "logic_refs", "schema_version"})
 	for _, sp := range m.SlotProfiles {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO slot_profile_def (id, name, description, target_kind, target_ref, relation_endpoint, role_filter, required_materials, optional_materials, logic_refs, schema_version)
 			 VALUES (?,?,?,?,?,?,?,?,?,?,?) `+upsert,
 			sp.ID, sp.Name, sp.Description, sp.TargetKind, sp.TargetRef, sp.RelationEndpoint, sp.RoleFilter,
@@ -386,11 +385,11 @@ func writeSlotProfiles(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *sc
 	return nil
 }
 
-func writeStorageBindings(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeStorageBindings(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause("ref",
 		[]string{"entity_type", "feature", "connector_ref", "locator", "freshness", "consistency", "capabilities", "schema_version"})
 	for _, binding := range m.StorageBindings {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO storage_binding_def (ref, entity_type, feature, connector_ref, locator, freshness, consistency, capabilities, schema_version)
 			 VALUES (?,?,?,?,?,?,?,?,?) `+upsert,
 			binding.Ref, binding.EntityType, binding.Feature, binding.ConnectorRef,
@@ -403,7 +402,7 @@ func writeStorageBindings(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m 
 	return nil
 }
 
-func writeActions(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeActions(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause("id",
 		[]string{"name", "alias", "description", "skill_ref", "target_entity", "governance", "schema_version"})
 	for _, a := range m.Actions {
@@ -411,7 +410,7 @@ func writeActions(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.
 		if target == "" {
 			target = "_global"
 		}
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO action_def (id, name, alias, description, skill_ref, target_entity, governance, schema_version)
 			 VALUES (?,?,?,?,?,?,?,?) `+upsert,
 			a.ID, a.Name, a.Alias, a.Description,
@@ -480,14 +479,14 @@ func ListInstalled(ctx context.Context, db *sql.DB) ([]*Pack, error) {
 	return packs, rows.Err()
 }
 
-func writeEvidenceNodes(ctx context.Context, tx *sql.Tx, d sqlutil.Dialect, m *schema.OntologyModel, version string) error {
+func writeEvidenceNodes(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
 	if len(m.EvidenceNodes) == 0 {
 		return nil
 	}
 	upsert := upsertClause("id",
 		[]string{"name", "alias", "description", "content_type", "schema_version"})
 	for _, en := range m.EvidenceNodes {
-		_, err := execDialect(ctx, tx, d,
+		_, err := execStatement(ctx, tx,
 			`INSERT INTO evidence_node_def (id, name, alias, description, content_type, schema_version)
 			 VALUES (?,?,?,?,?,?) `+upsert,
 			en.ID, en.Name, en.Alias, en.Description, en.ContentType, version,

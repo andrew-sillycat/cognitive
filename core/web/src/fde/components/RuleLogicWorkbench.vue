@@ -1775,6 +1775,8 @@ onMounted(() => {
   --blue: #225bda;
   --accent-soft: color-mix(in srgb, var(--blue) 10%, var(--surface));
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
@@ -1948,14 +1950,16 @@ html[data-theme='dark'] .banner.err { color: #fca5a5; background: rgba(127, 29, 
 
 /* Master-Detail Workspace */
 .workspace-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: 312px minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
   margin-top: 14px;
 }
 .catalog-rail {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   min-width: 0;
 }

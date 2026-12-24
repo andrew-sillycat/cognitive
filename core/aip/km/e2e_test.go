@@ -3,7 +3,6 @@ package km_test
 import (
 	"context"
 	"crypto/sha256"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -15,7 +14,7 @@ import (
 	"sync"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/km"
 	"dintal.io/harvest/aip/km/ragflow"
@@ -36,9 +35,10 @@ func TestKnowledgeRAG_FullVerticalSlice(t *testing.T) {
 	srv := httptest.NewServer(fake.handler())
 	defer srv.Close()
 
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "b.db"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
-		t.Fatalf("open sqlite: %v", err)
+		t.Fatalf("open supabase: %v", err)
 	}
 	t.Cleanup(func() { db.Close() })
 	bindings, err := ragflow.NewBindingStore(context.Background(), db)

@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	aipask "dintal.io/harvest/aip/ask"
-	"dintal.io/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
 )
 
 // POST /api/cognitive/model/validate

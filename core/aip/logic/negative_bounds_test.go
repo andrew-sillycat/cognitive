@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 决策知识卡的语义完整性依赖负向下界：prohibitions / boundaries / review_when。

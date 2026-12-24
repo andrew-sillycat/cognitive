@@ -6,7 +6,7 @@ import (
 
 	"dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/aip/trace"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // runtimeModel 在 logicEngineModel 基础上加 activation（可被事件路由）+ ActionDef + action_contracts。

@@ -134,7 +134,29 @@ export interface SetResult {
   groups?: {key: string|boolean|null; count: number; sum: number|null; avg: number|null}[]
   plan: string[]
 }
+export interface GraphQuery {
+  query_type: 'relation_lookup'|'neighborhood'|'graph_traverse'|'evidence_lookup'|'explain'
+  target?: {object_ids?: string[]; entity_types?: (keyof Objects)[]; relation_ids?: string[]; relation_types?: string[]; direction?: 'out'|'in'|'both'}
+  traversal?: {seeds: {object_ids?: string[]; entity_type?: keyof Objects; filters?: Record<string,unknown>}[]; steps: {relation_type: string; direction: 'out'|'in'|'both'; step_id?: string; target_type?: keyof Objects; filters?: Record<string,unknown>}[]}
+  constraints?: {as_of?: string; valid_at?: string; limit?: number; partial_result_policy?: 'require_complete'|'allow_with_warnings'}
+  output?: {include_evidence?: boolean; include_explanation?: boolean}
+}
+export interface EvidenceSummary {
+  evidence_id: string; relation_id: string; document_id: string; locator: string; verified: boolean
+  source_id?: string; sha256?: string; bound_targets?: string[]
+}
+export interface GraphResult {
+  data_scope?: {origin: 'central'; range: 'authorized_application'}
+  objects?: {object_id: string; object_type: keyof Objects}[]
+  relations?: {relation_id: string; relation_type: string; from_object_id: string; to_object_id: string; properties?: Record<string,unknown>; exact_properties?: Record<string,string>; evidence_ids?: string[]; evidence_missing?: boolean}[]
+  traversal?: {paths: {nodes: {object_id: string; object_type: keyof Objects}[]; relation_ids?: string[]}[]; truncated?: boolean}
+  evidence?: EvidenceSummary[]
+  explanations?: {relation_id: string; evidence_ids?: string[]}[]
+  partial?: boolean
+  warnings?: {code: string; message: string}[]
+}
 export interface Client {
+  queryGraph(query: GraphQuery): Promise<GraphResult>
   queryObjectSet(objectSet: ObjectSet): Promise<SetResult>
   metadata(): Promise<unknown>
   fetchOne<K extends keyof Objects>(type: K, primaryKey: string): Promise<Row<K>>
@@ -167,6 +189,7 @@ export interface Client {
   }
   return {
     metadata: () => call('/metadata'),
+    queryGraph: query => call('/graph/query', query),
     queryObjectSet: objectSet => call('/objectSets/query', {objectSet}),
     fetchOne: (type, id) => call('/objects/' + enc(type) + '/' + enc(id)),
     fetchPage: (type, opts) => call('/objects/' + enc(type) + page(opts)),
@@ -224,6 +247,10 @@ func Docs(resolved *osdk.ResolvedApplication) Documentation {
 	if len(cat.Objects) > 0 {
 		key := cat.Objects[0].Key
 		add("queryObjectSet", "objectSet", "对象集查询", "/objectSets/query", fmt.Sprintf("queryObjectSet({entityType: %q, limit: 20})", key), fmt.Sprintf(`{"objectSet":{"entityType":%q,"limit":20}}`, key), "需要 objects:read。按 offset 和 limit 分页，统计覆盖全部命中对象。")
+	}
+	if len(cat.Links) > 0 {
+		body := fmt.Sprintf(`{"query_type":"neighborhood","target":{"object_ids":["OBJECT_ID"],"relation_types":[%q]}}`, cat.Links[0].Key)
+		add("queryGraph", "link", "关系与逐边证据", "/graph/query", "queryGraph("+body+")", body, "需要 objects:read。查询原件引用或解释需另授 evidence:read。按 relation_id 关联证据，检查 partial 与 verified。")
 	}
 	for _, link := range cat.Links {
 		for _, name := range []string{link.Forward, link.Reverse} {

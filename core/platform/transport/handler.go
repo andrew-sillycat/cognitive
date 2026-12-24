@@ -39,17 +39,20 @@ import (
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
+	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
+	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/modelcatalog"
-	"dintal.io/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 )
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
 	PilotTenant        string
+	ActionArtifacts    *pipeline.FilePipelineArtifactStore
 	OSDK               *osdk.Runtime
 	OSDKDemoTenant     string
 	LogicRuntime       *logicruntime.Runtime
@@ -71,6 +74,7 @@ type Deps struct {
 	OntologyDesign     *ontologydesign.Service
 	SceneViews         *sceneview.Service
 	ObjectSets         *objectset.Service
+	OAG                foundryoag.Client
 	GraphReasoning     *graphreasoning.Service
 	EntityWorkbench    *entityworkbench.EntityWorkbenchService
 	DataSource         *foundrydatasupply.DataSourceService
@@ -147,7 +151,7 @@ func (deps Deps) GraphService() *graphreasoning.Service {
 		svc = svc.WithAssets(deps.Functions, deps.LogicAssets)
 	}
 	if deps.Functions != nil || deps.LogicRuntime != nil {
-		svc = svc.WithEvaluator(graphEvaluator{functions: deps.Functions, runtime: deps.LogicRuntime})
+		svc = svc.WithEvaluator(graph.Evaluator{Functions: deps.Functions, Runtime: deps.LogicRuntime})
 	}
 	return svc
 }
@@ -233,6 +237,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("POST /api/cognitive/graph-reasoning/graphs", s.handleGraphInstances)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/nodes", s.handleGraphNodeSearch)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/neighborhood", s.handleGraphNeighborhood)
+	mux.HandleFunc("GET /api/cognitive/graph-reasoning/scenario-inputs", s.handleGraphScenarioInputs)
 	mux.HandleFunc("GET /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("POST /api/cognitive/object-sets", s.handleObjectSets)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
@@ -256,6 +261,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/business-map/relations", s.handleBusinessMapRelations)
 	mux.HandleFunc("/api/cognitive/business-map/logics", s.handleBusinessMapLogics)
 	mux.HandleFunc("/api/cognitive/business-map/actions", s.handleBusinessMapActions)
+	mux.HandleFunc("POST /api/cognitive/oag/query", s.handleOAGQuery)
 	mux.HandleFunc("/api/cognitive/graph/traverse", s.handleGraphTraverse)
 	mux.HandleFunc("/api/cognitive/vocabulary/summary", s.handleVocabularySummary)
 	mux.HandleFunc("/api/cognitive/vocabulary", s.handleVocabulary)

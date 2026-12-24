@@ -4,22 +4,18 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"os"
-	"path/filepath"
 	"strings"
 
 	"dintal.io/harvest/aip/km"
 	"dintal.io/harvest/aip/km/ragflow"
 	"dintal.io/harvest/foundry/pipeline"
-
-	_ "modernc.org/sqlite"
 )
 
 type kmRuntimeConfig struct {
 	Provider       string
 	RagflowBaseURL string
 	RagflowAPIKey  string
-	BindingDBPath  string
+	BindingDB      *sql.DB
 }
 
 // buildKnowledgeRAGRegistry 构造 km 运行时适配器注册表。
@@ -36,19 +32,12 @@ func buildKnowledgeRAGRegistry(ctx context.Context, cfg kmRuntimeConfig) (pipeli
 	if cfg.RagflowBaseURL == "" || cfg.RagflowAPIKey == "" {
 		return nil, fmt.Errorf("ragflow knowledge provider requires base url and api key")
 	}
-	if cfg.BindingDBPath == "" {
-		return nil, fmt.Errorf("ragflow knowledge provider requires binding db path")
+	if cfg.BindingDB == nil {
+		return nil, fmt.Errorf("Supabase binding store required")
 	}
-	if err := os.MkdirAll(filepath.Dir(cfg.BindingDBPath), 0o750); err != nil {
-		return nil, fmt.Errorf("km binding db dir: %w", err)
-	}
-	db, err := sql.Open("sqlite", cfg.BindingDBPath)
-	if err != nil {
-		return nil, fmt.Errorf("km binding db open: %w", err)
-	}
+	db := cfg.BindingDB
 	bindings, err := ragflow.NewBindingStore(ctx, db)
 	if err != nil {
-		db.Close()
 		return nil, fmt.Errorf("km binding store: %w", err)
 	}
 	store := ragflow.NewStore(cfg.RagflowBaseURL, cfg.RagflowAPIKey, bindings)

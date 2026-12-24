@@ -3,16 +3,17 @@ package datasupply
 import (
 	"context"
 	"database/sql"
-	"dintal.io/harvest/foundry/snapshot"
-	platformerrors "dintal.io/harvest/platform/errors"
 	"fmt"
 	"time"
+
+	"dintal.io/harvest/foundry/snapshot"
+	platformerrors "dintal.io/harvest/platform/errors"
 )
 
 // --- T-005 数据供给页面后端 ---
 
 // DataSupplyStore 数据源注册表持久化接口。
-// 生产注入 PostgreSQL / SQLite 实现；测试可喂内存实现。
+// 生产注入 Supabase 实现；测试可喂内存实现。
 type DataSupplyStore interface {
 	ListAll(ctx context.Context) ([]*DataSourceRecord, error)
 	GetByID(ctx context.Context, id string) (*DataSourceRecord, error)
@@ -29,7 +30,7 @@ type DataSourceRecord struct {
 	ID           string             `json:"id"`
 	Name         string             `json:"name"`
 	Category     string             `json:"category"`            // db/api/mq/file
-	Type         string             `json:"type"`                // mysql/pgsql/rest/kafka/s3...
+	Type         string             `json:"type"`                // supabase/rest/kafka/s3...
 	Level        string             `json:"level"`               // readwrite/read/schema
 	Status       string             `json:"status"`              // ok/err/pending
 	Connection   map[string]any     `json:"connection"`          // host/port/database or base_url etc
@@ -412,8 +413,7 @@ func friendlyTime(t time.Time) string {
 }
 
 // parseTimeCol 把 created_at/updated_at 列读成 time.Time。
-// 兼容 SQLite/MySQL 驱动未开 parseTime 时返回的字符串，以及 NULL。
-// 尝试多种常见格式：RFC3339、SQLite 默认、MySQL DATETIME。
+// 接受数据源中按不同时间格式编码的值。
 func parseTimeCol(v sql.NullString) time.Time {
 	if !v.Valid || v.String == "" {
 		return time.Time{}

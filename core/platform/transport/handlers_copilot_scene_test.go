@@ -1,19 +1,18 @@
 package transport
 
 import (
-	"database/sql"
 	"encoding/json"
 	"reflect"
 	"strings"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
 )
 
 func TestCopilotScenePublishedEvidence(t *testing.T) {
@@ -21,14 +20,15 @@ func TestCopilotScenePublishedEvidence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
 	snap := snapshot.NewLive(m)
-	views, err := sceneview.New(t.Context(), db, "sqlite", snap)
+	views, err := sceneview.New(t.Context(), db, snap)
 	if err != nil {
 		t.Fatal(err)
 	}

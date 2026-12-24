@@ -8,41 +8,39 @@ import (
 	"testing"
 	"time"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/postgres"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func TestSets(t *testing.T) {
 	ctx := context.Background()
-	db, err := sqlite.Open(ctx, ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	if err = sqlite.Migrate(ctx, db); err != nil {
+	if err = supabase.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
 	checkSets(t, db)
 }
-func TestPostgresSets(t *testing.T) {
-	dsn := os.Getenv("OSS_TEST_POSTGRES")
-	if dsn == "" {
-		t.Skip("isolated test database required")
+func TestSupabaseScale(t *testing.T) {
+	if os.Getenv("OSS_TEST_MILLION") != "1" {
+		t.Skip("optional scale test")
 	}
-	db, err := postgres.Open(context.Background(), dsn)
+	db, err := testsupabase.Open(t, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
-	db.SetMaxOpenConns(1)
-	if _, err = db.Exec(`CREATE TEMP TABLE entity(id TEXT PRIMARY KEY,tenant_id TEXT,entity_type TEXT,props JSONB,identity_fields JSONB,lifecycle_state TEXT);CREATE TEMP TABLE entity_relation(relation_id TEXT,tenant_id TEXT,from_entity_id TEXT,to_entity_id TEXT,relation_type TEXT,lifecycle_state TEXT,review_state TEXT); SET search_path TO pg_temp`); err != nil {
+	if err = supabase.Migrate(t.Context(), db); err != nil {
 		t.Fatal(err)
 	}
-	checkSets(t, db)
 	if os.Getenv("OSS_TEST_MILLION") == "1" {
 		if _, err = db.Exec(`INSERT INTO entity(id,tenant_id,entity_type,props,lifecycle_state) SELECT 'm'||i,'scale','Firm',jsonb_build_object('amount',i),'active' FROM generate_series(1,1000000) AS i; ANALYZE entity`); err != nil {
 			t.Fatal(err)

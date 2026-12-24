@@ -72,10 +72,78 @@
           </table>
         </div>
         <p v-else class="empty">此分类下暂无资产。可在对应定义目录中使用「分组」添加成员。</p>
-        <ListPagination v-bind="memberPage.controls" label="分组成员分页" />
+        <div class=" pager-pin">
+          <ListPagination v-bind="memberPage.controls" label="分组成员分页" />
+        </div>
       </main>
-      <div v-else class="empty groups-empty" role="status">
-        {{ loading ? '正在读取分组…' : groups.length ? '请选择左侧分组查看关联定义。' : '当前工作区暂无资产分组，可点击右上角「＋ 新建分组」按业务主题组织模型。' }}
+      <div v-else-if="loading" class="empty groups-empty" role="status">正在读取分组…</div>
+      <div v-else-if="groups.length" class="empty groups-empty" role="status">请选择左侧分组查看关联定义。</div>
+      <div v-else class="groups-onboarding">
+        <div class="onboard-panel">
+          <div class="onboard-head">
+            <h2>按业务域初始化资产分组</h2>
+            <span>一个本体定义可同时归属多个业务主题分组，删除分组不会影响底层正式契约</span>
+          </div>
+          <div class="starter-list">
+            <div v-for="tpl in starterTemplates" :key="tpl.name" class="starter-card">
+              <div class="starter-copy">
+                <strong>{{ tpl.name }}</strong>
+                <p>{{ tpl.description }}</p>
+              </div>
+              <button type="button" class="btn primary" :disabled="saving" @click="quickCreateStarter(tpl)">
+                一键创建
+              </button>
+            </div>
+          </div>
+
+          <div class="onboard-rules-box">
+            <h3>分组治理与引用规则</h3>
+            <ul>
+              <li><b>正交多维归集</b>：同一对象类型（如企业主体）可同时加入「授信尽调」「贷后监控」等多个分组，不改变其唯一 Schema 归属。</li>
+              <li><b>筛选联动</b>：创建分组并添加成员后，可在函数、术语与对象目录按分组快速过滤业务子域。</li>
+              <li><b>无损解绑</b>：移除分组仅解除目录标签映射，绝不级联删除任何正式或草稿本体定义。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="onboard-aside" aria-label="当前工作区待归组资产盘点">
+          <h2>当前工作区可归组资产盘点</h2>
+          <p class="sub">创建分组后，可在任意对象、关系、函数或规则详情页点击「分组」标签完成多维归集。</p>
+          <div class="inventory-grid">
+            <router-link
+              v-for="asset in workspaceInventory"
+              :key="asset.label"
+              class="inv-tile"
+              :to="asset.to"
+            >
+              <span>{{ asset.label }}</span>
+              <strong>{{ asset.count }}</strong>
+              <small>{{ asset.hint }} →</small>
+            </router-link>
+          </div>
+
+          <div v-if="draftSummary?.entities.length" class="candidate-entities">
+            <div class="cand-head">
+              <strong>核心待归组对象预览</strong>
+              <span>共 {{ draftSummary.entities.length }} 类</span>
+            </div>
+            <div class="cand-rows">
+              <router-link
+                v-for="ent in draftSummary.entities.slice(0, 6)"
+                :key="ent.key"
+                class="cand-row"
+                :to="{ name: 'CognitiveOntologyDesign', query: { ...scope, category: 'entity', copilotEntity: ent.key } }"
+              >
+                <span class="cand-name">
+                  <OntologyBadge :kind="ent.key" :size="18" />
+                  <b>{{ ent.label }}</b>
+                  <code>{{ ent.key }}</code>
+                </span>
+                <small>{{ ent.properties.length }} 属性</small>
+              </router-link>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
     <n-modal v-model:show="editing" preset="card" :title="editingGroup ? '维护分组' : '新建分组'" style="width:min(480px,94vw)">
@@ -100,13 +168,16 @@ import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import type { OntologyResourceKind } from '../composables/objectTone'
 import { useLocalList } from '../composables/useLocalList'
-import { resourceCountsKey } from '../composables/ontologyNavigation'
-import { computed, inject, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { definitionCountsKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
+import { computed, inject, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { NButton, NInput, NModal, useDialog } from 'naive-ui'
 import AssetGroups from '../components/AssetGroups.vue'
+import { getOntologyDraft, type OntologyDraft } from '../api/ontologyDesign.api'
 import { createGroup, deleteGroup, groupsChanged, groupScope, listGroups, updateGroup, type AssetGroup, type AssetKind, type AssetRef } from '../api/groups.api'
 const route = useRoute(), dialog = useDialog(), scope = computed(() => groupScope(route.query))
+const defCounts = inject(definitionCountsKey)
+const draftSummary = shallowRef<OntologyDraft>()
 const groups = ref<AssetGroup[]>([]), selectedID = ref(''), search = ref(''), loading = ref(false), error = ref(''), saving = ref(false), saveError = ref(''), editing = ref(false), editingGroup = ref<AssetGroup | null>(null), kind = ref<AssetKind | 'all'>('all')
 const form = reactive({ name: '', description: '' })
 const tabs: Array<{ kind: AssetKind | 'all'; name: string }> = [
@@ -145,12 +216,74 @@ function memberRoute(m: AssetRef) {
   return { name: names[m.kind], query: { ...scope.value, group: selected.value?.id, ...(extra[m.kind] || {}) } }
 }
 const counts = inject(resourceCountsKey)
+const starterTemplates = [
+  {
+    name: '授信尽调核心资产',
+    description: '归集企业主体、融资与债务项、抵质押物、担保关系及授信准入行动契约。',
+  },
+  {
+    name: '风控红线与衍生核算',
+    description: '归集抵质押率 LTV 计算函数、互保闭环筛查规则与异人复核门禁逻辑。',
+  },
+  {
+    name: '智能体协同与旅程契约',
+    description: '归集材料提取提案、上下文只读白名单与多阶段业务旅程定义。',
+  },
+]
+const workspaceInventory = computed(() => {
+  const d = draftSummary.value
+  return [
+    { label: '对象类型', count: d ? String(d.entities.length) : '—', hint: '浏览对象定义', to: { name: 'CognitiveOntologyDesign', query: { ...scope.value, category: 'entity' } } },
+    { label: '关系类型', count: d ? String(d.relations.length) : '—', hint: '浏览关联契约', to: { name: 'CognitiveOntologyDesign', query: { ...scope.value, category: 'relation' } } },
+    { label: '行动类型', count: d ? String(d.actions?.length ?? 0) : '—', hint: '浏览写回动作', to: { name: 'CognitiveBusinessMap', query: { ...scope.value, page: 'actions' } } },
+    { label: '业务方案与旅程', count: d ? String((d.blueprints?.length ?? 0) + (d.journeys?.length ?? 0)) : '—', hint: '打开方案设计', to: { name: 'CognitiveSolutionDesigner', query: scope.value } },
+  ]
+})
 watch([groups, loading, error], () => {
   if (counts) counts.groups = loading.value || error.value ? undefined : groups.value.length
 })
 let requestID = 0
 onBeforeUnmount(() => { requestID++ })
-async function load() { const id = ++requestID; loading.value = true; error.value = ''; try { const result = await listGroups(scope.value); if (id === requestID) groups.value = result.items } catch (e) { if (id === requestID) { groups.value = []; error.value = String(e instanceof Error ? e.message : e) } } finally { if (id === requestID) loading.value = false } }
+async function load() {
+  const id = ++requestID
+  loading.value = true
+  error.value = ''
+  try {
+    const [result, draftRes] = await Promise.allSettled([listGroups(scope.value), getOntologyDraft()])
+    if (id !== requestID) return
+    if (draftRes.status === 'fulfilled') {
+      draftSummary.value = draftRes.value
+      syncOntologyDraftCounts(draftRes.value, defCounts, counts)
+    }
+    if (result.status === 'fulfilled') {
+      groups.value = result.value.items
+    } else {
+      throw result.reason
+    }
+  } catch (e) {
+    if (id === requestID) {
+      groups.value = []
+      error.value = String(e instanceof Error ? e.message : e)
+    }
+  } finally {
+    if (id === requestID) loading.value = false
+  }
+}
+async function quickCreateStarter(tpl: { name: string; description: string }) {
+  if (saving.value) return
+  saving.value = true
+  error.value = ''
+  try {
+    const created = await createGroup(scope.value, tpl)
+    selectedID.value = created.id
+    groupsChanged()
+    await load()
+  } catch (e) {
+    error.value = String(e instanceof Error ? e.message : e)
+  } finally {
+    saving.value = false
+  }
+}
 function edit(g?: AssetGroup) { editingGroup.value = g || null; form.name = g?.name || ''; form.description = g?.description || ''; saveError.value = ''; editing.value = true }
 async function save() { saving.value = true; saveError.value = ''; try { const g = editingGroup.value ? await updateGroup(scope.value, editingGroup.value.id, { ...form, revision: editingGroup.value.revision }) : await createGroup(scope.value, form); selectedID.value = g.id; editing.value = false; groupsChanged(); await load() } catch (e) { saveError.value = String(e instanceof Error ? e.message : e) } finally { saving.value = false } }
 function remove() { const g = editingGroup.value; if (!g) return; dialog.warning({ title: '移除分组', content: '仅移除分组及成员关联，保留所有资产定义。', positiveText: '移除', negativeText: '取消', onPositiveClick: async () => { saving.value = true; try { await deleteGroup(scope.value, g); editing.value = false; groupsChanged(); await load() } catch (e) { saveError.value = String(e instanceof Error ? e.message : e) } finally { saving.value = false } } }) }
@@ -175,6 +308,8 @@ onMounted(load)
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   container-type: inline-size;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(12px, 1.8vw, 24px);
   background: var(--soft);
@@ -236,18 +371,124 @@ h1 span {
   font-size: 12.5px;
 }
 .work {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(220px, 30%) minmax(0, 1fr);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  min-height: 440px;
-}
-.work.emptyView {
-  display: block;
   min-height: 0;
 }
+.work.emptyView {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.group-detail { min-width: 0; display: flex; flex-direction: column; }
+.pager-pin { margin-top: auto; border-top: 1px solid var(--border); background: var(--surface-2); }
+.groups-onboarding {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+@container (min-width: 960px) {
+  .groups-onboarding { grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr); }
+}
+.onboard-panel, .onboard-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.onboard-rules-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: grid;
+  gap: 8px;
+}
+.onboard-rules-box h3 { margin: 0; font-size: 13.5px; font-weight: 660; }
+.onboard-rules-box ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-sub);
+  line-height: 1.5;
+}
+.onboard-rules-box b { color: var(--ink-main); }
+.candidate-entities {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+.cand-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; }
+.cand-head span { font-size: 11.5px; color: var(--ink-sub); }
+.cand-rows { display: grid; gap: 6px; }
+.cand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink-main);
+}
+.cand-row:hover { border-color: var(--accent); background: var(--wash); }
+.cand-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.cand-name b { font-size: 12.5px; font-weight: 630; }
+.cand-row small { color: var(--ink-sub); font-size: 11.5px; flex: none; }
+.onboard-head { display: grid; gap: 4px; }
+.onboard-head h2, .onboard-aside h2 { font-size: 16px; font-weight: 680; }
+.onboard-head span { font-size: 12px; color: var(--ink-sub); }
+.starter-list { display: grid; gap: 10px; }
+.starter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.starter-copy { display: grid; gap: 4px; min-width: 0; }
+.starter-copy strong { font-size: 14px; font-weight: 660; }
+.starter-copy p { font-size: 12.5px; color: var(--ink-sub); line-height: 1.5; }
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.inv-tile {
+  display: grid;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  text-decoration: none;
+  color: var(--ink-main);
+}
+.inv-tile:hover { border-color: var(--accent); background: var(--wash); }
+.inv-tile span { font-size: 12px; color: var(--ink-sub); }
+.inv-tile strong { font-size: 22px; font-weight: 730; line-height: 1.2; }
+.inv-tile small { font-size: 11.5px; color: var(--accent); font-weight: 600; }
 .group-rail {
   border-right: 1px solid var(--border);
   display: flex;

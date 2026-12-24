@@ -1,5 +1,6 @@
+import './supabase-preview.mjs'
 // Run from core after make check, with the development UI on loopback:5386.
-// Source setup persists datasets, so start a private API and fresh SQLite file.
+// Source setup persists datasets, so start a private API and fresh Supabase project.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -17,8 +18,7 @@ await once(listener, 'listening')
 const api = 'http://127.0.0.1:' + listener.address().port
 listener.close()
 await once(listener, 'close')
-const server = spawn('./bin/cognitive-server', ['-addr=' + new URL(api).host, '-store=sqlite',
-  '-sqlite-dsn=' + join(tmp, 'demo.sqlite'), '-pipeline-artifacts=' + join(tmp,'pipeline'),
+const server = spawn('./bin/cognitive-server', ['-addr=' + new URL(api).host,
   '-document-extractor=disabled', '-llm-config=' + join(tmp, 'absent.yml'),
   '-model-pack=ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml'],
   { env: { ...process.env, COGNITIVE_AUTH_MODE: 'disabled' }, stdio: ['ignore','ignore','pipe'] })

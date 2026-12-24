@@ -243,6 +243,9 @@ export interface ChangeProposalRecord {
   adjudication_note?: string
   applied_object_id?: string
   applied_version?: number
+  command_id?: string
+  log_id?: string
+  tx_seq?: number
   created_at: string
   adjudicated_at?: string
 }
@@ -439,7 +442,12 @@ export const operationalApi = {
   acceptProposal(proposalId: string, note: string, persona?: SandboxActorPersona | null) {
     return requestJson<ChangeProposalRecord>(
       `/api/operational/proposals/${encodeURIComponent(proposalId)}/accept`,
-      { method: 'POST', body: JSON.stringify({ note }) },
+      {
+        method: 'POST',
+        // The same immutable proposal can only be approved once per reviewer.
+        headers: { 'Idempotency-Key': `approve:${proposalId}` },
+        body: JSON.stringify({ note })
+      },
       persona
     )
   },

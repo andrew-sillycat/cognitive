@@ -118,6 +118,6 @@ Workspace 是认知平台的**治理/认知隔离单元**:一个用户可创建�
 对照当前实现,以下为需补齐项:
 
 1. **路由命名**:当前实现是单数 `POST /api/workspace`(`handlers_workspace.go`)。本契约按集合语义用复数 `/api/workspaces`,与 overview 对齐。实现需重命名或加别名。
-2. **数据模型缺字段**:`dintal-ontology/store/workspace.Workspace` 现有 `id/name/description/status/created_at/updated_at`,**缺 `goal` / `purpose` / `owner_id` / `org_id`**。需加列并迁移(sqlite + mysql 两套 store)。
+2. **数据模型缺字段**:`dintal-ontology/store/workspace.Workspace` 现有 `id/name/description/status/created_at/updated_at`,**缺 `goal` / `purpose` / `owner_id` / `org_id`**。需在 Supabase 工作空间表加列并验证迁移。
 3. **身份接入**:`WorkspaceService.Create` 现为 `Create(ctx, name, description)`,未取身份。需从 `X-User-Id` 派生 owner 写入(transport 侧已具备 `UserID(ctx)` / `OrgID(ctx)` 读取,见身份中间件)。
 4. **scope 派生 + 成员表**:`joined` / `organization` scope 依赖成员关系表(`workspace_member`),当前无。overview 落地时补,不在本创建契约范围。

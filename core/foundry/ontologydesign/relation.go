@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Apply the extended relation fields as a patch over the original definition.

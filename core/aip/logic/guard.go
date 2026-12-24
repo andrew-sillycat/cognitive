@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LogicGuard evaluates governance Logic that explicitly governs an Action or

@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"dintal.io/harvest/fde/review"
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 type mockStore struct {

@@ -2,15 +2,15 @@ package factory
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	fdeworkspace "dintal.io/harvest/fde/workspace"
-	"dintal.io/ontology/store/workspace"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 )
 
 func TestFactoryPackImportProjectsCandidatesIntoDraft(t *testing.T) {
@@ -29,12 +29,13 @@ func TestFactoryPackImportProjectsCandidatesIntoDraft(t *testing.T) {
 	writePackJSON(t, filepath.Join(packDir, "ontology", "journey_templates.json"), map[string]any{"templates": []any{map[string]any{"journey_type": "contract_review", "name": "合同评审 Journey"}}})
 	writePackJSON(t, filepath.Join(packDir, "knowledge", "rules.json"), map[string]any{"rules": []any{map[string]any{"id": "R-1", "name": "金额校验"}}})
 
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}

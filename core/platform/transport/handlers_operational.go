@@ -6,12 +6,16 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"slices"
 	"sort"
 	"strings"
 
+	"dintal.io/harvest/foundry/logicassets"
+	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
+	"dintal.io/harvest/platform/opstatus"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // headerBranchOrgID 仅在本地 trusted_header 模式（无 OIDC Principal）下标识支行机构；
@@ -54,6 +58,12 @@ func (s *server) handleOperational(w http.ResponseWriter, r *http.Request) {
 		s.handleOperationalArtifacts(w, r, parts[1:])
 	case "issues":
 		s.handleOperationalIssues(w, r, parts[1:])
+	case "terminations":
+		if r.Method != http.MethodPost || len(parts) != 1 {
+			writeJSONStatus(w, 404, map[string]string{"error": "unknown termination operation"})
+			return
+		}
+		s.submitTermination(w, r)
 	case "proposals":
 		s.handleOperationalProposals(w, r, parts[1:])
 	case "telemetry":
@@ -235,7 +245,7 @@ func (s *server) handleOperationalArtifacts(w http.ResponseWriter, r *http.Reque
 	}
 	if len(tail) == 2 && tail[1] == "verify" && r.Method == http.MethodPost {
 		principal, ok := authn.PrincipalFromContext(r.Context())
-		if !ok || principal.Subject == "" || principal.OrgID == "" || principal.TenantID == "" || !hasFactoryPermission(r, "factory:read") {
+		if !ok || !humanCaseActor(principal) || principal.OrgID == "" || principal.TenantID == "" || !hasFactoryPermission(r, "factory:read") {
 			writeJSONStatus(w, 403, map[string]string{"error": "authenticated reviewer required"})
 			return
 		}
@@ -550,6 +560,10 @@ func (s *server) handleOperationalProposals(w http.ResponseWriter, r *http.Reque
 
 	if len(tail) == 2 && r.Method == http.MethodPost {
 		proposalID := tail[0]
+		if tail[1] == "accept" && s.deps.PilotTenant != "" && resolveAuthenticatedTenant(r, "") == s.deps.PilotTenant {
+			s.acceptPilotAction(w, r, proposalID)
+			return
+		}
 		var body struct {
 			TenantID          string `json:"tenant_id"`
 			AdjudicatedByKind string `json:"adjudicated_by_kind"`
@@ -565,6 +579,10 @@ func (s *server) handleOperationalProposals(w http.ResponseWriter, r *http.Reque
 
 		switch tail[1] {
 		case "accept":
+			if tenantID != "" && tenantID == s.deps.PilotTenant {
+				writeJSONStatus(w, 403, map[string]string{"error": "请使用指定复核人的身份提交"})
+				return
+			}
 			res, err := s.deps.Operational.AcceptAndApplyProposal(r.Context(), tenantID, proposalID, actorKind, actorID, body.Note)
 			if err != nil {
 				writeOperationalError(w, err)
@@ -583,6 +601,94 @@ func (s *server) handleOperationalProposals(w http.ResponseWriter, r *http.Reque
 		}
 	}
 	writeJSONStatus(w, http.StatusNotFound, map[string]string{"error": "unknown operational proposal action"})
+}
+
+func humanCaseActor(p authn.Principal) bool {
+	return p.Subject != "" && !p.HasRole("ROLE_AGENT") && !p.HasRole("ROLE_SYSTEM_PIPELINE") && !p.HasRole("ROLE_PIPELINE_WORKER")
+}
+
+func (s *server) submitTermination(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
+	p, ok := authn.PrincipalFromContext(r.Context())
+	scope := sceneview.Scope{Tenant: p.TenantID, Org: p.OrgID, User: p.Subject}
+	if !ok || !humanCaseActor(p) || s.deps.PilotTenant == "" || p.TenantID != s.deps.PilotTenant || p.OrgID == "" || !hasFactoryPermission(r, "factory:read") || !canExecuteScene(r, scope) {
+		writeOperationalError(w, operational.ErrProposalWriteGateRequired)
+		return
+	}
+	if s.deps.SceneViews == nil || s.deps.ActionArtifacts == nil {
+		writeJSONStatus(w, 503, map[string]string{"error": "行动复核服务未就绪"})
+		return
+	}
+	var in sceneview.TerminationRequest
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
+	dec.DisallowUnknownFields()
+	if dec.Decode(&in) != nil || dec.Decode(new(any)) != io.EOF {
+		writeJSONStatus(w, 400, map[string]string{"error": "解除参数无效"})
+		return
+	}
+	if !p.AllowsAction(in.Action, in.Type, in.ID) {
+		writeOperationalError(w, operational.ErrProposalWriteGateRequired)
+		return
+	}
+	id, err := s.deps.SceneViews.SubmitTermination(r.Context(), s.deps.Operational, scope, in)
+	if err != nil {
+		writeOperationalError(w, err)
+		return
+	}
+	writeJSONStatus(w, http.StatusAccepted, map[string]string{"proposal_id": id, "status": "PENDING_APPROVAL"})
+}
+
+func (s *server) acceptPilotAction(w http.ResponseWriter, r *http.Request, id string) {
+	w.Header().Set("Cache-Control", "no-store")
+	principal, ok := authn.PrincipalFromContext(r.Context())
+	if !ok || !humanCaseActor(principal) || principal.TenantID != s.deps.PilotTenant || principal.OrgID == "" || !hasFactoryPermission(r, "factory:read") || !(slices.Contains(principal.Permissions, "scene:execute") || slices.Contains(principal.Permissions, "actions:execute")) {
+		writeJSONStatus(w, 403, map[string]string{"error": "当前身份无权复核行动"})
+		return
+	}
+	if s.deps.SceneViews == nil || s.deps.ActionArtifacts == nil || s.deps.LogicRuntime == nil {
+		writeJSONStatus(w, 503, map[string]string{"error": "行动复核服务未就绪"})
+		return
+	}
+	var body struct {
+		CommandID string `json:"command_id"`
+		Key       string `json:"idempotency_key"`
+		Note      string `json:"note"`
+	}
+	if r.Body != nil && r.ContentLength != 0 {
+		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64<<10))
+		dec.DisallowUnknownFields()
+		if dec.Decode(&body) != nil || dec.Decode(new(any)) != io.EOF {
+			writeJSONStatus(w, 400, map[string]string{"error": "复核仅接受命令标识和意见"})
+			return
+		}
+	}
+	command := body.CommandID
+	for _, v := range append(r.Header.Values("Idempotency-Key"), body.Key) {
+		if v == "" {
+			continue
+		}
+		if command != "" && v != command {
+			writeJSONStatus(w, 400, map[string]string{"error": "命令标识不一致"})
+			return
+		}
+		command = v
+	}
+	if command == "" {
+		writeJSONStatus(w, 400, map[string]string{"error": "缺少命令标识"})
+		return
+	}
+	cmd := operational.ActionCommand{Authorize: principal.AllowsAction, Tenant: principal.TenantID, Org: principal.OrgID, Actor: principal.Subject, ProposalID: id, CommandID: command, Note: body.Note}
+	res, err := s.deps.SceneViews.AcceptAction(r.Context(), s.deps.Operational, cmd, s.deps.ActionArtifacts, func(reader *logicassets.Reader) sceneview.CheckEvaluator { return sceneEvaluator{s, reader} })
+	switch {
+	case err == nil:
+		writeJSONStatus(w, 200, res)
+	case errors.Is(err, operational.ErrCaseChanged), errors.Is(err, sceneview.ErrDrift), errors.Is(err, sceneview.ErrNotFound), errors.Is(err, sceneview.ErrConflict):
+		writeJSONStatus(w, 409, map[string]string{"error": sceneview.ErrDrift.Error()})
+	case errors.Is(err, sceneview.ErrInvalid):
+		writeJSONStatus(w, 422, map[string]string{"error": "核定参数或发布定义无效"})
+	default:
+		writeOperationalError(w, err)
+	}
 }
 
 func decodeOptionalJSONBody(r *http.Request, dst any) error {
@@ -649,32 +755,13 @@ func resolveAuthenticatedActor(r *http.Request, fallbackKind, fallbackID string)
 }
 
 func writeOperationalError(w http.ResponseWriter, err error) {
-	switch {
-	case errors.Is(err, operational.ErrCaseNotFound):
-		writeJSONStatus(w, http.StatusNotFound, map[string]string{"error": err.Error()})
-	case errors.Is(err, operational.ErrAlreadyExists),
-		errors.Is(err, operational.ErrProposalStateConflict),
-		errors.Is(err, operational.ErrCaseSealed),
-		errors.Is(err, operational.ErrCaseSealBlocked):
-		writeJSONStatus(w, http.StatusConflict, map[string]string{"error": err.Error()})
-	case errors.Is(err, operational.ErrSoDViolation),
-		errors.Is(err, operational.ErrCrossBranchAccessDenied),
-		errors.Is(err, operational.ErrHumanAdjudicationRequired),
-		errors.Is(err, operational.ErrWaiverUnauthorized),
-		errors.Is(err, operational.ErrProposalWriteGateRequired),
-		errors.Is(err, operational.ErrOperationalObjectInDomainGate):
-		writeJSONStatus(w, http.StatusForbidden, map[string]string{"error": err.Error()})
-	case errors.Is(err, operational.ErrValidation),
-		errors.Is(err, operational.ErrFiveAnchorsRequired),
-		errors.Is(err, operational.ErrArtifactInvalidOrUnauthorized),
-		errors.Is(err, operational.ErrMaterialCatalogViolation),
-		errors.Is(err, operational.ErrThreeLayerMitigationRequired):
-		writeJSONStatus(w, http.StatusUnprocessableEntity, map[string]string{"error": err.Error()})
-	default:
-		// Minor 6: 非预期底层存储/SQL 错误返回 500 并隐藏数据库内部错误详情。
+	status := opstatus.Code(err)
+	if status == http.StatusInternalServerError {
 		log.Printf("operational handler internal error: %v", err)
-		writeJSONStatus(w, http.StatusInternalServerError, map[string]string{"error": "internal operational service error"})
+		writeJSONStatus(w, status, map[string]string{"error": "internal operational service error"})
+		return
 	}
+	writeJSONStatus(w, status, map[string]string{"error": err.Error()})
 }
 
 func firstNonEmptyOp(values ...string) string {

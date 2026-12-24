@@ -378,7 +378,7 @@
                         <div class="anc-hash">指纹: <code>{{ anc.content_hash }}</code></div>
                       </div>
                     </div>
-                    <div v-else class="anc-missing">未附五锚点（高风险域审定将自动拦截）</div>
+                    <div v-else class="anc-missing">暂无原文定位。复核提交时，系统会校验原件与拟变更内容。</div>
                   </div>
                 </div>
 
@@ -559,12 +559,12 @@
                   <span>采集 / 到期:</span>
                   <span>{{ formatTime(art.collected_at) }} ⟶ {{ art.expires_at ? formatTime(art.expires_at) : '长期有效' }}</span>
                 </div>
-                <div v-if="overview?.operational_spec.case_policy?.required_materials?.includes(art.material_code)" class="art-row">
+                <div v-if="overview && (overview.operational_spec.case_policy?.required_materials?.includes(art.material_code) || overview.material_catalog?.some(m => m.code === art.material_code))" class="art-row">
                   <span v-if="art.metadata?.verified_by && art.metadata.verified_by === dossier.case.reviewer_actor_id">
                     复核人 {{ art.metadata.verified_by }} · {{ formatTime(art.metadata.verified_at) }}
                   </span>
                   <template v-else>
-                    <span>必需材料 · 待指定复核人核验</span>
+                    <span>待指定复核人核验</span>
                     <button
                       v-if="overview.oidc_verified && overview.caller_user_id === dossier.case.reviewer_actor_id && dossier.case.status !== 'Sealed'"
                       type="button"
@@ -1255,14 +1255,16 @@ async function handleAcceptProposal(proposalId: string) {
   try {
     const accepted = await operationalApi.acceptProposal(
       proposalId,
-      '五锚点哈希与证面回读核对无误，准予入库',
+      '同意按提案核定值办理',
       effectivePersona.value
     )
     await loadDossier(targetCaseId)
     notify(
       'ok',
       `提案 ${accepted.id} 已审定并写入领域库`,
-      `单次写凭证已消费，落库对象 ID: ${accepted.applied_object_id} (版本 v${accepted.applied_version})`,
+      accepted.log_id
+        ? `对象 ${accepted.applied_object_id} · 版本 ${accepted.applied_version} · 提交序号 ${accepted.tx_seq} · 日志 ${accepted.log_id}`
+        : `对象 ${accepted.applied_object_id} · 版本 ${accepted.applied_version}`,
       'COMMITTED ✓'
     )
   } catch (err) {

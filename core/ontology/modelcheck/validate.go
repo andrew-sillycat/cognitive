@@ -8,7 +8,7 @@ package modelcheck
 import (
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"gopkg.in/yaml.v3"
 )
 
@@ -88,6 +88,7 @@ func ValidateModel(m *schema.OntologyModel) *ModelValidationReport {
 	checkEntities(m, logicIDs, functionIDs, materialCodes, slotIDs, report)
 	checkCapabilities(m, report)
 	checkSolutionAssets(m, report)
+	checkBlueprints(m, report)
 
 	report.OK = report.Errors == 0
 	return report

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 
 	"dintal.io/harvest/foundry/functions"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // PortValidationBindings 保留函数端口迁移至逻辑资产时的内联 ValidationDef 边界断言（无外部 ValueType 表依赖）。

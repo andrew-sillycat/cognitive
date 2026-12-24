@@ -7,76 +7,37 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // SQL 持久化存储自 cognitive/ingest_pipeline_sql_store.go 迁入 foundry/pipeline。
-// 方言常量 PipelineStoreSQLite/Postgres 是本包的稳定契约，factingestion 的 SQL
-// 任务存储直接复用（不再另设副本）。
-
-const (
-	PipelineStoreSQLite   = "sqlite"
-	PipelineStorePostgres = "postgres"
-)
-
 // SQLPipelineDefinitionStore 持久化当前可变草稿。不可变 PipelineVersion 会使用独立表，
 // 避免草稿覆盖发布制品。
 type SQLPipelineDefinitionStore struct {
-	db      *sqlutil.DB
-	dialect string
+	db *sqlutil.DB
 }
 
-func NewSQLPipelineDefinitionStore(ctx context.Context, db *sql.DB, dialect string) (*SQLPipelineDefinitionStore, error) {
+func NewSQLPipelineDefinitionStore(ctx context.Context, db *sql.DB) (*SQLPipelineDefinitionStore, error) {
 	if db == nil {
 		return nil, fmt.Errorf("pipeline definition store: db required")
 	}
-	store := &SQLPipelineDefinitionStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
+	store := &SQLPipelineDefinitionStore{db: sqlutil.Wrap(db)}
 	var ddls []string
-	switch dialect {
-	case PipelineStoreSQLite:
-		ddls = []string{`CREATE TABLE IF NOT EXISTS pipeline_definition_draft (
-			task_id TEXT PRIMARY KEY,
-			definition_json TEXT NOT NULL,
-			revision INTEGER NOT NULL,
-			updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-		)`, `CREATE TABLE IF NOT EXISTS pipeline_version (
-			task_id TEXT NOT NULL,
-			revision INTEGER NOT NULL,
-			version_json TEXT NOT NULL,
-			published_at TEXT NOT NULL,
-			PRIMARY KEY(task_id, revision)
-		)`, `CREATE TABLE IF NOT EXISTS pipeline_sample_run (
-			run_id TEXT PRIMARY KEY,
-			task_id TEXT NOT NULL,
-			revision INTEGER NOT NULL,
-			run_json TEXT NOT NULL,
-			status TEXT NOT NULL,
-			started_at TEXT NOT NULL
-		)`, `CREATE TABLE IF NOT EXISTS pipeline_production_run (
-			run_id TEXT PRIMARY KEY,
-			task_id TEXT NOT NULL,
-			revision INTEGER NOT NULL,
-			run_json TEXT NOT NULL,
-			status TEXT NOT NULL,
-			created_at TEXT NOT NULL,
-			updated_at TEXT NOT NULL
-		)`}
-	case PipelineStorePostgres:
-		ddls = []string{
-			`CREATE TABLE IF NOT EXISTS pipeline_definition_draft (
+	ddls = []string{
+		`CREATE TABLE IF NOT EXISTS pipeline_definition_draft (
 				task_id VARCHAR(191) PRIMARY KEY,
 				definition_json JSONB NOT NULL,
 				revision INT NOT NULL,
 				updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 			)`,
-			`CREATE TABLE IF NOT EXISTS pipeline_version (
+		`CREATE TABLE IF NOT EXISTS pipeline_version (
 				task_id VARCHAR(191) NOT NULL,
 				revision INT NOT NULL,
 				version_json JSONB NOT NULL,
 				published_at TIMESTAMPTZ NOT NULL,
 				PRIMARY KEY(task_id, revision)
 			)`,
-			`CREATE TABLE IF NOT EXISTS pipeline_sample_run (
+		`CREATE TABLE IF NOT EXISTS pipeline_sample_run (
 				run_id VARCHAR(191) PRIMARY KEY,
 				task_id VARCHAR(191) NOT NULL,
 				revision INT NOT NULL,
@@ -84,8 +45,8 @@ func NewSQLPipelineDefinitionStore(ctx context.Context, db *sql.DB, dialect stri
 				status VARCHAR(32) NOT NULL,
 				started_at TIMESTAMPTZ NOT NULL
 			)`,
-			`CREATE INDEX IF NOT EXISTS idx_pipeline_sample_task_started ON pipeline_sample_run(task_id, started_at)`,
-			`CREATE TABLE IF NOT EXISTS pipeline_production_run (
+		`CREATE INDEX IF NOT EXISTS idx_pipeline_sample_task_started ON pipeline_sample_run(task_id, started_at)`,
+		`CREATE TABLE IF NOT EXISTS pipeline_production_run (
 				run_id VARCHAR(191) PRIMARY KEY,
 				task_id VARCHAR(191) NOT NULL,
 				revision INT NOT NULL,
@@ -94,10 +55,7 @@ func NewSQLPipelineDefinitionStore(ctx context.Context, db *sql.DB, dialect stri
 				created_at TIMESTAMPTZ NOT NULL,
 				updated_at TIMESTAMPTZ NOT NULL
 			)`,
-			`CREATE INDEX IF NOT EXISTS idx_pipeline_production_task_created ON pipeline_production_run(task_id, created_at)`,
-		}
-	default:
-		return nil, fmt.Errorf("pipeline definition store: unsupported dialect %q", dialect)
+		`CREATE INDEX IF NOT EXISTS idx_pipeline_production_task_created ON pipeline_production_run(task_id, created_at)`,
 	}
 	for _, ddl := range ddls {
 		if _, err := db.ExecContext(ctx, ddl); err != nil {
@@ -129,15 +87,10 @@ func (s *SQLPipelineDefinitionStore) Save(ctx context.Context, taskID string, de
 		return err
 	}
 	var statement string
-	if s.dialect == PipelineStoreSQLite {
-		statement = `INSERT INTO pipeline_definition_draft(task_id, definition_json, revision, updated_at)
-			VALUES(?, ?, ?, datetime('now'))
-			ON CONFLICT(task_id) DO UPDATE SET definition_json=excluded.definition_json, revision=excluded.revision, updated_at=datetime('now')`
-	} else {
-		statement = `INSERT INTO pipeline_definition_draft(task_id, definition_json, revision, updated_at)
+
+	statement = `INSERT INTO pipeline_definition_draft(task_id, definition_json, revision, updated_at)
 			VALUES(?, ?, ?, NOW())
 			ON CONFLICT(task_id) DO UPDATE SET definition_json=EXCLUDED.definition_json, revision=EXCLUDED.revision, updated_at=NOW()`
-	}
 	if _, err := s.db.ExecContext(ctx, statement, taskID, raw, definition.Metadata.Revision); err != nil {
 		return fmt.Errorf("save pipeline definition: %w", err)
 	}
@@ -150,9 +103,7 @@ func (s *SQLPipelineDefinitionStore) SaveIfRevision(ctx context.Context, taskID 
 		return false, err
 	}
 	statement := `UPDATE pipeline_definition_draft SET definition_json = ?, revision = ?, updated_at = NOW() WHERE task_id = ? AND revision = ?`
-	if s.dialect == PipelineStoreSQLite {
-		statement = `UPDATE pipeline_definition_draft SET definition_json = ?, revision = ?, updated_at = datetime('now') WHERE task_id = ? AND revision = ?`
-	}
+
 	result, err := s.db.ExecContext(ctx, statement, raw, definition.Metadata.Revision, taskID, expectedRevision)
 	if err != nil {
 		return false, fmt.Errorf("update pipeline definition: %w", err)

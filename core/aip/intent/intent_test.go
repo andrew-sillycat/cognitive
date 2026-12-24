@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"dintal.io/harvest/aip/intent"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func buildTestSynonymIndex() *intent.SynonymIndex {

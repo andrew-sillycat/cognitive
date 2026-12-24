@@ -3,8 +3,8 @@ package transport
 import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
 	"encoding/json"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"net/http/httptest"
 	"testing"
 )

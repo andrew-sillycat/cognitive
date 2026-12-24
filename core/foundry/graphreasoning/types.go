@@ -3,10 +3,13 @@ package graphreasoning
 import (
 	"context"
 	"errors"
+	"github.com/andrew-sillycat/cognitive/core/ontology/derivation"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/scenario"
 
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/objectset"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 var ErrConflict = errors.New("子图实例已变更，请刷新后重试")
@@ -160,6 +163,8 @@ type NodeInterfaceProjection struct {
 }
 
 type NodeFunctionMetric struct {
+	basis      inputBasis
+	version    string
 	FunctionID string         `json:"functionId"`
 	Name       string         `json:"name"`
 	OutputKey  string         `json:"outputKey"`
@@ -172,6 +177,7 @@ type NodeFunctionMetric struct {
 }
 
 type NodeRuleVerdict struct {
+	basis      inputBasis
 	RuleID     string         `json:"ruleId"`
 	Name       string         `json:"name"`
 	Version    string         `json:"version"`
@@ -210,15 +216,26 @@ type Node struct {
 	CandidateActions     []NodeActionCandidate     `json:"candidateActions"`
 }
 
+// BackingSource identifies the contract and the two accepted source links.
+// These IDs allow evidence resolution, but do not assert original-document verification.
+type BackingSource struct {
+	ContractID       string `json:"contractId"`
+	SourceRelationID string `json:"sourceRelationId"`
+	TargetRelationID string `json:"targetRelationId"`
+}
+
 type Edge struct {
-	ID           string         `json:"id"`
-	RelationType string         `json:"relationType"`
-	Label        string         `json:"label"`
-	From         string         `json:"from"`
-	To           string         `json:"to"`
-	Confidence   float64        `json:"confidence"`
-	HumanOnly    bool           `json:"humanOnly"`
-	Properties   map[string]any `json:"properties"`
+	BackingSources  []BackingSource       `json:"backingSources,omitempty"`
+	Evidence        []oag.EvidenceSummary `json:"evidence,omitempty"`
+	EvidenceMissing bool                  `json:"evidenceMissing,omitempty"`
+	ID              string                `json:"id"`
+	RelationType    string                `json:"relationType"`
+	Label           string                `json:"label"`
+	From            string                `json:"from"`
+	To              string                `json:"to"`
+	Confidence      float64               `json:"confidence"`
+	HumanOnly       bool                  `json:"humanOnly"`
+	Properties      map[string]any        `json:"properties"`
 }
 
 type Subgraph struct {
@@ -241,15 +258,22 @@ type GraphAnnotation struct {
 }
 
 type SavedScenario struct {
-	ID               string                `json:"id"`
-	Name             string                `json:"name"`
-	ShockKind        string                `json:"shockKind"`
-	EntityID         string                `json:"entityId,omitempty"`
-	ObjectSet        *ObjectSetRef         `json:"objectSet,omitempty"`
-	Property         string                `json:"property,omitempty"`
-	DeltaPctBps      int64                 `json:"deltaPctBps,omitempty"`
-	ActionSimulation *ActionSimulationSpec `json:"actionSimulation,omitempty"`
-	MaxHops          int                   `json:"maxHops"`
+	CanvasOnly         bool                  `json:"canvasOnly,omitempty"`
+	ID                 string                `json:"id"`
+	Name               string                `json:"name"`
+	Preset             string                `json:"preset,omitempty"`
+	ShockKind          string                `json:"shockKind"`
+	EntityID           string                `json:"entityId,omitempty"`
+	ObjectSet          *ObjectSetRef         `json:"objectSet,omitempty"`
+	Property           string                `json:"property,omitempty"`
+	DeltaPctBps        int64                 `json:"deltaPctBps"`
+	OverrideValue      *int64                `json:"overrideValue,omitempty"`
+	RelationAnchorID   string                `json:"relationAnchorId,omitempty"`
+	RelationShock      *RelationShockSpec    `json:"relationShock,omitempty"`
+	DisabledEdgeIDs    []string              `json:"disabledEdgeIds,omitempty"`
+	ExcludedBackingIDs []string              `json:"excludedBackingIds,omitempty"`
+	ActionSimulation   *ActionSimulationSpec `json:"actionSimulation,omitempty"`
+	MaxHops            int                   `json:"maxHops"`
 }
 
 type TemplateSpec struct {
@@ -308,6 +332,7 @@ type ShockSpec struct {
 	Property      string `json:"property"`
 	DeltaPctBps   int64  `json:"deltaPctBps,omitempty"`
 	OverrideValue *int64 `json:"overrideValue,omitempty"`
+	ExpectedValue *int64 `json:"expectedValue,omitempty"`
 }
 
 type ActionSimulationSpec struct {
@@ -325,36 +350,42 @@ type FunctionRun struct {
 	ModelVersion string `json:"modelVersion"`
 }
 type QueryRequest struct {
-	AnchorID         string                `json:"anchorId,omitempty"`
-	Mode             string                `json:"mode"`
-	Preset           string                `json:"preset,omitempty"`
-	SeedIDs          []string              `json:"seedIds,omitempty"`
-	ScopeNodeIDs     []string              `json:"scopeNodeIds,omitempty"`
-	ObjectSet        *ObjectSetRef         `json:"objectSet,omitempty"`
-	SourceID         string                `json:"sourceId,omitempty"`
-	TargetID         string                `json:"targetId,omitempty"`
-	Relations        []string              `json:"relations,omitempty"`
-	Direction        string                `json:"direction,omitempty"`
-	MaxHops          int                   `json:"maxHops,omitempty"`
-	WeightField      string                `json:"weightField,omitempty"`
-	ThresholdBps     int64                 `json:"thresholdBps,omitempty"`
-	Shock            *ShockSpec            `json:"shock,omitempty"`
-	DisabledEdgeIDs  []string              `json:"disabledEdgeIds,omitempty"`
-	ActionSimulation *ActionSimulationSpec `json:"actionSimulation,omitempty"`
-	Spec             *searchSpec           `json:"-"`
+	AsOf               string                `json:"as_of,omitempty"`
+	AnchorID           string                `json:"anchorId,omitempty"`
+	Mode               string                `json:"mode"`
+	Preset             string                `json:"preset,omitempty"`
+	SeedIDs            []string              `json:"seedIds,omitempty"`
+	ScopeNodeIDs       []string              `json:"scopeNodeIds,omitempty"`
+	ObjectSet          *ObjectSetRef         `json:"objectSet,omitempty"`
+	SourceID           string                `json:"sourceId,omitempty"`
+	TargetID           string                `json:"targetId,omitempty"`
+	Relations          []string              `json:"relations,omitempty"`
+	Direction          string                `json:"direction,omitempty"`
+	MaxHops            int                   `json:"maxHops,omitempty"`
+	WeightField        string                `json:"weightField,omitempty"`
+	ThresholdBps       int64                 `json:"thresholdBps,omitempty"`
+	Shock              *ShockSpec            `json:"shock,omitempty"`
+	RelationShock      *RelationShockSpec    `json:"relationShock,omitempty"`
+	ExcludedBackingIDs []string              `json:"excludedBackingIds,omitempty"`
+	DisabledEdgeIDs    []string              `json:"disabledEdgeIds,omitempty"`
+	ActionSimulation   *ActionSimulationSpec `json:"actionSimulation,omitempty"`
+	Spec               *searchSpec           `json:"-"`
 }
 
 type QueryResponse struct {
-	Baseline    *BaselineInfo      `json:"baseline,omitempty"`
-	FunctionRun *FunctionRun       `json:"functionRun,omitempty"`
-	Mode        string             `json:"mode"`
-	Graph       Subgraph           `json:"graph"`
-	Paths       []PathResult       `json:"paths"`
-	Cycles      []CycleResult      `json:"cycles"`
-	Penetration *PenetrationReport `json:"penetration,omitempty"`
-	Simulation  *SimulationReport  `json:"simulation,omitempty"`
-	Truncated   bool               `json:"truncated"`
-	Warnings    []string           `json:"warnings"`
+	DisplayTruncated     bool               `json:"displayTruncated"`
+	DependencyIncomplete bool               `json:"dependencyIncomplete"`
+	AsOf                 string             `json:"as_of,omitempty"`
+	Baseline             *BaselineInfo      `json:"baseline,omitempty"`
+	FunctionRun          *FunctionRun       `json:"functionRun,omitempty"`
+	Mode                 string             `json:"mode"`
+	Graph                Subgraph           `json:"graph"`
+	Paths                []PathResult       `json:"paths"`
+	Cycles               []CycleResult      `json:"cycles"`
+	Penetration          *PenetrationReport `json:"penetration,omitempty"`
+	Simulation           *SimulationReport  `json:"simulation,omitempty"`
+	Truncated            bool               `json:"truncated"`
+	Warnings             []string           `json:"warnings"`
 }
 
 type PathResult struct {
@@ -472,19 +503,25 @@ type ActionProposal struct {
 }
 
 type SimulationStageSnapshot struct {
-	Stage                   string `json:"stage"`
-	Label                   string `json:"label"`
-	Applied                 bool   `json:"applied"`
-	ApplicableFacilityCount int    `json:"applicableFacilityCount"`
-	AtRiskExposureFen       int64  `json:"atRiskExposureFen"`
-	TotalCollateralFen      int64  `json:"totalCollateralFen"`
-	TotalShortfallFen       int64  `json:"totalShortfallFen"`
-	AggregateLtvBps         int64  `json:"aggregateLtvBps"`
-	FacilityBreachCount     int    `json:"facilityBreachCount"`
-	RuleViolationCount      int    `json:"ruleViolationCount"`
+	Changes                 []scenario.Change            `json:"changes,omitempty"`
+	Derivation              *derivation.DerivationRecord `json:"derivation,omitempty"`
+	State                   string                       `json:"state"`
+	Stage                   string                       `json:"stage"`
+	Label                   string                       `json:"label"`
+	Applied                 bool                         `json:"applied"`
+	CycleAmplified          bool                         `json:"cycleAmplified"`
+	CycleCount              int                          `json:"cycleCount"`
+	ApplicableFacilityCount int                          `json:"applicableFacilityCount"`
+	AtRiskExposureFen       int64                        `json:"atRiskExposureFen"`
+	TotalCollateralFen      int64                        `json:"totalCollateralFen"`
+	TotalShortfallFen       int64                        `json:"totalShortfallFen"`
+	AggregateLtvBps         int64                        `json:"aggregateLtvBps"`
+	FacilityBreachCount     int                          `json:"facilityBreachCount"`
+	RuleViolationCount      int                          `json:"ruleViolationCount"`
 }
 
 type SimulationReport struct {
+	State                  string                    `json:"state"`
 	ReadOnly               bool                      `json:"readOnly"`
 	ShockSummary           string                    `json:"shockSummary"`
 	ActionSummary          string                    `json:"actionSummary,omitempty"`

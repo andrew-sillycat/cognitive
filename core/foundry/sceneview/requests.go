@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 const reserveRequestSQL = `INSERT INTO scene_view_action_request
@@ -47,6 +47,10 @@ func (pub *Published) plan(id string) (actionPlan, error) {
 }
 
 func (pub *Published) factsDigest(ctx context.Context, db sqlutil.Executor, detail Detail, plan actionPlan, dd *operational.DDCase) (string, error) {
+	if dd != nil && plan.definition.ID == confirmLTV {
+		digest, _, err := pub.actionFacts(ctx, db, dd, detail, plan)
+		return digest, err
+	}
 	var hash string
 	err := db.QueryRowContext(ctx, `SELECT content_hash FROM entity WHERE tenant_id=? AND entity_type=? AND id=? AND lifecycle_state='active'`, detail.tenant, pub.View.Entity, detail.Record.ID).Scan(&hash)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -127,6 +131,9 @@ func (pub *Published) Request(ctx context.Context, ops *operational.Coordinator,
 		return result, ErrReplay
 	}
 	if result.CaseID != "" {
+		if pub.canReadAction == nil || !pub.canReadAction(result.ActionID, proposal.TargetType, proposal.TargetEntityID) {
+			return ActionResult{}, ErrNotFound
+		}
 		dd, e := ops.GetCaseForBranch(ctx, tenant, pub.scope.Org, result.CaseID)
 		if e != nil || !pub.CanExecuteActions || !pub.owns(dd, proposal.TargetEntityID) || proposal.CaseID != dd.ID || proposal.ProposedByID != pub.scope.User {
 			return ActionResult{}, ErrNotFound
@@ -203,7 +210,7 @@ func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, r
 	}
 	scope := pub.scope
 	if dd != nil {
-		return pub.submitExisting(ctx, dd, detail, result, digest, string(encoded), facts, plan)
+		return pub.submitExisting(ctx, dd, detail, result, digest, string(encoded), facts, plan, input.Parameters)
 	}
 	reserved, err := pub.service.db.ExecContext(ctx, reserveRequestSQL, scope.Tenant, scope.Org, scope.User, key, pub.Base, pub.View.ID, pub.View.Revision, digest, detail.tenant, string(encoded))
 	if err != nil {

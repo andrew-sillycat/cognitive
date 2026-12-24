@@ -9,7 +9,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/aip/logic"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ModelProvider is the smallest snapshot dependency required by the runtime.
@@ -79,7 +79,15 @@ func Evaluate(ctx context.Context, fn schema.FunctionSpec, inputs map[string]any
 	if !strings.HasPrefix(ref, "expr://") {
 		return nil, fmt.Errorf("function %q implementation %q is not registered", fn.ID, fn.ImplementationRef)
 	}
-	value, err := logic.EvalExpression(strings.TrimPrefix(ref, "expr://"), inputs)
+	evaluate := logic.EvalExpression
+	for _, ports := range [][]schema.FunctionPort{fn.Inputs, fn.Outputs} {
+		for _, p := range ports {
+			if p.Type == schema.ValueTypeMoneyFen || p.Type == schema.ValueTypeRateBps {
+				evaluate = logic.EvalExactExpression
+			}
+		}
+	}
+	value, err := evaluate(strings.TrimPrefix(ref, "expr://"), inputs)
 	if err != nil {
 		return nil, fmt.Errorf("function %q: %w", fn.ID, err)
 	}

@@ -27,10 +27,11 @@ try {
   assert.ok(relations.every((r) => r.source_check.status === 'checked'))
   const graph = await api('instance-graph?depth=1&limit=120')
   const links = graph.links.filter((l) => l.kind === 'relation')
-  assert.equal(graph.nodes.filter((n) => n.type === 'inst').length, 8)
-  assert.equal(links.length, 13)
+  // The preview adds ASSET-B and five links for equity and guarantees to the CSVs.
+  assert.equal(graph.nodes.filter((n) => n.type === 'inst').length, 9)
+  assert.equal(links.length, 18)
   assert.equal(new Set(links.map((l) => l.label)).size, 12)
-  console.log('12 checked sources, 8 objects, 13 links across 12 types')
+  console.log('12 checked sources, 9 objects, 18 links across 12 types')
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 960 })
     await page.goto(base.href + '#/cognitive/object-explorer')

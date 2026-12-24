@@ -4,17 +4,17 @@ import (
 	"context"
 	"testing"
 
-	"database/sql"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
-func TestSQLitePutLoad(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+func TestSupabasePutLoad(t *testing.T) {
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	s := NewSQLiteStore(db)
+	s := NewSupabaseStore(db)
 	ctx := context.Background()
 	if err := s.Migrate(ctx); err != nil {
 		t.Fatal(err)

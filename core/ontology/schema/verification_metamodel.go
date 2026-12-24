@@ -69,7 +69,7 @@ const (
 	ValueTypeStruct      = "struct"
 	ValueTypeStructArray = "struct[]"
 	ValueTypeMoneyFen    = "money_fen" // 整数分（int64）
-	ValueTypeRateBps     = "rate_bps"  // 基点（1 bps = 0.01%，int64/decimal）
+	ValueTypeRateBps     = "rate_bps"  // 基点（1 bps = 0.01%，int64）
 	ValueTypeDecimal     = "decimal"   // 定点高精度十进制数
 	ValueTypeInt64       = "int64"
 )

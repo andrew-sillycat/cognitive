@@ -6,7 +6,10 @@
 **/.gocache/
 **/.venv/
 **/.env
+# Never commit legacy ledgers or native graph files.
 **/*.sqlite*
+**/*.cyl
+**/*.cyl-*
 # CognitiveFactory source is part of the repository. Keep only local build and
 # runtime state out of version control.
 /CognitiveFactory/runtime/artifacts/
@@ -41,12 +44,6 @@ node_modules/
 /schema-plan-demo
 /schema-plan-web
 /sync-ducha
-
-# sqlite 本地数据文件(运行时生成,不入库)
-*.sqlite
-*.sqlite-shm
-*.sqlite-wal
-*.sqlite3
 
 # go build cache
 /.gocache/

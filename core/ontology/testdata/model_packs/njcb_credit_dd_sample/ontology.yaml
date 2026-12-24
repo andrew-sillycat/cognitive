@@ -394,16 +394,6 @@ graph_reasoning:
       cycle_relation: external_guarantee
       target_types:
         - Organization
-      scenarios:
-        - id: collateral_haircut
-          label: 押品估值下调 -25.00% 压力测试
-          description: 触发 LTV 规则阻断与增信补足行动
-          shock:
-            property: appraised_value_fen
-            delta_pct_bps: -2500
-        - id: guarantor_distress
-          label: 担保企业违约沿互保环传染
-          description: 多跳担保与授信关联波及
       finance:
         exposure_entity: CreditFacility
         exposure_property: exposure_amount_fen
@@ -457,8 +447,10 @@ relations:
     properties:
       - name: share_bps
         type: rate_bps
+        description: 持股比例
       - name: paid_in_fen
         type: money_fen
+        description: 实缴出资额
     reverse_label: 出资股东
     source_types:
       - Organization
@@ -511,6 +503,7 @@ relations:
         type: string
       - name: beneficial_bps
         type: rate_bps
+        description: 受益/实控比例
     reverse_label: 实际控制人
     source_types:
       - Organization
@@ -529,8 +522,10 @@ relations:
     properties:
       - name: revenue_share_bps
         type: rate_bps
+        description: 并表营收占比
       - name: debt_share_bps
         type: rate_bps
+        description: 并表负债占比
       - name: change_kind
         type: string
     reverse_label: 并表方
@@ -565,6 +560,7 @@ relations:
         type: string
       - name: amount_fen
         type: money_fen
+        description: 担保责任金额
       - name: resolution_verified
         type: bool
     reverse_label: 增信主体或押品
@@ -586,6 +582,7 @@ relations:
         type: string
       - name: amount_fen
         type: money_fen
+        description: 担保责任金额
     reverse_label: 对外担保方
     source_types:
       - Organization

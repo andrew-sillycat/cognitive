@@ -6,7 +6,7 @@ import (
 	"sort"
 	"sync"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // GovernanceProjectionService 元数据治理视图投影 — 只读组合，不持有新存储。

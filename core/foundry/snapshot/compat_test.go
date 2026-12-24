@@ -3,8 +3,8 @@ package snapshot
 import (
 	"testing"
 
-	"dintal.io/ontology/modelpack"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelpack"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // TestCompat_NativeCompatible 红线4：后端判 load_status。

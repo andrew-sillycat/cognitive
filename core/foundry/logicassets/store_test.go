@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestDraftPersistenceAndConflict(t *testing.T) {
@@ -16,7 +16,8 @@ func TestDraftPersistenceAndConflict(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "logic.db")
 	open := func() (*sql.DB, *Store) {
 		t.Helper()
-		db, err := sql.Open("sqlite", path)
+		db, err := testsupabase.Open(t, path)
+
 		if err != nil {
 			t.Fatal(err)
 		}

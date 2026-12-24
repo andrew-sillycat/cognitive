@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // EntitySummaryResponse C-02 节点摘要卡片响应。

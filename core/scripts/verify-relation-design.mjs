@@ -1,4 +1,4 @@
-// Run from core. Vite must proxy the isolated SQLite demo with njcb_credit_dd_sample.
+// Run from core. Vite must proxy the isolated Supabase demo with njcb_credit_dd_sample.
 // VITE_PORT=5386 [PLAYWRIGHT_MODULE=...] [CHROMIUM_PATH=...] [RELATION_SCREENSHOTS=...] node scripts/verify-relation-design.mjs
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'

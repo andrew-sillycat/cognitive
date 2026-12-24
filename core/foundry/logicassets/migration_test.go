@@ -8,14 +8,17 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/functions"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestLegacyMigrationPreservesVersionsDraftsAndSource(t *testing.T) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "migration.db")
-	db, err := sql.Open("sqlite", path)
+	db, err := testsupabase.Open(t, path)
+
 	if err != nil {
 		t.Fatal(err)
 	}

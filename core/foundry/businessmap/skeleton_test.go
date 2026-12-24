@@ -6,10 +6,10 @@ import (
 	"testing"
 
 	"dintal.io/harvest/foundry/instances"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 这些 helper 的模型和快照与 foundry/instances、internal/integration 的 skeleton_fixture_test.go

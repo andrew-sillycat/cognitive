@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type functionRuntimeSnapshot struct{ model *schema.OntologyModel }

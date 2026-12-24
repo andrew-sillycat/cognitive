@@ -39,6 +39,22 @@
           <h2>{{ item.question }}</h2><p v-if="item.files">{{ item.files }}</p>
           <pre>{{ item.answer }}</pre>
         </section>
+        <section v-if="!answers.length" class="starter-prompts" aria-label="常见本体建模问题示例">
+          <h2>典型本体建模咨询方向</h2>
+          <p>点击任一问题可快速填入输入框，结合左侧上传的业务制度或表结构样本向模型发起建模推演：</p>
+          <div class="prompt-grid">
+            <button
+              v-for="sample in starterPrompts"
+              :key="sample.title"
+              type="button"
+              class="prompt-card"
+              @click="question = sample.prompt"
+            >
+              <strong>{{ sample.title }}</strong>
+              <span>{{ sample.prompt }}</span>
+            </button>
+          </div>
+        </section>
       </main>
     </div>
   </section>
@@ -62,6 +78,20 @@ const error = ref('')
 const asking = ref(false)
 const uploading = ref(false)
 const busy = computed(() => asking.value || uploading.value)
+const starterPrompts = [
+  {
+    title: '直接关联 vs 对象承载关系',
+    prompt: '企业对外担保与反担保场景下，包含担保合同号、金额、起止日期和关联押品，应该建模为直接关系边还是独立承载对象（Object-backed Link）？',
+  },
+  {
+    title: '从业务制度拆解行动与门禁',
+    prompt: '对公授信尽调中“客户经理初核押品估值，审查岗异人独立终审”应该如何拆分为本体属性、受控 Action 与审批门禁？',
+  },
+  {
+    title: '多源证据冲突与五锚点溯源',
+    prompt: '当企业审计报告附注与征信报告中的对外担保余额不一致时，本体字段与证据引用应如何设计核实状态？',
+  },
+]
 
 async function start() {
   error.value = ''
@@ -114,22 +144,65 @@ async function ask() {
 </script>
 
 <style scoped>
-.workbench { max-width: 1180px; margin: auto; padding: 30px; color: var(--ink, #17243c); font-size: 14px; }
-header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
-a, summary, button { color: var(--primary, #2156c2); cursor: pointer; white-space: nowrap; }
-.layout { display: grid; grid-template-columns: minmax(260px, 30%) minmax(0, 1fr); gap: 20px; align-items: start; }
-aside, form, .reply { border: 1px solid var(--line, #dce3ed); background: var(--panel, #fff); padding: 22px; border-radius: 10px; }
-h2, label { font-size: 15px; margin: 0; font-weight: 650; }
-p { color: var(--muted, #64748b); font-size: 13px; line-height: 1.65; margin: 8px 0 18px; }
-button { padding: 7px 14px; border: 1px solid var(--line, #ccd7e5); border-radius: 6px; background: transparent; }
-button.primary { background: #2156c2; color: white; border-color: transparent; }
+.workbench {
+  --wb-bg: #f4f6fb;
+  --wb-panel: #ffffff;
+  --wb-panel-2: #f8f9fd;
+  --wb-ink: #17243c;
+  --wb-muted: #5a697e;
+  --wb-line: #dce3ed;
+  --wb-primary: #2156c2;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--app-content-height, 100vh);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 28px);
+  background: var(--wb-bg);
+  color: var(--wb-ink);
+  font-size: 13.5px;
+}
+html[data-theme="dark"] .workbench {
+  --wb-bg: #111827;
+  --wb-panel: #1b2433;
+  --wb-panel-2: #151d2a;
+  --wb-ink: #e6edf6;
+  --wb-muted: #9fb0c6;
+  --wb-line: #313e52;
+  --wb-primary: #7daeff;
+}
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+a, summary, button { color: var(--wb-primary); cursor: pointer; }
+.layout { flex: 1; display: grid; grid-template-columns: minmax(280px, 31%) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+aside, main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+aside, form, .reply, .starter-prompts { border: 1px solid var(--wb-line); background: var(--wb-panel); padding: 20px 22px; border-radius: 12px; }
+.starter-prompts { flex: 1; display: flex; flex-direction: column; }
+h2, label { font-size: 15px; margin: 0; font-weight: 660; color: var(--wb-ink); }
+p { color: var(--wb-muted); font-size: 13px; line-height: 1.6; margin: 8px 0 14px; }
+button { padding: 7px 14px; border: 1px solid var(--wb-line); border-radius: 8px; background: var(--wb-panel-2); font: 600 12.5px/1.3 inherit; }
+button.primary { background: var(--wb-primary); color: #ffffff; border-color: transparent; }
+html[data-theme="dark"] button.primary { color: #0f172a; }
 button:disabled { opacity: .55; cursor: default; }
-textarea { display: block; margin-top: 12px; width: 100%; padding: 12px; font: inherit; border: 1px solid var(--line, #ccd7e5); border-radius: 6px; resize: vertical; background: transparent; color: inherit; box-sizing: border-box; }
-.document, .reply { margin-top: 16px; }
-.document { border-top: 1px solid var(--line, #dce3ed); padding-top: 16px; font-size: 13px; }
-.remove { border: 0; padding: 0 0 0 8px; }
-.error { color: #b42318; }
-pre { font: inherit; line-height: 1.8; white-space: pre-wrap; }
+textarea { display: block; margin-top: 10px; width: 100%; padding: 12px; font: inherit; border: 1px solid var(--wb-line); border-radius: 8px; resize: vertical; background: var(--wb-panel-2); color: var(--wb-ink); box-sizing: border-box; }
+.document { border-top: 1px solid var(--wb-line); padding-top: 14px; font-size: 13px; }
+.remove { border: 0; background: transparent; padding: 0 0 0 8px; }
+.error { color: #dc2626; margin: 0; }
+pre { font: inherit; line-height: 1.75; white-space: pre-wrap; margin: 0; }
+.prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.prompt-card {
+  display: grid;
+  gap: 6px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--wb-line);
+  background: var(--wb-panel-2);
+  text-align: left;
+  white-space: normal;
+}
+.prompt-card:hover { border-color: var(--wb-primary); }
+.prompt-card strong { font-size: 13px; color: var(--wb-ink); }
+.prompt-card span { font-size: 12px; font-weight: 450; color: var(--wb-muted); line-height: 1.5; }
 aside, main, pre { overflow-wrap: anywhere; }
-@media(max-width: 760px) { .layout { grid-template-columns: 1fr; } header { display: block; margin-bottom: 20px; } }
+@media(max-width: 760px) { .layout { grid-template-columns: 1fr; } header { display: block; } }
 </style>

@@ -3,7 +3,7 @@ package reasoning
 import (
 	"testing"
 
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 func TestPlannerBuildsEligibilityPlanWithOAGQueriesAndRule(t *testing.T) {

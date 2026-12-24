@@ -1,6 +1,6 @@
 package factingestion
 
-import "dintal.io/ontology/registry"
+import "github.com/andrew-sillycat/cognitive/core/ontology/registry"
 
 type TrustPolicy struct {
 	SourceTrust         map[string]float64

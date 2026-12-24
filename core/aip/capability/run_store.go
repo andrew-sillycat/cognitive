@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // MemCapabilityRunStore 内存能力运行实例存储（Phase 1 开发用）。

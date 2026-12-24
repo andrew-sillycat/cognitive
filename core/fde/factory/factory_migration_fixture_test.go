@@ -2,12 +2,12 @@ package factory
 
 import (
 	"context"
-	"database/sql"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	fdeworkspace "dintal.io/harvest/fde/workspace"
-	"dintal.io/ontology/store/workspace"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 )
 
 // 同源于 cognitive/factory_release_test.go；SQL、迁移、workspace 与 release 装配保持恒等。
@@ -15,12 +15,13 @@ import (
 // factory_source_evidence_test.go、factory_validation_test.go。
 func newFactoryReleaseTestService(t *testing.T) (*FactoryReleaseService, *fdeworkspace.WorkspaceService, string) {
 	t.Helper()
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}

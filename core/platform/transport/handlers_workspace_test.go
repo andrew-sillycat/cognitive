@@ -2,26 +2,27 @@ package transport
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/fde/factory"
 	fdeworkspace "dintal.io/harvest/fde/workspace"
-	"dintal.io/ontology/store/workspace"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 )
 
 func TestWorkspaceReleaseRoute(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -111,12 +112,13 @@ func TestFactoryRepositoryStatusRouteIsSafeWhenUnconfigured(t *testing.T) {
 }
 
 func TestWorkspaceRollbackRouteRebindsRelease(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -156,12 +158,13 @@ func TestWorkspaceRollbackRouteRebindsRelease(t *testing.T) {
 }
 
 func TestWorkspaceReviewRoute(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -195,12 +198,13 @@ func TestWorkspaceReviewRoute(t *testing.T) {
 }
 
 func TestWorkspaceValidationCasesRoute(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -226,12 +230,13 @@ func TestWorkspaceValidationCasesRoute(t *testing.T) {
 }
 
 func TestWorkspaceFeedbackCreatesBuildTaskRoute(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -283,12 +288,13 @@ func TestWorkspaceFeedbackCreatesBuildTaskRoute(t *testing.T) {
 }
 
 func TestWorkspaceJourneyRoutePersistsStagesAndEvidence(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}

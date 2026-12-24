@@ -15,9 +15,9 @@ parent: engineering-architecture.md
 **每一次受控业务写入必须留下可接手、可脱敏、可驱动图增量同步的唯一权威记录；每一张业务图都只是这份权威记录的可重建只读投影。**
 
 本文收敛三项跨模块架构决定：
-1. **存储与图引擎定位**：标准 `PostgreSQL 16+` 与 `S3` 兼容对象存储为权威底座（`Supabase` 仅作为可选云托管发行套件）；业务属性图按「同库默认 `Apache AGE`、超大算力可选 `Memgraph`、端侧离线切片 `CypherLite`」分级承载，并与 `SAG2` 非结构化证据检索严格分治。
-2. **统一图查询语言**：云、超算与端侧统一锁定 `openCypher Core` 公共只读子集，由 `Core` 网关统一织入租户、审核状态与时点过滤，数值精算收口于 Go 内核十进制算子。
-3. **统一内核 `ActionLog` 与三条单向图同步链路**：将现存分散的动作意图日志、场景请求回执与内存事件合并为同事务落库的 `ActionLog`（含单调递增 `tx_seq` 与四格 `ActionDef` 强校验明细），严禁图对图直接复制与端侧反向传图。
+1. **存储与图引擎**　[统一存储规范](supabase-cypherlite.md)规定 Supabase 保存事实与原件引用，CypherLite 承担业务图投影，原件仍由受控文件或档案服务保管。
+2. **查询权限**　页面与 Skill 按同一身份、时点、审核状态和对象范围读图。服务生成查询，金额与持股精算由 Go 负责。
+3. **ActionLog 与投影**　事实和已执行的日志共用一个事务，按租户递增 `tx_seq`。四格明细为目标契约。提交后按权限从账本重建图，图不参与业务提交。
 
 > 核对日期 2026-12-20。已交付范围见[只读基线专项](overlay-eval-scenario-spec.md)。当前库仍记录动作意图。统一账本、正式转交和三种图引擎的一致性验收均为目标设计。
 
@@ -28,16 +28,16 @@ parent: engineering-architecture.md
 ### 1.1 用两笔真实业务检验底座闭环
 
 - **场景 A（八四折报价跨日接手）**：客户经理提交 `84,000` 元报价（当时价目表标准价 `100,000` 元，折扣 `1600 bps > 1500 bps`），触发总监加签；总监批准后发件超时，次日客户经理调岗。接任者打开工作空间，必须看清**当时锁定的标准价与规则版本、批准决定及「发件结果待核实」回执**，即使下月价目表调价也能还原当时为何加签。
-- **场景 B（担保解除与核验）**　青川集团现在有一个三方互保环。若检索到解除函，复核人须核对主体、合同和生效时间。未来通过已发布的解除动作登记截止时间与依据。到生效时点后，在完整范围内重查，原环应消失，无关的环应保留。当前样例只能在分支中排除指定边，未发布解除动作。
+- **场景 B（担保解除与核验）**　青川集团现在有一个三方互保环。若检索到解除函，复核人须核对主体、合同和生效时间。配置了已发布解除动作的试点租户可通过[受控解除接口](relation-lifecycle-and-backing-object-spec.md)登记截止时间与依据。到生效时点后，在完整范围内重查，原环应消失，无关的环应保留。常规授信样例仍只能在分支中排除指定边，未发布解除动作。Supabase 隔离评测在独立测试定义下执行解除，核验账本和待投递记录。
 
 ### 1.2 现有代码家底与缺口（Implemented vs. Designed）
 
 | 现有位置 | 已核实行为（Implemented） | 架构缺口与收敛目标（Designed） |
 |---|---|---|
-| [action_log 迁移表](../../../ontology/store/postgres/migrate.go#L761) · [ActionExecutor](../../../aip/capability/action_executor.go#L14) | 规则命中后经 `ActionGate` 裁决，记录 `gated` 或 `intent_recorded`（仅声明态意图，不写事实库） | 缺 `tenant_id`、目标对象前后修订、幂等键及 `tx_seq`，无法充当业务回执或图增量同步源 |
+| [action_log 迁移表](../../../ontology/store/supabase/migrate.go) · [ActionExecutor](../../../aip/capability/action_executor.go#L14) | 规则命中后经 `ActionGate` 裁决，记录 `gated` 或 `intent_recorded`（仅声明态意图，不写事实库） | 历史意图没有事实水位。1B 仅由[案卷试点事务](../../../ontology/operational/action.go)写入 `applied`、变更前后修订与租户水位，并关联回执和待投递任务 |
 | [场景操作请求表](../../../foundry/sceneview/requests.go#L23) · [尽调案卷锁](../../../ontology/operational/case_guard.go#L17) | 已实现预检令牌签名、`(tenant, org, user, scoped_key)` 幂等去重，并与尽调提案同事务落库 | 绑死在 `SceneView + DDCase` 路径；原生首客新建、OSDK 与通用 `Action` 无法复用 |
 | [运行时契约类型](../../../ontology/schema/runtime_contracts.go#L60) · [ObjectGateway](../../../foundry/gateway/object_gateway.go#L240) | 已声明 `ActionProposal / GuardDecision / ActionReceipt` 类型；网关写对象后在内存回调 `g.emit(ChangeEvent)` | 内存回调在进程退出后即丢失；需升级为与事实同事务持久化的 `ActionLog` 账本 |
-| [图投影同步器](../../../ontology/store/graph/sync.go) · [Memgraph 驱动](../../../ontology/store/graph/memgraph/store.go) | [SQL 读边](../../../foundry/graphreasoning/service.go)和同步器均检查同租户、活跃端点和关系、审核通过及有效期。同步时移除失效边，置信度不充当审批 | [双库回归](../../../foundry/graphreasoning/baseline_db_test.go)覆盖 SQL 与资格谓词。定时到期清理、图库延迟与真实引擎一致性仍待验收 |
+| [图投影](../../../foundry/graphreasoning/native_projection.go) · [原生图驱动](../../../ontology/store/cypherlite/native.go) | [事实读取](../../../foundry/graphreasoning/service.go)核对租户、两端与关系的存活、审核状态和有效期。只把查询范围内的有向端点送到图引擎 | [投影回归](../../../foundry/graphreasoning/native_projection_test.go)覆盖方向及平行边。持久化图刷新仍须核对授权和账本版本 |
 
 ---
 
@@ -49,33 +49,31 @@ parent: engineering-architecture.md
 
 | 技术组件 | 架构定位 | 职责与硬边界 |
 |---|---|---|
-| **PostgreSQL 16+ 与 S3 兼容对象存储**<br>*(本地开发用 SQLite；公有云可选 Supabase 托管套件)* | **权威事实、事务与原件底座** | 保存本体版本、对象/关系权威事实、`ActionLog` 账本、案卷与原件引用。同库向量扩展（`pgvector`）按需启用，**内核启动与事实写入不依赖独立向量库**，亦不暴露绕过 `Core` 的直连表接口 |
-| **PG 同库 `Apache AGE`**<br>*(平台默认全量图引擎)* | **在线全量业务图投影（默认档）** | Apache-2.0 许可；与 PG 事实表及 `ActionLog` **共享同一本地事务**，零双写延迟、零额外集群运维，通过 `pgx/v5` 保持 `CGO_ENABLED=0`，覆盖千万级边以内的 1～5 跳受控遍历 |
-| **Memgraph**<br>*(超大算力可选外挂档)* | **亿级边高频深跳图投影（扩展档）** | 原生 Bolt + `openCypher` 纯内存引擎；仅在单租户图规模或全图高频深跳超出同库阈值时按接口挂载，须受 `min_fact_seq` 水位线约束 |
-| **CypherLite**<br>*(端侧离线 / 单案沙箱对位栈)* | **深 Copy 切片与单案试验图引擎** | 单文件 `.cyl` 嵌入式 `openCypher` 引擎，消费 `.cogslice.json` 裁剪切片，**不承担多租户在线并发服务** |
+| **Supabase** | 权威事实与事务 | 保存对象、关系、日志、回执、发件箱和证据引用。原件不写入图文件 |
+| **CypherLite** | 只读业务图 | Cognitive 按次构建临时拓扑，尽调工作台维护可重建的企业图。共享原生库，不跨应用直读文件 |
 | **SAG2 隐式超图检索机制**<br>*(候选，替代独立文档 GraphRAG)* | **非结构化证据多跳寻踪** | 跨合同、财报附注、解除函通过词项与编号共现动态查找支持或矛盾原文；**绝不直接增删业务图关系**，也不再单独维护一套文档抽取型知识图谱 |
 
 ### 2.2 `SAG2` 接入中文业务前的三条工程红线
 
-1. **术语词表注入分词**：原生 `SQLite FTS5` 默认分词器对中文不分词，中文尽调材料亦常见企业简称与合同号跨行。PoC 与落地须将 `Glossary`（受控术语、同义词、机构简称）注入中文分词词表，必要时辅以同库轻量向量混合召回兜底。
+1. **中文分词**　评估中文材料检索时应纳入 Glossary 中的企业简称、合同号和同义词，核查跨页、跨行和歧义的召回效果。
 2. **逐跳案卷权限围栏（防跳板泄密）**：同一厂房关联甲、乙两案时，**每一跳** FTS 候选召回与决策模型评分前均须强制限定 `tenant_id` 与当前授权文档/案卷集合；严禁“先在全库超图跳完、最后展示时再过滤无权文档”。
-3. **快慢路径分离与 Go 原生内聚**：点关系边查看已绑定依据走快路径（按 `source_ref` 直查 PG 证据表，毫秒级返回）；跨材料排查遗漏或解除函才走 `SAG2` 多跳慢路径。算法验证通过后优先以 Go 基于 PG/SQLite FTS 原生实现，不强制捆绑额外 Rust 常驻服务。
+3. **按引用查证**　逐边查看依据优先按 `source_ref` 鉴权回读。仅在跨材料查漏时评估 SAG2 的多跳检索，搜到的候选内容须经核实。
 
 ---
 
 ## 3. `openCypher Core` 统一图查询语言规约
 
-为确保平台默认档（`Apache AGE`）、超大算力档（`Memgraph`）与端侧离线档（`CypherLite`）执行同一套业务分析模板与函数，图查询语言统一锁定在三者公共只读交集 **`openCypher Core`**：
+下列子集约束后续业务模板。当前服务仅执行内部固定的图语句，调用者不能传入任意 Cypher。
 
 1. **允许的只读语法子集**：
    - 子句：`MATCH`、`OPTIONAL MATCH`、`WHERE`、`WITH`、`RETURN`、`ORDER BY`、`LIMIT`；
    - 模式：具名标签节点 `(a:Organization)`、有向或双向类型边 `-[r:EXTERNAL_GUARANTEE]->`、有界变长路径 `-[r:EQUITY_HOLDING*1..k]->`（强制 `1 <= k <= 6`）及参数占位符 `$param`。
 2. **消费查询口物理拦截的语法**：
-   - 严禁任何写操作（`CREATE`、`MERGE`、`SET`、`DELETE`、`DETACH DELETE`、`REMOVE`、`DROP`）、无界路径 `[*]` 及引擎私有方言（如 `CypherLite` 私有的 `AT TIME`、`Neo4j APOC`、`Memgraph CALL mg.*`）。
-3. **网关 AST 统一织入与薄驱动加壳**：
-   - 业务模板与 Skill 仅编写纯净业务拓扑模式；
-   - `Core` 查询编译器在 AST 层对路径上所有节点与边强制织入：`tenant_id = $__tenant`、`lifecycle_state = 'active'`、`review_state = 'approved'`（除非显式授权查待核沙箱）以及标准时点窗口谓词 `valid_from_ms <= $as_of AND (valid_to_ms IS NULL OR valid_to_ms > $as_of)`；
-   - 底层驱动仅做协议封装：`AGE` 驱动外包 `SELECT * FROM cypher('onto_graph', $$ ... $$, $1)` 并解包 `agtype`；`Memgraph` 驱动直发 Bolt；`.cogslice.json` 导出同一条 `openCypher Core` 模板供端侧 `CypherLite` 执行。
+   - 禁止通过消费接口执行写语句、无界遍历或私有扩展。建图语句仅由服务内部生成。
+3. **服务端限定范围**
+   - 页面和 Skill 选择受控模板并传入结构化参数。
+   - 读取时逐边检查租户、端点、审核、有效区间和选区。情景分支重新核验访问权。服务只把允许范围投影给图引擎。
+   - 图引擎返回拓扑，服务按原关系 ID 还原平行边、方向和证据引用，原生库异常时查询失败。
 4. **拓扑召回与高精度数值计算解耦**：
    - 图引擎只负责按范围与跳数召回候选路径和边属性字符串；
    - 股权穿透乘积汇总、金额分摊加总、互保环旋转起点去重统一由 `Core` 内置的 Go 高精度十进制算子计算，彻底消除不同图引擎浮点聚合的尾差。
@@ -146,28 +144,21 @@ ActionLogRecord:
 
 ---
 
-## 5. 三条图数据同步链路与一致性水位线
-
-**核心铁律：图是 L4 只读投影，任何场景下严禁“图对图”直接复制，严禁端侧把修改后的图反向同步回云端。**
+## 5. 从已提交事实重建业务图
 
 ```mermaid
 flowchart LR
-    ACT["受控 Action 提交"] --> TX["PG 单一本地事务 pgx.Tx<br/>1. 更新实体/关系表 (instance_rev)<br/>2. 追加 ActionLog (分配 tx_seq + atomic_changeset)<br/>3. 默认档同事务直投 Apache AGE"]
-    TX -->|增量消费 tx_seq > applied_seq| MG[("外挂 Memgraph<br/>可选超大算力档")]
-    TX -->|按身份与 ViewSpec 裁剪签名| SLICE[".cogslice.json<br/>结构化 nodes/edges + last_tx_seq"]
-    SLICE -->|单向批量灌入 / 增量差量| CL[("端侧 CypherLite<br/>离线与单案沙箱")]
-    CL -.->|仅回传 Action 提案 JSON<br/>严禁反向传图| ACT
-    classDef truth fill:#e0f4ef,stroke:#287e6d,color:#104f43
-    classDef proj fill:#fff3da,stroke:#b77923,color:#6c4711
-    class ACT,TX truth
-    class MG,SLICE,CL proj
+    ACT["受控 Action"] --> TX["Supabase 事务<br/>事实、版本、日志、回执和出站任务"]
+    TX --> READ["提交后校验权限、状态、时点与范围"]
+    READ --> CORE["Cognitive 请求级 CypherLite 投影"]
+    READ --> DD["尽调工作台案件授权下的企业图"]
+    CORE --> OUT["业务算法与证据回查"]
+    DD --> OUT
 ```
 
-| 链路 | 同步介质与时机 | 准入条件与一致性保障 |
-|---|---|---|
-| **1. PG → 同库 `Apache AGE`** | **同一 `pgx.Tx` 内存直投**（无中间文件、无异步队列） | 直接读取本次事务的 `atomic_changeset`。仅当两端实体 `lifecycle_state = 'active'` 且关系存活、已批准、业务时点落在 `[effective_from, effective_to)` 内才保留边。失效时移除旧边，未来截止还需按查询时点过滤。**读己之写零延迟** |
-| **2. PG → 外挂 `Memgraph`** | **`ActionLog (tx_seq)` 有序变更流**（不落中间文件、不从 AGE 导图） | 同步器按 `tx_seq` 严格递增消费 `entity_diff` 与 `relation_diff`，幂等执行 Bolt 批量更新并推进 `applied_tx_seq`。**读己之写保护**：查询请求携带 `min_fact_seq`；若 `applied_tx_seq < min_fact_seq` 或图库故障，自动回退至同口径 PG 查询 |
-| **3. 云端 `Core` → 端侧 `CypherLite`** | **签名 Typed JSON 中间态切片（`.cogslice.json`）** | `Core` 按调用者当前权限与 `ViewSpec` 裁剪，输出结构化 `nodes: [...]` 与 `edges: [...]` 数据数组（**不拼装成千上万条 `MERGE` 语句文本**），附 `last_tx_seq` 与 `Ed25519` 签名。端侧联网同步时传 `since_tx_seq`，拉取增量 JSON 差量包（`upserted_nodes / upserted_edges / deleted_ids`）批量灌入本地 `.cyl` |
+两个产品各自读自己的事实表。这张图描述共同规则，不表示存在跨库复制。新查询需按当前业务时点重新判断有效期，即使期间没有写入。分支使用冻结基线，切换基线必须显式操作。
+
+`tx_seq` 表示受控事实提交进度，不能替代业务生效时间、授权或可恢复快照。已提交事实不会因建图失败回滚。失败时保留回执并提示重查，不能回显过期的成功结果。尽调持久投影重新生成前需核验案卷来源。
 
 ---
 
@@ -180,8 +171,8 @@ flowchart LR
 | 任务 | 页面入口与操作 | 调用的内核能力与规则 | 输出与持久化时机 | 当前状态 |
 |---|---|---|---|---|
 | **S01 查看对象活动与回执** | 对象浏览 360° 档案页「活动」页签，或场景视图待办回执抽屉 | 按 `target_entity_id` 或原 `idempotency_key` 查询 `ActionLog`，按当前阅读者字段权限脱敏 `typed_parameters` 与 `summary_template` | 只读展示谁在何时按哪版规则改了哪些字段，以及外部投递是否 `delivery_unknown` | `Designed`（360° 页签壳已有，待接统一 `ActionLog`） |
-| **S02 核实矛盾材料并执行更正 Action** | 在关系探索或场景视图查看 `SAG2` 检出的《担保解除函》，点击「解除对外担保」先预检再确认提交 | `Action` 预检签发 `preflight_digest`；提交时在同一 PG 事务校验资格、预期版本、更新关系 `effective_to` 与解除依据、写 `ActionLog(tx_seq)` 并更新同库图投影 | 确认提交成功即持久化；携带返回的 `tx_seq` 重查 `K04 互保闭环`，到生效时点且画布完整时核对指定环已消失 | `Designed`（场景预检已有，通用网关同事务 `ActionLog` 待建） |
-| **S03 导出或增量刷新离线案卷切片** | 在获准案卷或视图页点击「导出离线切片 / 同步最新事实」 | 校验导出权限与 `ViewSpec`，生成或按 `since_tx_seq` 差量生成签名 `.cogslice.json` | 服务端记录导出审计；端侧验签后单向灌入本地 `CypherLite` | `Designed` |
+| **S02 核实矛盾材料并执行更正 Action** | 从关系探索查看依据并发起解除提案 | 同一 Supabase 事务重验权限、复核人、版本、原件锚点和生效时间 | 关闭有效期，写日志、回执和出站任务，提交后重查 | 受控解除已在独立考卷验证，业务入口按授权发布 |
+| **S03 提交后重查** | 按原案卷、业务时点和选区重查 | 读取当前有权查看的事实，重建投影 | 可定位未解除的其他担保。失败显示原因 | 关系查询已接入 |
 
 ### 6.2 AI Skill 协作与禁区
 
@@ -199,12 +190,12 @@ flowchart LR
 | 编号 | 架构不变量 | 独立验收方式 |
 |---|---|---|
 | **AL-01 事实与日志原子共进退** | 任何受控 `Action` 引起的实体/关系变化与对应的 `ActionLog(tx_seq)` 必须在同一数据库事务中同时成功或同时回滚 | 注入日志写入故障，验证对象属性与 `BusinessState` 未发生半截变更；注入对象乐观锁冲突，验证不产生 `applied` 日志 |
-| **AL-02 图投影资格严格一致** | 任何图引擎（`Apache AGE` / `Memgraph` / `CypherLite`）中可见的业务边，必须同租户、两端与边存活、审核批准且处于业务有效期 | 复跑青川集团三方担保实验并增加置信度 `0.9` 的 `pending` 边与置信度 `0.4` 的 `approved` 边，验证 SQL、同库图与离线切片三处 `K01–K04` 结果逐边一致 |
-| **AL-03 提交后重查** | 正式解除已到生效时间，用户持回执水位发起查询，不能继续显示已解除的指定环 | 隔离库预置两个独立环。确认目标环消失、无关环仍在，检查完整性和原边 ID。暂停外部投影消费，验证按当前权限回读同口径主库。结果截断一律不算通过 |
+| **AL-02 图投影资格严格一致** | CypherLite 投影中可见的业务边必须同租户、两端与边存活、审核批准且在业务有效期内 | 对高置信待核边、低置信已核边对照 Supabase 与 K01–K04 返回的关系编号 |
+| **AL-03 提交后重查** | 正式解除已到生效时间，用户持回执水位发起查询，不能继续显示已解除的指定环 | 隔离库预置两个独立环。确认目标环消失、无关环仍在，检查完整性和原边 ID。验证建图失败不能返回旧的成功结论。结果截断一律不算通过 |
 | **AL-04 字段级脱敏穿透日志** | 无权查看敏感参数（如底价、证件号）的接任者查询 `ActionLog` 时，仍能看到该次操作发生及责任状态，但 `typed_parameters` 与 `summary_template` 对应插槽须被掩码替换 | 用销售经理与脱敏审计员两套身份读取同一条 `ActionLog`，核对响应体无敏感明文泄露 |
-| **AL-05 切片增量等价性** | 端侧从 `tx_seq = 0` 全量灌入 `.cogslice.json`，与从 `tx_seq = k` 叠加 `since_tx_seq = k` 增量差量包（含新增边、状态失效删边），得到的 `CypherLite` 查询结果完全一致 | 在双案隔离测试中先后执行新建、批准、解除担保与撤权，对比全量导出与增量同步后的两份 `.cyl` 执行 `K01–K04` 输出 |
+| **AL-05 重建等价性** | 相同的授权范围、业务时点和输入版本应产生相同的有向边集合 | 对照两案重建前后结果，保留同端点平行合同，检查解除其中一笔后的金额与证据 |
 
 ### 与分批迁移计划的衔接
 
-1. **M1 / M2 并行准备**　按[契约 C2](overlay-eval-scenario-spec.md)在 1B 为两种数据库单独提供旧库兼容迁移。保留旧意图和 RuleTrace 查询，验证新库、旧库、重复迁移与中断恢复后再切换。
-2. **M2 / M3 图同步**　[同步器](../../../ontology/store/graph/sync.go)已校验批准状态和生效时间。后续先验证真实图库到期处理，再从账本按事务读取增量，向端侧提供经过授权的结构化切片。
+1. **M1 / M2 并行准备**　[契约 C2 和 1B 验收](overlay-eval-scenario-spec.md)已覆盖 Supabase 的新库、旧意图、重复迁移、失败重试和按运行标识回查。试点将幂等键与回执放在 `action_receipt`，通过 `log_id` 关联唯一的事实日志。全量切换、图索引和外部投递待验证。
+2. **M2 / M3 图验证**　[关系探索与尽调工作台](../业务探索/关系探索/03-共享查询与尽调验收.md)已经共用原生引擎。大规模并发、重建成本、变更后撤权和生产数据升级须按部署环境复核。

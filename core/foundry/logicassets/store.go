@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 var ErrConflict = errors.New("logic draft changed; reload before saving")
@@ -41,7 +41,15 @@ type Draft struct {
 	UpdatedBy string `json:"updated_by"`
 }
 
-type Store struct{ db *sqlutil.DB }
+// Reader can use a transaction without opening an independent connection.
+type Reader struct{ db sqlutil.Executor }
+
+func ReadIn(tx *sqlutil.Tx) *Reader { return &Reader{db: tx} }
+
+type Store struct {
+	*Reader
+	pool *sqlutil.DB
+}
 
 func NewStore(ctx context.Context, db *sql.DB) (*Store, error) {
 	_, err := db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_logic_draft (
@@ -65,7 +73,8 @@ func NewStore(ctx context.Context, db *sql.DB) (*Store, error) {
 			return nil, err
 		}
 	}
-	return &Store{db: sqlutil.Wrap(db)}, nil
+	pool := sqlutil.Wrap(db)
+	return &Store{Reader: &Reader{db: pool}, pool: pool}, nil
 }
 
 func (s *Store) GetDraft(ctx context.Context, space, id string) (*Draft, error) {
@@ -80,7 +89,7 @@ func (s *Store) GetDraft(ctx context.Context, space, id string) (*Draft, error) 
 	return &d, nil
 }
 
-func (s *Store) ListDrafts(ctx context.Context, space string) ([]Draft, error) {
+func (s *Reader) ListDrafts(ctx context.Context, space string) ([]Draft, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT payload FROM ontology_logic_draft WHERE space_id=? ORDER BY id`, space)
 	if err != nil {
 		return nil, err

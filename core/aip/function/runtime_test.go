@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type snapshot struct{ model *schema.OntologyModel }
@@ -32,5 +32,31 @@ func TestRuntimeEvaluatesExpressionFunction(t *testing.T) {
 	_, err = Evaluate(context.Background(), schema.FunctionSpec{Mode: "ontology_query", ImplementationRef: "expr://1"}, nil)
 	if err == nil {
 		t.Fatal("scalar runtime accepted an ontology query")
+	}
+}
+
+func TestFinancialExpression(t *testing.T) {
+	for _, tc := range []struct {
+		expr string
+		want any
+	}{
+		{"amount - 9007199254740992", int64(1)},
+		{"amount > 9007199254740992", true},
+		{"round(amount * 10000 / 10000,0)", int64(9007199254740993)},
+		{"round(-5 / 2,0)", int64(-3)},
+		{"round(3150000000 * 10000 / max(1,4470600000),0)", int64(7046)},
+		{"amount / 2", nil}, {"amount * 10000", nil}, {"1/0", nil},
+	} {
+		fn := schema.FunctionSpec{Inputs: []schema.FunctionPort{{Name: "amount", Type: "money_fen"}}, ImplementationRef: "expr://" + tc.expr}
+		got, err := Evaluate(t.Context(), fn, map[string]any{"amount": int64(9007199254740993)})
+		if tc.want == nil {
+			if err == nil {
+				t.Errorf("accepted %s", tc.expr)
+			}
+			continue
+		}
+		if err != nil || got.Outputs["result"] != tc.want {
+			t.Errorf("%s: got %+v %v, want %v", tc.expr, got, err, tc.want)
+		}
 	}
 }

@@ -8,7 +8,7 @@ import (
 	capabilityruntime "dintal.io/harvest/aip/capability"
 	aiplogic "dintal.io/harvest/aip/logic"
 	platformcard "dintal.io/harvest/platform/card"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // capDryRunModel 构造一个含 capability + rule_set + 路由规则的最小模型。

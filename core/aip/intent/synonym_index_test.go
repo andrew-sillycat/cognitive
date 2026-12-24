@@ -3,7 +3,7 @@ package intent
 import (
 	"testing"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestSynonymIndex_BasicMatch(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestReferenceContract(t *testing.T) {

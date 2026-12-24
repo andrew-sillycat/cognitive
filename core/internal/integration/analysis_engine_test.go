@@ -9,7 +9,7 @@ import (
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
 	platformcapability "dintal.io/harvest/platform/capability"
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {

@@ -12,7 +12,7 @@
 
 1. **坐标锚点铁律**：所有任务描述、交接记录与设计说明**严禁引用源码行号**，一律通过包路径 + 唯一声明符号锚点（`grep -n '<anchor>' <file>`）定位，防止前序提交导致行号静默错位。
 2. **反虚报状态词表**：每张 Task 卡只允许处于 `未开始 | 进行中 | 待验收 | 已验收 | 受阻` 五态之一。**严禁**把“代码写完 / 编译通过 / 仅跑通正例”写成“已验收”；进入“已验收”必须同时附上**正向闭环输出 + 必测负例拦截证据 + 对应 Git Commit 短 SHA**。
-3. **垂直切片合入**：每张 Task 卡完成后必须保证 `CGO_ENABLED=0` 构建全绿且自带集成/契约测试，不留悬空半成品分支。
+3. **垂直切片合入**：每张 Task 卡完成后必须保证 `CGO_ENABLED=1` 构建全绿且自带集成/契约测试，不留悬空半成品分支。
 
 ---
 
@@ -21,13 +21,13 @@
 ```mermaid
 flowchart LR
   subgraph M1["M1 · PG一体化基座与TBox版本核"]
-    T01["T01: PG16(AGE+PostGIS)\n10表基座与 JCS/Ed25519 签发核"] --> T02["T02: TBox 对象级版本库、单调兼容\n三轨状态/时空模态与三方 Merge"]
+    T01["T01: Supabase + CypherLite\n10表基座与 JCS/Ed25519 签发核"] --> T02["T02: TBox 对象级版本库、单调兼容\n三轨状态/时空模态与三方 Merge"]
     T02 --> T03["T03: CEL+Decimal 结晶编译器\n(含 dwell_duration) 与 compile-gate"]
   end
 
   subgraph M2["M2 · 实例CAS/三轨状态与时空属性图OAG"]
     T01 & T02 --> T04["T04: 原件硬核验、双时态三元组账本\nobject_heads CAS 与状态跃迁机"]
-    T03 & T04 --> T05["T05: 同事务 AGE+PostGIS 时空投射器\nH3网格、叠加图与 tx_seq 重建"]
+    T03 & T04 --> T05["T05: 提交后按权限生成 时空投射器\nH3网格、叠加图与 tx_seq 重建"]
     T03 & T05 --> T06["T06: OAG 语义与时空图编译网关\n双时态切片 + PostGIS联查 + Lazy Upcast"]
   end
 
@@ -49,14 +49,14 @@ flowchart LR
 
 ## 3. 原子 Task 卡明细
 
-### Milestone 1：重型 PostgreSQL（JSONB + AGE + PostGIS）基座与 TBox 版本核
+### Milestone 1：重型 Supabase 与 CypherLite基座与 TBox 版本核
 
-#### `T01` · PostgreSQL（JSONB + Apache AGE + PostGIS + btree_gist）基座、JCS 摘要与 Ed25519 单调签发器
+#### `T01` · Supabase 与 CypherLite基座、JCS 摘要与 Ed25519 单调签发器
 - **前置依赖**：无
 - **覆盖需求**：`01-requirements` §1.1, FR-05.3, FR-07.2；`02-architecture` §1.1, §3
 - **代码落点与锚点**：
-  - 更新 `docker-compose.yml`（提供预装 `age`、`postgis` 与 `btree_gist` 的 PostgreSQL 16+ 镜像及初始化脚本）；
-  - 新建 PG 迁移与连接池基础包（`jackc/pgx/v5`，保持 `CGO_ENABLED=0`），建齐 `02-architecture` §3 定义的 10 张 PG 表（含 `object_heads`、`entity_spatial_projection`、`spatial_trajectories` 分区母表）与 `onto_graph` 图空间；
+  - 使用 `ontology/store/testsupabase` 创建隔离的数据库服务，原生库由 `make native` 构建。空间与区间索引在启用对应功能时另行核验。
+  - 复用 `ontology/store/supabase` 的连接和迁移入口。逐项核对第 3 节目标表与现有业务表，新增版本头、可选空间投影或分区表时按版本升级并验证重试。
   - 扩展 `ontology/fact/digest.go` 实现严格按 Unicode 码点序的 **JCS (RFC 8785)** 规范化摘要；
   - 新建 `foundry/seal/authority.go`：实现 `Ed25519` 私钥权限校验（`0600`、禁符号链接）、签名/验签及基于 `semantic_refs` 乐观锁的单调修订防回滚头。
 - **验收门禁（正例 + 负例）**：
@@ -85,39 +85,39 @@ flowchart LR
 
 ---
 
-### Milestone 2：双轴实例 CAS、三轨状态跃迁机与同事务 `AGE + PostGIS` 时空图 OAG
+### Milestone 2：双轴实例 CAS、三轨状态跃迁机与提交后的 CypherLite 时空图 OAG
 
 #### `T04` · “先读后写”原件硬核验、双时态三元组账本、`object_heads` 实例 CAS 与三轨状态跃迁机
 - **前置依赖**：`T01`, `T02`
 - **覆盖需求**：FR-01.2, FR-03, FR-07.1；`02-architecture` §3.2, §6.2
 - **代码落点与锚点**：
   - 新建 `foundry/evidence/verifier.go`：校验提交的 `evidence_anchors` 是否属于本案 `case_ledger.source_read_closure`、页码/表项是否存在、字面数值是否匹配；
-  - 新建 `ontology/caseledger` 并升级 `ontology/fact`（锚点 `^type Assertion struct`）：实现 PG `fact_assertions` 双时态（`valid_range TSTZRANGE` + `recorded_at`）追加写、四态权责与退回补证；实现 `object_heads` 的单对象 `instance_rev` 乐观锁 CAS（`expected_instance_rev` 校验与原子 `+1`）以及基于 `TransitionDef` 的 `states:transition` 受控业务状态机（固化 `state_entered_at`、`previous_state`，严禁主体长期状态与 `case_ledger.status` 混写，严禁经普通 `facts:propose` 裸改 `business_state`）。
+  - 新建 `ontology/caseledger` 并升级 `ontology/fact`（锚点 `^type Assertion struct`）：实现 Supabase `fact_assertions` 双时态（`valid_range TSTZRANGE` + `recorded_at`）追加写、四态权责与退回补证；实现 `object_heads` 的单对象 `instance_rev` 乐观锁 CAS（`expected_instance_rev` 校验与原子 `+1`）以及基于 `TransitionDef` 的 `states:transition` 受控业务状态机（固化 `state_entered_at`、`previous_state`，严禁主体长期状态与 `case_ledger.status` 混写，严禁经普通 `facts:propose` 裸改 `business_state`）。
 - **验收门禁（正例 + 负例）**：
   - **正例**：合法财报引用写入 `AI_DRAFT_PENDING`，人类客户经理持最新 `expected_instance_rev` 调 `facts:adopt` 实名采信后 `instance_rev` 原子递增并 `supersedes` 初稿；合法事件驱动 `business_state` 跃迁并准确刷新 `state_entered_at`；
   - **负例**：① 并发携带旧 `expected_instance_rev` 提交写操作 → `409 CONFLICT_STALE_REVISION`；② 尝试通过 `facts:propose` 裸改 `business_state` 或触发未声明的非法跃迁边 → `STATE_TRANSITION_DENIED`；③ 未读原件/伪造页码/篡改金额三种证据负例均 0 三元组入账且落签名 `audit_events`。
 
-#### `T05` · 同事务 `Apache AGE + PostGIS` 时空属性图投射器（纯 Go H3/GeoJSON、`global ∪ case` 叠加图与重建）
+#### `T05` · 提交后按权限生成的 时空属性图投射器（纯 Go H3/GeoJSON、`global ∪ case` 叠加图与重建）
 - **前置依赖**：`T03`, `T04`
 - **覆盖需求**：`01-requirements` §1.1, FR-03.1, FR-07.2；`02-architecture` §3.3
 - **代码落点与锚点**：
-  - 新建 `ontology/spatial`（纯 Go `CGO_ENABLED=0`）：实现 RFC 7946 WGS84 `GeoJSON` 几何合法性校验、多级 `H3` 六边形空间网格码（`h3_r7 / h3_r9 / h3_r11`）计算与球面 Haversine 距离函数；
-  - 重构 `ontology/projection` 与 `ontology/store/graph`（锚点 `^type Store interface`）：新增 `AGEGraphEngine`，在准入与状态跃迁的**同一个 `pgx.Tx` 事务**内，同步将实例版本头（`instance_rev / schema_digest`）、三轨状态头（`business_state / state_entered_at_ms / epistemic_state`）、空间网格码折叠投射至 `Apache AGE` `onto_graph` 的 Vertex/Edge（含边 `valid_from_ms / valid_to_ms`），并将空间几何同步写入 `PostGIS` `entity_spatial_projection`；
-  - 实现 `RebuildGraphFromLedger(ctx, upToTxSeq)`：清空 `onto_graph` 与 `entity_spatial_projection` 后按 `fact_assertions` 的 `tx_seq` 顺序 100% 无损重建任意历史认知时刻的时空图谱。
+  - 新建 `ontology/spatial`（纯 Go `CGO_ENABLED=1`）：实现 RFC 7946 WGS84 `GeoJSON` 几何合法性校验、多级 `H3` 六边形空间网格码（`h3_r7 / h3_r9 / h3_r11`）计算与球面 Haversine 距离函数；
+  - 复用 `ontology/store/cypherlite` 和 `foundry/graphreasoning`。实例版本、三轨状态和空间引用保存在 Supabase。按授权和有效期投影端点，以关系 ID 还原平行边和属性。
+  - 重建历史图须验证冻结内容、版本和提交范围。临时图按查询释放。持久化图重建必须先验证完整性再替换旧投影。
 - **验收门禁（正例 + 负例）**：
-  - **正例**：写入带 `GeoJSON` 办公坐标的企业事实后第 1 毫秒，即刻在 `Apache AGE` 顶点读到最新 `instance_rev`、`h3_r9` 并在 `PostGIS` 命中空间索引；清空后按 `tx_seq` 重放重建结果与原图及空间表摘要 100% 一致；
+  - **正例**　写入后以同一身份读取最新修订，按 `subject_ref` 对齐空间与关系候选，核对有效区间边界、方向和重复合同。
   - **负例**：在办案件草稿边与草稿坐标驳回作废后，`global` 全行底图与全局空间表零残留；非法经纬度（如越出 WGS84 `[-180,180]/[-90,90]` 或未闭合 Polygon）写入时同事务原子回滚。
 
-#### `T06` · OAG 语义与时空图编译网关（双时态切片、`AGE ⋈ PostGIS` 空间联查、Lazy Upcast 与 Decimal 图算子）
+#### `T06` · OAG 语义与时空图编译网关（双时态切片、`CypherLite 与空间候选` 空间联查、Lazy Upcast 与 Decimal 图算子）
 - **前置依赖**：`T03`, `T05`
 - **覆盖需求**：FR-01.2, FR-05.1, FR-07；`02-architecture` §4；`03-ux-and-ax` §2
 - **代码落点与锚点**：
   - 打通 `ontology/oag`（锚点 `^type Service struct`、`^type TraversalPlan struct`、`^type FeatureResolver interface`）：
-    1. 实现只读 `openCypher Core`（`CypherLite ∩ Apache AGE` 交集）解析器、TBox 展开、`ViewSpec` 列与边白名单校验，以及 `$__tenant`、`graph_scope` 与双时态过滤（`temporal_filter: { as_of_valid_time, as_of_recorded_at }`，对齐端侧 `CypherLite` `AT TIME`）强制织入；
-    2. 实现 **`Apache AGE` 图查询关联 `PostGIS` `entity_spatial_projection`（`ST_DWithin / ST_Contains / ST_Intersects`）的单 SQL 时空混编执行器**；
+    1. 实现只读 `openCypher Core`（`CypherLite` 交集）解析器、TBox 展开、`ViewSpec` 列与边白名单校验，以及 `$__tenant`、`graph_scope` 与双时态过滤（`temporal_filter: { as_of_valid_time, as_of_recorded_at }`，对齐端侧 `CypherLite` `AT TIME`）强制织入；
+    2. 按同一业务时点、租户和案件范围筛选空间候选，按对象标识与 CypherLite 结果关联，缺少空间扩展时明确拒绝对应空间操作。
     3. 实现读时惰性跨版升级（`Lazy Upcast`）、三轨状态实时派生（`dwell_duration_hours` 与 `supply_state: ACTIVE | STALE | EXPIRED | GAP`）及 3 个 `shopspring/decimal` 图算子（`penetration_compute`、`cycle_detect`、`shortest_weighted_path`）；
     4. 对接 `ExternalSourceBridge` 完成 `on_demand` 水合、字段脱敏与 `partial: true` 截断标记，输出标准 `ObjectEnvelope` JSON；
-  - 新建 `aip/contextcompiler`：基于 `Apache AGE` 装配按案最小 JSON 上下文包。
+  - 新建 `aip/contextcompiler`：基于 `CypherLite` 装配按案最小 JSON 上下文包。
 - **验收门禁（正例 + 负例）**：
   - **正例**：① 单次 OAG 查询在叠加图上准确检出互保环、3 跳内距离 `< 100m` 的同楼宇隐性关联企业及零误差穿透持股比例；② 指定历史 `as_of_recorded_at` 返回迁址前的旧办公坐标快照；③ TBox 升级新增带默认值字段后，未重写的历史顶点读取自动完成 `Lazy Upcast`；
   - **负例**：含写子句或无界 `[*]` 编译期拦截；越出 `ViewSpec` 字段报 `403 VIEW_SCOPE_DENIED`；跨租户探测返回空集；窗口截断必带 `"partial": true`。
@@ -152,7 +152,7 @@ flowchart LR
 - **前置依赖**：`T07`
 - **覆盖需求**：FR-05.2, FR-05.3；`02-architecture` §7.1
 - **代码落点与锚点**：
-  - 升级 `ontology/sandbox`：按指定 `tx_seq` 水位线将固定样本事实重建至隔离的 AGE 沙箱命名图空间（`sandbox_<run_id>`，跑完即销毁），批量执行双版本/双模型对比并输出结构化 JSON 回测账单；
+  - 升级 `ontology/sandbox`：按指定 `tx_seq` 水位线将固定样本事实重建至隔离的 CypherLite 临时图（`sandbox_<run_id>`，跑完即销毁），批量执行双版本/双模型对比并输出结构化 JSON 回测账单；
   - 在 `foundry/seal` 实现 `DecisionAuditSeal v1`（`.seal.json`）封存导出（锁定参与对象的 `(subject_ref, instance_rev, tx_seq)`）；
   - 新建独立静态 CLI `cmd/cognitive-verify`（不链接 `pgx`、不链接网络客户端）：离线执行 JCS + `Ed25519` 验签、实例版本闭合与零待核草稿核查，以及 `CEL + Decimal` 全量指标独立复算。
 - **验收门禁（正例 + 负例）**：
@@ -182,7 +182,7 @@ flowchart LR
     - 银行增量包 `overlays/bank-dd-v1`：本地材料槽清单、30+ 项确定性财务指标与交叉勾稽公式、状态停留超期预警规则、核心语义门限及 `L3_HIGH_RISK_DECISION` 治理等级；
   - 在 `contracts/conformance/corporate-credit-dd-v1/` 沉淀跨仓共享黄金测试向量（含交叉持股、隐性互保环、`100m` 同写字楼混同经营空间共址、历史迁址双时态回溯、并发 `instance_rev` CAS 冲突、过期征信阻断与假页码/越权诱导攻击卷）。
 - **验收门禁（正例 + 负例）**：
-  - **正例**：母包 + Overlay 叠加一次通过 `compile-gate`，黄金测试卷在 `PG + AGE + PostGIS` 浅 Copy 与 `.cogslice.json` 深 Copy 校验器下输出 100% 对齐；
+  - **正例**：母包 + Overlay 叠加一次通过 `compile-gate`，黄金测试卷在 `Supabase + CypherLite` 浅 Copy 与 `.cogslice.json` 深 Copy 校验器下输出 100% 对齐；
   - **负例**：攻击测试卷中的假页码、过期征信强提终审、旧 `instance_rev` 并发写与诱导直接放行指令 100% 被拦截。
 
 #### `T12` · 独立轻量 Web 治理台 `cognitive-console/` 实现（直接消费 `@cognitive/protocol`）
@@ -203,6 +203,6 @@ flowchart LR
 - **前置依赖**：`T11`, `T12`
 - **覆盖需求**：`01-requirements` §4 AC-01～AC-07；`02-architecture` §7.2
 - **代码落点与锚点**：
-  - 在 `Makefile` 与 CI 脚本落地六大自动化门禁：`check-no-host-literals`、`check-no-triple-direct-read`、`check-opencypher-core-compat`、`check-protocol-sync-and-trajectory-redline`、`check-mcp-no-human-authority`、`check-static-nocgo` & `check-spec-anchors`；
+  - 在 `Makefile` 与 CI 脚本落地六大自动化门禁：`check-no-host-literals`、`check-no-triple-direct-read`、`check-opencypher-core-compat`、`check-protocol-sync-and-trajectory-redline`、`check-mcp-no-human-authority`、`check-native` & `check-spec-anchors`；
   - 新建 `docs/progress/README.md` 进度总账，逐条执行并记录 `AC-01` 至 `AC-07` 的实测命令、响应快照、黄金测试卷对账单与封存验真回执。
 - **验收门禁**：`make check` 与六大架构门禁全绿，`AC-01 ～ AC-07` 七项端到端正负实测证据齐备，`@cognitive/protocol` TS 包与黄金考卷可直接供 `fde-workbench` 换芯联调接入。

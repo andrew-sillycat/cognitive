@@ -1,6 +1,6 @@
 package capability
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // 模型和快照迁自 cognitive/skeleton_fixture_test.go；仅为包内测试保留。
 // 与 foundry/businessmap、foundry/instances、internal/integration 的模型和快照 fixture 同源；改动需同步。

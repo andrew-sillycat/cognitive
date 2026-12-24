@@ -14,9 +14,9 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/modelpack"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelpack"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // ModelPackService 模型包装载工作台服务（T-025）。
@@ -24,7 +24,7 @@ import (
 // 职责：本地实例换包工作台 8 端点的业务层 —— 导入/导出/换包测试/核对/diff/缓存兜底。
 // 不是市场（市场归 T-013）。兼容性判定全在本服务（红线 4）。
 //
-// 驱动无关：取 *sql.DB（PostgreSQL/SQLite 均可，modelpack.Install/ListInstalled 是 *sql.DB 接口），
+// 驱动无关：取 *sql.DB（Supabase，modelpack.Install/ListInstalled 是 *sql.DB 接口），
 // 取 *Live 做热换，取 repoRoot 做导入包落地目录与导出包源目录定位。
 type ModelPackService struct {
 	catalog  RelationCatalog
@@ -183,7 +183,7 @@ type CacheInvalidateResponse struct {
 // 无激活包时返回 (nil, nil) —— 供前端渲染 Empty 态（spec State Matrix：未装载任何包）。
 func (s *ModelPackService) GetActive(ctx context.Context) (*ActivePackResponse, error) {
 	model := s.snap.CurrentModel()
-	if model == nil {
+	if model == nil || (model.Version == "" && model.Domain == "" && len(model.EntityTypes) == 0) {
 		return nil, nil
 	}
 	return &ActivePackResponse{
@@ -205,7 +205,7 @@ func (s *ModelPackService) activeName() string {
 	}
 	var name string
 	_ = s.db.QueryRowContext(context.Background(),
-		`SELECT name FROM model_pack WHERE version=? AND status='installed' ORDER BY installed_at DESC LIMIT 1`,
+		`SELECT name FROM model_pack WHERE version=$1 AND status='installed' ORDER BY installed_at DESC LIMIT 1`,
 		model.Version,
 	).Scan(&name)
 	return name

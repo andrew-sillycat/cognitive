@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"dintal.io/harvest/foundry/logicassets"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func (r *Runtime) bindValues(_ context.Context, _ string, _ *logicassets.Version, p *plan) error {

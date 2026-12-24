@@ -684,6 +684,8 @@ onMounted(() => {
   --accent: #225bda;
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(14px, 2vw, 24px);
   background: var(--soft);
@@ -826,12 +828,15 @@ html[data-theme='dark'] .status-pill.ok { color: #34d399; }
 /* Master-Detail Workspace */
 .workspace-grid {
   margin-top: 14px;
+  flex: 1;
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 16px;
 }
-.catalog-rail { display: grid; gap: 10px; min-width: 0; }
+.catalog-rail { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.detail-panel { display: flex; flex-direction: column; }
+.stage-section:last-child { flex: 1; align-content: start; }
 .empty-card {
   display: grid;
   justify-items: start;

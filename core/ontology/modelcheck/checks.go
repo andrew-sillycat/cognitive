@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func checkModelHeader(m *schema.OntologyModel, r *ModelValidationReport) {

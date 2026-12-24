@@ -1,6 +1,6 @@
 package capability
 
-import "dintal.io/ontology/schema"
+import "github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
 // These minimal fixtures were migrated from cognitive/logic_test_compat_test.go
 // for the capability tests. The original helper file was removed after its

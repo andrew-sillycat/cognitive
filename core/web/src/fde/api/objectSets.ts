@@ -29,7 +29,13 @@ export type Result = {
   entityType: string
   plan: string[]
   entities: { primaryKey: string; properties: Record<string, unknown> }[]
-  groups?: { key: string | null; count: number; sum: number | null; avg: number | null }[]
+  groups?: {
+    key: string | null
+    count: number
+    sum: number | null
+    avg: number | null
+    exact?: { unit: 'money_fen' | 'rate_bps'; sum: string; avg: string; count: number }
+  }[]
 }
 export type Library = { assets: Asset[]; catalog: Catalog; sample: boolean; canWrite: boolean }
 export async function setsRequest<T>(body?: unknown, id = '', signal?: AbortSignal): Promise<T> {

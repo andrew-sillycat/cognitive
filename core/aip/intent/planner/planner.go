@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"dintal.io/harvest/aip/intent"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // OntologyAccessor 本体元数据访问接口（Planner 只读本体，不持有存储）

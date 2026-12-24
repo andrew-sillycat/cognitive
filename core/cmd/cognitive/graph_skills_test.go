@@ -21,7 +21,7 @@ func checkGraphSkills(t *testing.T, handler http.Handler, user, other authn.Prin
 		graph.Overview
 		Skills []copilot.GraphSkill `json:"skills"`
 	}
-	if err := json.Unmarshal([]byte(raw), &overview); err != nil || len(overview.Skills) != 4 {
+	if err := json.Unmarshal([]byte(raw), &overview); err != nil || len(overview.Skills) != 6 {
 		t.Fatalf("catalog: %v %+v", err, overview.Skills)
 	}
 	base := copilot.GraphPage{Domain: overview.Domain, Version: overview.ModelVersion, GraphID: "GRAPH_QINGCHUAN_RING_DD", Revision: 1}
@@ -213,6 +213,111 @@ func checkGraphSkills(t *testing.T, handler http.Handler, user, other authn.Prin
 	denied := user
 	denied.Permissions = nil
 	request(denied, "互保闭环", base, 403)
+
+	// K05 (graph.explain_rule): live fact rule explanation & scenario -2500 vs -2549 bps explanations.
+	k05Page := base
+	k05Page.Selected = []string{"FIN-A"}
+	if c := request(user, "设备融资为什么标红", k05Page, 200); c.Preview != nil || c.Turns[0].Skill.ID != "graph.explain_rule" ||
+		c.Turns[0].Skill.Status != "complete" || c.Turns[0].Skill.Run == nil || c.Turns[0].Skill.Run.ID != "graphExplainRule" ||
+		!strings.Contains(c.Turns[0].Answer, "RULE_FACILITY_COLLATERAL_LTV") || !strings.Contains(c.Turns[0].Answer, "75.00%") {
+		t.Fatalf("K05 live explanation failed: %+v", c.Turns[0])
+	}
+
+	sim2549 := &graph.QueryRequest{
+		Mode:    "simulate",
+		SeedIDs: []string{"ASSET-A"},
+		Shock:   &graph.ShockSpec{EntityID: "ASSET-A", Property: "appraised_value_fen", DeltaPctBps: -2549},
+		ActionSimulation: &graph.ActionSimulationSpec{
+			ActionID:   "confirm_collateral_ltv_margin",
+			TargetID:   "FIN-A",
+			Parameters: map[string]any{"adjusted_exposure_fen": int64(3150000000), "supplement_margin_bps": int64(3700)},
+		},
+	}
+	k05Sim := base
+	k05Sim.Selected = []string{"FIN-A"}
+	k05Sim.Scenario = &copilot.GraphScenarioContext{Stage: "remediated", Request: sim2549}
+	if c := request(user, "调到 3150 万为什么仍标红", k05Sim, 200); c.Preview != nil || c.Turns[0].Skill.ID != "graph.explain_rule" ||
+		c.Turns[0].Skill.Status != "complete" || !strings.Contains(c.Turns[0].Answer, "试算假设阶段") ||
+		!strings.Contains(c.Turns[0].Answer, "4470.60 万元") || !strings.Contains(c.Turns[0].Answer, "70.46%") ||
+		!strings.Contains(c.Turns[0].Answer, "46 bps") {
+		t.Fatalf("K05 -2549 bps scenario explanation failed: %+v", c.Turns[0])
+	}
+
+	sim2500 := *sim2549
+	sim2500.Shock = &graph.ShockSpec{EntityID: "ASSET-A", Property: "appraised_value_fen", DeltaPctBps: -2500}
+	k05Pass := base
+	k05Pass.Skill, k05Pass.Objects = "graph.explain_rule", []string{"FIN-A"}
+	k05Pass.Scenario = &copilot.GraphScenarioContext{Stage: "remediated", Request: &sim2500}
+	if c := request(user, "解释规则命中", k05Pass, 200); c.Turns[0].Skill.Status != "complete" ||
+		!strings.Contains(c.Turns[0].Answer, "70.00%") || !strings.Contains(c.Turns[0].Answer, "经拟行动消除阻断") {
+		t.Fatalf("K05 -2500 bps resolved explanation failed: %+v", c.Turns[0])
+	}
+
+	// In scenario mode, topology-mutating K01..K04 queries remain blocked with clarify.
+	if c := request(user, "查看林甲到一号厂房的路径", k05Sim, 200); c.Preview != nil || c.Turns[0].Skill.Status != "clarify" ||
+		!strings.Contains(c.Turns[0].Answer, "情景推演模式") {
+		t.Fatalf("K01 should be gated in scenario mode: %+v", c.Turns[0])
+	}
+
+	// Reject forged client-uploaded derivation JSON (DisallowUnknownFields).
+	forgedReq := httptest.NewRequest("POST", "/api/copilot/conversations", bytes.NewBufferString(`{"message":"设备融资为什么标红","graph":{"domain":"`+overview.Domain+`","version":"`+overview.ModelVersion+`","canvasOnly":false,"selected":["FIN-A"],"paths":{},"expand":{},"analysis":{},"scenario":{"stage":"shocked","derivation":{"steps":[]}}}}`))
+	forgedReq.Header.Set("Content-Type", "application/json")
+	forgedRec := httptest.NewRecorder()
+	handler.ServeHTTP(forgedRec, forgedReq.WithContext(authn.WithPrincipal(t.Context(), user)))
+	if forgedRec.Code != 400 {
+		t.Fatalf("forged client derivation payload must be rejected with 400, got %d: %s", forgedRec.Code, forgedRec.Body.String())
+	}
+
+	// K06 (graph.verify_link_basis): included, excluded_by_assumption, unverifiable_incomplete, and disambiguation.
+	cyclesResp := run(`{"mode":"cycles"}`)
+	guarEdgeID := cyclesResp.Cycles[0].EdgeIDs[2]
+	k06Page := base
+	k06Page.SelectedEdge = guarEdgeID
+	if c := request(user, "这笔担保算进去了吗", k06Page, 200); c.Preview != nil || c.Turns[0].Skill.ID != "graph.verify_link_basis" ||
+		c.Turns[0].Skill.Status != "complete" || c.Turns[0].Skill.Run == nil || c.Turns[0].Skill.Run.ID != "graphVerifyLinkBasis" ||
+		!strings.Contains(c.Turns[0].Answer, "included") {
+		t.Fatalf("K06 included verification failed: %+v", c.Turns[0])
+	}
+
+	simExcludeReq := &graph.QueryRequest{Mode: "simulate", SeedIDs: []string{"ORG-B"}}
+	excludeLinkID := guarEdgeID
+	for _, e := range cyclesResp.Graph.Edges {
+		if e.ID == guarEdgeID && len(e.BackingSources) > 0 {
+			excludeLinkID = e.BackingSources[0].ContractID
+			simExcludeReq.ExcludedBackingIDs = []string{excludeLinkID}
+			break
+		}
+	}
+	if len(simExcludeReq.ExcludedBackingIDs) == 0 {
+		simExcludeReq.DisabledEdgeIDs = []string{guarEdgeID}
+	}
+	k06Excluded := base
+	k06Excluded.Scenario = &copilot.GraphScenarioContext{
+		Stage:   "shocked",
+		Request: simExcludeReq,
+		LinkID:  excludeLinkID,
+	}
+	if c := request(user, "这笔担保算进去了吗", k06Excluded, 200); c.Turns[0].Skill.Status != "complete" ||
+		!strings.Contains(c.Turns[0].Answer, "excluded_by_assumption") || !strings.Contains(c.Turns[0].Answer, "试算假设阶段") {
+		t.Fatalf("K06 excluded_by_assumption verification failed: %+v", c.Turns[0])
+	}
+
+	k06Scoped := base
+	k06Scoped.CanvasOnly = true
+	k06Scoped.Canvas = []string{"PER-A", "ASSET-A"}
+	k06Scoped.SelectedEdge = guarEdgeID
+	if c := request(user, "这笔担保算进去了吗", k06Scoped, 200); c.Turns[0].Skill.Status != "complete" || !c.Turns[0].Skill.Truncated ||
+		!strings.Contains(c.Turns[0].Answer, "unverifiable_incomplete") {
+		t.Fatalf("K06 off-canvas incomplete verification failed: %+v", c.Turns[0])
+	}
+
+	// Multiple relations on ORG-A without specifying edge ID -> clarify disambiguation.
+	k06Ambig := base
+	k06Ambig.Selected = []string{"ORG-A"}
+	if c := request(user, "核查关系依据", k06Ambig, 200); c.Turns[0].Skill.Status != "clarify" ||
+		!strings.Contains(c.Turns[0].Answer, "请指明要核查的具体关系或合同编号") {
+		t.Fatalf("K06 multi-link disambiguation failed: %+v", c.Turns[0])
+	}
 }
 
 func requestGraphSkill(t *testing.T, handler http.Handler, who authn.Principal, msg string, page copilot.GraphPage, status int) copilot.Conversation {

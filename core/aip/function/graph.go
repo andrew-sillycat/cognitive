@@ -10,8 +10,8 @@ import (
 	"strings"
 
 	graph "dintal.io/harvest/foundry/graphreasoning"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // GraphBinding is selected by the server. Neither the client nor the model
@@ -30,7 +30,7 @@ func RegisteredGraph(mode string) (GraphBinding, bool) {
 	port := func(name, kind string, required bool) schema.FunctionPort {
 		return schema.FunctionPort{Name: name, Kind: "native", Type: kind, Required: required}
 	}
-	inputs := []schema.FunctionPort{port("relations", "[]string", false), port("maxHops", "int", false), port("scopeNodeIds", "[]string", false)}
+	inputs := []schema.FunctionPort{port("as_of", "string", false), port("relations", "[]string", false), port("maxHops", "int", false), port("scopeNodeIds", "[]string", false)}
 	outputs := []schema.FunctionPort{port("graph", "Subgraph", true), port("truncated", "bool", true), port("warnings", "[]string", true)}
 	switch mode {
 	case "paths":
@@ -55,6 +55,64 @@ func RegisteredGraph(mode string) (GraphBinding, bool) {
 		DefinitionEnvelope: schema.DefinitionEnvelope{ID: id, Name: id, Version: "1.0.0", Status: "published"},
 		Mode:               "ontology_query", ImplementationRef: "registered:" + id, Inputs: inputs, Outputs: outputs,
 	}}, true
+}
+
+// RegisteredGraphBasis describes read-only rule and link-basis explanation
+// functions for Copilot without exposing simulation execution through InvokeGraph.
+func RegisteredGraphBasis(mode string) (GraphBinding, bool) {
+	port := func(name, kind string, required bool) schema.FunctionPort {
+		return schema.FunctionPort{Name: name, Kind: "native", Type: kind, Required: required}
+	}
+	var id, skill string
+	var inputs, outputs []schema.FunctionPort
+	switch mode {
+	case "explain_rule":
+		id, skill = "graphExplainRule", "graph.explain_rule"
+		inputs = []schema.FunctionPort{
+			port("targetId", "string", true),
+			port("ruleId", "string", false),
+			port("stage", "string", false),
+			port("as_of", "string", false),
+			port("scopeNodeIds", "[]string", false),
+		}
+		outputs = []schema.FunctionPort{port("explanation", "RuleExplanation", true)}
+	case "verify_link":
+		id, skill = "graphVerifyLinkBasis", "graph.verify_link_basis"
+		inputs = []schema.FunctionPort{
+			port("edgeId", "string", false),
+			port("contractId", "string", false),
+			port("anchorId", "string", false),
+			port("peerId", "string", false),
+			port("stage", "string", false),
+			port("as_of", "string", false),
+			port("scopeNodeIds", "[]string", false),
+		}
+		outputs = []schema.FunctionPort{port("basis", "LinkBasisExplanation", true)}
+	default:
+		return GraphBinding{}, false
+	}
+	return GraphBinding{SkillID: skill, Mode: mode, Spec: schema.FunctionSpec{
+		DefinitionEnvelope: schema.DefinitionEnvelope{ID: id, Name: id, Version: "1.0.0", Status: "published"},
+		Mode:               "ontology_query", ImplementationRef: "registered:" + id, Inputs: inputs, Outputs: outputs,
+	}}, true
+}
+
+func StampBasisRun(model *schema.OntologyModel, id, version string, payload any) (*graph.FunctionRun, error) {
+	if model == nil || id == "" || version == "" {
+		return nil, query.ErrInvalid
+	}
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		return nil, err
+	}
+	return &graph.FunctionRun{
+		ID:           id,
+		Version:      version,
+		RunID:        rand.Text(),
+		RequestHash:  fmt.Sprintf("%x", sha256.Sum256(raw)),
+		Domain:       model.Domain,
+		ModelVersion: model.Version,
+	}, nil
 }
 
 // Go decoding checks field types. Apply the selected function's allowlist
@@ -99,7 +157,7 @@ func InvokeGraphBranch(ctx context.Context, svc *graph.Service, scope graph.Scop
 func invokeGraph(ctx context.Context, svc *graph.Service, scope graph.Scope, req graph.QueryRequest, skillID, id, version string, branch *graph.GraphBranch) (*graph.QueryResponse, error) {
 	b, ok := RegisteredGraph(req.Mode)
 	if !ok || b.Spec.ID != id || b.Spec.Version != version || (skillID != "" && b.SkillID != skillID) ||
-		req.Shock != nil || req.DisabledEdgeIDs != nil || req.ActionSimulation != nil || req.Spec != nil ||
+		req.Shock != nil || req.RelationShock != nil || req.DisabledEdgeIDs != nil || req.ExcludedBackingIDs != nil || req.ActionSimulation != nil || req.Spec != nil ||
 		(req.ScopeNodeIDs != nil && len(req.ScopeNodeIDs) == 0) {
 		return nil, query.ErrInvalid
 	}

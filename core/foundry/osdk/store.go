@@ -17,7 +17,7 @@ import (
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 type Error struct {
@@ -308,7 +308,7 @@ func (cred Credential) Has(permission string) bool {
 	return slices.Contains(cred.Permissions, permission)
 }
 
-var Permissions = []string{"objects:read", "queries:execute", "rules:evaluate", "actions:validate", "actions:execute", "mcp:connect"}
+var Permissions = []string{"objects:read", "evidence:read", "queries:execute", "rules:evaluate", "actions:validate", "actions:execute", "mcp:connect"}
 
 func (store *Store) Issue(ctx context.Context, cred Credential, hours int) (Credential, string, error) {
 	if hours == 0 {

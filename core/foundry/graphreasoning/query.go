@@ -3,16 +3,20 @@ package graphreasoning
 import (
 	"cmp"
 	"context"
+	"database/sql"
 	"fmt"
 	"maps"
 	"slices"
 	"strings"
+	"time"
 
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query/graphwalk"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
-func (svc *Service) seeds(ctx context.Context, scope Scope, req QueryRequest) ([]string, bool, error) {
+func (svc *Service) seeds(ctx context.Context, tx *sqlutil.Tx, scope Scope, req QueryRequest, at time.Time) ([]string, bool, error) {
 	limit := maxSeeds
 	if req.Mode == "simulate" {
 		limit = maxScannedEdges
@@ -36,16 +40,17 @@ func (svc *Service) seeds(ctx context.Context, scope Scope, req QueryRequest) ([
 		}
 	}
 	if ref := req.ObjectSet; ref != nil {
-		asset, err := svc.sets.Resolve(ctx, scope, ref.ID, ref.Revision)
+		asset, err := svc.sets.ResolveIn(ctx, tx, scope, ref.ID, ref.Revision)
 		if err != nil {
 			return nil, false, err
 		}
 		reader := svc.sets.Reader(scope)
+		reader.AsOf = at
 		definition := asset.Definition
 		definition.GroupBy, definition.Metric = "", ""
 		definition.Limit = 100
 		for definition.Offset = 0; definition.Offset < limit; definition.Offset += definition.Limit {
-			page, err := reader.Execute(ctx, &definition)
+			page, err := reader.ExecuteIn(ctx, tx, &definition)
 			if err != nil {
 				return nil, false, err
 			}
@@ -104,7 +109,8 @@ func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.O
 	}
 	if (req.ScopeNodeIDs != nil && len(req.ScopeNodeIDs) == 0) || req.MaxHops < 1 || req.MaxHops > 6 || req.ThresholdBps < 0 || req.ThresholdBps > basis ||
 		(req.Direction != "both" && req.Direction != "inbound" && req.Direction != "outbound") ||
-		((req.Shock != nil || len(req.DisabledEdgeIDs) > 0 || req.ActionSimulation != nil) && req.Mode != "simulate") ||
+		((req.Shock != nil || req.RelationShock != nil || len(req.DisabledEdgeIDs) > 0 || len(req.ExcludedBackingIDs) > 0 || req.ActionSimulation != nil) && req.Mode != "simulate") ||
+		(req.RelationShock != nil && len(req.DisabledEdgeIDs)+len(req.ExcludedBackingIDs) > 0) ||
 		(req.ObjectSet != nil && req.Mode != "simulate" && req.Mode != "expand") {
 		return nil, query.ErrInvalid
 	}
@@ -120,6 +126,21 @@ func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.O
 			return nil, query.ErrInvalid
 		}
 	}
+	at, err := BusinessTime(req.AsOf)
+	if err != nil || branch != nil && !at.IsZero() && !at.Equal(branch.facts.AsOf()) {
+		return nil, query.ErrInvalid
+	}
+	if at.IsZero() && branch == nil {
+		at = time.Now().UTC().Truncate(time.Microsecond)
+	}
+	var tx *sqlutil.Tx
+	if branch == nil {
+		tx, err = svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+		if err != nil {
+			return nil, err
+		}
+		defer tx.Rollback()
+	}
 	var required []string
 	var clipped bool
 	switch req.Mode {
@@ -127,7 +148,7 @@ func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.O
 		if req.Mode == "expand" && req.MaxHops > 4 {
 			return nil, query.ErrInvalid
 		}
-		required, clipped, err = svc.seeds(ctx, scope, req)
+		required, clipped, err = svc.seeds(ctx, tx, scope, req, at)
 		if err != nil {
 			return nil, err
 		}
@@ -163,7 +184,7 @@ func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.O
 		}
 		loadRequired = cleanedScope
 	}
-	data, bundle, info, err := svc.readQueryGraph(ctx, scope, model, loadRequired, req.ScopeNodeIDs, branch)
+	data, bundle, info, err := svc.readQueryGraph(ctx, tx, scope, model, loadRequired, required, req, branch, at)
 	if err != nil {
 		return nil, err
 	}
@@ -171,10 +192,35 @@ func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.O
 		return nil, query.ErrInvalid
 	}
 	data.truncated = data.truncated || clipped
-	out := &QueryResponse{Baseline: info, Mode: req.Mode, Paths: []PathResult{}, Cycles: []CycleResult{}, Warnings: []string{}}
+	// The scan cap still covers the whole authorized graph. Only import the
+	// contract types selected for cycle detection. Enrichment below needs
+	// the original graph (including other relation types) for rule inputs.
+	fullGraph := data
+	if req.Mode == "cycles" {
+		if kinds := req.Spec.resolveRelations(data, req.Relations, ""); len(kinds) != 0 {
+			data = &graph{nodes: fullGraph.nodes, truncated: fullGraph.truncated}
+			for _, edge := range fullGraph.edges {
+				if slices.Contains(kinds, edge.RelationType) {
+					data.edges = append(data.edges, edge)
+				}
+			}
+		}
+	}
+	// Simulation consumes the authorized view directly. Native projection is
+	// still used by the existing exploration modes as a topology check.
+	if req.Mode != "simulate" {
+		if err := data.projectTopology(ctx); err != nil {
+			return nil, err
+		}
+	}
+	if branch != nil {
+		at = branch.facts.AsOf()
+	}
+	out := &QueryResponse{AsOf: at.UTC().Format(time.RFC3339Nano), Baseline: info, Mode: req.Mode, Paths: []PathResult{}, Cycles: []CycleResult{}, Warnings: []string{}}
 	switch req.Mode {
 	case "expand":
 		out.Graph, _ = data.expand(required, req)
+		out.DisplayTruncated = out.Graph.Truncated && !data.truncated
 		svc.enrichSubgraph(ctx, scope, model, bundle, data, &out.Graph)
 	case "simulate":
 		if err := svc.simulateWithOntology(ctx, scope, model, bundle, data, required, req, out); err != nil {
@@ -182,13 +228,17 @@ func (svc *Service) queryGraph(ctx context.Context, scope Scope, model *schema.O
 		}
 	default:
 		data.search(ctx, req, out)
-		svc.enrichSubgraph(ctx, scope, model, bundle, data, &out.Graph)
+		svc.enrichSubgraph(ctx, scope, model, bundle, fullGraph, &out.Graph)
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	out.Truncated = out.Graph.Truncated
-	if out.Truncated {
+	out.DependencyIncomplete = out.DependencyIncomplete || data.truncated
+	out.Truncated = out.Graph.Truncated || out.DependencyIncomplete || out.DisplayTruncated
+	out.Graph.Truncated = out.Truncated
+	if out.DisplayTruncated && !out.DependencyIncomplete {
+		out.Warnings = append(out.Warnings, "画布仅显示部分对象或关系，计算使用了完整的查询范围。")
+	} else if out.Truncated && out.Simulation == nil {
 		out.Warnings = append(out.Warnings, "结果不完整，仅展示已返回的关联。请缩小范围后重查。")
 	}
 	return out, nil
@@ -206,7 +256,10 @@ func (data *graph) adjacency(relations []string, direction string) map[string][]
 	}
 	adj := map[string][]step{}
 	for index := range data.edges {
-		edge := &data.edges[index]
+		edge := data.edgeAt(index)
+		if edge == nil {
+			continue
+		}
 		if len(allowed) > 0 && !allowed[edge.RelationType] {
 			continue
 		}
@@ -235,6 +288,7 @@ func (data *graph) expand(seeds []string, req QueryRequest) (Subgraph, []visit) 
 	adj := data.adjacency(req.Relations, req.Direction)
 	nodes, edges := map[string]bool{}, map[string]bool{}
 	queue := []visit{}
+	displayLimited := false
 	for _, id := range seeds {
 		nodes[id] = true
 		queue = append(queue, visit{id: id, path: []string{id}})
@@ -248,8 +302,8 @@ func (data *graph) expand(seeds []string, req QueryRequest) (Subgraph, []visit) 
 			if edges[link.edge.ID] {
 				continue
 			}
-			if req.Mode == "expand" && (len(edges) >= 600 || !nodes[link.next] && len(nodes) >= maxSeeds) {
-				data.truncated = true
+			if req.Mode == "expand" && (len(edges) >= maxPreviewEdges || !nodes[link.next] && len(nodes) >= maxSeeds) {
+				displayLimited = true
 				continue
 			}
 			edges[link.edge.ID] = true
@@ -259,7 +313,9 @@ func (data *graph) expand(seeds []string, req QueryRequest) (Subgraph, []visit) 
 			}
 		}
 	}
-	return data.subgraph(nodes, edges), queue
+	preview := data.subgraph(nodes, edges)
+	preview.Truncated = preview.Truncated || displayLimited
+	return preview, queue
 }
 
 const maxSearchSteps = 1000000
@@ -357,43 +413,37 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 	if spec == nil {
 		return
 	}
-	relations, target := spec.Relations, ""
-	if spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate {
-		target = req.TargetID
-		out.Penetration = &PenetrationReport{TargetID: req.TargetID, TargetLabel: data.nodes[req.TargetID].Label, ThresholdBps: cmp.Or(req.ThresholdBps, spec.ThresholdBps), Holders: []PenetrationHolder{}}
+	if spec.Algorithm == schema.GraphReasoningAlgorithmCycles {
+		data.searchCycles(ctx, req, out)
+		return
 	}
-	relations = spec.resolveRelations(data, req.Relations, target)
-	adj := data.adjacency(relations, spec.Direction)
+	if spec.Algorithm != schema.GraphReasoningAlgorithmPenetrate {
+		return
+	}
+	out.Penetration = &PenetrationReport{TargetID: req.TargetID, TargetLabel: data.nodes[req.TargetID].Label, ThresholdBps: cmp.Or(req.ThresholdBps, spec.ThresholdBps), Holders: []PenetrationHolder{}}
+	adj := data.adjacency(spec.resolveRelations(data, req.Relations, req.TargetID), spec.Direction)
 	nodes, edges := map[string]bool{}, map[string]bool{}
 	holders := map[string]*PenetrationHolder{}
 	remaining := maxSearchSteps
 	results := 0
-	warnedMissingCycleAmount := false
-	var walk func([]string, []*Edge, int) bool
-	walk = func(path []string, links []*Edge, depth int) bool {
+	var walk func([]string, []*Edge) bool
+	walk = func(path []string, links []*Edge) bool {
 		for _, link := range adj[path[len(path)-1]] {
 			remaining--
 			if remaining < 0 || ctx.Err() != nil {
 				return false
 			}
-			closing := spec.Algorithm == schema.GraphReasoningAlgorithmCycles && link.next == path[0] && len(links) > 0
-			if spec.Algorithm == schema.GraphReasoningAlgorithmCycles && link.next < path[0] || !closing && slices.Contains(path, link.next) {
+			if slices.Contains(path, link.next) {
 				continue
 			}
-			if spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate {
-				if _, ok := spec.edgeWeight(link.edge, req.WeightField); !ok {
-					if len(out.Warnings) == 0 && spec.Labels.MissingWeight != "" {
-						out.Warnings = append(out.Warnings, spec.Labels.MissingWeight)
-					}
-					continue
+			if _, ok := spec.edgeWeight(link.edge, req.WeightField); !ok {
+				if len(out.Warnings) == 0 && spec.Labels.MissingWeight != "" {
+					out.Warnings = append(out.Warnings, spec.Labels.MissingWeight)
 				}
+				continue
 			}
 			next, route := append(path, link.next), append(links, link.edge)
-			if closing && req.AnchorID != "" && !slices.Contains(next, req.AnchorID) {
-				continue
-			}
-			found := closing || spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate && (req.SourceID == "" || link.next == req.SourceID)
-			if found {
+			if req.SourceID == "" || link.next == req.SourceID {
 				if results >= maxScannedEdges {
 					return false
 				}
@@ -404,63 +454,67 @@ func (data *graph) search(ctx context.Context, req QueryRequest, out *QueryRespo
 				for _, edge := range route {
 					edges[edge.ID] = true
 				}
-				if closing {
-					c, missingAmt := cycle(next, route, spec.AmountFields)
-					if missingAmt && !warnedMissingCycleAmount && spec.Labels.MissingAmount != "" {
-						warnedMissingCycleAmount = true
-						out.Warnings = append(out.Warnings, spec.Labels.MissingAmount)
-					}
-					out.Cycles = append(out.Cycles, c)
-				} else {
-					data.addHolding(holders, next, route, spec, req.WeightField)
-				}
+				data.addHolding(holders, next, route, spec, req.WeightField)
 			}
-			if closing || len(route) >= depth || spec.Algorithm == schema.GraphReasoningAlgorithmPenetrate && link.next == req.SourceID {
-				continue
-			}
-			if !walk(next, route, depth) {
+			if len(route) < req.MaxHops && link.next != req.SourceID && !walk(next, route) {
 				return false
 			}
 		}
 		return true
 	}
-	switch spec.Algorithm {
-	case schema.GraphReasoningAlgorithmCycles:
-		for _, start := range slices.Sorted(maps.Keys(adj)) {
-			if !walk([]string{start}, nil, req.MaxHops) {
-				data.truncated = true
-				break
-			}
+	if !walk([]string{req.TargetID}, nil) {
+		data.truncated = true
+	}
+	humanVerified := data.verifiedBy(spec.Verification, req.TargetID)
+	for _, id := range slices.Sorted(maps.Keys(holders)) {
+		holder := holders[id]
+		if holder.TotalBps > spec.WeightBasisBps {
+			out.Warnings = append(out.Warnings, fmt.Sprintf("%s 的多路径权重之和超过 %d%%，按原值展示", holder.HolderID, spec.WeightBasisBps/100))
 		}
-	case schema.GraphReasoningAlgorithmPenetrate:
-		if !walk([]string{req.TargetID}, nil, req.MaxHops) {
-			data.truncated = true
+		holder.ExceedsControlThreshold = holder.TotalBps >= out.Penetration.ThresholdBps
+		if basis, ok := humanVerified[holder.HolderID]; ok {
+			holder.HumanControlVerified = true
+			holder.HumanControlBasis = basis
 		}
-		humanVerified := data.verifiedBy(spec.Verification, req.TargetID)
-		for _, id := range slices.Sorted(maps.Keys(holders)) {
-			holder := holders[id]
-			if holder.TotalBps > spec.WeightBasisBps {
-				out.Warnings = append(out.Warnings, fmt.Sprintf("%s 的多路径权重之和超过 %d%%，按原值展示", holder.HolderID, spec.WeightBasisBps/100))
-			}
-			holder.ExceedsControlThreshold = holder.TotalBps >= out.Penetration.ThresholdBps
-			if basis, ok := humanVerified[holder.HolderID]; ok {
-				holder.HumanControlVerified = true
-				holder.HumanControlBasis = basis
-			}
-			switch {
-			case data.truncated:
-				holder.VerificationState = "incomplete"
-			case holder.HumanControlVerified && holder.ExceedsControlThreshold:
-				holder.VerificationState = "verified_match"
-			case holder.HumanControlVerified:
-				holder.VerificationState = "verified_human_only"
-			case holder.ExceedsControlThreshold:
-				holder.VerificationState = "unverified_candidate"
-			default:
-				holder.VerificationState = "below_threshold"
-			}
-			out.Penetration.Holders = append(out.Penetration.Holders, *holder)
+		switch {
+		case data.truncated:
+			holder.VerificationState = "incomplete"
+		case holder.HumanControlVerified && holder.ExceedsControlThreshold:
+			holder.VerificationState = "verified_match"
+		case holder.HumanControlVerified:
+			holder.VerificationState = "verified_human_only"
+		case holder.ExceedsControlThreshold:
+			holder.VerificationState = "unverified_candidate"
+		default:
+			holder.VerificationState = "below_threshold"
 		}
+		out.Penetration.Holders = append(out.Penetration.Holders, *holder)
+	}
+	out.Graph = data.subgraph(nodes, edges)
+}
+
+func (data *graph) searchCycles(ctx context.Context, req QueryRequest, out *QueryResponse) {
+	spec := req.Spec
+	adj := data.adjacency(spec.resolveRelations(data, req.Relations, ""), spec.Direction)
+	nodes, edges := map[string]bool{}, map[string]bool{}
+	opts := graphwalk.Options{MaxHops: req.MaxHops, Contains: req.AnchorID, MaxSteps: maxSearchSteps, MaxResults: maxScannedEdges}
+	warned := false
+	err := graphwalk.Cycles(ctx, adj, func(s step) string { return s.next }, opts, func(path []string, steps []step) {
+		links := make([]*Edge, len(steps))
+		for i, s := range steps {
+			nodes[path[i]] = true
+			edges[s.edge.ID] = true
+			links[i] = s.edge
+		}
+		c, missing := cycle(path, links, spec.AmountFields)
+		if missing && !warned && spec.Labels.MissingAmount != "" {
+			warned = true
+			out.Warnings = append(out.Warnings, spec.Labels.MissingAmount)
+		}
+		out.Cycles = append(out.Cycles, c)
+	})
+	if err != nil {
+		data.truncated = true
 	}
 	out.Graph = data.subgraph(nodes, edges)
 }

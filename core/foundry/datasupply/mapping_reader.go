@@ -3,7 +3,7 @@ package datasupply
 import (
 	"context"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // MappingReader is the smallest本体映射 dependency needed by the data-source

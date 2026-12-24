@@ -6,7 +6,7 @@ import (
 	"fmt"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/projection"
+	"github.com/andrew-sillycat/cognitive/core/ontology/projection"
 )
 
 type Service struct{ snapshot snapshot.Provider }

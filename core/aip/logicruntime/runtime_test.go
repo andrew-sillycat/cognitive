@@ -8,8 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/logicassets"
-	_ "modernc.org/sqlite"
 )
 
 func TestActivatedRuleVersionsAndDurableRuns(t *testing.T) {
@@ -17,7 +18,8 @@ func TestActivatedRuleVersionsAndDurableRuns(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "runtime.db")
 	open := func() (*sql.DB, *logicassets.Store) {
 		t.Helper()
-		db, err := sql.Open("sqlite", path)
+		db, err := testsupabase.Open(t, path)
+
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -155,5 +157,25 @@ func TestExpressionContractAndRuntime(t *testing.T) {
 	value, err = execute(context.Background(), p, map[string]any{"amount": float64(20), "divisor": float64(4)})
 	if err != nil || value != float64(2) {
 		t.Fatal("inactive expression affected condition mode", value, err)
+	}
+}
+
+func TestIntegerEditorComparisons(t *testing.T) {
+	if cmp, err := compareEditorNumbers(int64(9007199254740993), int64(9007199254740992)); err != nil || cmp != 1 {
+		t.Fatal("lost integer precision", cmp, err)
+	}
+	d := logicassets.Definition{ID: "limit", Name: "threshold", Contract: json.RawMessage(`{"inputs":[{"name":"value","type":"Integer","required":true}],"output":{"name":"matched","type":"Boolean"}}`), Implementation: logicassets.Implementation{Kind: "rule", Config: json.RawMessage(`{"editor":{"rules":[{"fact":"value","operator":"gt","value":"9007199254740991"}]}}`)}}
+	p, err := compile(d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := execute(t.Context(), p, map[string]any{"value": int64(9007199254740993)})
+	if err != nil || got != true {
+		t.Fatal(got, err)
+	}
+	p.Editor.Rules[0].Operator = "eq"
+	got, err = execute(t.Context(), p, map[string]any{"value": int64(9007199254740991)})
+	if err != nil || got != true {
+		t.Fatal(got, err)
 	}
 }

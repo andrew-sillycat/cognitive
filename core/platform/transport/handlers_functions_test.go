@@ -12,12 +12,13 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
@@ -25,7 +26,8 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "functions.db")
 	open := func() (*sql.DB, *functions.Service, *groups.Service) {
 		t.Helper()
-		db, err := sql.Open("sqlite", path)
+		db, err := testsupabase.Open(t, path)
+
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -202,7 +204,8 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 
 func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "modes.db"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -322,7 +325,7 @@ func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 	published.Spec.Version = "1.0.0"
 	published.Spec.Status = "published"
 	publishedRaw, _ := json.Marshal(published)
-	if _, err := db.Exec(`INSERT INTO ontology_function_revision(namespace,id,version,revision,payload) VALUES(?,?,?,?,?)`, ns, published.Spec.ID, published.Spec.Version, published.Revision, string(publishedRaw)); err != nil {
+	if _, err := db.Exec(`INSERT INTO ontology_function_revision(namespace,id,version,revision,payload) VALUES($1,$2,$3,$4,$5)`, ns, published.Spec.ID, published.Spec.Version, published.Revision, string(publishedRaw)); err != nil {
 		t.Fatal(err)
 	}
 	published.Spec.Status = "draft"

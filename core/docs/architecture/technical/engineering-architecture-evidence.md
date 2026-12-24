@@ -30,11 +30,11 @@ from pathlib import Path
 import os, re, subprocess
 fmt = "{{.ImportPath}}|{{.Dir}}|{{join .GoFiles \" \"}} {{join .CgoFiles \" \"}}|{{join .Imports \" \"}}"
 rows = subprocess.check_output(["go","list","-deps","-f",fmt,"./cmd/cognitive"],
-                               env=dict(os.environ,CGO_ENABLED="0")).decode()
+                               env=dict(os.environ,CGO_ENABLED="1")).decode()
 packages, files, lines = Counter(), Counter(), Counter()
 for row in rows.splitlines():
     name, folder, names, imports = row.split("|")
-    if not name.startswith(("dintal.io/harvest/", "dintal.io/ontology/")):
+    if not name.startswith(("dintal.io/harvest/", "github.com/andrew-sillycat/cognitive/core/ontology/")):
         continue
     root = Path(folder)
     layer = root.relative_to(Path.cwd()).parts[0]
@@ -140,14 +140,14 @@ for pattern in [r"^func\s+Benchmark\w*\s*\(", r"^func\s+Fuzz\w*\s*\(", r'"testin
 | 历史候选 | 全仓 21 条，限定 Core 路径 12 条 | 只看当前分支可达的非合并提交标题。迁移前路径会遗漏，提交正文可能包含其他修复 |
 | Go 测试 | 289 个文件。Benchmark、Fuzz、testing/quick 分别为 0、0、0 | 文件扫描不等于已执行用例数 |
 | 关系探索试点 | 1 个顶层用例内比较页面查询、自动识别与手选的 4 项技能 | 使用进程内 HTTP 请求。检查结构化输出和运行元数据，未启动外部模型 |
-| 案卷、场景、快照 | 6 个顶层用例。双案 2 组、发布投影、并发保存、HTTP 权限及修订号、拒绝不可装载模型 | 本机隔离样例，未跑 PostgreSQL 或产品浏览器用例 |
+| 案卷、场景、快照 | 6 个顶层用例。双案 2 组、发布投影、并发保存、HTTP 权限及修订号、拒绝不可装载模型 | 本机隔离样例，当时未验证当前数据库服务或产品浏览器用例 |
 | 应用与退役路径 | OSDK 6 个顶层用例与退役路由 1 个顶层用例 | 授权、对象集、条件、命名、路由和授信流程。尚未完成独立消费者的脱离源码构建 |
 
 ## 4. K01 反例怎样复现
 
-脚本启动[现有授信样例生成器](../../../scripts/testdata/credit/main.go)，在新建的临时目录里打开它产生的 SQLite 文件，使用生产 HTTP 处理程序、登记函数与图服务。只对该新库插入合成企业和边。调用者是租户 `synthetic-credit`、机构 `demo` 的只读用户 `bob`，身份由进程内注入。没有替换图算法、固定返回值或调用模型。
+脚本启动[现有授信样例生成器](../../../scripts/testdata/credit/main.go)，在独立的 Supabase 容器中打开它产生的授信账本，使用生产 HTTP 处理程序、登记函数与图服务。只对该新库插入合成企业和边。调用者是租户 `synthetic-credit`、机构 `demo` 的只读用户 `bob`，身份由进程内注入。没有替换图算法、固定返回值或调用模型。
 
-在 `core/` 运行下段命令可直接从本文提取后面的 Go 程序。程序退出时清理自己生成的临时目录。需要 Go 能写入本机缓存。
+在 `core/` 先执行 `make native`，再运行下段命令可直接从本文提取后面的 Go 程序。程序退出时清理自己生成的临时目录。需要 Go 能写入本机缓存。
 
 ```sh
 python3 - <<'PY'
@@ -161,7 +161,9 @@ with tempfile.TemporaryDirectory(prefix="cognitive-review-") as d:
 PY
 ```
 
-以当前工作区为例，`a` 表示画布外新增关系的编号在原关系之前，`z` 为相同的外部边重新编号后排在原关系之后。耗时会随负载变化。应优先核对 `edges`、`paths` 和 `truncated`。
+**当前复验。** 在隔离 Supabase 和原生 CypherLite 上运行下列程序。总边数依次为 18、5,018、9,999、10,000、10,004、10,005 和 10,018 时，三节点画布均返回 3 条路径，`truncated=false`。将一万条画布外关系重新编号后结果仍为 3 条。该实验只覆盖限定画布的查询。
+
+下列为切换前保留的历史反例数据，不能用于当前性能承诺。`a` 表示画布外新增关系的编号在原关系之前，`z` 为相同的外部边重新编号后排在原关系之后。耗时会随负载变化。应优先核对 `edges`、`paths` 和 `truncated`。
 
 ```text
 base edges=18 paths=3 truncated=false p50=662.542µs p95=1.30775ms
@@ -201,8 +203,9 @@ import (
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func must(err error) {
@@ -216,8 +219,11 @@ func main() {
 	dir, err := os.MkdirTemp("", "cognitive-k01-")
 	must(err)
 	defer os.RemoveAll(dir)
+	dsn, stop, err := testsupabase.Start(ctx)
+	must(err)
+	defer func(){must(stop())}()
 	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
-	cmd.Env = append(os.Environ(), "TMPDIR="+dir)
+	cmd.Env = append(os.Environ(), "COGNITIVE_FIXTURE_DB_URL="+dsn, "TMPDIR="+dir)
 	cmd.Stderr = os.Stderr
 	raw, err := cmd.Output()
 	must(err)
@@ -227,7 +233,7 @@ func main() {
 	}
 	model, err := loader.LoadYAML(filepath.Join(root, "ontology.yaml"))
 	must(err)
-	db, err := sqlite.Open(ctx, filepath.Join(root, "demo.sqlite"))
+	db, err := supabase.Open(ctx, dsn)
 	must(err)
 	defer db.Close()
 	db.SetMaxOpenConns(1)
@@ -247,7 +253,7 @@ func main() {
 	const body = `{"mode":"paths","sourceId":"PER-A","targetId":"ASSET-A","direction":"both","maxHops":3,"scopeNodeIds":["PER-A","ORG-A","ASSET-A"]}`
 	measure := func(label string) {
 		var n int
-		must(db.QueryRow("SELECT count(*) FROM entity_relation WHERE tenant_id=?", tenant).Scan(&n))
+		must(db.QueryRow("SELECT count(*) FROM entity_relation WHERE tenant_id=$1", tenant).Scan(&n))
 		var times []time.Duration
 		var r graphreasoning.QueryResponse
 		var first string
@@ -287,7 +293,7 @@ func main() {
 	for i := 0; i < 200; i++ {
 		id := fmt.Sprintf("EX-%03d", i)
 		_, err = tx.Exec(`INSERT INTO entity(id,entity_type,tenant_id,identity_fields,props,lifecycle_state)
-            VALUES(?, 'Organization', ?, json_object('credit_code',?),json_object('credit_code',?,'name',?), 'active')`, id, tenant, id, id, id)
+            VALUES($1::text, 'Organization', $2, jsonb_build_object('credit_code',$1::text),jsonb_build_object('credit_code',$1::text,'name',$1::text), 'active')`, id, tenant)
 		must(err)
 	}
 	must(tx.Commit())
@@ -297,14 +303,14 @@ func main() {
 		must(err)
 		for i := added; i < end; i++ {
 			_, err = tx.Exec(`INSERT INTO entity_relation(relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,review_state,lifecycle_state)
-                VALUES(?,?,?,'supply_trade',?,'{}','approved','active')`, fmt.Sprintf("a%05d", i), tenant, fmt.Sprintf("EX-%03d", i/100), fmt.Sprintf("EX-%03d", 100+i%100))
+                VALUES($1,$2,$3,'supply_trade',$4,'{}','approved','active')`, fmt.Sprintf("a%05d", i), tenant, fmt.Sprintf("EX-%03d", i/100), fmt.Sprintf("EX-%03d", 100+i%100))
 			must(err)
 		}
 		must(tx.Commit())
 		added = end
 		measure("a")
 	}
-	_, err = db.Exec(`UPDATE entity_relation SET relation_id='z'||substr(relation_id,2) WHERE tenant_id=? AND relation_id GLOB 'a[0-9]*'`, tenant)
+	_, err = db.Exec(`UPDATE entity_relation SET relation_id='z'||substr(relation_id,2) WHERE tenant_id=$1 AND relation_id ~ '^a[0-9]+$'`, tenant)
 	must(err)
 	measure("z")
 }
@@ -346,7 +352,7 @@ with tempfile.TemporaryDirectory(prefix="cognitive-verify-") as d:
     mapping.write_text(json.dumps({"Replace":{str(src):str(overlay)}}))
     test = folder/"review.go"
     test.write_text('''package main
-import ("fmt"; "os"; "dintal.io/ontology/loader")
+import ("fmt"; "os"; "github.com/andrew-sillycat/cognitive/core/ontology/loader")
 func main() {
     for _, dir := range os.Args[1:] {
         v, err := loader.LoadSolution(dir)
@@ -378,7 +384,7 @@ func main() {
 
 ## 6. 首客的同号、状态与局部修改
 
-在 `core/` 中执行。沿用[原生客户实验](enterprise-agent-os.md)的最小模型和网关。只在临时副本补一次「改名但没有提供状态」的调用。走真实 SQLite 迁移、对象网关和存储适配器，退出时删除该程序创建的临时库。不使用生产资料。已有网关用字符串接收状态，本次用空字符串表达未提供状态时的 Go 零值。
+在 `core/` 中执行。沿用[原生客户实验](enterprise-agent-os.md)的最小模型和网关。只在临时副本补一次「改名但没有提供状态」的调用。走真实 Supabase 迁移、对象网关和存储适配器，退出时删除该程序创建的临时库。不使用生产资料。已有网关用字符串接收状态，本次用空字符串表达未提供状态时的 Go 零值。
 
 ```python
 from pathlib import Path
@@ -417,7 +423,7 @@ rename name=只改名称 before="new" after="" seq=2
 
 ## 7. 一条担保的审核状态如何改变互保结果
 
-对[授信测试](../../../cmd/cognitive/graph_reasoning_test.go#L205)的临时副本增加一项检查。测试程序建立独立的合成授信 SQLite 库，沿用已有的 Go 服务和 HTTP 处理器。先完成原测试的只读校验，再将星桥供应链对青川集团的担保从已批准改为待审核，最后恢复。每次只改一行的审核状态，每次查询都单独检查无写入。生产数据和源码均不变。
+对[授信测试](../../../cmd/cognitive/graph_reasoning_test.go#L205)的临时副本增加一项检查。测试程序建立独立的合成授信 Supabase 环境，沿用已有的 Go 服务和 HTTP 处理器。先完成原测试的只读校验，再将星桥供应链对青川集团的担保从已批准改为待审核，最后恢复。每次只改一行的审核状态，每次查询都单独检查无写入。生产数据和源码均不变。
 
 在 `core/` 用 Python 3 运行以下代码。
 
@@ -443,7 +449,7 @@ extra = r'''t.Run("one guarantee review state", func(t *testing.T) {
 		checkRing(1)
 		for _, state := range []string{"pending","approved"} {
 			res, err := store.ExecContext(ctx, `UPDATE entity_relation SET review_state=?
-				WHERE tenant_id=? AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'
+				WHERE tenant_id=$1 AND from_entity_id='ORG-C' AND to_entity_id='ORG-B'
 				AND relation_type='external_guarantee' AND lifecycle_state='active'`, state, tenant)
 			if err != nil { t.Fatal(err) }
 			n, err := res.RowsAffected()

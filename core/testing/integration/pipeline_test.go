@@ -7,7 +7,7 @@ import (
 
 	"dintal.io/harvest/foundry/factingestion"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
 )
 
 func TestReferenceCSVPreview(t *testing.T) {

@@ -66,7 +66,7 @@
 |---|---|
 | 原术语界面 | [glossary.html](../glossary.html?fixture=glossary-demo&view=catalog&ux_workbench=project&ux_scope=project&ux_demo=1) 已有目录、搜索、分页、详情编辑抽屉、别名、分类和治理视图；应继续复用 |
 | HTML 保存 | `saveTermForm` 只改 `TERM_ROWS`，同义词也仅更新数组；未写入公共 ChangeSet，刷新不保留。治理提案按钮当前只显示通知 |
-| 后端术语基础写入 | [source handlers](../../../platform/transport/handlers_source_glossary.go) 已有列表／详情／创建／PATCH 更新；[SQLite store](../../../foundry/glossary/source_glossary_sqlite_store.go) 和 MySQL store 提供持久化基础。词条详情路由未实现 DELETE |
+| 后端术语基础写入 | [source handlers](../../../platform/transport/handlers_source_glossary.go) 已有列表／详情／创建／PATCH 更新；[Supabase 存储](../../../foundry/glossary/source_glossary_supabase_store.go) 提供持久化基础。词条详情路由未实现 DELETE |
 | Vue 编辑与删除 | [GlossaryView](../../../web/src/fde/views/GlossaryView.vue) 的新增调用 API；`toggleEditTerm` 只切换编辑态，删除过滤本地数组，同义词增删改也只处理本地状态，不能视作保存完成 |
 | 前后端字段与路由 | 新建备注发送 `usage`，`SourceTerm` 接收 `note`；`/api/source/glossary/domains` 客户端已声明，但当前 transport 未注册该路径，另有 `/api/cognitive/business-domains`，不能按同名功能直接认定接通 |
 | 作用域与版本 | [SourceTerm](../../../foundry/glossary/source_glossary_types.go) 主要是 ID、词、释义、备注、分类及更新时间；本次核对的 source glossary 请求与存储没有独立 Scope／Glossary Snapshot 解析及版本固定契约 |

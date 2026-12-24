@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 const (
@@ -89,10 +89,6 @@ func legacyPresets() []schema.GraphReasoningPreset {
 			Description:   "对本体属性施加假设冲击或假设风险源违约，沿关联关系传导，对比冲击前后与叠加行动后的规则判决。",
 			Relations:     []string{"external_guarantee", "facility_mitigation", "credit_obligation", "equity_ownership", "consolidation"},
 			CycleRelation: "external_guarantee", TargetTypes: []string{"Organization"},
-			Scenarios: []schema.GraphReasoningScenario{
-				{ID: "collateral_haircut", Label: "押品估值下调 -25.00% 压力测试", Description: "触发 LTV 规则阻断与增信补足行动", Shock: &schema.GraphReasoningShock{Property: "appraised_value_fen", DeltaPctBps: -2500}},
-				{ID: "guarantor_distress", Label: "担保企业违约沿互保环传染", Description: "多跳担保与授信关联波及"},
-			},
 			Finance: &schema.GraphReasoningFinance{
 				ExposureEntity: "CreditFacility", ExposureProperty: "exposure_amount_fen", MitigationRelation: "facility_mitigation",
 				MitigantEntity: "CollateralAsset", MitigantValueProperty: "appraised_value_fen", MitigantCapProperty: "discount_cap_bps",

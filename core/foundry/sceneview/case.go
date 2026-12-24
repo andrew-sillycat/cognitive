@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 type CaseChoice struct {
@@ -17,8 +17,9 @@ type CaseChoice struct {
 }
 
 // RequireExistingCase is enabled only by server assembly, never by the request.
-func (pub *Published) RequireExistingCase(ops *operational.Coordinator) {
+func (pub *Published) RequireExistingCase(ops *operational.Coordinator, authorize func(action, kind, id string) bool) {
 	pub.caseOps = ops
+	pub.canReadAction = authorize
 }
 func (pub *Published) owns(dd *operational.DDCase, record string) bool {
 	return dd != nil && dd.TenantID == pub.scope.Tenant && dd.BranchOrgID == pub.scope.Org &&
@@ -64,7 +65,7 @@ func (pub *Published) selectedCase(ctx context.Context, detail Detail, id string
 	return dd, nil
 }
 
-func (pub *Published) submitExisting(ctx context.Context, dd *operational.DDCase, detail Detail, result ActionResult, digest, encoded, expectedFacts string, plan actionPlan) (ActionResult, error) {
+func (pub *Published) submitExisting(ctx context.Context, dd *operational.DDCase, detail Detail, result ActionResult, digest, encoded, expectedFacts string, plan actionPlan, params map[string]any) (ActionResult, error) {
 	scope := pub.scope
 	patch := map[string]any{}
 	for _, edit := range result.PlannedEdits {
@@ -92,6 +93,9 @@ func (pub *Published) submitExisting(ctx context.Context, dd *operational.DDCase
 		}
 		if n != 1 {
 			return ErrReplay
+		}
+		if result.ActionID == confirmLTV {
+			return pub.bindAction(ctx, tx, dd, result, params, digest, expectedFacts)
 		}
 		return nil
 	})

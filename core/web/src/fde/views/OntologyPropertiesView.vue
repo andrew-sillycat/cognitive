@@ -35,51 +35,139 @@
 
     <p v-if="loading" class="state-msg" role="status">正在读取共享草稿…</p>
     <p v-else-if="error" class="state-msg err" role="alert">{{ error }}</p>
-    <div v-else-if="draft" class="catalog">
-      <div class="toolbar">
-        <span role="status">{{ hasFilter ? '匹配' : '共' }} {{ visible.length }} 项</span>
-        <select v-if="orderedOwners.length > 16" v-model="ownerFilter" aria-label="按所属对象筛选">
-          <option value="">全部对象（{{ orderedOwners.length }}）</option>
-          <option v-for="e in orderedOwners" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
-        </select>
-      </div>
-      <template v-if="visible.length">
-        <div class="columns" aria-hidden="true">
-          <span>属性名称</span><span>所属对象</span><span>类型</span><span>约束</span>
+    <div v-else-if="draft" class="catalog-split">
+      <div class="catalog">
+        <div class="toolbar">
+          <div class="toolbar-stats">
+            <span role="status">{{ hasFilter ? '匹配' : '共' }} <b>{{ visible.length }}</b> 项</span>
+            <span class="stat-chip">主键 <b>{{ propStats.pkCount }}</b></span>
+            <span class="stat-chip">必填 <b>{{ propStats.reqCount }}</b></span>
+            <span class="stat-chip">已绑底表列 <b>{{ propStats.mappedCount }}</b></span>
+            <span class="stat-chip">关联术语 <b>{{ propStats.termCount }}</b></span>
+          </div>
+          <select v-if="orderedOwners.length > 16" v-model="ownerFilter" aria-label="按所属对象筛选">
+            <option value="">全部对象（{{ orderedOwners.length }}）</option>
+            <option v-for="e in orderedOwners" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
+          </select>
         </div>
-        <router-link
-          v-for="{ owner, property, type } in propertyPage.items"
-          :key="owner.key + '.' + property.key"
-          class="item"
-          :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: owner.key, focusProperty: property.key, modelBase: draft.base } }"
-        >
-          <span class="name">
-            <strong>{{ property.label }}</strong>
-            <code v-if="property.key !== property.label">{{ property.key }}</code>
-          </span>
-          <span class="owner">
-            <OntologyBadge :kind="owner.key" :size="20" />
-            <span class="owner-text">
-              <span>{{ owner.label }}</span>
-              <code v-if="owner.key !== owner.label">{{ owner.key }}</code>
+        <div v-if="visible.length" class="rows-body">
+          <div class="columns" aria-hidden="true">
+            <span>属性名称</span><span>所属对象</span><span>类型</span><span>约束</span>
+          </div>
+          <router-link
+            v-for="{ owner, property, type } in propertyPage.items"
+            :key="owner.key + '.' + property.key"
+            class="item"
+            :class="{ previewed: previewRow && previewRow.owner.key === owner.key && previewRow.property.key === property.key }"
+            :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: owner.key, focusProperty: property.key, modelBase: draft.base } }"
+            @mouseenter="previewId = owner.key + '.' + property.key"
+            @focus="previewId = owner.key + '.' + property.key"
+          >
+            <span class="name">
+              <strong>{{ property.label }}</strong>
+              <code v-if="property.key !== property.label">{{ property.key }}</code>
             </span>
-          </span>
-          <span class="type-col">
-            <code class="type">{{ type }}</code>
-            <span v-if="property.term_ref" class="vt-tag" :title="`关联业务术语 · ${property.term_ref}`">
-              <OntologyBadge :kind="property.term_ref" resource="property" :size="14" />
-              {{ property.term_ref }}
+            <span class="owner">
+              <OntologyBadge :kind="owner.key" :size="20" />
+              <span class="owner-text">
+                <span>{{ owner.label }}</span>
+                <code v-if="owner.key !== owner.label">{{ owner.key }}</code>
+              </span>
             </span>
-          </span>
-          <span class="constraint">
-            <span v-if="owner.primary_keys.includes(property.key)" class="tag pk">主键</span>
-            <span v-else>{{ property.required ? '必填' : '可选' }}</span>
-          </span>
-          <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
-        </router-link>
-      </template>
-      <p v-else class="state-msg" role="status">{{ hasFilter ? '没有匹配的属性。' : '共享草稿中暂无对象属性。' }}</p>
-      <ListPagination v-bind="propertyPage.controls" label="属性目录分页" />
+            <span class="type-col">
+              <code class="type">{{ type }}</code>
+              <span v-if="property.term_ref" class="vt-tag" :title="`关联业务术语 · ${property.term_ref}`">
+                <OntologyBadge :kind="property.term_ref" resource="property" :size="14" />
+                {{ property.term_ref }}
+              </span>
+            </span>
+            <span class="constraint">
+              <span v-if="owner.primary_keys.includes(property.key)" class="tag pk">主键</span>
+              <span v-else>{{ property.required ? '必填' : '可选' }}</span>
+            </span>
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
+          </router-link>
+        </div>
+        <p v-else class="state-msg empty-fill" role="status">{{ hasFilter ? '没有匹配的属性。' : '共享草稿中暂无对象属性。' }}</p>
+        <div class="pager-pin">
+          <ListPagination v-bind="propertyPage.controls" label="属性目录分页" />
+        </div>
+      </div>
+
+      <aside class="prop-inspector" aria-label="属性契约与类型分布巡检">
+        <div v-if="previewRow" class="inspector-card main-card">
+          <div class="insp-head">
+            <OntologyBadge :kind="previewRow.owner.key" :size="32" />
+            <div class="insp-title">
+              <h2>{{ previewRow.property.label }}</h2>
+              <code>{{ previewRow.owner.key }}.{{ previewRow.property.key }}</code>
+            </div>
+          </div>
+          <p class="insp-desc">{{ previewRow.property.description || '尚未填写字段业务口径说明，可在对象详情中补充。' }}</p>
+
+          <div class="kv-grid">
+            <div class="kv-box">
+              <span>所属对象</span>
+              <b>{{ previewRow.owner.label }}</b>
+            </div>
+            <div class="kv-box">
+              <span>值类型</span>
+              <code>{{ previewRow.type }}</code>
+            </div>
+            <div class="kv-box">
+              <span>约束级别</span>
+              <b>{{ previewRow.owner.primary_keys.includes(previewRow.property.key) ? '主键标识' : previewRow.property.required ? '必填属性' : '可选属性' }}</b>
+            </div>
+            <div class="kv-box">
+              <span>来源物理列</span>
+              <code>{{ previewRow.property.source_column || '未映射底表列' }}</code>
+            </div>
+            <div class="kv-box">
+              <span>逻辑数据集</span>
+              <code>{{ previewRow.owner.data_source || '未绑数据集' }}</code>
+            </div>
+            <div class="kv-box">
+              <span>标准术语引用</span>
+              <code>{{ previewRow.property.term_ref || '未绑定术语' }}</code>
+            </div>
+          </div>
+
+          <div class="insp-actions">
+            <router-link
+              class="insp-btn primary"
+              :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: previewRow.owner.key, focusProperty: previewRow.property.key, modelBase: draft.base } }"
+            >
+              在所属对象中编辑 →
+            </router-link>
+            <router-link
+              class="insp-btn"
+              :to="{ name: 'CognitivePropertyDetail', params: { entityType: previewRow.owner.key, propertyKey: previewRow.property.key }, query: context }"
+            >
+              查看属性血缘专页 ↗
+            </router-link>
+          </div>
+        </div>
+
+        <div class="inspector-card dist-card">
+          <div class="dist-head">
+            <h3>数据类型分布</h3>
+            <span>点击按类型快速筛选</span>
+          </div>
+          <div class="dist-list">
+            <button
+              v-for="bucket in typeDistribution"
+              :key="bucket.type"
+              type="button"
+              class="dist-chip"
+              :class="{ active: filters.property.trim().toLowerCase() === bucket.type.toLowerCase() }"
+              @click="filters.property = filters.property.trim().toLowerCase() === bucket.type.toLowerCase() ? '' : bucket.type"
+            >
+              <code>{{ bucket.type }}</code>
+              <b>{{ bucket.count }}</b>
+            </button>
+          </div>
+        </div>
+      </aside>
     </div>
   </section>
 </template>
@@ -92,17 +180,19 @@ import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { DesignError, getOntologyDraft, type OntologyDraft } from '../api/ontologyDesign.api'
-import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters } from '../composables/ontologyNavigation'
+import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
 const route = useRoute()
 const context = computed(() => workspaceQuery(route.query))
 const filters = inject(catalogFiltersKey, () => reactive(emptyCatalogFilters()), true)
 const counts = inject(definitionCountsKey)
+const resourceCounts = inject(resourceCountsKey)
 const draft = shallowRef<OntologyDraft>()
 const loading = ref(false)
 const error = ref('')
 const ownerFilter = ref('')
+const previewId = ref('')
 
 const rank = (kind = '') => Object.keys(knownObjectKinds).indexOf(kind) + 1 || 99
 const orderedOwners = computed(() => [...(draft.value?.entities ?? [])].sort((a, b) => rank(a.key) - rank(b.key)))
@@ -134,6 +224,34 @@ const visible = computed(() => {
 
 const propertyPage = useLocalList(() => visible.value, () => [filters.property, ownerFilter.value], () => filters.pages.property)
 
+const previewRow = computed(() => {
+  const items = propertyPage.items
+  if (!items.length) return undefined
+  return items.find(r => r.owner.key + '.' + r.property.key === previewId.value) ?? items[0]
+})
+
+const propStats = computed(() => {
+  const list = visible.value
+  return {
+    pkCount: list.filter(r => r.owner.primary_keys.includes(r.property.key)).length,
+    reqCount: list.filter(r => r.property.required).length,
+    mappedCount: list.filter(r => Boolean(r.property.source_column)).length,
+    termCount: list.filter(r => Boolean(r.property.term_ref)).length,
+  }
+})
+
+const typeDistribution = computed(() => {
+  const bucket = new Map<string, number>()
+  for (const r of rows.value) {
+    if (ownerFilter.value && r.owner.key !== ownerFilter.value) continue
+    bucket.set(r.type, (bucket.get(r.type) ?? 0) + 1)
+  }
+  return [...bucket.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10)
+    .map(([type, count]) => ({ type, count }))
+})
+
 let request = 0
 async function load() {
   const id = ++request
@@ -149,7 +267,7 @@ async function load() {
       ownerFilter.value = ''
     }
     draft.value = doc
-    if (counts) counts.value = { entity: doc.entities.length, relation: doc.relations.length, struct: doc.structs.length }
+    syncOntologyDraftCounts(doc, counts, resourceCounts)
   } catch (reason) {
     if (id !== request) return
     error.value = reason instanceof DesignError && reason.status === 404
@@ -181,6 +299,8 @@ onBeforeUnmount(() => {
   --accent: #225bda;
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   container-type: inline-size;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   box-sizing: border-box;
   padding: clamp(12px, 1.8vw, 24px);
@@ -284,13 +404,124 @@ h1 { margin: 0; font-size: 18px; font-weight: 680; }
   border-color: color-mix(in srgb, var(--accent) 22%, transparent);
   font-weight: 650;
 }
-.catalog {
+.catalog-split {
   margin-top: 10px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+@container (min-width: 1020px) {
+  .catalog-split { grid-template-columns: minmax(0, 1fr) 328px; }
+}
+.catalog {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
 }
+.rows-body { display: flex; flex-direction: column; flex: 1; }
+.empty-fill { flex: 1; display: flex; align-items: center; justify-content: center; }
+.pager-pin { margin-top: auto; border-top: 1px solid var(--border); background: var(--surface-2); }
+.toolbar-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.toolbar-stats b { color: var(--ink-main); }
+.stat-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11.5px;
+}
+.item.previewed { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+.prop-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+@container (min-width: 1020px) {
+  .prop-inspector {
+    position: sticky;
+    top: calc(var(--app-header-height, 54px) + 14px);
+    align-self: start;
+  }
+}
+.inspector-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.insp-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.insp-title { min-width: 0; }
+.insp-title h2 { margin: 0; font-size: 15px; font-weight: 670; color: var(--ink-main); }
+.insp-desc { margin: 0; font-size: 12px; color: var(--ink-sub); line-height: 1.5; }
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.kv-box {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.kv-box span { font-size: 11px; color: var(--ink-sub); }
+.kv-box b, .kv-box code { font-size: 12px; color: var(--ink-main); font-weight: 620; }
+.insp-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.insp-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-main);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+.insp-btn:hover { border-color: var(--accent); color: var(--accent); }
+.insp-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.insp-btn.primary:hover { filter: brightness(0.95); color: #fff; }
+.dist-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dist-head h3 { margin: 0; font-size: 13.5px; font-weight: 660; }
+.dist-head span { font-size: 11.5px; color: var(--ink-sub); }
+.dist-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.dist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-main);
+  cursor: pointer;
+  font-size: 11.5px;
+}
+.dist-chip code { display: inline; color: inherit; }
+.dist-chip:hover { border-color: var(--accent); color: var(--accent); }
+.dist-chip.active { background: var(--wash); border-color: var(--accent); color: var(--accent); font-weight: 650; }
 .toolbar { padding: 9px 16px; border-bottom: 1px solid var(--border); }
 .toolbar select {
   font: 12px/1.4 inherit;

@@ -56,6 +56,11 @@ const route = useRoute()
 const context = computed(() => workspaceQuery(route.query))
 const items = [
   {
+    name: 'CognitiveSolutionDesigner', label: '方案设计', description: '端到端规划数据源、本体、AI 逻辑、可执行场景工作台与受控动作',
+    icon: 'M3 4h6v5H3zM15 4h6v5h-6zM9 15h6v5H9zM9 6.5h6M6 9v3.5a2.5 2.5 0 0 0 2.5 2.5H9M18 9v3.5a2.5 2.5 0 0 1-2.5 2.5H15',
+    related: ['CognitiveSolutionDesigner', 'CognitiveBusinessBlueprints']
+  },
+  {
     name: 'CognitiveOntologyDesign', label: '本体管理', description: '管理对象、属性、接口、关系、规则逻辑与行动',
     icon: 'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
     related: ontologyRoutes

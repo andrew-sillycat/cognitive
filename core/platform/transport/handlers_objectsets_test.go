@@ -6,24 +6,27 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/aip/logicruntime"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 func TestObjectSetScopeAndLogic(t *testing.T) {
 	ctx := t.Context()
-	db, err := sqlite.Open(ctx, ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
 	db.SetMaxOpenConns(1)
-	if err = sqlite.Migrate(ctx, db); err != nil {
+	if err = supabase.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
 	snap := snapshot.Static{Model: &schema.OntologyModel{Domain: "test", EntityTypes: map[string]schema.EntityTypeDef{"Company": {}}}}

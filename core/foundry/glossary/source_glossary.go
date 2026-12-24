@@ -2,13 +2,14 @@ package glossary
 
 import (
 	"context"
-	"dintal.io/harvest/foundry/snapshot"
 	"fmt"
 	"regexp"
 	"sort"
 	"strings"
 	"sync/atomic"
 	"time"
+
+	"dintal.io/harvest/foundry/snapshot"
 )
 
 var sourceTermIDSeq atomic.Uint64
@@ -75,7 +76,7 @@ type SourceGlossaryService struct {
 	dicts    DictionaryStore
 }
 
-// SourceTermStore 源域术语持久化接口。生产注入 SQLite/PostgreSQL，测试可喂 mem。
+// SourceTermStore 源域术语持久化接口。生产注入 Supabase，测试可喂 mem。
 type SourceTermStore interface {
 	Count(ctx context.Context) (int, error)
 	List(ctx context.Context, filter SourceTermFilter) ([]SourceTerm, error)

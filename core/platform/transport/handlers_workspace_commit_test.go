@@ -2,26 +2,27 @@ package transport
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/fde/factory"
 	fdeworkspace "dintal.io/harvest/fde/workspace"
-	"dintal.io/ontology/store/workspace"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 )
 
 func TestWorkspaceCommitRoutesAndCommitDiff(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -72,12 +73,13 @@ func TestWorkspaceCommitRoutesAndCommitDiff(t *testing.T) {
 }
 
 func TestWorkspaceMergeRoutePreviewsConflict(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store := workspace.NewSQLiteStore(db)
+	store := workspace.NewSupabaseStore(db)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}

@@ -3,7 +3,7 @@ package projection
 import (
 	"sort"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // MetaModelSummary 元模型概览 — 用于列表展示

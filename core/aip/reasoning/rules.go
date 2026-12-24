@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 type RuleEvaluator interface {

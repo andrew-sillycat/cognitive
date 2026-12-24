@@ -1,12 +1,12 @@
 <template>
   <div class="cognitive-center-layout" :class="{
-    'has-ontology': inOntology,
+    'has-ontology': hasLeftRail,
     'has-exploration': inExploration,
-    'with-ontology-rail': inOntology && !mobileOntology,
+    'with-ontology-rail': hasLeftRail && !mobileOntology,
     'compact-ontology': compactOntology
   }">
     <header class="cognitive-topbar" :inert="copilotModal">
-      <div v-if="!inOntology || !mobileOntology" class="brand" :title="t('cognitive.nav.brandName')">
+      <div v-if="!hasLeftRail || !mobileOntology" class="brand" :title="t('cognitive.nav.brandName')">
         <svg aria-hidden="true" viewBox="0 0 28 28" width="26" height="26">
           <path d="M23 8 14 3 4.5 8.5v11L14 25l9-5.5" stroke="currentColor" stroke-width="4" fill="none" />
           <circle cx="14" cy="14" r="3.4" fill="currentColor" />
@@ -15,6 +15,8 @@
       </div>
 
       <OntologyNav v-if="inOntology" :counts="definitionCounts" :mobile="mobileOntology" :collapsed="compactOntology"
+        :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
+      <SolutionNav v-else-if="inSolution" :mobile="mobileOntology" :collapsed="compactOntology"
         :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
       <CognitiveNav
         :open="panel === 'apps'"
@@ -87,23 +89,31 @@ import { computed, nextTick, onMounted, provide, reactive, ref, shallowRef, watc
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
 import OntologyNav from '../components/OntologyNav.vue'
+import SolutionNav from '../components/SolutionNav.vue'
 import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, resourceCountsKey, type DefinitionCounts, type ResourceCounts } from '../composables/ontologyNavigation'
+import { emptySolutionDirectory, solutionDirectoryKey, solutionRoutes } from '../composables/solutionNavigation'
 import { provideExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { provideGraphCopilot } from '../composables/graphCopilot'
+import { provideBlueprintCopilot } from '../composables/blueprintCopilot'
 import GlobalCopilot from '../components/GlobalCopilot.vue'
 import { draftSelectionKey } from '../composables/draftSelection'
 
 const route = useRoute()
 provide(draftSelectionKey, shallowRef())
 provideGraphCopilot()
+provideBlueprintCopilot()
 const definitionCounts = shallowRef<DefinitionCounts>()
 provide(definitionCountsKey, definitionCounts)
+const solutionDirectory = reactive(emptySolutionDirectory())
+provide(solutionDirectoryKey, solutionDirectory)
 const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
+const inSolution = computed(() => solutionRoutes.includes(String(route.name)))
+const hasLeftRail = computed(() => inOntology.value || inSolution.value)
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
 const identityBoundView = computed(() => [
-  'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGlossary', 'CognitiveGroups', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
+  'CognitiveSolutionDesigner', 'CognitiveBusinessBlueprints', 'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGlossary', 'CognitiveGroups', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
 ].includes(String(route.name)))
 const identityKey = computed(() => {
   const claims = auth.accessToken ? parseJWT(auth.accessToken) : null
@@ -123,8 +133,11 @@ provide(resourceCountsKey, resourceCounts)
 const catalogFilters = reactive(emptyCatalogFilters())
 provide(catalogFiltersKey, catalogFilters)
 watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query))], () => {
-  resourceCounts.shared = resourceCounts.interfaces = resourceCounts.glossary = resourceCounts.groups = resourceCounts.logic = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
+  resourceCounts.blueprints = resourceCounts.properties = resourceCounts.shared = resourceCounts.interfaces = resourceCounts.glossary = resourceCounts.groups = resourceCounts.logic = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
   Object.assign(catalogFilters, emptyCatalogFilters())
+})
+watch([identityKey, () => JSON.stringify(workspaceQuery(route.query))], () => {
+  Object.assign(solutionDirectory, emptySolutionDirectory())
 })
 const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
 onMounted(() => {
@@ -375,7 +388,7 @@ function syncThemeAttribute(dark: boolean): void {
 .cognitive-main.copilot-docked { margin-right: var(--copilot-width); }
 
 // Leave the window as the scroll container for catalog history restoration.
-.cognitive-provider > :deep(:is(.studio, .composite-review, .ox-page, .scenes, .resource-catalog-page, .orchestration-page, .settings-page, .definition-library-page)) {
+.cognitive-provider > :deep(:is(.studio, .properties, .contracts, .groups-page, .blueprints-page, .composite-review, .ox-page, .ox-shell, .scenes, .resource-catalog-page, .ds-workbench, .orchestration-page, .ai-page, .workbench, .dev-console-page, .settings-page, .definition-library-page)) {
   min-height: var(--app-content-height);
   box-sizing: border-box;
 }
@@ -414,7 +427,6 @@ function syncThemeAttribute(dark: boolean): void {
   box-shadow: none !important;
 }
 
-:global(.cognitive-main .journey-card),
 :global(.cognitive-main .workspace-panel),
 :global(.cognitive-main .workspace-row),
 :global(.cognitive-main .context-panel),
@@ -430,12 +442,11 @@ function syncThemeAttribute(dark: boolean): void {
   box-shadow: none !important;
 }
 
-:global(.cognitive-main .journey-list),
 :global(.cognitive-main .workspace-list) {
   gap: 0 !important;
 }
 
-:global(.cognitive-main .journey-card),
+:global(.cognitive-main .workspace-panel),
 :global(.cognitive-main .workspace-row) {
   border-bottom: 1px solid var(--line-soft) !important;
 }

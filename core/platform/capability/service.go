@@ -7,9 +7,9 @@ import (
 
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // PlatformCapabilityService 业务能力清单服务。
@@ -36,16 +36,15 @@ type platformCapabilitySpec struct {
 	question string
 }
 
-// oagCapabilitySpecs 与 oag.Service.Query 的 switch 分支一一对应（7 个查询原语）。
-// evidence_lookup / explain 在 OAG 里声明但 Query 返回 ErrUnsupportedQuery —— 实测会如实暴露。
+// Probe the actual read path, using a visible relation for evidence requests.
 var oagCapabilitySpecs = []platformCapabilitySpec{
 	{oag.QueryObjectLookup, "对象精确查取", PlatformCapabilityCategoryObject, "按 ID 取回指定业务对象的属性快照"},
 	{oag.QueryObjectSearch, "对象检索", PlatformCapabilityCategoryObject, "按类型与关键词检索业务对象"},
 	{oag.QueryRelationLookup, "关系查取", PlatformCapabilityCategoryRelation, "查取指定对象/类型的关系实例"},
 	{oag.QueryNeighborhood, "邻域展开", PlatformCapabilityCategoryRelation, "从一个对象出发展开其一跳关系邻域"},
 	{oag.QueryReviewQuery, "待审查询", PlatformCapabilityCategoryReview, "按质量态查取待审/已驳回对象"},
-	{oag.QueryEvidenceLookup, "证据溯源", PlatformCapabilityCategoryEvidence, "回溯对象/关系的来源证据链"},
-	{oag.QueryExplain, "推理解释", PlatformCapabilityCategoryExplain, "解释一条查询命中的匹配方式与置信度"},
+	{oag.QueryEvidenceLookup, "证据溯源", PlatformCapabilityCategoryEvidence, "按可见关系编号定位原件与出处"},
+	{oag.QueryExplain, "关系解释", PlatformCapabilityCategoryExplain, "列明已审批关系及对应原件引用"},
 }
 
 func (s *PlatformCapabilityService) GetPlatformCapabilities(ctx context.Context, req GetPlatformCapabilitiesRequest) (*PlatformCapabilityListView, error) {
@@ -76,9 +75,9 @@ func (s *PlatformCapabilityService) GetPlatformCapabilities(ctx context.Context,
 		}
 		// grounding：对象/审查类能力服务于 EntityType；关系类服务于 RelationType。
 		switch spec.category {
-		case PlatformCapabilityCategoryObject, PlatformCapabilityCategoryReview, PlatformCapabilityCategoryEvidence:
+		case PlatformCapabilityCategoryObject, PlatformCapabilityCategoryReview:
 			cap.ServesEntityTypes = entityTypes
-		case PlatformCapabilityCategoryRelation:
+		case PlatformCapabilityCategoryRelation, PlatformCapabilityCategoryEvidence, PlatformCapabilityCategoryExplain:
 			cap.ServesRelationTypes = relationTypes
 		}
 
@@ -104,14 +103,27 @@ func (s *PlatformCapabilityService) probe(ctx context.Context, tenantID string, 
 
 	target := oag.Target{}
 	switch spec.category {
-	case PlatformCapabilityCategoryObject, PlatformCapabilityCategoryReview, PlatformCapabilityCategoryEvidence:
+	case PlatformCapabilityCategoryEvidence, PlatformCapabilityCategoryExplain:
+		sample, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{QueryType: oag.QueryRelationLookup, Constraints: defaultConstraints(tenantID, 1)})
+		if err != nil {
+			cap.Status = PlatformCapabilityError
+			cap.StatusReason = err.Error()
+			return
+		}
+		if len(sample.Relations) == 0 {
+			cap.ProbeMeasured = false
+			cap.Status = PlatformCapabilityUnprobed
+			cap.StatusReason = "当前范围内没有可验证的关系"
+			return
+		}
+		target.RelationIDs = []string{sample.Relations[0].RelationID}
+	case PlatformCapabilityCategoryObject, PlatformCapabilityCategoryReview:
 		if len(entityTypes) > 0 {
 			target.EntityTypes = []string{entityTypes[0]}
 		}
 	case PlatformCapabilityCategoryRelation:
-		if len(relationTypes) > 0 {
-			target.RelationTypes = []string{relationTypes[0]}
-		}
+		// A tenant's first declared type may have no live instances.
+		target.RelationTypes = relationTypes
 	}
 
 	result, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{
@@ -130,7 +142,20 @@ func (s *PlatformCapabilityService) probe(ctx context.Context, tenantID string, 
 		return
 	}
 	cap.Status = PlatformCapabilityAvailable
-	cap.ProbeSampleCount = len(result.Objects) + len(result.Relations)
+	cap.ProbeSampleCount = len(result.Objects)
+	if spec.category == PlatformCapabilityCategoryRelation {
+		cap.ProbeSampleCount = len(result.Relations)
+	}
+	if spec.id == oag.QueryEvidenceLookup {
+		cap.ProbeSampleCount = len(result.Evidence)
+	}
+	if spec.id == oag.QueryExplain {
+		cap.ProbeSampleCount = len(result.Explanations)
+	}
+	if result.Partial && cap.ProbeSampleCount == 0 {
+		cap.Status = PlatformCapabilityUnprobed
+		cap.StatusReason = "查询已执行，样本缺少可用证据"
+	}
 }
 
 func defaultConstraints(tenantID string, limit int) oag.Constraints {

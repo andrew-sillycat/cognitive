@@ -12,7 +12,7 @@ import (
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/pipeline"
 	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *testing.T) {

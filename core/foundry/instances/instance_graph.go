@@ -9,15 +9,16 @@ import (
 	"dintal.io/harvest/foundry/entityworkbench"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // --- D-01 GET /api/cognitive/instance-graph ---
 
 // InstanceGraphRequest 实例图谱请求参数。
 type InstanceGraphRequest struct {
+	TenantID   string
 	Domain     string // "all" 或具体域名
 	EntityType string // 限定某实体类型
 	Depth      int    // 展开深度 1/2/3
@@ -200,7 +201,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 		domain := firstNonEmpty(et.CognitiveDomain, "_unspecified")
 		domainLabel := model.DomainLabel(domain)
 
-		instances := s.fetchInstances(ctx, etName, req.Limit)
+		instances := s.fetchInstances(ctx, req.TenantID, etName, req.Limit)
 		instCount := len(instances)
 
 		// 更新 onto 节点的 instance_count
@@ -283,7 +284,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 	}
 
 	// 4. 实例间关系 links
-	relations := s.fetchRelations(ctx, allInstanceIDs, "all", req.Limit*2)
+	relations := s.fetchRelations(ctx, req.TenantID, allInstanceIDs, "all", req.Limit*2)
 	resp.RelationFilters = buildRelationFilters(model, relations, entityTypes)
 	for _, rel := range relations {
 		if !relationMatches(req.Relation, rel.RelationType) {
@@ -336,12 +337,14 @@ func (s *InstanceGraphService) filterEntityTypes(model *schema.OntologyModel, do
 	return result
 }
 
-func (s *InstanceGraphService) fetchInstances(ctx context.Context, entityType string, limit int) []*registry.Entity {
+func (s *InstanceGraphService) fetchInstances(ctx context.Context, tenant, entityType string, limit int) []*registry.Entity {
 	if s.oag == nil {
 		return nil
 	}
 	// 通过 OAG 获取实例
-	result, err := s.oag.BusinessGraphQuery(ctx, entityworkbench.NewWorkbenchOAGRequest(entityType))
+	req := entityworkbench.NewWorkbenchOAGRequest(entityType)
+	req.Constraints.TenantID = tenant
+	result, err := s.oag.BusinessGraphQuery(ctx, req)
 	if err != nil {
 		return nil
 	}
@@ -361,7 +364,7 @@ func (s *InstanceGraphService) fetchInstances(ctx context.Context, entityType st
 	return entities
 }
 
-func (s *InstanceGraphService) fetchRelations(ctx context.Context, instanceIDs []string, relation string, limit int) []oag.BusinessRelationView {
+func (s *InstanceGraphService) fetchRelations(ctx context.Context, tenant string, instanceIDs []string, relation string, limit int) []oag.BusinessRelationView {
 	if s.oag == nil || len(instanceIDs) == 0 {
 		return nil
 	}
@@ -375,7 +378,7 @@ func (s *InstanceGraphService) fetchRelations(ctx context.Context, instanceIDs [
 			QueryType: oag.QueryNeighborhood,
 			Target:    oag.Target{ObjectIDs: []string{instanceID}},
 			Constraints: oag.Constraints{
-				PermissionScope: oag.ScopeAgentDefault,
+				TenantID: tenant, PermissionScope: oag.ScopeAgentDefault,
 				LifecycleStates: []registry.LifecycleState{registry.LifecycleActive},
 				Limit:           limit,
 			},

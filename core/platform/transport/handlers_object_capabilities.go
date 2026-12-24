@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/functions"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type objectCapability struct {

@@ -9,20 +9,23 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"dintal.io/harvest/foundry/instances"
-	"dintal.io/ontology/operational"
-	sets "dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	sets "github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 var ErrQuery = errors.New("筛选条件或分页凭证无效")
 
 type Published struct {
 	caseOps           *operational.Coordinator
+	canReadAction     func(action, kind, id string) bool
 	Base              string   `json:"base"`
 	View              View     `json:"view"`
 	Entity            Entity   `json:"entity"`
@@ -311,7 +314,12 @@ func (pub *Published) facts(ctx context.Context, view View, id string) (Detail, 
 		return detail, ErrNotFound
 	}
 	detail.Record = project(detail.raw, view.Fields, pub.Entity)
-	for _, link := range view.links() {
+	links := view.links()
+	var members sets.Executor
+	if kind != "sample" && len(links) > 0 {
+		members = sets.Executor{Tenant: tenant, Catalog: oag.GraphCatalog(pub.model, tenant, nil), AsOf: time.Now().UTC()}
+	}
+	for _, link := range links {
 		data := LinkedSectionData{ID: link.ID, Label: link.Label, Relation: link.Relation, Direction: link.Direction, TargetEntity: link.TargetEntity, Aggregate: "none", Records: []Record{}}
 		target := pub.catalog.entity(link.TargetEntity)
 		if kind == "sample" {
@@ -325,7 +333,7 @@ func (pub *Published) facts(ctx context.Context, view View, id string) (Detail, 
 				}
 			}
 		} else {
-			rows, err := reader.Select(ctx, instances.Selection{Tenant: tenant, Types: []string{link.TargetEntity}, Relation: link.Relation, Reverse: link.Direction == "inverse", StartType: view.Entity, StartID: id, Limit: 101})
+			rows, err := reader.Select(ctx, instances.Selection{Tenant: tenant, Executor: members, Types: []string{link.TargetEntity}, Relation: link.Relation, Reverse: link.Direction == "inverse", StartType: view.Entity, StartID: id, Limit: 101})
 			if err != nil {
 				return detail, err
 			}

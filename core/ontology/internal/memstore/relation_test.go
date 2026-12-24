@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 func TestRelationStorePutGetAndQuery(t *testing.T) {

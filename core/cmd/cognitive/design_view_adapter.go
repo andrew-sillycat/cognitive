@@ -5,7 +5,7 @@ import (
 
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/sceneview"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type designViewStore struct {
@@ -39,4 +39,11 @@ func (a designViewStore) CarryForwardViews(ctx context.Context, tenant, org stri
 		return 0, nil
 	}
 	return a.views.CarryForward(ctx, sceneview.Scope{Tenant: tenant, Org: org}, active, candidate)
+}
+
+func (a designViewStore) ProvisionSolutionViews(ctx context.Context, tenant, org string, model *schema.OntologyModel) ([]string, error) {
+	if a.views == nil {
+		return nil, nil
+	}
+	return a.views.ProvisionSolutionViews(ctx, sceneview.Scope{Tenant: tenant, Org: org}, model)
 }

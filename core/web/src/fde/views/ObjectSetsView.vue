@@ -436,7 +436,10 @@ onBeforeUnmount(() => {
             ><div class="groups" v-if="result.groups">
               <div v-for="g in result.groups" :key="String(g.key)">
                 <b>{{ draft.groupBy ? (g.key ?? '未填写') : '全部' }}</b> · {{ g.count }} 条
-                <span v-if="draft.metric">合计 {{ g.sum ?? '—' }} · 均值 {{ g.avg ?? '—' }}</span>
+                <span v-if="g.exact">
+                  合计 {{ g.exact.sum }} · 均值 {{ g.exact.avg }}（{{ g.exact.unit === 'money_fen' ? '分' : '基点' }}，有值 {{ g.exact.count }} 条）
+                </span>
+                <span v-else-if="draft.metric">合计 {{ g.sum ?? '—' }} · 均值 {{ g.avg ?? '—' }}</span>
               </div>
             </div>
             <div class="result-scroll" tabindex="0" aria-label="成员列表">

@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"dintal.io/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
 )
 
 // FullQueryTrace 一次查询的完整溯源链

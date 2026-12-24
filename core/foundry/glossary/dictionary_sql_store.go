@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"sort"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
-// SQLDictionaryStore 工作区扩展编码字典持久化仓储（通过 sqlutil 同时兼容 SQLite 与 PostgreSQL）。
+// SQLDictionaryStore 工作区扩展编码字典持久化仓储（使用 Supabase）。
 type SQLDictionaryStore struct {
 	raw *sql.DB
 	db  *sqlutil.DB

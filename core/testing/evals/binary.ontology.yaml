@@ -1,0 +1,48 @@
+version: "1.0.0"
+domain: guarantee_review
+governance: {risk_tier: L3_HIGH_RISK_DECISION}
+entity_types:
+  Organization:
+    alias: 企业
+    conflict_strategy: human_review
+    identity_fields: [id]
+    properties: {id: {type: string, required: true}, name: {type: string}}
+  CollateralAsset:
+    alias: 押品
+    conflict_strategy: human_review
+    identity_fields: [id]
+    properties: {id: {type: string, required: true}, name: {type: string}}
+relations:
+  - {type: external_guarantee, alias: 对外担保, direction: directed, forward_label: 对外担保, reverse_label: 被担保, source_entity: Organization, target_entity: Organization, cardinality: 'M:N', mapping: {mode: manual}}
+  - {type: mitigation, alias: 抵押担保, direction: directed, forward_label: 抵押担保, reverse_label: 关联押品, source_entity: CollateralAsset, target_entity: Organization, cardinality: 'M:N', mapping: {mode: manual}}
+actions:
+  - id: release_relation
+    name: 解除担保
+    version: "1.0.0"
+    status: published
+    target_entity: Organization
+    governance: {requires_approval: true, allowed_actor_kinds: [human]}
+    effects: [{effect_type: terminate_relation, target: external_guarantee}]
+  - id: release_pledge
+    name: 解除抵押
+    version: "1.0.0"
+    status: published
+    target_entity: Organization
+    governance: {requires_approval: true, allowed_actor_kinds: [human]}
+    effects: [{effect_type: terminate_relation, target: mitigation}]
+operational:
+  artifact_policy: {enforce_material_catalog: true}
+  case_policy: {isolation_scope: branch_org, require_sod_reviewer: true}
+  proposal_policy: {enforce_proposal_write_gate: true}
+material_catalog:
+  - {code: release_letter, name: 解除函, category: 担保证明, authority_level: statutory, max_age_days: 30}
+graph_reasoning:
+  presets:
+    - id: guarantee_cycles
+      label: 互保闭环
+      algorithm: cycles
+      direction: outbound
+      allow_copilot: true
+      max_hops: 4
+      relations: [external_guarantee]
+      amount_fields: [amount_fen]

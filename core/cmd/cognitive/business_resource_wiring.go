@@ -8,7 +8,7 @@ import (
 	"dintal.io/harvest/aip/skill"
 	"dintal.io/harvest/foundry/catalog"
 	"dintal.io/harvest/foundry/pipeline"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func registerHTTPBusinessResource(registry *catalog.RuntimeBusinessResourceRegistry, modelVersion string) {

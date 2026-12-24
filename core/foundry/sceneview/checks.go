@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type CheckEvaluator interface {

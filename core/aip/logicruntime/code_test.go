@@ -2,12 +2,13 @@ package logicruntime
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"fmt"
 	"os"
 	"strings"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/foundry/logicassets"
 )
@@ -45,7 +46,7 @@ func TestMain(m *testing.M) {
 		_ = json.NewEncoder(os.Stdout).Encode(codeResponse{Output: value * 3})
 		os.Exit(0)
 	}
-	os.Exit(m.Run())
+	os.Exit(testsupabase.Run(m))
 }
 
 func TestCodeRuntimeProtocolAndContracts(t *testing.T) {
@@ -63,7 +64,8 @@ func TestCodeRuntimeProtocolAndContracts(t *testing.T) {
 	if _, err = NewDockerCodeExecutor("python:latest"); err == nil {
 		t.Fatal("mutable image accepted")
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}

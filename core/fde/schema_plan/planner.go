@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // OntologyAccessor 本体元数据只读访问

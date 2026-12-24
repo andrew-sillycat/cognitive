@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	kmclient "dintal.io/harvest/aip/kmclient/kmtest"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // fakeInstanceStore 内存实例读写，验证 rag_refs 回写。

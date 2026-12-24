@@ -8,6 +8,8 @@ date: 2026-06-22
 
 # 本体入图：知识图谱原生摄入设计
 
+> 存储部分保留当时的技术选型和实验背景。当前部署、开发与测试均以[统一存储规范](../technical/supabase-cypherlite.md)为准。业务事实由 Supabase 保存，CypherLite 只读授权投影。
+
 > 本体 Schema 定义"能存什么"，Delta 文件携带增量数据，TrustGate 在应用层裁决后直写图数据库。MySQL Registry 不再作为中间存储层。
 
 ---

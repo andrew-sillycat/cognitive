@@ -10,16 +10,13 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/harvest/foundry/pipeline"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // 本文件自 cognitive/ingest_task_sql_store.go 迁入 foundry/factingestion。
-// SQL 方言常量复用 foundry/pipeline 的 PipelineStoreSQLite/Postgres。
 
 type SQLIngestTaskStore struct {
-	db      *sqlutil.DB
-	dialect string
+	db *sqlutil.DB
 }
 
 // persistentIngestTaskPayload separates the public task projection from the
@@ -32,37 +29,21 @@ type persistentIngestTaskPayload struct {
 	Mapping     IngestMapping  `json:"mapping,omitempty"`
 }
 
-func NewSQLIngestTaskStore(ctx context.Context, db *sql.DB, dialect string) (*SQLIngestTaskStore, error) {
+func NewSQLIngestTaskStore(ctx context.Context, db *sql.DB) (*SQLIngestTaskStore, error) {
 	if db == nil {
 		return nil, fmt.Errorf("ingest task store: db required")
 	}
-	store := &SQLIngestTaskStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
+	store := &SQLIngestTaskStore{db: sqlutil.Wrap(db)}
 	var statements []string
-	switch dialect {
-	case pipeline.PipelineStoreSQLite:
-		statements = []string{
-			`CREATE TABLE IF NOT EXISTS ingest_task (
-				id TEXT PRIMARY KEY,
-				tenant_id TEXT NOT NULL,
-				task_json TEXT NOT NULL,
-				created_at TEXT NOT NULL,
-				updated_at TEXT NOT NULL
-			)`,
-			`CREATE INDEX IF NOT EXISTS idx_ingest_task_tenant_created ON ingest_task(tenant_id, created_at DESC)`,
-		}
-	case pipeline.PipelineStorePostgres:
-		statements = []string{
-			`CREATE TABLE IF NOT EXISTS ingest_task (
+	statements = []string{
+		`CREATE TABLE IF NOT EXISTS ingest_task (
 				id VARCHAR(191) PRIMARY KEY,
 				tenant_id VARCHAR(191) NOT NULL,
 				task_json JSONB NOT NULL,
 				created_at TIMESTAMPTZ NOT NULL,
 				updated_at TIMESTAMPTZ NOT NULL
 			)`,
-			`CREATE INDEX IF NOT EXISTS idx_ingest_task_tenant_created ON ingest_task(tenant_id, created_at DESC)`,
-		}
-	default:
-		return nil, fmt.Errorf("ingest task store: unsupported dialect %q", dialect)
+		`CREATE INDEX IF NOT EXISTS idx_ingest_task_tenant_created ON ingest_task(tenant_id, created_at DESC)`,
 	}
 	for _, statement := range statements {
 		if _, err := db.ExecContext(ctx, statement); err != nil {

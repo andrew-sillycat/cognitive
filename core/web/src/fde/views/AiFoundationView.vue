@@ -197,7 +197,14 @@ onMounted(() => {
 </script>
 <!-- STYLE_SECTION -->
 <style lang="scss" scoped>
-.ai-page { padding: 24px 32px 60px; color: var(--ink); }
+.ai-page {
+  box-sizing: border-box;
+  min-height: var(--app-content-height, 100vh);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px 32px;
+  color: var(--ink);
+}
 
 /* Summary bar */
 .ai-summary-bar { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line-soft); margin-bottom: 20px; flex-wrap: wrap; }

@@ -2,17 +2,15 @@ package ragflow
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
 	"testing"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/km"
 )
@@ -101,9 +99,10 @@ func newTestStore(t *testing.T) (*Store, *fakeRAGFlow) {
 	fake := newFakeRAGFlow()
 	srv := httptest.NewServer(fake.handler())
 	t.Cleanup(srv.Close)
-	db, err := sql.Open("sqlite", filepath.Join(t.TempDir(), "b.db"))
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
-		t.Fatalf("open sqlite: %v", err)
+		t.Fatalf("open supabase: %v", err)
 	}
 	t.Cleanup(func() { db.Close() })
 	bindings, err := NewBindingStore(context.Background(), db)

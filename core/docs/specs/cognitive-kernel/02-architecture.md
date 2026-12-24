@@ -1,11 +1,11 @@
 # 02 · Cognitive 统一认知底座架构与契约规格书（Architecture & Contract Spec）
 
-> **SDD 阶段**：Stage 2 / 4（架构、存储与接口契约基线 · v1.2 重型 PG [JSONB + AGE + PostGIS] + 双轴版本/三轨状态 + `@cognitive/protocol` 双仓协同版）<br/>
+> **SDD 阶段**：Stage 2 / 4（架构、存储与接口契约基线 · v1.2 Supabase [JSONB + 可选 PostGIS] 与 CypherLite + 双轴版本/三轨状态 + `@cognitive/protocol` 双仓协同版）<br/>
 > **状态**：Baseline Locked  
 > **上游依据**：[`01-requirements.md`](01-requirements.md)  
 > **坐标纪律**：本规格严禁写入源码行号，所有存量代码定位一律使用可通过 `grep -n` 唯一解析的声明符号锚点。
 
-> **2026-12-20 选型与同步契约收敛**　对齐[工程架构评审稿](../../architecture/technical/engineering-architecture.md#企业数据接入事实存储与图查询)与[内核 ActionLog 账本、openCypher Core 与图投影同步架构](../../architecture/technical/action-log-and-graph-sync.md)：权威底座保持标准 `PostgreSQL 16+`（公有云可选 Supabase 托管套件，同库向量扩展按需启用，不单独安装独立向量组件）；全量图默认同库 `Apache AGE`、超大算力可选外挂 `Memgraph`、端侧离线切片用 `CypherLite`，三端统一锁定 `openCypher Core` 并统一以四格 `ActionLog(tx_seq)` 驱动图同步。
+> 本文保留内核目标契约。当前实现以[统一存储规范](../../architecture/technical/supabase-cypherlite.md)和[受控写入与图投影](../../architecture/technical/action-log-and-graph-sync.md)为准。Supabase 持有事实，CypherLite 负责可重建的授权图。下列空间扩展、封存、协议及评测目标须各自验收。
 
 ---
 
@@ -23,36 +23,35 @@ flowchart TB
 
   PROTO["contracts/ 权威协议源\nOpenAPI 3.1 + JSON Schema + 黄金测试卷\n单向生成 @cognitive/protocol (TS)"]
 
-  subgraph Kernel["cognitive-kernel (纯 Go · CGO_ENABLED=0 服务内核)"]
+  subgraph Kernel["cognitive-kernel (Go + 原生 CypherLite · CGO_ENABLED=1)"]
     TRANS["双协议接入层\nREST OpenAPI (/v1/* JSON) + 原生 MCP (Streamable HTTP / stdio)"]
     VCS["TBox 对象级语义版本库 (ontology/vcs)\nJSONB Merkle CAS · 母包+Overlay · LCA Merge · 切片导出"]
     GATE["编译与发布门禁 (ontology/modelcheck)\n闭包 · lifecycle_state 单调兼容 · 轨迹红线 · 写传染检查"]
     ADMIT["写侧：核验、三轨状态机与实例 CAS 准入 (foundry/evidence + ontology/fact)\n原件字面核验 · instance_rev CAS · TransitionDef 状态跃迁"]
-    PROJ["同事务时空属性图投射器 (ontology/projection/lpg + ontology/spatial)\n三元组实时折叠 AGE Vertex/Edge + PostGIS 几何与 H3 网格双写"]
+    PROJ["按读取范围和业务时点投影关系<br/>foundry/graphreasoning"]
     OAG["读侧：OAG 语义与时空图网关 (ontology/oag + aip/contextcompiler)\nopenCypher Core + 双时态切片 + PostGIS 空间混编 + Lazy Upcast"]
     EVAL["双轨同源求值与门禁 (aip/function + aip/logic)\nReasoningSPI 智能基线 ↔ CEL+Decimal 结晶 · dwell_duration · 1秒熔断"]
     SEAL["只读回放与封存器 (ontology/overlay + foundry/seal)\nsnapshot_id 冻结输入回放 · Ed25519 单调防回滚封存"]
   end
 
-  subgraph PGBase["重型 PostgreSQL 16+ 一体化底座（单集群同一 ACID 事务边界）"]
-    PG_VCS[("TBox 版本库\nJSONB + GIN 索引")]
-    PG_TRIPLE[("写侧中间态：双时态三元组账本与实例头\nfact_assertions + object_heads + case_ledger\n*不对消费端开放读取*")]
-    PG_AGE[("读侧唯一消费态：属性图引擎\nApache AGE (openCypher)\nglobal 底图 ∪ case 草稿子图")]
-    PG_GIS[("同库时空投影与分区轨迹\nPostGIS (GEOGRAPHY GiST)\nentity_spatial_projection + spatial_trajectories")]
-    PG_FTS[("术语与原文全文索引\nPostgreSQL FTS")]
+  subgraph Ledger["Supabase 数据库事务边界"]
+    DB_VCS[("TBox 版本库\nJSONB + GIN 索引")]
+    DB_TRIPLE[("写侧中间态：双时态三元组账本与实例头\nfact_assertions + object_heads + case_ledger\n*不对消费端开放读取*")]
+    DB_GIS[("同库时空投影与分区轨迹\nPostGIS (GEOGRAPHY GiST)\nentity_spatial_projection + spatial_trajectories")]
+    DB_FTS[("术语与原文全文索引")]
   end
-
+  GRAPH[("原生 CypherLite<br/>可重建拓扑")]
   VERIFY["bin/cognitive-verify\n零依赖离线 3 秒验真 CLI"]
 
   PROTO -.编译期强类型与黄金考卷绑定.-> FDE & CONSOLE & TRANS
   CONSOLE & FDE & SHALLOW_AGENT & BIZUI -->|Typed JSON| TRANS
   TRANS --> VCS & GATE & ADMIT & OAG & EVAL & SEAL
-  VCS --> PG_VCS
-  ADMIT -->|1. CAS 校验 object_heads & 追加三元组| PG_TRIPLE
-  ADMIT -->|2. 同事务触发| PROJ
-  PROJ -->|3a. MERGE 顶点与边| PG_AGE
-  PROJ -->|3b. 同步空间几何与 H3| PG_GIS
-  OAG -->|4. AGE 图查询 ⋈ PostGIS 空间算子| PG_AGE & PG_GIS
+  VCS --> DB_VCS
+  ADMIT -->|1. CAS 校验 object_heads & 追加三元组| DB_TRIPLE
+  DB_TRIPLE -->|2. 提交后按权限取数| PROJ
+  PROJ -->|3a. 建图| GRAPH
+  ADMIT -.->|3b. 可选空间索引| DB_GIS
+  OAG -->|4. 拓扑与空间候选按对象标识合并| GRAPH & DB_GIS
   VCS -.->|"深 Copy 导出 .cogslice.json<br/>(GeoJSON/H3 + 状态机 + openCypher Core)"| DEEP_AGENT
   SEAL -.->|"导出 .seal.json"| VERIFY
 ```
@@ -61,13 +60,13 @@ flowchart TB
 
 | 层级 | 选定技术组件 | 架构约束与设计理由 |
 | :--- | :--- | :--- |
-| **内核语言与编译** | **Go 1.25+（强制 `CGO_ENABLED=0`）** | 纯静态编译 `bin/cognitive-kernel` 与 `bin/cognitive-verify`，零本地 C 动态库依赖 |
-| **重型平台主存储** | **PostgreSQL 16+** + `github.com/jackc/pgx/v5` + 原生 **`JSONB`（GIN）** + **`btree_gist`** | 单一工业级事务引擎承载 TBox 版本库、`object_heads` 实例乐观锁、双时态 `tstzrange` 三元组账本与审计回执 |
-| **平台属性图数据库（唯一消费层）** | **PostgreSQL 同库 `Apache AGE` 扩展**（原生 **openCypher**；保留 `GraphEngine` 薄接口兼容外挂 `Memgraph`） | 与三元组账本、`object_heads`、空间表共享**同一个本地 PG 事务**，彻底根治跨库双写不一致；原生支持多命名图空间 |
-| **平台时空计算扩展** | **PostgreSQL 同库 `PostGIS` 扩展** + Go 内核纯 Go **RFC 7946 `GeoJSON` & `H3` 网格索引计算** | Go 内核经 `pgx/v5` 传标准 GeoJSON/EWKT 调用 `PostGIS`，保持 **`CGO_ENABLED=0`**；支持 `Apache AGE` 图遍历与 `ST_DWithin / ST_Intersects` 单 SQL 混编联查 |
+| **内核语言与编译** | Go 1.25+、CGO、Rust/Cargo | 原生 CypherLite 静态库按目标架构编译并链接进业务程序 |
+| **主存储** | Supabase、`github.com/jackc/pgx/v5`、JSONB | 私有模式保存模型、对象、关系、案卷和动作回执。受控写入共用数据库事务 |
+| **业务图** | CypherLite | 临时授权拓扑或可重建企业图，与事实提交分开。禁止从图反向更新账本 |
+| **平台时空计算扩展** | **Supabase 按需启用 `PostGIS` 扩展** + Go 内核纯 Go **RFC 7946 `GeoJSON` & `H3` 网格索引计算** | Go 内核经 `pgx/v5` 传标准 GeoJSON/EWKT 调用 `PostGIS`，保持 **`CGO_ENABLED=0`**；支持 CypherLite 图遍历与 `ST_DWithin / ST_Intersects` 单 SQL 混编联查 |
 | **端侧深 Copy 对位栈** | **Agent 层既有 `JSON + CypherLite`**（单文件 `.cyl` openCypher 引擎，内置 MVCC 与 `AT TIME` 时态查询） | 平台深 Copy 导出签名 `.cogslice.json`（含 `GeoJSON + H3` 网格码、状态机契约与 `openCypher Core` 种子），端侧无需编译 C++ PostGIS 即可执行同构时空图查询 |
 | **跨仓契约协同层** | **`contracts/`（OpenAPI 3.1 + JSON Schema 2020-12）→ 自动生成 `@cognitive/protocol`（TypeScript）** | 为 Go 底座与 TypeScript `fde-workbench` 提供唯一协议源与共享黄金一致性测试卷，编译期杜绝双仓手抄 DTO 漂移 |
-| **全文与相似度检索** | PostgreSQL 原生全文检索。相似度检索由 Supabase 按需提供 | 启动、事实写入与关系查询均不要求向量索引。相似案例和术语检索只提供候选，身份由业务规则核对 |
+| **全文与相似度检索** | Supabase 原生全文检索。相似度检索由 Supabase 按需提供 | 启动、事实写入与关系查询均不要求向量索引。相似案例和术语检索只提供候选，身份由业务规则核对 |
 | **确定性结晶引擎** | `github.com/google/cel-go` + `github.com/shopspring/decimal` | 财务比率、穿透累计持股与金额勾稽**严禁使用 `float64`**；CEL 必停机、无副作用且支持静态 AST 抽属性依赖边 |
 | **智能感知与语义门限** | 标准库 `net/http` 极薄 **`ReasoningSPI`**（JSON Schema 强约束输出） | 无重型 Agent 框架依赖；支持 1 秒原子熔断平滑降级为 `needs_human_review` |
 | **协议、摘要与密码学** | OpenAPI 3.1 JSON + 原生 MCP + `coreos/go-oidc/v3` + **JCS (RFC 8785)** + 标准库 `crypto/ed25519` | 面向 Agent 全程 Typed JSON；按 Unicode 码点序生成跨环境一致哈希与离线可验真签名 |
@@ -83,29 +82,27 @@ flowchart TB
 | :--- | :--- | :--- | :--- |
 | **跨仓协议与黄金测试集** | `contracts`（新增） | `contracts/openapi.yaml`<br>`contracts/schemas/*.schema.json`<br>`contracts/ts-protocol/`<br>`contracts/conformance/` | **新建跨仓唯一事实源**：定义三轨状态、双轴版本、时空 `GeoJSON+H3`、OSDK 与 `.cogslice.json` Schema，单向生成 `@cognitive/protocol` TS 包供 `fde-workbench` 引用 |
 | **元模型、三轨状态与时空模态** | `ontology/schema` | `^type OntologyModel struct` (`types.go`)<br>`^type PropertyDef struct` (`types.go`)<br>`^type EntityStatesDef struct` (`types.go`)<br>`^type TemporalityDef struct` (`types.go`)<br>`^func ValidateBusinessStates` (`business_state.go`)<br>`^func ValidateBusinessStateMutation` (`business_state.go`)<br>`^type LogicDef struct` (`meta_models.go`)<br>`^type FunctionSpec struct` (`solution_assets.go`) | **保留并扩展**：新增 `TransitionDef`（状态跃迁契约）、`ModalitySpatial`（`geo_point / geo_polygon / geo_linestring / spatiotemporal_trajectory_ref`）、`upcast_expr`、`ViewSpec` 与 `CogSliceBundle` |
-| **对象级版本库（PG JSONB）** | `ontology/vcs`（新增） | 整合 `fde/factory/commit.go` (`^type FactoryCommitService struct`)、`diff.go`、`merge.go` 的语义算法 | **新建核心包**：基于 PG `JSONB` 实现构件 CAS、`母包+Overlay` 叠加、LCA 三方 Merge、AST 依赖图与 `.cogslice.json` 导出 |
+| **对象级版本库（Supabase JSONB）** | `ontology/vcs`（新增） | 整合 `fde/factory/commit.go` (`^type FactoryCommitService struct`)、`diff.go`、`merge.go` 的语义算法 | **新建核心包**：基于 Supabase `JSONB` 实现构件 CAS、`母包+Overlay` 叠加、LCA 三方 Merge、AST 依赖图与 `.cogslice.json` 导出 |
 | **编译期静态门禁** | `ontology/modelcheck` | `^func ValidateModel` (`validate.go`) | **保留并加固**：补齐 `lifecycle_state` 单调兼容（`ValidateBusinessStateMutation`）、高频轨迹禁 `carrier=inline`、有界一致性/Shape 与写能力传染检查 |
-| **三元组账本、实例 CAS 头与事项权责** | `ontology/fact`<br>`ontology/caseledger`（新增） | `^type Assertion struct` (`fact/model.go`) | **写侧内部封装**：升级为 PG `JSONB` 双时态追加账本（带 `tx_seq` 与 `instance_rev`）+ `object_heads`（实例乐观锁 CAS 与三轨状态头），**收回表级消费读暴露** |
-| **同事务时空属性图投射器** | `ontology/projection`<br>`ontology/spatial`（新增） | `ontology/projection/projector.go`<br>`^type Store interface` (`ontology/store/graph/types.go`) | **重构并补齐空间层**：纯 Go 校验 WGS84 `GeoJSON` 并计算 `H3` 网格码；在同一 `pgx.Tx` 中同步投射 `Apache AGE` 顶点/边与 `PostGIS` `entity_spatial_projection` |
-| **OAG 语义与时空图网关** | `ontology/oag` | `^type Service struct` (`service.go`)<br>`^type TraversalPlan struct` (`traverse.go`)<br>`^type FeatureResolver interface` (`federation.go`) | **打通统一管线**：JSON 查询 / `OAG-Cypher` → TBox 展开、`ViewSpec` 鉴权与读时 `Lazy Upcast` → `Apache AGE` ⋈ `PostGIS` 时空图查询 + Decimal 图算子 → `on_demand` 水合 |
+| **三元组账本、实例 CAS 头与事项权责** | `ontology/fact`<br>`ontology/caseledger`（新增） | `^type Assertion struct` (`fact/model.go`) | **写侧内部封装**：升级为 Supabase `JSONB` 双时态追加账本（带 `tx_seq` 与 `instance_rev`）+ `object_heads`（实例乐观锁 CAS 与三轨状态头），**收回表级消费读暴露** |
+| **时空与关系投影** | `foundry/graphreasoning`、`ontology/store/cypherlite` | [原生投影](../../../foundry/graphreasoning/native_projection.go) | 服务端按提交结果和可见范围构建拓扑。空间几何和 H3 网格按需另建索引 |
+| **OAG 语义与时空图网关** | `ontology/oag` | `^type Service struct` (`service.go`)<br>`^type TraversalPlan struct` (`traverse.go`)<br>`^type FeatureResolver interface` (`federation.go`) | **打通统一管线**：JSON 查询 / `OAG-Cypher` → TBox 展开、`ViewSpec` 鉴权与读时 `Lazy Upcast` → CypherLite 联合可选 `PostGIS` 时空图查询 + Decimal 图算子 → `on_demand` 水合 |
 | **原件硬核验与封存器** | `foundry/evidence`<br>`foundry/seal`（新增） | `foundry/evidence/evidence.go` | **新增核心实现**：`verifier.go`（读取闭包 + 页码/表项/字面金额核验）、`seal`（`Ed25519` 单调防回滚签发与导出） |
 | **双轨求值与门禁** | `aip/function`<br>`aip/logic` | `^type LogicGuard struct` (`aip/logic/guard.go`) | **重构加固**：接入 `CEL + Decimal` 与 `ReasoningSPI`；将 `LogicGuard` 无匹配默认 `allow` 修复为高风险域 **fail-closed (`deny`)** |
-| **按案上下文与 MCP** | `aip/contextcompiler`（新增）<br>`aip/mcp` | `aip/mcp/server.go` | **补齐**：从 AGE 属性图装配按案 JSON 上下文；MCP 严格物理隔离“Agent 草稿工具”与“人类签批端点” |
+| **按案上下文与 MCP** | `aip/contextcompiler`（新增）<br>`aip/mcp` | `aip/mcp/server.go` | **补齐**：从 CypherLite 属性图装配按案 JSON 上下文；MCP 严格物理隔离“Agent 草稿工具”与“人类签批端点” |
 | **主服务与离线验真 CLI** | `cmd/cognitive-kernel`<br>`cmd/cognitive-verify` | — | **新建标准入口**：剥离 Gitea、`web/` 老门户、`collector/harvestschedule`、`aip/ask`、`aip/intent` 等历史冗余包 |
 
 ---
 
-## 3. PostgreSQL（JSONB + Apache AGE + PostGIS）核心存储契约
+## 3. Supabase 账本与 CypherLite 关系图契约
 
-数据库初始化统一启用：
+以下是设计用 DDL，非启动迁移清单。时空和区间索引按需由项目管理员启用，图查询无需数据库图扩展。
 ```sql
-CREATE EXTENSION IF NOT EXISTS age;
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS btree_gist;
-LOAD 'age';
 ```
 
-### 3.1 TBox 事理对象级版本控制层（4 张 PG `JSONB` 表）
+### 3.1 TBox 事理对象级版本控制层（4 张 Supabase `JSONB` 表）
 
 ```sql
 -- 1. 对象/构件级内容寻址池（CAS）：JSONB 原生存储与 GIN 反向依赖索引
@@ -134,7 +131,7 @@ CREATE TABLE semantic_commits (
 );
 CREATE INDEX idx_semantic_commits_pack ON semantic_commits(pack_id, created_at DESC);
 
--- 3. 不可变整包发布记录（Release）：唯一允许进入生产求值、AGE 激活与深浅导出的闭合单元
+-- 3. 不可变整包发布记录（Release）：唯一允许进入生产求值、图投影更新与深浅导出的闭合单元
 CREATE TABLE semantic_releases (
     release_id           TEXT PRIMARY KEY,             -- "<pack_id>@<version>"
     pack_id              TEXT NOT NULL,
@@ -164,9 +161,9 @@ CREATE TABLE semantic_refs (
 );
 ```
 
-### 3.2 写侧中间本体态：三元组账本、双轴实例版本/三轨状态头与同库时空表（6 张 PG 表）
+### 3.2 写侧中间本体态：三元组账本、双轴实例版本/三轨状态头与同库时空表（6 张 Supabase 表）
 
-> **访问铁律**：`fact_assertions` 与 `object_heads` 仅限准入核验器、状态跃迁守卫、同事务图投射器、双时态历史快照重建器与封存导出器访问；**OAG 在线消费一律走 `Apache AGE`（按需关联同库 `entity_spatial_projection` 执行 PostGIS 空间索引过滤），严禁直接 SELECT `fact_assertions` 拼装业务对象**。
+> 账本写表只面向准入、状态机、投影与获准的重建器。消费端必须经网关授权。对象和集合查询可以直读 Supabase 授权结果，拓扑查询用 CypherLite，空间索引按需先筛选允许对象。
 
 ```sql
 -- 5. 事项与岗位权责卡总账（Case Ledger）：与主体长期状态解耦，仅用 carrier_ref 弱关联外部宿主任务
@@ -235,7 +232,7 @@ CREATE INDEX idx_fact_assertions_case_subj ON fact_assertions(tenant_id, case_id
 CREATE INDEX idx_fact_assertions_bitemporal_gist ON fact_assertions USING GIST (tenant_id, subject_ref, valid_range);
 CREATE INDEX idx_fact_assertions_evidence_gin ON fact_assertions USING GIN (evidence_anchors);
 
--- 8. 同事务空间特征投影表（PostGIS Spatial Projection）：与 Apache AGE 顶点共享 subject_ref 实现图+空间单 SQL 联查
+-- 8. 空间特征投影表。按 subject_ref 与获准的图候选关联
 CREATE TABLE entity_spatial_projection (
     tenant_id       TEXT NOT NULL,
     graph_scope     TEXT NOT NULL,                     -- "global" 或 "case:<case_id>"
@@ -244,7 +241,7 @@ CREATE TABLE entity_spatial_projection (
     instance_rev    BIGINT NOT NULL,
     geom            GEOGRAPHY(Geometry, 4326) NOT NULL,-- 强制 WGS84 地理球面坐标（精确米级距离计算 ST_DWithin）
     geojson         JSONB NOT NULL,                    -- 标准 RFC 7946 GeoJSON（零转换直出 Agent JSON）
-    h3_r7           TEXT,                              -- ~1.2km 网格码（同步投射至 AGE 顶点属性与深 Copy .cogslice.json）
+    h3_r7           TEXT,                              -- 约 1.2 km 网格码，供空间筛选
     h3_r9           TEXT,                              -- ~170m 网格码（同楼宇/同园区快速邻域索引）
     h3_r11          TEXT,                              -- ~25m 精细网格码
     valid_from      TIMESTAMPTZ NOT NULL,
@@ -256,7 +253,7 @@ CREATE INDEX idx_entity_spatial_geom_gist ON entity_spatial_projection USING GIS
 CREATE INDEX idx_entity_spatial_temporal_gist ON entity_spatial_projection USING GIST (tenant_id, graph_scope, valid_range);
 CREATE INDEX idx_entity_spatial_h3 ON entity_spatial_projection(tenant_id, h3_r9);
 
--- 9. 高频时空轨迹分区引用表（carrier=ref, shape=series_ref 专用）：严禁逐点拆入三元组或 AGE 图节点
+-- 9. 高频时空轨迹分区引用表（carrier=ref, shape=series_ref 专用）：严禁逐点拆入三元组或 CypherLite 图节点
 CREATE TABLE spatial_trajectories (
     trajectory_id    TEXT NOT NULL,
     tenant_id        TEXT NOT NULL,
@@ -265,7 +262,7 @@ CREATE TABLE spatial_trajectories (
     started_at       TIMESTAMPTZ NOT NULL,
     ended_at         TIMESTAMPTZ NOT NULL,
     track_zm         GEOMETRY(LineStringZM, 4326) NOT NULL, -- M 轴承载 epoch 秒时间戳，压缩存储连续轨迹
-    summary_metrics  JSONB NOT NULL DEFAULT '{}'::jsonb,    -- 提炼出的里程/停留摘要，仅语义事件节点进 AGE 图
+    summary_metrics  JSONB NOT NULL DEFAULT '{}'::jsonb,    -- 提炼出的里程/停留摘要，仅语义事件节点进 CypherLite 图
     PRIMARY KEY (tenant_id, trajectory_id, started_at)
 ) PARTITION BY RANGE (started_at);
 CREATE INDEX idx_spatial_trajectories_gist ON spatial_trajectories USING GIST (track_zm);
@@ -292,34 +289,34 @@ CREATE TABLE audit_events (
 CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, event_kind, event_seq DESC);
 ```
 
-### 3.3 读侧唯一消费态：`Apache AGE` 属性图模型与同事务双轴/三轨/时空投射契约
+### 3.3 CypherLite 读侧投影与双轴、三轨、时空契约
 
-1. **图空间与节点/边物理约定（`onto_graph`）**：
+1. **业务图逻辑字段**　以下为服务端映射约定。当前请求级拓扑只存整数端点，其他属性留在授权结果内。
    - 每个属性图顶点（Vertex）携带业务 `EntityType` 作为 Label，必带双轴版本与三轨状态元数据属性：
      - 身份与作用域：`entity_id`、`subject_ref`、`tenant_id`、`graph_scope`（`"global"` 或 `"case:<case_id>"`）；
      - **双轴版本头**：`instance_rev`、`watermark_tx_seq`、`schema_digest`、`governed_release_ref`；
      - **三轨状态头**：`business_state`、`state_entered_at_ms`、`previous_state`、`epistemic_state`，以及各属性的有效截止戳 `<prop>__valid_to_ms`（供 OAG 实时派生 `supply_state: ACTIVE | STALE | EXPIRED | GAP`）；
      - **空间网格加速锚点**：若对象具有空间特征，顶点同步冗余投射主坐标 `h3_r7`、`h3_r9` 与标准 `geojson` 摘要；
    - 每条有向边（Edge）携带 `RelationType` 作为 Label，必带：`relation_id`、`tenant_id`、`graph_scope`、`origin_status`、`instance_rev`、`valid_from_ms`、`valid_to_ms`（对齐端侧 `CypherLite` 时态边过滤）、`weight`（高精度十进制字符串，如持股比例 `"0.5100"`）与边业务属性。
-2. **同事务折叠投射规则（Same-Tx LPG + PostGIS Projection）**：
-   - 在 `pgx.Tx` 同一事务中：
+2. **Supabase 事务与提交后的投影规则**
+   - 在同一 Supabase 事务中执行以下准入与写入。
      - **乐观锁前置**：所有针对已有对象的写操作先锁并校验 `object_heads.instance_rev = $expected_instance_rev`（不匹配当场回滚并返回 `409 CONFLICT_STALE_REVISION`），通过后 `instance_rev + 1`；
-     - **状态跃迁守卫**：任何修改 `business_state` 的请求必须匹配 TBox `TransitionDef`，通过前置 `LogicGuard` 后更新 `object_heads.state_entered_at` 并投射进 AGE 顶点（禁止通过普通 `facts:propose` 覆盖 `business_state`）；
-     - **草稿与正式隔离**：`AI_DRAFT_PENDING` 落 `graph_scope = "case:<case_id>"`（同步投射 `entity_spatial_projection` 的对应 `case` 作用域）并递增 `pending_draft_count`；`facts:adopt` 实名采信后 `MERGE` 更新 `"global"` 正式顶点/边与空间投影，扣减 `pending_draft_count`；
+     - **状态跃迁守卫**：任何修改 `business_state` 的请求必须匹配 TBox `TransitionDef`，通过前置 `LogicGuard` 后更新 `object_heads.state_entered_at` （禁止通过普通 `facts:propose` 覆盖 `business_state`）；
+     - **草稿与正式隔离**　草稿限定在当前案件。实名采信后更新正式状态、作用域和待核数量。提交后按阅读者权限生成对应投影。
    - **投影重建条件**　只有具备完整基线和全部提交增量的来源才能重建。按租户内 `tx_seq` 顺序消费，每次完整应用同一事务的所有断言后再推进游标，重复消费按断言标识去重。缺少版本、断言或撤权信息时停止重建并报告。当前只读基线不能代替完整账本。
 
 ---
 
 ## 4. OAG 语义图编译网关与 `openCypher Core` 公约
 
-### 4.1 `openCypher Core` 公共交集规范（`CypherLite ∩ Apache AGE`）
-为确保平台侧（浅 Copy `Apache AGE`）与端侧（深 Copy `CypherLite`）图查询 100% 语义一致，OAG 生成与接受的受控 Cypher 严格锁定在以下公共交集：
+### 4.1 `openCypher Core` 受控查询目标
+后续模板编译器应只向 CypherLite 输出经过实测的语法。当前运行时仅执行内部生成的建图与读取语句。以下为拟开放范围。
 - **允许子句**：`MATCH`、`OPTIONAL MATCH`、`WHERE`（含三值 `NULL` 逻辑、比较与 `IN`）、`WITH`、`RETURN`、`ORDER BY`、`LIMIT`；
 - **允许模式**：具名节点 `(a:Label)`、有向/无向边 `-[r:REL]->`、有界变长路径 `-[r:REL*1..k]->`（强制 `1 <= k <= 6`）、参数占位符 `$param`；
 - **编译期硬拦截子句（消费入口物理禁用）**：`CREATE`、`MERGE`、`SET`、`DELETE`、`DETACH DELETE`、`REMOVE`、`DROP`、`CALL`、无界变长路径 `[*]`。
 
 ### 4.2 OAG 四步编译与执行管线
-面向 Agent 优先接收 **Typed JSON 图查询请求（`OAGQueryRequest`）**，高级模式支持传入受控只读 `OAG-Cypher` 字符串，内部统一走四步管线：
+面向 Agent 优先接收 **Typed JSON 图查询请求（`OAGQueryRequest`）**，只允许服务端生成只读语句，内部统一走四步管线：
 1. **TBox 语义绑定与 `ViewSpec` 鉴权**：
    - 校验节点类型、边类型与所有访问属性均存在于当前锁定的 `ReleaseRef`，并在调用方岗位 `ViewSpec` 允许列表内（未绑定供给源的关系直接返回 `executable: false` 及原因，越权字段直接报 `403 VIEW_SCOPE_DENIED`）；
    - 自动按 TBox 公理展开子类继承（`subClassOf`）与逆关系（`inverseOf`）。
@@ -329,7 +326,7 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
      - 默认返回当前有效拓扑（自动织入 `r.valid_to_ms IS NULL OR r.valid_to_ms > $__now_ms`）；
      - `temporal_filter.as_of_valid_time` 按业务生效时点过滤。按入库时间或 `as_of_tx_seq` 追溯时必须先定位[可恢复的快照](../../architecture/technical/overlay-eval-scenario-spec.md)，校验内容、依赖和当前权限。无法精确定位时拒绝，禁止从实时图补数。1A 仅支持已冻结的指定画布。
 3. **时空属性图混编执行与内建高精度图算子**：
-   - 在 PostgreSQL 单条参数化 SQL 中可执行 **`SELECT * FROM cypher('onto_graph', $$ ... $$, $params)` 关联 `entity_spatial_projection` 的 `PostGIS` GiST 算子**（`ST_DWithin` 米级球面距离、`ST_Contains` 围栏落位、`ST_Intersects` 多边形交叠），单次往返完成如 *“3 跳内隐性关联且实际办公距离 `< 100m`”* 的时空图联合穿透；
+   - 可先在 Supabase 运行参数化的空间谓词，再以获准对象的标识筛选拓扑。跨引擎操作必须确保相同的业务时点与访问范围。
    - 若请求指定内建确定性领域图算子，在捞出的局部子图上用纯 Go + `shopspring/decimal` 执行：
      - `penetration_compute`（多层股权/控制权路径乘积与分支累加计算，零浮点误差）；
      - `cycle_detect`（互保圈、循环担保环、资金回流闭环检测）；
@@ -347,7 +344,7 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
 
 1. **浅 Copy（`mode: "shallow"`）→ 输出 `ViewDescriptor` JSON**：
    - 包含平台底座地址、`view_id`、锁定的 `release_ref`（或受控 `channel` 名）、可见对象/属性/状态机/OSDK JSON Schema 摘要与 `Ed25519` 签名；
-   - 线上岗位 Agent 与 `fde-workbench` 产物全程通过 JSON 接口在线访问平台 `PG + AGE + PostGIS` 底座，实现跨岗位实时协同与 `instance_rev` 并发乐观锁保护。
+   - 线上岗位 Agent 与 `fde-workbench` 产物全程通过 JSON 接口在线访问平台 `Supabase + CypherLite` 底座，实现跨岗位实时协同与 `instance_rev` 并发乐观锁保护。
 2. **深 Copy（`mode: "deep"`）→ 输出 `.cogslice.json` 自包含切片包（对接端侧 `JSON + CypherLite`）**：
    - 平台沿 `ViewSpec` 与 `semantic_blobs.dep_refs` 闭包裁剪后生成单一签名 JSON 包：
      ```json
@@ -391,8 +388,8 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
 ## 6. “智能基线 → 确定性结晶”双轨求值与对外 API 矩阵
 
 ### 6.1 双轨求值与 1 秒熔断
-- **`reasoning`（智能基线）**：由 `contextcompiler` 从 `Apache AGE` 提取 `LogicDef.Reads` 声明的关联子图 JSON + 原件切片，拼合 `Intent` 与 `Prohibitions` 发往 `ReasoningSPI`，返回的 JSON 结论必须附带通过 `foundry/evidence/verifier.go` 校验的原件锚点；当 `ReasoningSPI` 处于 `AI_CIRCUIT_OPEN` 时，立即无错降级返回 `needs_human_review`。
-- **`deterministic`（结晶态）**：`cel-go` 结合 `shopspring/decimal` 静态类型检查并提取 AST 写入 `semantic_blobs.dep_refs`，运行期从 AGE 节点 JSON 取值后微秒级定点求值，不受 `AI_CIRCUIT_OPEN` 影响。
+- **`reasoning`（智能基线）**：由 `contextcompiler` 从 CypherLite 提取 `LogicDef.Reads` 声明的关联子图 JSON + 原件切片，拼合 `Intent` 与 `Prohibitions` 发往 `ReasoningSPI`，返回的 JSON 结论必须附带通过 `foundry/evidence/verifier.go` 校验的原件锚点；当 `ReasoningSPI` 处于 `AI_CIRCUIT_OPEN` 时，立即无错降级返回 `needs_human_review`。
+- **`deterministic`（结晶态）**：`cel-go` 结合 `shopspring/decimal` 静态类型检查并提取 AST 写入 `semantic_blobs.dep_refs`，运行期从授权结果 JSON 取值后微秒级定点求值，不受 `AI_CIRCUIT_OPEN` 影响。
 
 ### 6.2 统一 HTTP `/v1/*` JSON API 与 MCP 权限物理隔离表
 
@@ -406,8 +403,8 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
 | `POST /v1/releases` · `POST /v1/channels/{ch}:activate` | **签发不可变 Release 与生产通道乐观锁 CAS 切流** | **仅具名 Human 终审人** | **严禁暴露给 MCP** |
 | `POST /v1/views:export` | 导出浅 Copy `ViewDescriptor` 或深 Copy `.cogslice.json` | Workbench / Human | 否 |
 | `POST /v1/oag:query` | JSON 图查询 / 受控 `OAG-Cypher` + 双时态切片 + PostGIS 空间邻近/围栏过滤 + 穿透/环路图算子 | Role Agent / 前端 / 治理台 | **是** |
-| `POST /v1/cases/{id}/context:assemble` | 从 AGE 属性图装配按案最小 JSON 上下文（含三轨状态、`instance_rev` 与缺口） | 宿主 Pre-step / 前端 | **是** |
-| `POST /v1/cases/{id}/facts:propose` | Agent 提交带原件锚点的 JSON/GeoJSON 候选事实（同事务写三元组并投射 AGE + PostGIS 草稿空间） | Role / Perception Agent | **是** |
+| `POST /v1/cases/{id}/context:assemble` | 从 CypherLite 属性图装配按案最小 JSON 上下文（含三轨状态、`instance_rev` 与缺口） | 宿主 Pre-step / 前端 | **是** |
+| `POST /v1/cases/{id}/facts:propose` | Agent 提交带原件锚点的 JSON/GeoJSON 候选事实（提交后限本案草稿视图可见） | Role / Perception Agent | **是** |
 | `POST /v1/cases/{id}/states:transition` | 按 `TransitionDef` + `expected_instance_rev` CAS + `LogicGuard` 执行受控业务状态跃迁 | Role Agent / 业务前端（依策略要求人工批准） | **是** |
 | `POST /v1/cases/{id}/facts:adopt` · `cards:return` | **真人实名采信（CAS 递增 `instance_rev` 并转正入 `global` 图）、手写改稿与退回补证** | **仅具名 Human 责任人** | **严禁暴露给 MCP** |
 | `POST /v1/cases/{id}/logic:evaluate` | 执行确定性财务算子与事理求值（停 AI 时前端直连） | Role Agent / 业务前端 | **是** |
@@ -420,11 +417,11 @@ CREATE INDEX idx_audit_events_case_kind ON audit_events(tenant_id, case_id, even
 ## 7. `DecisionAuditSeal v1` 与架构防劣化 CI 门禁
 
 1. **`bin/cognitive-verify <file.seal.json>` 零依赖离线验真**：
-   - 不连 PostgreSQL、不连大模型，3 秒内依次完成：① JCS 规范化与 `Ed25519` 签名校验；② 终稿事实无 `AI_DRAFT_PENDING` 残留且原件 SHA-256 闭合核查；③ 嵌入式 `CEL + Decimal` 引擎独立重算全部结晶财务指标与穿透比例，逐位断言零误差。
+   - 不连 Supabase、不连大模型，3 秒内依次完成：① JCS 规范化与 `Ed25519` 签名校验；② 终稿事实无 `AI_DRAFT_PENDING` 残留且原件 SHA-256 闭合核查；③ 嵌入式 `CEL + Decimal` 引擎独立重算全部结晶财务指标与穿透比例，逐位断言零误差。
 2. **六大 CI 自动化架构门禁**：
-   - `check-no-host-literals`：全仓代码、PG 迁移脚本、`contracts/` 与 `model_packs/` 零特定宿主私有词汇；
-   - `check-no-triple-direct-read`：静态 AST 守卫断言 `ontology/oag` 与 `aip/contextcompiler` 不导入 `fact_assertions` 直接查询方法，强制消费全经 `GraphEngine`；
-   - `check-opencypher-core-compat`：所有 OAG 生成的图查询自动通过 `CypherLite ∩ Apache AGE` 语法子集校验器；
+   - `check-no-host-literals`：全仓代码、Supabase 迁移脚本、`contracts/` 与 `model_packs/` 零特定宿主私有词汇；
+   - `check-no-triple-direct-read` 限制消费端绕过授权网关访问底表。
+   - `check-opencypher-core-compat` 在原生 CypherLite 实跑服务生成的图查询。
    - `check-protocol-sync-and-trajectory-redline`：校验 `contracts/` Schema 与自动生成的 `@cognitive/protocol` TS 产物零未提交漂移，且静态拦截任何 `event_stream / spatiotemporal_trajectory_ref` 违规配置 `carrier=inline`；
    - `check-mcp-no-human-authority`：反射断言 MCP 注册表永不包含 `adopt / releases / activate / ai-circuit`；
-   - `check-static-nocgo` & `check-spec-anchors`：强制 `CGO_ENABLED=0` 构建通过且规格文档零源码行号硬编码。
+   - `check-native` 与 `check-spec-anchors` 验证原生编译和规格书引用。

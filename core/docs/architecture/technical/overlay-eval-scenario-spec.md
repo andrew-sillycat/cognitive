@@ -1,9 +1,9 @@
 ---
 title: 只读基线、情景推演与业务评测契约
 status: Draft
-version: v0.2
+version: v0.3
 designed_at: 2026-12-20
-last_updated: 2026-12-20
+last_updated: 2026-12-22
 approved_at: null
 parent: engineering-architecture.md
 ---
@@ -12,7 +12,7 @@ parent: engineering-architecture.md
 
 [工程架构](engineering-architecture.md) · [事实账本与图同步](action-log-and-graph-sync.md) · [关系探索](../业务探索/关系探索/README.md) · [内核规格](../../specs/cognitive-kernel/02-architecture.md)
 
-**评审结论**　Batch 0 与 1A 已有代码和隔离库测试。产品入口仍查当前事实。本文替代外部草案中按序号还原快照、直接建同名表、用审核状态表达解除、将预演计为正式提交的约定。其余批次待评审。
+**评审结论**　Batch 0 与 1A 已有代码和隔离库测试。1B 已在两种数据库验证核定押品增信与受控解除，Batch 2 已提供隔离评测入口。详见第 6 节与[关系下线与评测实现](relation-lifecycle-and-backing-object-spec.md)。页面默认查当前事实，图接口可指定业务时点。本文替代外部草案中按序号还原快照、直接建同名表、用审核状态表达解除、将预演计为正式提交的约定。其余批次待评审。
 
 ## 1. 经办人要判断什么
 
@@ -30,13 +30,13 @@ parent: engineering-architecture.md
 ### C1　提交次序、对象修订和历史输入分别标识
 
 - `instance_rev` 用于比较对象版本。`tx_seq` 仅给租户内成功的事实提交排序。一次事务的多条断言、关系、日志与投影增量共享同一序号，行由 `assertion_id`、`log_id` 或步骤号区分。同步器处理完该事务所有项才推进游标。审批意图、拒绝记录不推进水位。审批产生实际待办时，只记录实际变化。
-- PostgreSQL 两连接先取号 101、102，后者先提交。读取至 102 先见一行，前者提交后重读可见两行，仅消费大于 102 的行会漏账。Batch 1B 要求所有事实写入方在写事务内递增同一租户计数行并持锁至提交，回滚不前进。没有接入协议的来源不得宣称支持按序回放。验证锁竞争和吞吐后才启用。
+- Supabase 两连接先取号 101、102，后者先提交。读取至 102 先见一行，前者提交后重读可见两行，仅消费大于 102 的行会漏账。Batch 1B 要求所有事实写入方在写事务内递增同一租户计数行并持锁至提交，回滚不前进。没有接入协议的来源不得宣称支持按序回放。验证锁竞争和吞吐后才启用。
 - `base_tx_seq` 仅作进度提示，缺失时保持未知。`snapshot_id` 绑定可取回的内容、业务时点、租户、组织、调用者、案卷、授权范围、模型与计算依赖摘要。已有 [fact.Snapshot](../../../ontology/fact/snapshot.go) 保存的摘要无法恢复历史值。1A 在一致读事务内取得有界画布，另存可校验的只读内容。调用方独立保管可信摘要。拒绝缺失、损坏、过期授权或版本不符的输入，禁止拼接实时数据。授权有效时手动刷新产生新基线，旧版本不变。
 - 子分支从派生时的父版本开始，变更只属于该分支。差分按对象或关系的稳定标识排序。相同输入、业务时钟、规则、数值精度及顺序下验证确定性字段。大模型只记录版本、轨迹与断言，语言输出不作逐字承诺。
 
 ### C2　只转交动作提案，正式写入必须可核验
 
-[当前 action_log](../../../ontology/store/postgres/migrate.go) 保存动作意图。两种数据库都不能靠同名建表升级它。1B 分别做版本化迁移，保留旧意图与运行标识，禁止补造 applied。检查新库、带旧记录的库、重复执行、失败恢复和旧查询兼容性。
+[原 action_log](../../../ontology/store/supabase/migrate.go) 保存动作意图。同名建表无法升级旧表。1B 的[版本化迁移](../../../ontology/store/actionlog/migrate.go)保留旧意图与运行标识，旧行不补造 `applied` 或 `tx_seq`。只有通过正式事务的试点行动才新增执行记录。
 
 先支持一次选择一个已发布 Action。舍弃冲击和模拟差分，用当前授权事实计算拟变更字段，标明派生参数来源并要求重新确认。预检摘要绑定命令、参数、主体、案卷、完整依赖版本、证据与规则。正式事务内复验当前身份、状态、异人复核、凭证及版本。任何依赖变化均需重做预检。只比较已确认预检和正式提交的业务差分，排除新生成的时间和日志号。甲案预演不能改动乙案、共享厂房或全局关系。
 
@@ -49,7 +49,7 @@ parent: engineering-architecture.md
 | 情景及底稿 | 已保存的画布 ID 与修订、快照 ID、分支净变更摘要 | 保存情景后另记情景修订。转交时核对情景修订、底稿修订及输入摘要，重新按当前业务事实预检。旧基线只能用于解释差异 |
 | 证据与规则 | 已有来源引用、模型与计算依赖的内容摘要 | 逐项核实原件摘要、页段、核验状态、动作和规则的已发布版本与内容摘要。来源编号本身不能证明原件已通过核验 |
 
-沿用[案卷事务](../../../foundry/sceneview/case.go)的设计。目标协议中用 `(tenant_id, org_id, actor_id, case_scope, action_id, command_id)` 定位唯一命令回执。无案卷时 `case_scope` 为明确的全局范围，不能与某个案号或空值混用。兼容字段 `idempotency_key` 映射为 `command_id`，同时传入但不一致则拒绝。同键同载荷重新鉴权后复用，异载荷冲突。日志按 `log_id` 区分，允许同一命令有多条记录。事实、版本、账本、回执和待投递记录同事务提交，提交后才允许外发，超时待核。预演无写凭证、监听器或外发。多步按批次和步骤关联，待审不标为已生效。[现有案卷守卫](../../../ontology/operational/case_guard.go)仅支持人工实体提案，解除担保暂不开放。
+沿用[案卷事务](../../../foundry/sceneview/case.go)的设计。目标协议中用 `(tenant_id, org_id, actor_id, case_scope, action_id, command_id)` 定位唯一命令回执。无案卷时 `case_scope` 为明确的全局范围，不能与某个案号或空值混用。兼容字段 `idempotency_key` 映射为 `command_id`，同时传入但不一致则拒绝。同键同载荷重新鉴权后复用，异载荷冲突。日志按 `log_id` 区分，允许同一命令有多条记录。事实、版本、账本、回执和待投递记录同事务提交，提交后才允许外发，超时待核。预演无写凭证、监听器或外发。多步按批次和步骤关联，待审不标为已生效。[案卷守卫](../../../ontology/operational/case_guard.go)对受控解除只接受经服务端绑定的人工提案。关系必须连接本案主体，承载合同须通过有效的担保人或被担保人关系关联该主体。
 
 ### C3　关系有效性与查询完整性
 
@@ -79,12 +79,14 @@ parent: engineering-architecture.md
 
 ## 4. 批次与依赖
 
+第 3 至 4 批中的只读查证、受控归档与原条件复算，详见[推导链与情景复算评审稿](derivation-and-scenario.md)。这些入口仍在设计中，正式行动继续遵守 C2。
+
 | 批次 | 交付边界 | 验收 |
 |---|---|---|
-| 0 | 隔离 SQLite 和 PostgreSQL，真实 HTTP 与数据库反例 | 提交乱序、同名建表、过期关系、画布外一万条边、两种抵押率 |
+| 0 | 隔离 Supabase 服务，真实 HTTP 与数据库反例 | 提交乱序、同名建表、过期关系、画布外一万条边、两种抵押率 |
 | 1A | ontology/changeset、ontology/overlay 提供只读内容和不可变分支，foundry/graphreasoning 复用查询算法 | 旧基线重读、篡改拒绝、租户及范围隔离、四项查询和三态推演。无生产迁移 |
-| 1B | ontology/store 与 foundry/gateway | 双库迁移、事务计数器、审批、版本锁、故障恢复、受控提交 |
-| 2 | aip/eval 与 cmd/cog-eval | 分组执行，输出必跑数、漏跑项与失败依据 |
+| 1B | ontology/store、ontology/operational、foundry/sceneview 与 foundry/gateway | 已验证核定押品增信、关系与承载对象解除、Supabase 迁移、异人复核、版本冲突、幂等和故障回滚 |
+| 2 | [aip/eval](../../../aip/eval/runner.go) 与 [cmd/cog-eval](../../../cmd/cog-eval/main.go) | `make eval` 逐库执行五组确定性考题，输出必跑数、漏跑项与失败依据。模型另测 |
 | 3–4 | foundry/scenario、页面、行业考卷及模型 | 保存、显式刷新、提案、复核、权限撤销、真实模型对照 |
 
 内核不导入服务工程。后续 scenario 调用图查询和网关，图查询不反向导入 scenario。保留现有 sandbox 兼容性。生产表变更单独评审。
@@ -103,29 +105,88 @@ parent: engineering-architecture.md
 
 股权穿透截断时，接口返回 `verificationState=incomplete`。比例和是否达到阈值只描述已返回路径。表格和画布都不据此认定实际控制人。
 
-**写入边界**　[SQLite](../../../ontology/store/sqlite/registry.go) 和 [PostgreSQL](../../../ontology/store/postgres/registry.go) 复用 [WriteInterval](../../../ontology/registry/relation.go)。两个时点都省略时，新增从现在开始，更新保留原区间。明确更新截止时必须同时提供真实起点，空区间或倒置区间拒绝。给定起点且截止为空表示显式开放上界。这是已有关系写入适配器的读写修正。情景分支没有写入接口。
+**写入边界**　[Supabase](../../../ontology/store/supabase/registry.go) 复用 [WriteInterval](../../../ontology/registry/relation.go)。两个时点都省略时，新增从现在开始，更新保留原区间。明确更新截止时必须同时提供真实起点，空区间或倒置区间拒绝。给定起点且截止为空表示显式开放上界。这是已有关系写入适配器的读写修正。情景分支没有写入接口。
 
 ### 5.2 已验证的结果
 
 | 检查 | 实际结果和判定依据 |
 |---|---|
-| [PostgreSQL 提交乱序与租户锁](../../../foundry/graphreasoning/baseline_postgres_test.go) | 先后取得 101、102，先提交 102，水位 102 下从一条变为两条。租户计数行试验中同租户抢锁失败，另一租户仍能更新，回滚后首个有效序号为 1。仅为独立试验表 |
-| [双库迁移、资格与重开](../../../foundry/graphreasoning/baseline_db_test.go) | 同名建表后旧日志仍缺三列。验证起点前、起点、截止前和截止时，已批准 0.4 通过，待审 0.9 排除。原库拒绝关系后实时查询为零条路径，重开原快照仍有一条并保留原始来源编号。篡改和撤权均拒绝 |
+| [Supabase 提交乱序与租户锁](../../../foundry/graphreasoning/baseline_supabase_test.go) | 先后取得 101、102，先提交 102，水位 102 下从一条变为两条。租户计数行试验中同租户抢锁失败，另一租户仍能更新，回滚后首个有效序号为 1。仅为独立试验表 |
+| [Supabase 迁移、资格与重开](../../../foundry/graphreasoning/baseline_db_test.go) | 同名建表后旧日志仍缺三列。验证起点前、起点、截止前和截止时，已批准 0.4 通过，待审 0.9 排除。原库拒绝关系后实时查询为零条路径，重开原快照仍有一条并保留原始来源编号。篡改和撤权均拒绝 |
 | [页面与助手](../../../cmd/cognitive/graph_skills_test.go) · [画布边界](../../../cmd/cognitive/graph_reasoning_test.go) | 四个 Skill 自动识别、手选与页面结果一致。三节点画布中，改变一万条无关边的排序前缀，K01 都有 3 条两跳路径和 4 条不同的边。另一张三节点画布 K04 仍有 1 环。指定担保到期后是 0 环且未截断。全库超限时助手提示无法排除闭环 |
-| [已保存底稿与两笔尽调](../../../cmd/cognitive/graph_overlay_test.go) · [分支隔离](../../../ontology/overlay/overlay_test.go) | 在六节点底稿上，四个已注册函数的实时与冻结结果一致。K01 共 17 条，K02 收窄后无越界，K03 为 73% 或 25%，K04 排除指定边后仅甲案对应分支失去原环。核对分支差分、原库数值、单连接 SQLite 的 `total_changes()` 和真实规则从违规变为通过。另测 32 个并发分支 |
+| [已保存底稿与两笔尽调](../../../cmd/cognitive/graph_overlay_test.go) · [分支隔离](../../../ontology/overlay/overlay_test.go) | 在六节点底稿上，四个已注册函数的实时与冻结结果一致。K01 共 17 条，K02 收窄后无越界，K03 为 73% 或 25%，K04 排除指定边后仅甲案对应分支失去原环。核对分支差分、原库数值、账本未被预演修改和真实规则从违规变为通过。另测 32 个并发分支 |
 | [既有场景提案](../../../cmd/cognitive/sceneview_m1_test.go) | 过期预检被拒绝（409），两个并发请求只有一个获受理（202），另一个冲突（409）。两案和两笔授信原有场景均通过。该路径与新的只读分支独立，不能用作 Batch 1B 已执行的证明 |
 
 ### 5.3 复跑
 
-在仓库根目录运行。PostgreSQL 专项需要本机 `pg_config` 指向包含 `initdb` 和 `pg_ctl` 的安装目录。测试在私有临时目录创建一次性实例，只监听本机 Unix 套接字，结束即清理。未安装时专项直接失败，不回退到其他数据库。
+仓库根目录执行。按[统一存储规范](supabase-cypherlite.md)准备 Docker、临时数据库镜像和原生图源码，测试不访问现有项目。
 
 ```sh
 cd core
-go test -tags overlaypg -count=1 -run 'Test(Postgres|SQLite)Baseline' -v ./foundry/graphreasoning
-go test -race -count=1 -run '^(TestFrozenBranches|TestSQLiteBaseline|TestGraphReasoningCredit|TestSceneViewM1|TestBatch01TwoCases|TestBatch01TwoFacilities)$' -v ./ontology/overlay ./foundry/graphreasoning ./cmd/cognitive
+make native
+go test -count=1 -run TestSupabaseBaseline -v ./foundry/graphreasoning
+go test -race -count=1 -run '^(TestFrozenBranches|TestSupabaseBaseline|TestGraphReasoningCredit|TestSceneViewM1|TestBatch01TwoCases|TestBatch01TwoFacilities)$' -v ./ontology/overlay ./foundry/graphreasoning ./cmd/cognitive
 cd ..
 make check
 make web-check && make web-build
 ```
 
-授信回归使用仓库生成的合成样本和真实处理器。未使用客户原件、外部模型或生产库。对外部图库只核对了同步代码和资格谓词，尚未验证真实图引擎、定时到期移除、外部投递、生产账本迁移或正式转交。
+授信回归使用仓库生成的合成样本和真实处理器。未使用客户原件、外部模型或生产库。对外部图库只核对了同步代码和资格谓词，尚未验证真实图引擎、定时到期移除、外部投递、生产账本迁移或情景分支向正式案卷的转交。
+
+## 6. Batch 1B 由复核人核定一笔授信
+
+### 6.1 验收场景与入口
+
+经办人在授信场景中选中甲案 `DD-A` 的授信 `FIN-A`，提交已发布的[核定押品增信与保证金补足](../../../scripts/testdata/credit/main.go)（`confirm_collateral_ltv_margin`）。另一名指定复核人同意后，三项修改同时生效。甲乙两案共用估值 6,000 万元的一号厂房。这里只处理当前事实，不带入情景中的估值冲击。
+
+| 核对项 | 提交前 | 提交后 |
+|---|---|---|
+| 甲笔 `FIN-A` | 敞口 4,500 万元，保证金比例 20%，本次申请 | 敞口 3,150 万元，保证金比例 37%，本行存续 |
+| 场景中的计算函数和规则 | 甲笔抵押率 75%，触发核查 | 甲笔 52.5%，核查通过 |
+| 乙笔 `FIN-B` 与厂房 `ASSET-A` | 乙笔抵押率 75% | 乙笔仍为 75%，两个对象的修订号均未变化 |
+
+1. 服务器通过 `-pilot-tenant` 指定隔离租户。场景要求已存在且属于当前机构和经办人的案卷。经办人向 `/api/cognitive/scene-views/credit-facility-review/records/FIN-A/actions/confirm_collateral_ltv_margin/validate` 发送 POST，查询串指定 `base` 和 `revision`。本例的请求体如下。
+
+```json
+{
+  "caseId": "DD-A",
+  "parameters": {
+    "supplement_margin_bps": 3700,
+    "adjusted_exposure_fen": 3150000000
+  }
+}
+```
+
+2. 预检返回变更明细和有效期五分钟的 `preflightToken`。在同级 `apply` 地址提交相同参数、令牌和独立的 `Idempotency-Key`。HTTP 202 表示已生成待审提案。此时规则运行轨迹、提案与预检依据可供复核，业务值和提交水位没有改变。新增或重新核验材料会改变依据，需重新预检并提交。
+3. [复核页](../../../web/src/fde/views/OperationalVerificationView.vue)通过 `POST /api/operational/proposals/{id}/accept` 发送复核意见和稳定的 `Idempotency-Key`。服务端拒绝客户端指定事实补丁、身份或证据。复核人须属于同一机构、经独立指派、与经办人不同，且拥有 `factory:read` 和 `scene:execute` 或 `actions:execute` 中的一项执行权限。对象和动作的访问范围同时生效。复核通过后页面显示回执，发起人的请求状态变为 `COMPLETED`。
+4. 样例动作声明了 `credit.confirm_ltv_margin`。该声明本身不授予提交权。本批没有给助手新增写入口，关系探索的四个 Skill 仍按读权限运行。即使知道命令号，Agent 或流水线也不能代替复核人通过审批。
+
+### 6.2 事务与失败处理
+
+- **冻结提案依据。** [场景服务](../../../foundry/sceneview/action_commit.go)签名绑定案卷、经办人、参数、预检差分、规则运行与依赖摘要。摘要包含对象和关系修订、抵押物、材料、视图定义及规则版本和激活修订。恢复到旧数值或重新激活同版本规则也会使旧提案失效。
+- **复核时重新计算。** 在同一数据库事务内锁定案卷，检查权限、状态和证据，重新读取业务值并运行已发布的 `RULE_FACILITY_COLLATERAL_LTV`。本批要求一项在有效期内且未截断的抵押物关联。Supabase 对 `entity_relation` 取表级共享锁，防止比对期间新增关联，按固定次序锁定对象。该锁会阻塞其他关系写入，扩大范围前需验证并发吞吐。
+- **核验原文。** 本例的 M78 沿用案卷必交材料校验。M41 需要唯一、有效、经指定复核人核验的材料。服务端从流水线文件存储读取原文，核对内容摘要、案卷、授信和两项参数。当前仅支持 UTF-8 单行原文，例如 `案卷 DD-A 授信 FIN-A 核定敞口 3150000000 分，保证金比例 3700 基点`。回执保存材料标识、内容摘要、页码、位置和原文。未支持任意 PDF 或表格的原文识别。
+- **一次提交。** [案卷协调器](../../../ontology/operational/action.go)签发一次性写授权，[对象网关](../../../foundry/gateway/action.go)以旧修订号为条件更新授信、内联属性和三条来源记录。同一事务把提案从待审改为通过，递增租户 `action_watermark`，写入 `action_log` 的 `applied` 记录、`action_receipt` 和 `action_outbox`。提交后可按 `log_id` 和 `tx_seq` 核对。任一环节失败，事实、修订、来源、审批结果、水位和三项记录一起回滚。
+- **处理重试。** 回执按租户、机构、复核人、案卷、动作和命令号去重，每份提案只能成功一次。核对当前权限后，同一命令及相同提案和意见可取回原回执，重建服务或封签后仍可回查。更换意见、复用命令处理另一提案、版本冲突均返回 409。缺材料或原文不匹配返回 422。权限撤销后拒绝复核和回执重放，发起人失去对象或行动范围后回查请求返回 404。
+
+### 6.3 Supabase 升级与复跑
+
+[迁移版本 1](../../../ontology/store/actionlog/migrate.go)由 Supabase 迁移入口在同一事务中执行。为旧日志增加可空列，为对象、关系与案卷增加 `instance_rev` 和更新触发器。迁移同时建立提案绑定、租户水位、回执及待投递表。成功后才记入 `action_schema_migration`。启动时迁移作用于当前应用模式，`-pilot-tenant` 只限制业务入口。升级前应在生产副本演练并备份。
+
+| 验证 | 实际检查 |
+|---|---|
+| [旧库与重试](../../../cmd/cognitive/batch1b_migration_test.go) | 建立原有意图表并插入旧记录，制造同名表冲突。确认失败后无半套列，移除冲突后连续升级两次，按旧运行号可查原记录，历史行的水位仍为空 |
+| [并发与回滚](../../../cmd/cognitive/batch1b_test.go) | 两份提案基于同一版本，各并发发送两次。获胜提案的两次响应完全相同，另一份两次均冲突。分别令数据库拒绝写入日志、回执、出站任务，逐次核对原始属性及各表计数 |
+| [事务隔离](../../../foundry/graphreasoning/baseline_supabase_test.go) | 在独立 Supabase 数据库服务验证提交顺序和租户水位锁 |
+
+从仓库根目录执行下列命令。测试加载仓库生成的合成授信材料和已发布模型，使用真实 HTTP 处理器、规则运行时、文件存储和数据库。测试从已认证的请求上下文开始，未向外部身份提供方登录。Supabase 环境要求见第 5.3 节。
+
+```sh
+cd core
+make native
+go test -race -count=3 -timeout=180s \
+  -run '^(TestActionMigrationSupabase|TestAtomicActionSupabase|TestSupabaseBaseline|TestBatch01TwoCases|TestBatch01TwoFacilities)$' \
+  -v ./cmd/cognitive ./foundry/graphreasoning
+```
+
+**交付边界**　核定押品增信与[受控解除](relation-lifecycle-and-backing-object-spec.md)已接入新事务，旧意图和其他写入口不提供全库按序回放保证。出站任务保留为 `pending`，图引擎投递、情景转交和生产库升级均未执行。

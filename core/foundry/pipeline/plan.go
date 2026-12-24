@@ -3,7 +3,7 @@ package pipeline
 import (
 	"sort"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // PlannedNode 是已解析 Registry 契约的执行节点。

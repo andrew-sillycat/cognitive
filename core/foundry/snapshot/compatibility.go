@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/ontology/modelpack"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelpack"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // LoadStatus 装载状态（红线 4：只后端判，前端只展示）。

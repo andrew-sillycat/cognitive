@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // EntityWorkbenchService 实体工作台服务 — /api/cognitive/entity-types/{et}/* 系列端点数据。

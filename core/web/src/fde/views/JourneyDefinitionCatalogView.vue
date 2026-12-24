@@ -1,18 +1,21 @@
 <template>
-  <section class="journey-catalog-page" aria-label="业务旅程">
+  <section class="journey-catalog-page" aria-label="智能体旅程">
     <!-- Top Hero Governance & Filter Card -->
     <div class="hero-card">
       <header class="bar">
         <div class="title-group">
-          <h1>业务旅程</h1>
-          <span class="subtitle-chip">Journeys · 围绕业务对象的多阶段生命周期与行动编排</span>
+          <h1>智能体旅程</h1>
+          <span class="subtitle-chip">Agent Journeys · 智能体运行态生命周期与行动护栏契约（面向人的流程建模请使用「业务蓝图」）</span>
           <span v-if="draft" class="status-pill" :class="draft.dirty ? 'dirty' : 'ok'">
             <i class="status-dot" aria-hidden="true" />
-            <span>{{ filteredItems.length }} 项生命周期契约 ·</span>
+            <span>{{ filteredItems.length }} 项运行态旅程契约 ·</span>
             <span>{{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}</span>
           </span>
         </div>
         <div class="bar-tools">
+          <router-link class="ghost-link" :to="{ name: 'CognitiveSolutionDesigner', query: context }">
+            方案设计器 ↗
+          </router-link>
           <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions' } }">
             行动类型 ↗
           </router-link>
@@ -69,13 +72,16 @@
         <span>{{ allItems.length ? '请尝试更换关键词或清除筛选条件。' : '点击右上角「＋ 新建业务旅程」，绑定核心跟踪对象并编排各阶段的授权行动。' }}</span>
       </div>
 
-      <div v-else class="journey-list">
-        <article
-          v-for="item in journeyPage.items"
-          :key="item.uid"
-          class="journey-card"
-          :class="{ focused: focusedJourney === item.key }"
-        >
+      <div v-else class="journey-split">
+        <div class="journey-main-col">
+          <div class="journey-list">
+            <article
+              v-for="item in journeyPage.items"
+              :key="item.uid"
+              class="journey-card"
+              :class="{ focused: focusedJourney === item.key || activePreviewJourney?.uid === item.uid }"
+              @mouseenter="previewJourneyUid = item.uid"
+            >
           <div class="card-head">
             <div class="card-id">
               <div class="title-line">
@@ -173,17 +179,77 @@
             </template>
           </div>
         </article>
+          </div>
+          <div class="pager-pin">
+            <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
+          </div>
+        </div>
+
+        <aside v-if="activePreviewJourney" class="journey-guard-rail" aria-label="智能体运行态护栏与状态机巡检">
+          <div class="guard-panel grow">
+            <div class="guard-head">
+              <h2>运行态护栏契约速览</h2>
+              <code>{{ activePreviewJourney.key }}</code>
+            </div>
+            <p class="guard-note">{{ activePreviewJourney.objective }}</p>
+
+            <div class="guard-kv-grid">
+              <div class="g-kv">
+                <span>追踪锚点对象</span>
+                <b>{{ entityLabel(activePreviewJourney.trackedObject) }}</b>
+              </div>
+              <div class="g-kv">
+                <span>生命周期阶段</span>
+                <b>{{ activePreviewJourney.stages.length }} 个阶段</b>
+              </div>
+              <div class="g-kv">
+                <span>只读上下文白名单</span>
+                <b>{{ activePreviewJourney.reads.length }} 项属性</b>
+              </div>
+              <div class="g-kv">
+                <span>执行门禁等级</span>
+                <b>{{ activePreviewJourney.approvalRequired ? '全阶段人工审批' : '条件自动流转' }}</b>
+              </div>
+            </div>
+
+            <div class="guard-sub">
+              <strong>阶段状态转移矩阵</strong>
+              <div v-if="activePreviewJourney.stages.length" class="transition-rows">
+                <div v-for="(st, sIdx) in activePreviewJourney.stages" :key="st.id" class="tr-row">
+                  <div class="tr-left">
+                    <code>S{{ sIdx + 1 }}</code>
+                    <b>{{ st.name }}</b>
+                  </div>
+                  <span class="tr-right">
+                    {{ st.action_refs.length ? `${st.action_refs.length} 行动` : '终态校验' }}
+                    → <code>{{ st.next_stages?.length ? st.next_stages.join('/') : 'END' }}</code>
+                  </span>
+                </div>
+              </div>
+              <p v-else class="muted">候选工作区旅程，尚未细化阶段行动挂载。</p>
+            </div>
+          </div>
+
+          <div class="guard-panel">
+            <h3>方案泳道与旅程护栏协同</h3>
+            <p class="guard-note">
+              面向业务专家的跨角色流程请在「方案设计 · Solution Designer」编排；本页维护智能体在各阶段允许读取的属性范围与受控行动清单。
+            </p>
+            <router-link class="btn" :to="{ name: 'CognitiveSolutionDesigner', query: context }">
+              前往方案设计器核对流程 →
+            </router-link>
+          </div>
+        </aside>
       </div>
-      <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
     </div>
 
     <!-- Visual Journey Contract Editor Modal -->
     <dialog v-if="editorOpen && draft" ref="modal" class="journey-dialog" aria-labelledby="journey-modal-title" @cancel.prevent="closeModal">
       <form :inert="saving" :aria-busy="saving" @submit.prevent="submitForm">
         <header class="modal-head">
-          <div>
-            <div class="kicker">共享草稿 · 修订 {{ draft.revision }}</div>
+          <div class="modal-title-row">
             <h2 id="journey-modal-title">{{ form.action === 'update' ? `编辑业务旅程 · ${form.key}` : '新建业务旅程契约' }}</h2>
+            <span class="pill">共享草稿 · 修订 {{ draft.revision }}</span>
           </div>
           <button type="button" class="close-btn" aria-label="关闭" :disabled="saving" @click="closeModal">×</button>
         </header>
@@ -395,7 +461,7 @@ import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
 import { knownObjectKinds, objectTone } from '../composables/objectTone'
-import { resourceCountsKey } from '../composables/ontologyNavigation'
+import { definitionCountsKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { ServiceStateEnum } from '../types'
@@ -425,7 +491,9 @@ const route = useRoute()
 const message = useMessage()
 const context = computed(() => workspaceQuery(route.query))
 const focusedJourney = computed(() => String(route.query.journey || ''))
+const defCounts = inject(definitionCountsKey)
 const resourceCounts = inject(resourceCountsKey, {})
+const previewJourneyUid = ref('')
 
 const draft = shallowRef<OntologyDraft>()
 const workspaceItems = ref<UnifiedJourneyItem[]>([])
@@ -541,6 +609,11 @@ const filteredItems = computed(() => {
 })
 
 const journeyPage = useLocalList(() => filteredItems.value, () => [search.value, activeTab.value, objectFilter.value])
+const activePreviewJourney = computed(() => {
+  const items = journeyPage.items
+  if (!items.length) return undefined
+  return items.find(i => i.uid === previewJourneyUid.value) ?? items.find(i => i.key === focusedJourney.value) ?? items[0]
+})
 
 function clearFilters() {
   search.value = ''
@@ -628,6 +701,7 @@ async function load() {
     const [ontRes, wsRes] = await Promise.allSettled([getOntologyDraft(), listFactoryWorkspaces()])
     if (ontRes.status === 'fulfilled') {
       draft.value = ontRes.value
+      syncOntologyDraftCounts(ontRes.value, defCounts, resourceCounts)
     } else {
       error.value = ontRes.reason instanceof Error ? ontRes.reason.message : '无法读取本体旅程草稿。'
     }
@@ -829,6 +903,8 @@ onMounted(load)
   --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   container-type: inline-size;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: var(--app-content-height, 100vh);
   padding: clamp(14px, 2vw, 24px);
   color: var(--ink-main);
@@ -986,9 +1062,64 @@ html[data-theme='dark'] .btn.primary { color: #0f172a; }
 .empty-box { display: grid; justify-items: center; gap: 8px; }
 .empty-box strong { color: var(--ink-main); font-size: 14.5px; }
 
-/* Journey Lifecycle Cards */
-.catalog { margin-top: 14px; display: grid; gap: 12px; }
+/* Journey Lifecycle Cards & Guardrail Rail */
+.catalog { margin-top: 14px; flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.empty-box { flex: 1; align-content: center; }
+.journey-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-height: 0;
+}
+@container (min-width: 1080px) {
+  .journey-split { grid-template-columns: minmax(0, 1fr) 336px; }
+}
+.journey-main-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .journey-list { display: grid; gap: 14px; }
+.pager-pin { margin-top: auto; padding: 4px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.journey-guard-rail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.guard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.guard-panel.grow { flex: 1; }
+.guard-head { display: grid; gap: 3px; }
+.guard-head h2, .guard-panel h3 { margin: 0; font-size: 14.5px; font-weight: 680; }
+.guard-note { font-size: 12px; color: var(--ink-sub); line-height: 1.5; }
+.guard-kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.g-kv {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.g-kv span { font-size: 11px; color: var(--ink-sub); }
+.g-kv b { font-size: 12.5px; color: var(--ink-main); }
+.guard-sub { display: grid; gap: 8px; }
+.guard-sub strong { font-size: 12.5px; }
+.transition-rows { display: grid; gap: 6px; }
+.tr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+.tr-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.tr-right { color: var(--ink-sub); font-size: 11.5px; flex: none; }
+.modal-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .journey-card {
   padding: 18px 22px;
   border: 1px solid var(--border);

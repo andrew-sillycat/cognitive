@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	factory "dintal.io/harvest/fde/factory"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // mockWorkbenchSnapshot 提供带实体的最小本体快照。

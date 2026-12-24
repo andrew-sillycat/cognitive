@@ -6,7 +6,7 @@ import (
 
 	"dintal.io/harvest/aip/intent"
 	"dintal.io/harvest/aip/intent/planner"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // mockOntology 模拟本体访问

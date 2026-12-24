@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"dintal.io/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
 )
 
 // OntologyChange 本体变更记录

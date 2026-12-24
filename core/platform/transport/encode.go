@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func firstQuery(r *http.Request, key, fallback string) string {

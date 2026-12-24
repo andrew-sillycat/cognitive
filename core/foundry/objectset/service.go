@@ -10,9 +10,9 @@ import (
 	"unicode/utf8"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 	"github.com/google/uuid"
 )
 
@@ -56,6 +56,9 @@ func (s *Service) Reader(scope Scope) query.Executor {
 
 // Access to history requires both current access and access to that revision.
 func (s *Service) List(ctx context.Context, scope Scope, id string) ([]Asset, error) {
+	return s.list(ctx, s.db, scope, id)
+}
+func (s *Service) list(ctx context.Context, db query.SQLReader, scope Scope, id string) ([]Asset, error) {
 	if !scope.valid() {
 		return nil, query.ErrInvalid
 	}
@@ -78,7 +81,7 @@ func (s *Service) List(ctx context.Context, scope Scope, id string) ([]Asset, er
 	if id == "" {
 		sqlText += " AND v.revision=v.latest"
 	}
-	rows, err := s.db.QueryContext(ctx, sqlText+" ORDER BY v.set_id,v.revision DESC", args...)
+	rows, err := db.QueryContext(ctx, sqlText+" ORDER BY v.set_id,v.revision DESC", args...)
 	if err != nil {
 		return nil, err
 	}
@@ -99,10 +102,15 @@ func (s *Service) List(ctx context.Context, scope Scope, id string) ([]Asset, er
 	return out, rows.Err()
 }
 func (s *Service) Resolve(ctx context.Context, scope Scope, id string, revision int) (Asset, error) {
+	return s.ResolveIn(ctx, s.db, scope, id, revision)
+}
+
+// ResolveIn checks both current access and the pinned revision in the same snapshot as membership.
+func (s *Service) ResolveIn(ctx context.Context, db query.SQLReader, scope Scope, id string, revision int) (Asset, error) {
 	if id == "" || revision < 1 {
 		return Asset{}, query.ErrInvalid
 	}
-	list, err := s.List(ctx, scope, id)
+	list, err := s.list(ctx, db, scope, id)
 	if err != nil {
 		return Asset{}, err
 	}

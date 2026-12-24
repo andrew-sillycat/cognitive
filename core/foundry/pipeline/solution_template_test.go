@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
 )
 
 func TestSolutionPipelineTemplateLoadsInstantiatesAndValidates(t *testing.T) {

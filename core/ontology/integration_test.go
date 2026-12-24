@@ -5,13 +5,13 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/ontology/conflict"
-	"dintal.io/ontology/internal/memstore"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/projection"
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/validation"
+	"github.com/andrew-sillycat/cognitive/core/ontology/conflict"
+	"github.com/andrew-sillycat/cognitive/core/ontology/internal/memstore"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/projection"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/validation"
 )
 
 func TestFullLoop(t *testing.T) {

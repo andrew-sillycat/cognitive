@@ -1,17 +1,18 @@
 package sceneview
 
 import (
-	"database/sql"
 	"slices"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestInspectModelAndCarryForward(t *testing.T) {
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +35,7 @@ func TestInspectModelAndCarryForward(t *testing.T) {
 		},
 	}
 	live := snapshot.NewLive(active)
-	svc, err := New(t.Context(), db, "sqlite", live)
+	svc, err := New(t.Context(), db, live)
 	if err != nil {
 		t.Fatal(err)
 	}

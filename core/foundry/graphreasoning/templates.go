@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // EditablePresets includes offline templates. Materialize the complete legacy

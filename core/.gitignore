@@ -28,3 +28,4 @@
 # Public Vite defaults already tracked before the move.
 !/web/.env
 **/.vite/
+/ontology/store/cypherlite/native/

@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"dintal.io/harvest/aip/intent/planner"
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/runtime"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/runtime"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestOntologyTracer(t *testing.T) {

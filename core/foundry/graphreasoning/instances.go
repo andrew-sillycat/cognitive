@@ -11,8 +11,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"dintal.io/ontology/query"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/query"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"github.com/google/uuid"
 )
 
@@ -158,6 +158,12 @@ func (svc *Service) ListGraphs(ctx context.Context, scope Scope, id string) ([]G
 
 // HydrateGraph loads a saved subgraph instance or instantiates a graph template against live database facts.
 func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, revision int, rootID string) (*HydratedGraphResponse, error) {
+	return svc.HydrateGraphAt(ctx, scope, id, revision, rootID, time.Now().UTC())
+}
+func (svc *Service) HydrateGraphAt(ctx context.Context, scope Scope, id string, revision int, rootID string, at time.Time) (*HydratedGraphResponse, error) {
+	if at.IsZero() {
+		return nil, query.ErrInvalid
+	}
 	ctx, cancel := context.WithTimeout(ctx, queryTimeout)
 	defer cancel()
 	if strings.TrimSpace(id) == "" || revision < 0 {
@@ -202,8 +208,13 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 	if err != nil {
 		return nil, err
 	}
+	tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
 	if target.Kind == "template" && rootID != "" {
-		data, _, _, err := svc.load(ctx, scope.DataTenant, model, graphRead{required: []string{rootID}, candidates: target.NodeIDs})
+		data, _, _, err := readGraph(ctx, tx, scope.DataTenant, model, graphRead{required: []string{rootID}, candidates: target.NodeIDs, at: at})
 		if err != nil {
 			return nil, err
 		}
@@ -220,6 +231,12 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 				return nil, query.ErrInvalid
 			}
 		}
+		facts, err := readScenarioFacts(ctx, tx, scope.DataTenant, model, target.Scenarios, data.nodes, at)
+		if err != nil {
+			return nil, err
+		}
+		_ = tx.Rollback()
+		svc.markStaleScenarios(ctx, scope, model, facts, resp)
 		hops := 2
 		dir := "both"
 		var rels []string
@@ -238,11 +255,6 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 		return resp, nil
 	}
 
-	tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
-	if err != nil {
-		return nil, err
-	}
-	defer tx.Rollback()
 	liveNodes, err := readNodes(ctx, tx, scope.DataTenant, model, target.NodeIDs, false)
 	if err != nil {
 		return nil, err
@@ -257,7 +269,6 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 			resp.StaleNodeIDs = append(resp.StaleNodeIDs, nid)
 		}
 	}
-	at := time.Now().UTC()
 	liveEdges, err := readEdges(ctx, tx, scope.DataTenant, model, activeNodeList, false, at, maxSubgraphEdges+1)
 	if err != nil {
 		return nil, err
@@ -266,52 +277,12 @@ func (svc *Service) HydrateGraph(ctx context.Context, scope Scope, id string, re
 	if err != nil {
 		return nil, err
 	}
-	scenExtraIDs := []string{}
-	for _, sc := range target.Scenarios {
-		if sc.EntityID != "" {
-			if _, ok := liveNodes[sc.EntityID]; !ok {
-				scenExtraIDs = append(scenExtraIDs, sc.EntityID)
-			}
-		}
-		if sc.ActionSimulation != nil && sc.ActionSimulation.TargetID != "" {
-			if _, ok := liveNodes[sc.ActionSimulation.TargetID]; !ok {
-				scenExtraIDs = append(scenExtraIDs, sc.ActionSimulation.TargetID)
-			}
-		}
-	}
-	scenActiveNodes := map[string]Node{}
-	if len(scenExtraIDs) > 0 {
-		scenExtraIDs, _ = cleanIDs(scenExtraIDs, maxSeeds+40)
-		scenActiveNodes, err = readNodes(ctx, tx, scope.DataTenant, model, scenExtraIDs, false)
-		if err != nil {
-			return nil, err
-		}
+	facts, err := readScenarioFacts(ctx, tx, scope.DataTenant, model, target.Scenarios, liveNodes, at)
+	if err != nil {
+		return nil, err
 	}
 	_ = tx.Rollback()
-	isActiveNode := func(id string) bool {
-		if _, ok := liveNodes[id]; ok {
-			return true
-		}
-		_, ok := scenActiveNodes[id]
-		return ok
-	}
-	for _, sc := range target.Scenarios {
-		stale := false
-		if sc.EntityID != "" && !isActiveNode(sc.EntityID) {
-			stale = true
-		}
-		if !stale && sc.ActionSimulation != nil && sc.ActionSimulation.TargetID != "" && !isActiveNode(sc.ActionSimulation.TargetID) {
-			stale = true
-		}
-		if !stale && sc.ObjectSet != nil && svc.sets != nil {
-			if _, resolveErr := svc.sets.Resolve(ctx, scope, sc.ObjectSet.ID, sc.ObjectSet.Revision); resolveErr != nil {
-				stale = true
-			}
-		}
-		if stale && sc.ID != "" && !slices.Contains(resp.StaleScenarioIDs, sc.ID) {
-			resp.StaleScenarioIDs = append(resp.StaleScenarioIDs, sc.ID)
-		}
-	}
+	svc.markStaleScenarios(ctx, scope, model, facts, resp)
 	truncated := len(liveEdges) > maxSubgraphEdges
 	if truncated {
 		liveEdges = liveEdges[:maxSubgraphEdges]
@@ -397,25 +368,48 @@ func validateGraphInput(model *schema.OntologyModel, g *GraphInstance) error {
 	cleanedScenarios := make([]SavedScenario, 0, len(g.Scenarios))
 	for _, sc := range g.Scenarios {
 		sc.Name = strings.TrimSpace(sc.Name)
+		sc.Preset = strings.TrimSpace(sc.Preset)
 		sc.EntityID = strings.TrimSpace(sc.EntityID)
+		sc.RelationAnchorID = strings.TrimSpace(sc.RelationAnchorID)
 		sc.Property = strings.TrimSpace(sc.Property)
+		if sc.CanvasOnly && (sc.ObjectSet != nil || len(g.NodeIDs) == 0 || !slices.Contains(g.NodeIDs, sc.EntityID) ||
+			sc.RelationAnchorID != "" && !slices.Contains(g.NodeIDs, sc.RelationAnchorID)) {
+			return query.ErrInvalid
+		}
 		sc.ShockKind = cmp.Or(strings.TrimSpace(sc.ShockKind), "collateral")
-		sc.MaxHops = cmp.Or(sc.MaxHops, 3)
+		if err := sc.pinPreset(model); err != nil {
+			return err
+		}
+		if sc.MaxHops == 0 {
+			req := QueryRequest{Mode: "simulate", Preset: sc.Preset}
+			if err := resolveSearchSpec(model, &req); err != nil {
+				return err
+			}
+			sc.MaxHops = cmp.Or(req.Spec.MaxHops, 3)
+		}
 		if sc.ObjectSet != nil && strings.TrimSpace(sc.ObjectSet.ID) == "" && sc.ObjectSet.Revision == 0 {
 			sc.ObjectSet = nil
 		}
 		if sc.ActionSimulation != nil && strings.TrimSpace(sc.ActionSimulation.ActionID) == "" && strings.TrimSpace(sc.ActionSimulation.TargetID) == "" {
 			sc.ActionSimulation = nil
 		}
-		if sc.Name == "" || utf8.RuneCountInString(sc.Name) > 64 ||
-			(sc.ShockKind != "collateral" && sc.ShockKind != "property" && sc.ShockKind != "contagion") ||
-			sc.MaxHops < 1 || sc.MaxHops > 4 || sc.DeltaPctBps < -10000 || sc.DeltaPctBps > maxSafe {
+		if sc.DisabledEdgeIDs, err = cleanIDs(sc.DisabledEdgeIDs, 50); err != nil {
+			return err
+		}
+		if sc.ExcludedBackingIDs, err = cleanIDs(sc.ExcludedBackingIDs, 50); err != nil {
+			return err
+		}
+		if sc.Name == "" || utf8.RuneCountInString(sc.Name) > 64 || len(sc.EntityID) > 128 || len(sc.RelationAnchorID) > 128 ||
+			(sc.RelationAnchorID != "" && (!sc.hasRelationEdit() || !sc.propertyEdit())) ||
+			(sc.OverrideValue != nil && (sc.DeltaPctBps != 0 || *sc.OverrideValue < 0 || *sc.OverrideValue > maxSafe)) ||
+			sc.MaxHops < 1 || sc.MaxHops > 6 || sc.DeltaPctBps < -10000 || sc.DeltaPctBps > maxSafe {
 			return query.ErrInvalid
 		}
-		if sc.ShockKind == "contagion" {
+		switch sc.ShockKind {
+		case "contagion":
 			hasEntity := sc.EntityID != ""
 			hasSet := sc.ObjectSet != nil
-			if hasEntity == hasSet {
+			if hasEntity == hasSet || sc.Property != "" || sc.OverrideValue != nil || sc.DeltaPctBps != 0 || sc.hasRelationEdit() {
 				return query.ErrInvalid
 			}
 			if hasSet {
@@ -424,14 +418,15 @@ func validateGraphInput(model *schema.OntologyModel, g *GraphInstance) error {
 					return query.ErrInvalid
 				}
 			}
-			sc.Property = ""
-			sc.DeltaPctBps = 0
-		} else {
-			if sc.EntityID == "" || sc.ObjectSet != nil || len(sc.EntityID) > 128 || utf8.RuneCountInString(sc.Property) > 128 {
+		case "relation":
+			if sc.EntityID == "" || sc.ObjectSet != nil || !sc.hasRelationEdit() || sc.Property != "" || sc.OverrideValue != nil || sc.DeltaPctBps != 0 {
 				return query.ErrInvalid
 			}
-		}
-		if sc.EntityID != "" && len(sc.EntityID) > 128 {
+		case "property", "collateral":
+			if sc.EntityID == "" || sc.ObjectSet != nil || sc.Property == "" || utf8.RuneCountInString(sc.Property) > 128 {
+				return query.ErrInvalid
+			}
+		default:
 			return query.ErrInvalid
 		}
 		if sc.ActionSimulation != nil {
@@ -571,7 +566,10 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 			if sc.ActionSimulation != nil && sc.ActionSimulation.TargetID != "" {
 				scenNodeCheck = append(scenNodeCheck, sc.ActionSimulation.TargetID)
 			}
-			if sc.ObjectSet != nil && svc.sets != nil {
+			if sc.ObjectSet != nil {
+				if svc.sets == nil {
+					return GraphInstance{}, sql.ErrNoRows
+				}
 				if _, setErr := svc.sets.Resolve(ctx, scope, sc.ObjectSet.ID, sc.ObjectSet.Revision); setErr != nil {
 					return GraphInstance{}, setErr
 				}
@@ -581,8 +579,8 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 
 		nodeSet := map[string]bool{}
 		edgeSet := map[string]bool{}
-		if len(g.NodeIDs) > 0 || len(scenNodeCheck) > 0 {
-			tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
+		if len(g.NodeIDs) > 0 || len(g.Scenarios) > 0 {
+			tx, err := svc.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 			if err != nil {
 				return GraphInstance{}, err
 			}
@@ -595,8 +593,9 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 			}
 			var subEdges []Edge
 			var edgeErr error
+			at := time.Now().UTC()
 			if readErr == nil && len(g.NodeIDs) > 0 {
-				subEdges, edgeErr = readEdges(ctx, tx, scope.DataTenant, model, g.NodeIDs, false, time.Now().UTC(), maxSubgraphEdges)
+				subEdges, edgeErr = readEdges(ctx, tx, scope.DataTenant, model, g.NodeIDs, false, at, maxSubgraphEdges)
 			}
 			scenEntityTypes := map[string]string{}
 			var scenErr error
@@ -628,6 +627,10 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 					rows.Close()
 				}
 			}
+			var facts scenarioFacts
+			if readErr == nil && edgeErr == nil && scenErr == nil {
+				facts, scenErr = readScenarioFacts(ctx, tx, scope.DataTenant, model, g.Scenarios, found, at)
+			}
 			_ = tx.Rollback()
 			if readErr != nil {
 				return GraphInstance{}, readErr
@@ -644,7 +647,17 @@ func (svc *Service) SaveGraph(ctx context.Context, scope Scope, g GraphInstance,
 				}
 				nodeSet[nid] = true
 			}
-			for _, sc := range g.Scenarios {
+			for i, sc := range g.Scenarios {
+				if err := facts.check(model, sc); err != nil {
+					return GraphInstance{}, err
+				}
+				// The current value guards this request only. Persist the edit,
+				// never the value read by a previous user.
+				if sc.RelationShock != nil {
+					edit := *sc.RelationShock
+					edit.ExpectedValue = nil
+					g.Scenarios[i].RelationShock = &edit
+				}
 				if sc.EntityID != "" {
 					if _, ok := scenEntityTypes[sc.EntityID]; !ok {
 						return GraphInstance{}, sql.ErrNoRows

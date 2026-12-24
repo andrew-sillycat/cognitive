@@ -11,12 +11,13 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
+
 	"dintal.io/harvest/foundry/businessmap"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
@@ -24,7 +25,8 @@ func TestUnifiedGroupsPersistentCrossAssetWorkflow(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "groups.db")
 	open := func() (*sql.DB, *groups.Service) {
 		t.Helper()
-		db, err := sql.Open("sqlite", path)
+		db, err := testsupabase.Open(t, path)
+
 		if err != nil {
 			t.Fatal(err)
 		}

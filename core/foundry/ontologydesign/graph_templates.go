@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/graphreasoning"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 func templateIndex(items []schema.GraphReasoningPreset, id string) int {

@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"errors"
 
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // RegistryGatewayAdapter 把 ontology RegistryStore 适配为 GatewayStore 接口。
@@ -13,7 +13,7 @@ type RegistryGatewayAdapter struct {
 	store RegistryRW
 }
 
-// RegistryRW 是 GatewayStore 需要的底层读写能力（由 pgstore.RegistryStore / sqlitestore.RegistryStore 满足）。
+// RegistryRW 是 GatewayStore 需要的底层读写能力（由 pgstore.RegistryStore / supabase.RegistryStore 满足）。
 type RegistryRW interface {
 	Get(ctx context.Context, id string) (*registry.Entity, error)
 	Put(ctx context.Context, entity *registry.Entity) error

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	foundryanalysis "dintal.io/harvest/foundry/analysis"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // 故意埋缺口的本体：

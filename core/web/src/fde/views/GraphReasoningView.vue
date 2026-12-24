@@ -751,113 +751,94 @@
           <div class="gr-rail-scroll">
             <div class="gr-sandbox-rail-box">
               <div class="gr-control-group">
-                <span class="gr-label">冲击传导方式</span>
-                <div class="gr-seg-track two" role="group" aria-label="冲击传导方式">
-                  <button
-                    type="button"
-                    :aria-pressed="shockKind === 'collateral'"
-                    :class="{ active: shockKind === 'collateral' }"
-                    @click="shockKind = 'collateral'"
-                  >
-                    属性假设冲击
-                  </button>
-                  <button
-                    type="button"
-                    :aria-pressed="shockKind === 'contagion'"
-                    :class="{ active: shockKind === 'contagion' }"
-                    @click="shockKind = 'contagion'"
-                  >
-                    主体违约传染
-                  </button>
-                </div>
-              </div>
-
-              <div class="gr-control-group">
-                <span class="gr-label">快速情景预设</span>
-                <select
-                  v-if="simulatePresets.length > 1"
-                  class="gr-scenario-preset-select"
-                  aria-label="情景推演方案"
-                  :value="simulatePreset?.id ?? ''"
-                  @change="selectSimulatePreset(($event.target as HTMLSelectElement).value)"
-                >
+                <select v-if="simulatePresets.length > 1" class="gr-scenario-preset-select" aria-label="情景推演方案"
+                  :value="simulatePreset?.id ?? ''" @change="selectSimulatePreset(($event.target as HTMLSelectElement).value)">
                   <option v-for="preset in simulatePresets" :key="preset.id" :value="preset.id">{{ preset.label }}</option>
                 </select>
-                <div class="gr-scenario-stack">
-                  <button
-                    v-for="scenario in simulatePreset?.scenarios ?? []"
-                    :key="scenario.id"
-                    type="button"
-                    class="gr-scenario-card"
-                    :aria-pressed="activeShockPreset === scenario.id"
-                    :class="{ active: activeShockPreset === scenario.id }"
-                    @click="applyScenario(scenario.id)"
-                  >
-                    <div class="gr-sc-top">
-                      <strong>{{ scenario.label }}</strong>
-                      <span v-if="activeShockPreset === scenario.id" class="gr-sc-check">✓</span>
-                    </div>
-                    <small v-if="scenario.description">{{ scenario.description }}</small>
-                  </button>
+                <div class="gr-label-line">
+                  <span class="gr-label">推演范围</span>
+                  <button v-if="shockEntityId || relationAnchor" class="gr-link-btn" type="button" :disabled="inputBusy"
+                    @click="refreshInputs()">重新读取</button>
+                </div>
+                <div class="gr-seg-track two" role="group" aria-label="推演范围">
+                  <button type="button" :aria-pressed="!queryWithinSubgraph" :class="{active: !queryWithinSubgraph}"
+                    @click="setQueryScope(false)">全库可见对象</button>
+                  <button type="button" :aria-pressed="queryWithinSubgraph" :class="{active: queryWithinSubgraph}"
+                    @click="setQueryScope(true)">仅画布对象</button>
+                </div>
+                <div class="gr-seg-track three" role="group" aria-label="推演方式">
+                  <button v-for="tab in scenarioModes" :key="tab.kind" type="button" :aria-pressed="shockKind === tab.kind"
+                    :class="{ active: shockKind === tab.kind }" @click="shockKind = tab.kind">{{ tab.label }}</button>
                 </div>
               </div>
 
-              <template v-if="shockKind === 'collateral'">
+              <div v-if="pendingAction" class="gr-sim-note">
+                拟行动 {{ pendingAction.actionId }} · {{ pendingAction.targetId }}
+                <button type="button" class="gr-link-btn" @click="pendingAction = undefined">移除</button>
+              </div>
+              <template v-if="shockKind === 'property'">
+                <ScenarioObjectSelect id="gr-sim-entity" label="推演对象" :value="shockEntityId" :nodes="activeScopeCandidateNodes"
+                  :canvas="queryWithinSubgraph" :selected="propertyData?.node" @choose="chooseObject($event, false)" />
+                <ScenarioNumericEdit prefix="gr-sim" label="可推演属性" :field="objectEdit" :properties="propertyData?.properties ?? []" />
+                <span v-if="propertyData && !propertyData.properties.length" class="gr-sim-note">
+                  {{ propertyData.propertyHint || '这个对象没有可调整且有当前值的数值属性。' }}
+                </span>
+                <label v-if="objectEdit.property" class="gr-sim-note">
+                  <input v-model="addRelation" type="checkbox" @change="chooseObject('', true)" />
+                  同时调整一笔关系
+                </label>
+              </template>
+              <template v-if="wantsRelation">
+                <ScenarioObjectSelect id="gr-sim-relation-entity" label="关系所在对象" :value="relationAnchor"
+                  :nodes="activeScopeCandidateNodes" :canvas="queryWithinSubgraph" :selected="relationData?.node"
+                  @choose="chooseObject($event, true)" />
                 <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-entity">{{ reasoningLabel('simulate', 'propertyShock', '受冲击对象') }}</label>
-                  <select id="gr-sim-entity" v-model="shockEntityId" @change="syncShockPropertyForEntity">
-                    <option v-for="n in numericShockCandidateNodes" :key="n.id" :value="n.id">
-                      {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
+                  <label class="gr-label" for="gr-sim-relation">有效关系或合同</label>
+                  <select id="gr-sim-relation" v-model="relationKey" :disabled="!relationChoices.length">
+                    <option value="">请选择当前有效的关系</option>
+                    <option v-for="row in relationChoices" :key="row.key" :value="row.key">
+                      {{ row.title }} · {{ row.contract ? '合同 ' : '' }}{{ row.id }}
                     </option>
                   </select>
-                </div>
-
-                <div class="gr-control-group">
-                  <label class="gr-label" for="gr-sim-prop">{{ reasoningLabel('simulate', 'propertyLabel', '假设调整的属性') }}</label>
-                  <select id="gr-sim-prop" v-model="shockPropertyKey">
-                    <option v-for="prop in shockEntityNumericProps" :key="prop.key" :value="prop.key">
-                      {{ prop.label }}
-                    </option>
-                  </select>
-                </div>
-
-                <div class="gr-control-group">
-                  <div class="gr-label-line">
-                    <label class="gr-label" for="gr-sim-delta">{{ reasoningLabel('simulate', 'deltaLabel', '假设变动幅度 (%)') }}</label>
-                    <code class="gr-val-pill" :class="{ danger: shockDeltaPct < 0 }">
-                      {{ shockDeltaPct > 0 ? `+${shockDeltaPct}%` : `${shockDeltaPct}%` }}
-                    </code>
+                  <span v-if="relationData?.graph.truncated" class="gr-sim-note" role="alert">关系未读全，请缩小范围后重试。</span>
+                  <span v-else-if="relationData && !relationChoices.length" class="gr-sim-note">当前方案和范围内没有可调整的有效关系。</span>
+                  <div v-if="selectedRelation" class="gr-sim-note">
+                    <strong>{{ selectedRelation.title }}</strong>
+                    <div>{{ selectedRelation.contract ? '合同编号' : '关系编号' }} {{ selectedRelation.id }}</div>
+                    <div v-for="item in relationCurrentValues" :key="item.key">{{ item.label }} · {{ item.value }}</div>
+                    <div v-if="selectedRelation.edge.evidenceMissing">部分原件依据缺失</div>
                   </div>
-                  <input
-                    id="gr-sim-delta"
-                    v-model.number="shockDeltaPct"
-                    type="range"
-                    min="-80"
-                    max="0"
-                    step="5"
-                    class="gr-range"
-                  />
-                  <div class="gr-range-ticks">
-                    <span v-if="shockSliderPreviewText" class="gr-shock-preview-line">{{ shockSliderPreviewText }}</span>
-                    <template v-else>
-                      <span>-80%</span>
-                      <span>-40%</span>
-                      <span>0%</span>
-                    </template>
-                  </div>
+                  <span v-if="duplicateContract" role="alert" class="gr-sim-note">同一合同不能同时作为对象和关系调整。</span>
+                  <template v-else-if="selectedRelation">
+                    <div class="gr-seg-track two" role="group" aria-label="关系操作">
+                      <button type="button" :disabled="!relationProperties.length" :aria-pressed="relationMode === 'edit'"
+                        :class="{ active: relationMode === 'edit' }" @click="relationMode = 'edit'">调整数值</button>
+                      <button type="button" :aria-pressed="relationMode === 'exclude'" :class="{ active: relationMode === 'exclude' }"
+                        @click="relationMode = 'exclude'">{{ selectedRelation.contract ? '排除这份合同' : '排除这笔关系' }}</button>
+                    </div>
+                    <span v-if="!relationProperties.length" class="gr-sim-note">当前关系没有可调整的数值属性。</span>
+                    <ScenarioNumericEdit v-if="relationMode === 'edit'" prefix="gr-sim-relation" label="可推演属性"
+                      :properties="relationProperties" :field="relationEdit" />
+                  </template>
                 </div>
               </template>
+              <span v-if="inputBusy" class="gr-sim-note" role="status">正在读取本体与实例…</span>
+              <span v-else-if="inputError" role="alert" class="gr-sim-note">{{ inputError }}</span>
+              <span v-else-if="propertyData || relationData" class="gr-sim-note">
+                本体 {{ (propertyData || relationData)?.modelVersion }} · 有效时点 {{ scenarioAt }}
+              </span>
 
-              <template v-else>
+              <template v-if="shockKind === 'contagion'">
                 <div class="gr-control-group">
                   <label class="gr-label" for="gr-sim-contagion-source">{{ reasoningLabel('simulate', 'sourceLabel', '风险源对象') }}</label>
-                  <select id="gr-sim-contagion-source" v-model="shockContagionEntityId">
+                  <select id="gr-sim-contagion-source" v-model="shockContagionEntityId" :disabled="!!shockSetKey">
+                    <option value="">请选择风险源对象</option>
                     <option v-for="n in shockSourceNodes" :key="n.id" :value="n.id">
                       {{ n.id }} · {{ n.label }} ({{ shortTypeLabel(n.entityType) }})
                     </option>
                   </select>
                 </div>
-                <div v-if="availableSets.length" class="gr-control-group">
+                <div v-if="availableSets.length && !queryWithinSubgraph" class="gr-control-group">
                   <label class="gr-label" for="gr-sim-set">{{ reasoningLabel('simulate', 'setSourceLabel', '或按对象集批量作为风险源') }}</label>
                   <select id="gr-sim-set" v-model="shockSetKey">
                     <option value="">按上方单个风险源</option>
@@ -894,7 +875,7 @@
             <button
               type="button"
               class="gr-primary-btn sandbox"
-              :disabled="runningQuery || (shockKind === 'collateral' ? (!shockEntityId || !shockPropertyKey) : (!shockContagionEntityId && !shockSetAsset))"
+              :disabled="runningQuery || !buildRequest('simulate')"
               @click="executeSimulate()"
             >
               {{ runningQuery ? '正在推演…' : '▷ 运行情景推演' }}
@@ -910,7 +891,7 @@
             </button>
 
             <div class="gr-rail-caption">
-              <span>只读推演 · 不改写真实数据</span>
+              <span>{{ overview?.sample ? '样例数据 · ' : '' }}只读推演 · 不改写真实数据</span>
             </div>
           </footer>
         </template>
@@ -1668,11 +1649,12 @@
                   <span><strong>{{ displayGraph.nodes.length }}</strong> 主体</span>
                   <i>·</i>
                   <span><strong>{{ displayGraph.edges.length }}</strong> 关系</span>
-                  <template v-if="isSandboxMode && currentModeResponse?.simulation">
+                  <template v-if="isSandboxMode && simulationReport">
                     <i>·</i>
                     <span class="breach-stat">红线突破 <strong>{{ redlineBreachCount }}</strong></span>
                   </template>
-                  <span v-if="isGraphTruncated" class="trunc-stat">已截断</span>
+                  <span v-if="isSandboxMode && simulationIncomplete" class="trunc-stat">无法判定</span>
+                  <span v-else-if="isGraphTruncated" class="trunc-stat">已截断</span>
                 </div>
                 <button
                   v-if="stageView === 'canvas' && displayGraph.nodes.length && !isSandboxMode"
@@ -1735,8 +1717,8 @@
           :aria-label="resultPanelTitle"
         >
           <!-- Saved Subgraph Scenarios Pill Bar (STRICTLY ONLY in Sandbox What-If Mode) -->
-          <div v-if="isSandboxMode" class="gr-scenarios-strip" aria-label="底稿已存情景">
-            <span class="gr-scenarios-label">已存情景：</span>
+          <div v-if="isSandboxMode && (canvasScenarios.length || simulationReport)" class="gr-scenarios-strip" aria-label="底稿已存情景">
+            <span v-if="canvasScenarios.length" class="gr-scenarios-label">已存情景</span>
             <span
               v-for="(sc, idx) in canvasScenarios"
               :key="sc.id"
@@ -1864,6 +1846,12 @@
                     </template>
                   </div>
                   <p v-if="p.summary" class="gr-card-summary">{{ p.summary }}</p>
+                  <RelationEvidenceList
+                    :edges="resultEdges(p.edgeIds)"
+                    :version="overview?.modelVersion"
+                    :at="currentModeResponse?.as_of"
+                    :frozen="!!currentModeResponse?.baseline"
+                  />
                 </article>
               </div>
             </template>
@@ -1938,6 +1926,12 @@
                     </template>
                   </div>
                   <p v-if="c.summary" class="gr-card-summary">{{ c.summary }}</p>
+                  <RelationEvidenceList
+                    :edges="resultEdges(c.edgeIds)"
+                    :version="overview?.modelVersion"
+                    :at="currentModeResponse?.as_of"
+                    :frozen="!!currentModeResponse?.baseline"
+                  />
                 </article>
               </div>
             </template>
@@ -2049,13 +2043,14 @@
               <header class="gr-results-head">
                 <div>
                   <h3>假设冲击对比、规则跃迁与修复模拟</h3>
-                  <small v-if="simulationReport">
+                  <small v-if="simulationIncomplete" role="status">无法判定。推演依赖未读全或规则未完成，请核对押品、顺位和计算范围。</small>
+                  <small v-else-if="simulationReport">
                     {{ cleanBusinessText(simulationReport.shockSummary) }}
                     <template v-if="simulationReport.actionSummary"> · <strong>{{ cleanBusinessText(simulationReport.actionSummary) }}</strong></template>
                     · 波及 <strong>{{ simulationReport.impactedCount }}</strong> 个实体 ·
                     受险敞口 <strong>{{ formatFenToWan(simulationReport.totalAtRiskExposureFen) }}</strong>
                   </small>
-                  <small v-else>点击上方已存的底稿情景胶囊，或点击画布工具条「情景推演」运行情景推演</small>
+                  <small v-else>在左侧选择对象，填写假设后点击「运行情景推演」。也可重开已存情景。</small>
                 </div>
                 <div class="gr-head-actions">
                   <button
@@ -2100,6 +2095,23 @@
                     <small v-if="stg.deltaText" :class="stg.deltaTone">{{ stg.deltaText }}</small>
                   </div>
                   <p class="gr-stage-sub">{{ stg.secondaryText }}</p>
+                  <details v-if="stg.applied && stg.steps?.length" class="gr-derivation">
+                    <summary>查看计算依据</summary>
+                    <div v-for="s in stg.steps" :key="s.id">
+                      <strong>{{ s.id }} · {{ s.key.target_id }} · {{ s.key.operator_id }}</strong>
+                      <small v-if="s.key.relation_ids?.length">关系 {{ s.key.relation_ids.join('、') }}</small>
+                      <small v-if="s.key.contract_ids?.length">合同 {{ s.key.contract_ids.join('、') }}</small>
+                      <small v-for="(value, port) in s.inputs" :key="port">
+                        {{ port }} · {{ value.value }} {{ value.type === 'money_fen' ? '分' : value.type === 'rate_bps' ? '基点' : '' }}
+                        {{ value.from ? ' ← 第 ' + value.from.step_id + ' 步' : '' }}
+                      </small>
+                      <small v-for="(value, port) in s.outputs" :key="port">
+                        → {{ port }} · {{ value.type === 'boolean' ? (value.value === 'true' ? '命中' : '未命中') : value.value }}
+                        {{ value.type === 'money_fen' ? '分' : value.type === 'rate_bps' ? '基点' : '' }}
+                      </small>
+                      <small v-if="s.reason">{{ s.reason }}</small>
+                    </div>
+                  </details>
                 </article>
               </section>
 
@@ -2140,6 +2152,14 @@
                     >
                       ↺ 还原行动前冲击态
                     </button>
+                    <router-link
+                      v-if="prop.simulated && !simulationIncomplete && actionHandoffLink(prop)"
+                      class="gr-primary-btn compact"
+                      data-testid="handoff-formal-preflight"
+                      :to="actionHandoffLink(prop)!"
+                    >
+                      转交正式办理预检 →
+                    </router-link>
                     <router-link
                       v-if="sceneLinkForEntity(prop.targetEntity, prop.targetId)"
                       class="gr-action-btn compact"
@@ -2256,7 +2276,7 @@
               </div>
 
               <p v-if="!simulationImpacts.length" class="gr-empty-note">
-                {{ currentModeResponse ? '当前冲击条件下未产生下游波及或红线突破。' : '点击底稿情景胶囊或画布工具条「情景推演」运行情景推演生成波及报告。' }}
+                {{ currentModeResponse ? '当前冲击条件下未产生下游波及或红线突破。' : '运行后在这里查看受影响的对象和规则。' }}
               </p>
               <div v-else class="gr-table-box">
                 <table class="gr-table" aria-label="风险冲击波及清单">
@@ -2323,6 +2343,7 @@
                       <th>本体关系类型</th>
                       <th>终点实体</th>
                       <th>关系契约载荷</th>
+                      <th>原件引用</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2342,6 +2363,9 @@
                         </button>
                       </td>
                       <td class="mono">{{ summarizeEdgePayload(e) }}</td>
+                      <td>
+                        <RelationEvidenceList :edges="[e]" :version="overview?.modelVersion" />
+                      </td>
                     </tr>
                   </tbody>
                 </table>
@@ -2696,14 +2720,18 @@ import { useEventListener } from '@vueuse/core'
 import type { ComponentPublicInstance } from 'vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute } from 'vue-router'
+import ScenarioNumericEdit from '../components/ScenarioNumericEdit.vue'
+import ScenarioObjectSelect from '../components/ScenarioObjectSelect.vue'
+import { useScenarioInputs, scenarioValue } from '../composables/useScenarioInputs'
 import { bindGraphCopilot } from '../composables/graphCopilot'
 import type { GraphPreview } from '../api/copilot.api'
 import GraphTemplateManager from '../components/GraphTemplateManager.vue'
 import { algorithmNames, appliesTo, defaultHops, placements, type AnalysisAlgorithm } from '../composables/graphTemplates'
+import RelationEvidenceList from '../components/RelationEvidenceList.vue'
 import GraphObjectPicker from '../components/GraphObjectPicker.vue'
 import GraphRelationPicker from '../components/GraphRelationPicker.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
-import { publishedInstanceViews, sceneEntry } from '../composables/sceneNavigation'
+import { publishedInstanceViews, sceneActionHandoff, sceneEntry } from '../composables/sceneNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { setsRequest, type Asset as ObjectSetAsset } from '../api/objectSets'
 import {
@@ -3130,27 +3158,12 @@ function applySimulatePreset(presetId: string) {
   const preset = simulatePresets.value.find(item => item.id === presetId)
   if (!preset) return false
   activeSimulatePresetId.value = preset.id
-  const cached = presetResultCache.get(preset.id)
-  if (cached) {
-    modeResponses.simulate = cached.response
-    lastRequestKeys.simulate = cached.requestKey
-  } else {
-    delete modeResponses.simulate
-    delete lastRequestKeys.simulate
-  }
-  activeShockPreset.value = ''
-  simulatedActionSpec.value = null
-  lastExecutedSimSnapshot.value = null
-  executedShockBadgeSuffix.value = ''
-  activeSavedScenarioId.value = ''
+  clearSandboxState()
   shockMaxHops.value = defaultHops(preset)
   return true
 }
 function selectSimulatePreset(presetId: string) {
-  if (!presetId || presetId === activeSimulatePresetId.value) return
-  if (applySimulatePreset(presetId) && !modeResponses.simulate) {
-    primeDefaultScenarioHighlight()
-  }
+  if (presetId && presetId !== activeSimulatePresetId.value) applySimulatePreset(presetId)
 }
 function reasoningLabel(mode: string, key: keyof GraphReasoningLabels, fallback: string) {
   if (mode === 'simulate') return simulatePreset.value?.labels?.[key] || fallback
@@ -3199,24 +3212,17 @@ const cycleLocks = computed(() => reasoningPresetFor('cycles')?.lockedParameters
 const traceLocks = computed(() => reasoningPresetFor('penetrate')?.lockedParameters ?? [])
 
 // Simulation controls
-const activeShockPreset = ref('')
-const shockKind = ref<'collateral' | 'contagion'>('collateral')
-const shockEntityId = ref('')
-const shockPropertyKey = ref('')
+const scenarioModes = [
+  { kind: 'property', label: '属性调整' },
+  { kind: 'relation', label: '关系调整' },
+  { kind: 'contagion', label: '风险传导' }
+] as const
 const shockContagionEntityId = ref('')
 const shockSetKey = ref('')
-const shockDeltaPct = ref(-25)
 const shockMaxHops = ref(3)
 const simulatedActionSpec = shallowRef<GraphActionSimulationInput | null>(null)
-const lastExecutedSimSnapshot = shallowRef<{
-  shockKind: 'property' | 'contagion'
-  entityId?: string
-  objectSet?: { id: string; revision: number }
-  property?: string
-  deltaPctBps?: number
-  actionSimulation?: GraphActionSimulationInput
-  maxHops: number
-} | null>(null)
+const lastExecutedSimSnapshot = shallowRef<Omit<GraphSavedScenario, 'id' | 'name'> | null>(null)
+const lastSimulateRequest = shallowRef<GraphQueryRequest | null>(null)
 
 // Node Selection, Annotation Editor, & Search Around Neighbor Probe
 const selectionIds = ref<string[]>([])
@@ -3487,7 +3493,14 @@ const displayGraph = computed<GraphData>(() => {
     }
   }
 
-  const mergedEdges: GraphEdge[] = base.edges.slice()
+  const executed = isSandboxMode.value ? lastExecutedSimSnapshot.value : null
+  const excluded = new Set(executed?.excludedBackingIds)
+  const replacements = new Map(overlay.edges.map(e => [e.id, e]))
+  const mergedEdges: GraphEdge[] = executed && !simulationIncomplete.value
+    ? base.edges.filter(e => !executed.disabledEdgeIds?.includes(e.id) &&
+        (!e.backingSources?.some(c => excluded.has(c.contractId)) || replacements.has(e.id)))
+      .map(e => replacements.get(e.id) ?? e)
+    : base.edges.slice()
   const seenEdgeIds = new Set(base.edges.map(e => e.id))
   for (const e of overlay.edges) {
     if (!seenEdgeIds.has(e.id) && seenNodeIds.has(e.from) && seenNodeIds.has(e.to)) {
@@ -3561,9 +3574,6 @@ const simFacilityLabel = computed(() => reasoningLabel('simulate', 'facilityLabe
 const simCollateralLabel = computed(() => reasoningLabel('simulate', 'collateralLabel', '缓释价值'))
 const simRatioLabel = computed(() => reasoningLabel('simulate', 'ratioLabel', '覆盖比'))
 const simNoFacilityLabel = computed(() => reasoningLabel('simulate', 'noFacilityLabel', `无受波及${simFacilityLabel.value}`))
-function defaultShockProperty() {
-  return simulatePreset.value?.scenarios?.find(scenario => scenario.shock?.property)?.shock?.property ?? ''
-}
 const shockSourceNodes = computed(() => {
   const targetTypes = simulatePreset.value?.targetTypes ?? []
   return activeScopeCandidateNodes.value.filter(n => !targetTypes.length || targetTypes.includes(n.entityType))
@@ -3577,46 +3587,32 @@ const cycleAlertNodes = computed(() => {
     .flatMap(type => byType[type] ?? [])
 })
 
-const mitigantNodes = computed(() => {
-  const mitigantEntity = simulatePreset.value?.finance?.mitigantEntity
-  return mitigantEntity
-    ? activeScopeCandidateNodes.value.filter(n => n.entityType === mitigantEntity)
-    : []
+const {
+  kind: shockKind, objectId: shockEntityId, objectEdit, relationEdit, relationProperties, relationMode, duplicateContract,
+  anchor: relationAnchor, relationKey, addRelation, propertyData, relationData, wantsRelation,
+  relations: relationChoices, selectedRelation, busy: inputBusy, error: inputError,
+  reset: resetInputs, refresh: refreshInputs, chooseObject, restore: restoreInputs, edit: scenarioEdit
+} = useScenarioInputs(() => ({
+  preset: simulatePreset.value?.id ?? '',
+  version: overview.value?.modelVersion ?? '',
+  scope: queryWithinSubgraph.value ? canvasGraph.value.nodes.map(n => n.id) : undefined,
+  nodes: activeScopeCandidateNodes.value
+}))
+const scenarioAt = computed(() => {
+  const at = propertyData.value?.as_of || relationData.value?.as_of
+  return at ? new Date(at).toLocaleString('zh-CN') : ''
 })
-
-function numericPropsForEntityType(entityType: string): SkeletonPropertyMeta[] {
-  const sk = skeletonEntityTypes.value.find(e => e.key === entityType)
-  if (sk) {
-    return sk.properties.filter(p => p.numeric && !p.identity)
-  }
-  const finance = simulatePreset.value?.finance
-  if (finance && entityType === finance.mitigantEntity) {
-    const props = [
-      { key: finance.mitigantValueProperty, label: '缓释价值', type: 'money_fen', required: true, numeric: true, identity: false, enum: [] }
-    ]
-    if (finance.mitigantCapProperty) {
-      props.push({ key: finance.mitigantCapProperty, label: '缓释折算上限', type: 'rate_bps', required: false, numeric: true, identity: false, enum: [] })
-    }
-    return props
-  }
-  return []
-}
-
-const numericShockCandidateNodes = computed<GraphNode[]>(() => {
-  const mitigantEntity = simulatePreset.value?.finance?.mitigantEntity
-  const rank = (t: string) => (mitigantEntity && t === mitigantEntity ? 0 : 1)
-  return activeScopeCandidateNodes.value
-    .filter(n => numericPropsForEntityType(n.entityType).some(p => typeof n.properties?.[p.key] === 'number'))
-    .slice()
-    .sort((a, b) => rank(a.entityType) - rank(b.entityType) || a.id.localeCompare(b.id))
-})
-
-const shockEntityNumericProps = computed<SkeletonPropertyMeta[]>(() => {
-  const target = numericShockCandidateNodes.value.find(n => n.id === shockEntityId.value)
-  if (!target) return []
-  return numericPropsForEntityType(target.entityType).filter(
-    p => typeof target.properties?.[p.key] === 'number'
-  )
+const relationCurrentValues = computed(() => {
+  const row = selectedRelation.value
+  if (!row) return []
+  const contract = row.contract ? relationData.value?.backingObjects?.[row.id] : undefined
+  const values = row.contract ? contract?.properties : row.edge.properties
+  return Object.entries(values ?? {}).filter(([, v]) => v !== undefined && v !== null).map(([key, v]) => {
+    const meta = contract ? entityPropertyMeta(contract.entityType, key) : relationPropertyMeta(row.edge.relationType, key)
+    const value = typeof v === 'number' && Number.isSafeInteger(v) && meta?.numeric
+      ? scenarioValue(v, meta.type) : formatGraphValue(key, v, meta?.type)
+    return { key, label: meta?.label || key, value }
+  })
 })
 
 const isPenetrateThresholdValid = computed(
@@ -3670,6 +3666,10 @@ const pathResults = computed<GraphPathResult[]>(() => {
   const paths = modeResponses.paths?.paths ?? []
   return shortestOnly.value ? paths.filter(p => p.hops === paths[0]?.hops) : paths
 })
+const resultEdgeMap = computed(() => new Map(currentModeResponse.value?.graph.edges.map(edge => [edge.id, edge])))
+function resultEdges(ids: string[]): GraphEdge[] {
+  return ids.map(id => resultEdgeMap.value.get(id)).filter((e): e is GraphEdge => e !== undefined)
+}
 const cycleResults = computed<GraphCycleResult[]>(() => modeResponses.cycles?.cycles ?? [])
 const visibleCycleResults = computed<GraphCycleResult[]>(() => {
   if (cycleScope.value === 'anchor' && cycleAnchorId.value) {
@@ -3718,7 +3718,13 @@ const graphSaveMergeResultsAvailable = computed(
   () =>
     graphSaveMode.value === 'branch' && !isSandboxMode.value && unmergedVerifyGroups.value.length > 0
 )
-const simulationReport = computed(() => modeResponses.simulate?.simulation)
+const simulationIncomplete = computed(() => {
+  const response = modeResponses.simulate
+  const report = response?.simulation
+  return Boolean(response?.dependencyIncomplete || (report &&
+    (report.state === 'unevaluated' || report.stages?.length !== 3 || report.stages.some(s => s.state === 'unevaluated'))))
+})
+const simulationReport = computed(() => simulationIncomplete.value ? undefined : modeResponses.simulate?.simulation)
 const simulationFacilities = computed(() => simulationReport.value?.facilityImpacts ?? [])
 const simulationImpacts = computed(() => simulationReport.value?.impactedNodes ?? [])
 const simulationRuleTransitions = computed<GraphRuleTransition[]>(
@@ -3729,6 +3735,7 @@ const simulationActionProposals = computed<GraphActionProposal[]>(
 )
 
 interface ThreeStageCardVM {
+  steps?: NonNullable<GraphSimulationStageSnapshot['derivation']>['steps']
   stage: string
   label: string
   applied: boolean
@@ -3744,67 +3751,10 @@ interface ThreeStageCardVM {
 const simulationThreeStages = computed<ThreeStageCardVM[]>(() => {
   const rep = simulationReport.value
   if (!rep) return []
-  const rawStages: GraphSimulationStageSnapshot[] =
-    rep.stages && rep.stages.length === 3
-      ? rep.stages
-      : (() => {
-          const facs = simulationFacilities.value
-          const count = facs.length
-          const sum = (fn: (f: (typeof facs)[number]) => number) =>
-            facs.reduce((acc, f) => acc + (fn(f) || 0), 0)
-          const bExp = sum(f => f.exposureAmountFen)
-          const sExp = sum(f => f.shockedExposureFen ?? f.afterExposureFen ?? f.exposureAmountFen)
-          const aExp = sum(f => f.afterExposureFen ?? f.exposureAmountFen)
-          const bCol = sum(f => f.beforeCollateralFen)
-          const sCol = sum(f => f.shockedCollateralFen ?? f.afterCollateralFen)
-          const aCol = sum(f => f.afterCollateralFen)
-          const ratio = (exp: number, col: number) =>
-            count === 0 ? 0 : exp <= 0 ? 0 : col <= 0 ? 999900 : Math.round((exp * 10000) / col)
-          const applied = Boolean(rep.actionSummary || simulatedActionSpec.value)
-          return [
-            {
-              stage: 'baseline',
-              label: '现状基线',
-              applied: true,
-              applicableFacilityCount: count,
-              atRiskExposureFen: bExp,
-              totalCollateralFen: bCol,
-              totalShortfallFen: sum(f => f.beforeShortfallFen ?? 0),
-              aggregateLtvBps: ratio(bExp, bCol),
-              facilityBreachCount: facs.filter(f => f.beforeState === 'breach').length,
-              ruleViolationCount: simulationRuleTransitions.value.filter(r => r.beforeState === 'violation').length
-            },
-            {
-              stage: 'shocked',
-              label: '冲击后（无应对）',
-              applied: true,
-              applicableFacilityCount: count,
-              atRiskExposureFen: sExp,
-              totalCollateralFen: sCol,
-              totalShortfallFen: sum(f => f.shockedShortfallFen ?? f.afterShortfallFen ?? 0),
-              aggregateLtvBps: ratio(sExp, sCol),
-              facilityBreachCount: facs.filter(f => (f.shockedState ?? f.afterState) === 'breach').length,
-              ruleViolationCount: simulationRuleTransitions.value.filter(
-                r => (r.shockedState ?? r.afterState) === 'violation'
-              ).length
-            },
-            {
-              stage: 'remediated',
-              label: '叠加行动后',
-              applied,
-              applicableFacilityCount: count,
-              atRiskExposureFen: aExp,
-              totalCollateralFen: aCol,
-              totalShortfallFen: sum(f => f.afterShortfallFen ?? 0),
-              aggregateLtvBps: ratio(aExp, aCol),
-              facilityBreachCount: facs.filter(f => f.afterState === 'breach').length,
-              ruleViolationCount: simulationRuleTransitions.value.filter(r => r.afterState === 'violation').length
-            }
-          ]
-        })()
-
+  const rawStages = rep.stages ?? []
   const [baseStg, shockStg, remStg] = rawStages
   if (!baseStg || !shockStg || !remStg) return []
+  const anyStageCycle = Boolean(baseStg.cycleAmplified || shockStg.cycleAmplified || remStg.cycleAmplified)
 
   const buildAppliedCard = (
     stg: GraphSimulationStageSnapshot,
@@ -3866,9 +3816,19 @@ const simulationThreeStages = computed<ThreeStageCardVM[]>(() => {
       secondaryParts.push(`波及主体 ${rep.impactedCount} 个`)
       secondaryParts.push(`规则阻断 ${breaches} 项`)
     }
+    if (anyStageCycle) {
+      if (stg.cycleAmplified) {
+        secondaryParts.push(`互保环 ${stg.cycleCount || 1} 个`)
+      } else if (prev?.cycleAmplified) {
+        secondaryParts.push('互保环已断开')
+      } else {
+        secondaryParts.push('互保环未检出')
+      }
+    }
 
     return {
       stage: stg.stage,
+      steps: stg.derivation?.steps,
       label: stg.label,
       applied: true,
       tone,
@@ -3924,25 +3884,10 @@ const primaryHandoffLink = computed(() => {
 })
 
 const activeSandboxBannerText = computed(() => {
-  const saved = canvasScenarios.value.find(s => s.id === activeSavedScenarioId.value)
+  const saved = simulationReport.value && !activeScenarioNeedsUpdate.value && canvasScenarios.value.find(s => s.id === activeSavedScenarioId.value)
   if (saved) return `情景：${saved.name}`
   if (simulationReport.value?.shockSummary) return cleanBusinessText(simulationReport.value.shockSummary)
   return reasoningLabel('simulate', 'idleBanner', `${simulatePreset.value?.label ?? ''}假设推演`)
-})
-
-const shockSliderPreviewText = computed(() => {
-  if (shockKind.value !== 'collateral' || !shockEntityId.value || !shockPropertyKey.value) return ''
-  const target = numericShockCandidateNodes.value.find(n => n.id === shockEntityId.value)
-  const raw = target ? numProp(target.properties, shockPropertyKey.value) : undefined
-  if (raw === undefined) return ''
-  const nextVal = Math.round(raw * (1 + shockDeltaPct.value / 100))
-  if (shockPropertyKey.value.endsWith('_fen')) {
-    return `${formatFenToWan(raw)} → ${formatFenToWan(nextVal)}`
-  }
-  if (shockPropertyKey.value.endsWith('_bps')) {
-    return `${formatBps(raw)} → ${formatBps(Math.min(10000, Math.max(0, nextVal)))}`
-  }
-  return ''
 })
 
 const selectedNodeFactRows = computed<{ key: string; label: string; value: string; danger?: boolean }[]>(() => {
@@ -4468,7 +4413,9 @@ const layoutGraph = computed<{
     for (const imp of simulationImpacts.value) {
       highlightNodes.add(imp.nodeId)
       const fac = facMap.get(imp.nodeId)
-      if (imp.severity === 'source' || imp.hop === 0) {
+      if (imp.hop === 0 && lastExecutedSimSnapshot.value?.relationAnchorId === imp.nodeId) {
+        nodeBadges.set(imp.nodeId, { text: '关系起点', tone: 'shock' })
+      } else if (imp.severity === 'source' || imp.hop === 0) {
         nodeBadges.set(imp.nodeId, { text: `冲击源${executedShockBadgeSuffix.value}`, tone: 'shock' })
       } else if (fac?.afterState === 'pass' && simulatedActionSpec.value) {
         nodeBadges.set(imp.nodeId, {
@@ -4741,6 +4688,9 @@ const svgViewBox = computed(() => {
 function cloneScenarioItem(s: GraphSavedScenario): GraphSavedScenario {
   return {
     ...s,
+    relationShock: s.relationShock ? { ...s.relationShock } : undefined,
+    disabledEdgeIds: s.disabledEdgeIds?.slice(),
+    excludedBackingIds: s.excludedBackingIds?.slice(),
     objectSet: s.objectSet ? { ...s.objectSet } : undefined,
     actionSimulation: s.actionSimulation
       ? {
@@ -4912,15 +4862,33 @@ function replaceCanvas(
   syncAnnotationDraft()
 }
 
-function clearSandboxState() {
+function invalidateSimulation() {
+  if (isSandboxMode.value && runningQuery.value) cancelInFlightCanvasRequests()
   delete modeResponses.simulate
   delete lastRequestKeys.simulate
   for (const preset of simulatePresets.value) presetResultCache.delete(preset.id)
   simulatedActionSpec.value = null
   lastExecutedSimSnapshot.value = null
+  lastSimulateRequest.value = null
   executedShockBadgeSuffix.value = ''
+}
+
+watch([shockKind, shockEntityId, () => objectEdit.patch, () => relationEdit.patch, addRelation, relationAnchor,
+  relationKey, relationMode, shockSetKey, shockContagionEntityId, shockMaxHops, inputBusy], () => {
+  if (isSandboxMode.value) invalidateSimulation()
+}, { flush: 'sync' })
+
+watch(queryWithinSubgraph, () => {
+  if (isSandboxMode.value) clearSandboxState()
+}, { flush: 'sync' })
+
+function clearSandboxState() {
+  invalidateSimulation()
   activeSavedScenarioId.value = ''
-  activeShockPreset.value = ''
+  shockKind.value = 'property'
+  shockContagionEntityId.value = shockSetKey.value = ''
+  resetInputs()
+  pendingAction.value = undefined
 }
 
 function enterSandboxMode() {
@@ -4935,43 +4903,7 @@ function enterSandboxMode() {
   if (!activeSimulatePresetId.value && simulatePresets.value[0]) {
     activeSimulatePresetId.value = simulatePresets.value[0].id
   }
-  if (shockKind.value === 'collateral' && !shockEntityId.value) {
-    shockEntityId.value = mitigantNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
-    syncShockPropertyForEntity()
-  }
-  if (!activeShockPreset.value && !modeResponses.simulate) {
-    primeDefaultScenarioHighlight()
-  }
-}
-
-function primeDefaultScenarioHighlight() {
-  const scenario = simulatePreset.value?.scenarios?.[0]
-  if (!scenario) {
-    shockKind.value = 'contagion'
-    shockSetKey.value = ''
-    shockContagionEntityId.value = shockSourceNodes.value[0]?.id || ''
-    return
-  }
-  activeShockPreset.value = scenario.id
-  const hops = simulatePreset.value?.maxHops || 3
-  shockMaxHops.value = hops
-  if (scenario.shock?.property) {
-    shockKind.value = 'collateral'
-    const asset = mitigantNodes.value[0] || numericShockCandidateNodes.value[0]
-    if (asset) {
-      shockEntityId.value = asset.id
-      shockPropertyKey.value = scenario.shock.property
-      syncShockPropertyForEntity()
-    }
-    shockDeltaPct.value = (scenario.shock.deltaPctBps ?? 0) / 100
-  } else {
-    shockKind.value = 'contagion'
-    const source = shockSourceNodes.value[1] || shockSourceNodes.value[0] || activeScopeCandidateNodes.value[0]
-    if (source) {
-      shockSetKey.value = ''
-      shockContagionEntityId.value = source.id
-    }
-  }
+  if (simulatePreset.value) shockMaxHops.value = defaultHops(simulatePreset.value)
 }
 
 function onScenarioToolbarClick() {
@@ -5137,10 +5069,9 @@ async function openSubgraphInstance(
     staleNodeIds.value = res.staleNodeIds ?? []
     staleEdgeIds.value = res.staleEdgeIds ?? []
     staleScenarioIds.value = res.staleScenarioIds ?? []
-    const keepResults = preserveResults && activeMode.value !== 'simulate'
-    if (keepResults) {
+    if (preserveResults) {
       cancelPicking()
-      clearSandboxState()
+      if (!isSandboxMode.value) clearSandboxState()
     } else {
       clearModeResponses()
       activeMode.value = 'expand'
@@ -5462,24 +5393,7 @@ async function performQuickSaveCurrentVersion() {
       scenarios: canvasScenarios.value
     })
     await refreshGraphsList()
-    const keepSim = isSandboxMode.value && Boolean(modeResponses.simulate)
-    const savedSimResp = modeResponses.simulate
-    const savedSimKey = lastRequestKeys.simulate
-    const savedAction = simulatedActionSpec.value
-    const savedSnap = lastExecutedSimSnapshot.value
-    const savedBadge = executedShockBadgeSuffix.value
-    const savedActiveScenId = activeSavedScenarioId.value
     await openSubgraphInstance(saved.id, undefined, true, true)
-    if (keepSim && savedSimResp) {
-      activeMode.value = 'simulate'
-      resultsCollapsed.value = false
-      modeResponses.simulate = savedSimResp
-      if (savedSimKey) lastRequestKeys.simulate = savedSimKey
-      simulatedActionSpec.value = savedAction
-      lastExecutedSimSnapshot.value = savedSnap
-      executedShockBadgeSuffix.value = savedBadge
-      activeSavedScenarioId.value = savedActiveScenId
-    }
     statusNotice.value = `已保存子图「${saved.name}」新版本 v${saved.revision}${saved.scenarios?.length ? `（含 ${saved.scenarios.length} 个情景）` : ''}`
   } catch (err) {
     reportError('保存子图版本失败', err)
@@ -5564,24 +5478,7 @@ async function submitGraphSave() {
     graphSaveBarOpen.value = false
     await refreshGraphsList()
     if (saved.kind === 'instance') {
-      const keepSim = isSandboxMode.value && Boolean(modeResponses.simulate)
-      const savedSimResp = modeResponses.simulate
-      const savedSimKey = lastRequestKeys.simulate
-      const savedAction = simulatedActionSpec.value
-      const savedSnap = lastExecutedSimSnapshot.value
-      const savedBadge = executedShockBadgeSuffix.value
-      const savedActiveScenId = activeSavedScenarioId.value
       await openSubgraphInstance(saved.id, undefined, true, true)
-      if (keepSim && savedSimResp) {
-        activeMode.value = 'simulate'
-        resultsCollapsed.value = false
-        modeResponses.simulate = savedSimResp
-        if (savedSimKey) lastRequestKeys.simulate = savedSimKey
-        simulatedActionSpec.value = savedAction
-        lastExecutedSimSnapshot.value = savedSnap
-        executedShockBadgeSuffix.value = savedBadge
-        activeSavedScenarioId.value = savedActiveScenId
-      }
       statusNotice.value = `已持久化保存子图实例「${saved.name} · v${saved.revision}」`
     } else {
       selectLeftTab('library')
@@ -5884,14 +5781,6 @@ function applyHistogramFilter(mode: 'keep' | 'remove') {
   }
 }
 
-function syncShockPropertyForEntity() {
-  const props = shockEntityNumericProps.value
-  if (!props.length) return
-  if (!props.some(p => p.key === shockPropertyKey.value)) {
-    shockPropertyKey.value = props[0]!.key
-  }
-}
-
 function normalizeScenarioFingerprint(sc: Omit<GraphSavedScenario, 'id' | 'name'>): string {
   const kind = sc.shockKind === 'collateral' ? 'property' : sc.shockKind
   const act = sc.actionSimulation
@@ -5907,10 +5796,18 @@ function normalizeScenarioFingerprint(sc: Omit<GraphSavedScenario, 'id' | 'name'
     : undefined
   return JSON.stringify({
     shockKind: kind,
+    canvasOnly: !!sc.canvasOnly,
     entityId: kind === 'contagion' && sc.objectSet ? undefined : sc.entityId || undefined,
     objectSet: kind === 'contagion' && sc.objectSet ? { id: sc.objectSet.id, revision: sc.objectSet.revision } : undefined,
-    property: kind === 'property' ? sc.property || defaultShockProperty() || undefined : undefined,
-    deltaPctBps: kind === 'property' ? sc.deltaPctBps ?? 0 : undefined,
+    preset: sc.preset || simulatePreset.value?.id,
+    property: sc.property,
+    deltaPctBps: kind === 'property' ? sc.deltaPctBps : undefined,
+    overrideValue: sc.overrideValue,
+    disabledEdgeIds: sc.disabledEdgeIds?.length ? sc.disabledEdgeIds : undefined,
+    excludedBackingIds: sc.excludedBackingIds?.length ? sc.excludedBackingIds : undefined,
+    relationAnchorId: sc.relationAnchorId || undefined,
+    relationShock: sc.relationShock && [sc.relationShock.edgeId, sc.relationShock.contractId,
+      sc.relationShock.property, sc.relationShock.deltaPctBps, sc.relationShock.overrideValue],
     actionSimulation: act,
     maxHops: sc.maxHops || 3
   })
@@ -5919,58 +5816,23 @@ function normalizeScenarioFingerprint(sc: Omit<GraphSavedScenario, 'id' | 'name'
 function buildScenarioFromExecuted(existingId?: string, preserveName?: string): GraphSavedScenario | null {
   if (!simulationReport.value) return null
   const snap = lastExecutedSimSnapshot.value
-  const isProp = snap ? snap.shockKind === 'property' : shockKind.value === 'collateral'
-  const setRef = !isProp
-    ? snap?.objectSet ??
-      (shockSetAsset.value && !queryWithinSubgraph.value
-        ? { id: shockSetAsset.value.id, revision: shockSetAsset.value.revision }
-        : undefined)
-    : undefined
-  const entityId = isProp
-    ? snap?.entityId || shockEntityId.value
-    : setRef
-      ? undefined
-      : snap?.entityId || shockContagionEntityId.value
-  if (isProp && !entityId) return null
-  if (!isProp && !entityId && !setRef) return null
-
-  const propKey = snap?.property || shockPropertyKey.value || defaultShockProperty()
-  const deltaBps = snap?.deltaPctBps ?? Math.round(shockDeltaPct.value * 100)
-  const pct = Math.round(deltaBps / 100)
-  const hops = snap?.maxHops ?? shockMaxHops.value
-  const actSpec = snap?.actionSimulation ?? simulatedActionSpec.value ?? undefined
-  const actClone: GraphActionSimulationInput | undefined = actSpec
-    ? {
-        actionId: actSpec.actionId,
-        targetId: actSpec.targetId,
-        parameters: actSpec.parameters ? { ...actSpec.parameters } : undefined
-      }
-    : undefined
-
-  let generatedName = preserveName?.trim() || ''
-  if (!generatedName) {
-    const basePart = isProp
-      ? `${nodeLabelById(entityId!)}${entityPropertyLabel(nodeTypeById(entityId!), propKey)} ${pct}%`
-      : setRef
-        ? `${availableSets.value.find(a => a.id === setRef.id)?.name || setRef.id}批量违约传染`
-        : `${nodeLabelById(entityId!)}违约传染`
-    const actMeta = actClone
-      ? overview.value?.skeleton?.actions?.find(a => a.id === actClone.actionId)?.label || '叠加缓释行动'
-      : ''
-    generatedName = actMeta ? `${basePart} + ${actMeta}` : basePart
+  if (!snap) return null
+  const changes: string[] = []
+  if (snap.shockKind === 'property') {
+    const value = snap.overrideValue === undefined ? String((snap.deltaPctBps ?? 0) / 100) + '%' : scenarioValue(snap.overrideValue, objectEdit.valueType)
+    changes.push([propertyData.value?.node.label || snap.entityId, objectEdit.property?.label || snap.property, value].join(' '))
   }
-
-  return {
-    id: existingId || `SCEN_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-    name: generatedName.slice(0, 60),
-    shockKind: isProp ? 'property' : 'contagion',
-    entityId,
-    objectSet: setRef,
-    property: isProp ? propKey : undefined,
-    deltaPctBps: isProp ? deltaBps : undefined,
-    actionSimulation: actClone,
-    maxHops: hops
+  if (snap.shockKind === 'contagion') {
+    const source = snap.objectSet ? shockSetAsset.value?.name || snap.objectSet.id : nodeLabelById(snap.entityId ?? '')
+    changes.push(source + '风险传导')
   }
+  if (snap.relationShock) {
+    const rel = snap.relationShock
+    const change = rel.overrideValue === undefined ? String((rel.deltaPctBps ?? 0) / 100) + '%' : scenarioValue(rel.overrideValue, relationEdit.valueType)
+    changes.push([selectedRelation.value?.id, relationEdit.property?.label || rel.property, change].join(' '))
+  } else if (selectedRelation.value) changes.push('排除' + selectedRelation.value.id)
+  if (snap.actionSimulation) changes.push(overview.value?.skeleton?.actions?.find(a => a.id === snap.actionSimulation?.actionId)?.label || snap.actionSimulation.actionId)
+  return cloneScenarioItem({ ...snap, id: existingId || 'SCEN_' + crypto.randomUUID(), name: (preserveName?.trim() || changes.join(' + ')).slice(0, 60) })
 }
 
 const activeScenarioNeedsUpdate = computed<boolean>(() => {
@@ -5983,38 +5845,24 @@ const activeScenarioNeedsUpdate = computed<boolean>(() => {
 })
 
 // Saved Subgraph Scenarios
-function runSavedScenario(sc: GraphSavedScenario) {
-  if (!simulatePreset.value) return flashVerifyHint('当前模型没有已发布的情景推演模板')
-  activeSavedScenarioId.value = sc.id
-  activeMode.value = 'simulate'
-  resultsCollapsed.value = false
-  inspectorFactsCollapsedInSandbox.value = true
-  selectLeftTab('scenario')
-  shockMaxHops.value = simulatePreset.value?.lockedParameters?.includes('max_hops')
-    ? defaultHops(simulatePreset.value) : sc.maxHops || 3
-  if (sc.shockKind === 'collateral' || sc.shockKind === 'property') {
-    shockKind.value = 'collateral'
-    shockEntityId.value = sc.entityId || ''
-    shockPropertyKey.value = sc.property || defaultShockProperty()
-    shockDeltaPct.value = Math.round((sc.deltaPctBps ?? -2500) / 100)
-  } else {
-    shockKind.value = 'contagion'
-    if (sc.objectSet?.id) {
-      shockSetKey.value = `${sc.objectSet.id}@${sc.objectSet.revision}`
-      shockContagionEntityId.value = ''
-    } else {
-      shockSetKey.value = ''
-      shockContagionEntityId.value = sc.entityId || ''
-    }
+async function runSavedScenario(sc: GraphSavedScenario) {
+  if (staleScenarioIds.value.includes(sc.id) || (!sc.preset && simulatePresets.value.length !== 1)) {
+    return flashVerifyHint('原情景引用已失效或推演方案不明确，请重新选择')
   }
-  const restoredAction: GraphActionSimulationInput | null = sc.actionSimulation
-    ? {
-        actionId: sc.actionSimulation.actionId,
-        targetId: sc.actionSimulation.targetId,
-        parameters: sc.actionSimulation.parameters ? { ...sc.actionSimulation.parameters } : undefined
-      }
-    : null
-  executeSimulate(restoredAction)
+  const preset = sc.preset ? simulatePresets.value.find(p => p.id === sc.preset) : simulatePreset.value
+  if (!preset) return flashVerifyHint('原情景的推演方案已不可用')
+  if (sc.canvasOnly !== undefined || sc.preset) queryWithinSubgraph.value = !!sc.canvasOnly
+  applySimulatePreset(preset.id)
+  enterSandboxMode()
+  selectLeftTab('scenario')
+  activeSavedScenarioId.value = sc.id
+  shockMaxHops.value = preset.lockedParameters?.includes('max_hops') ? defaultHops(preset) : sc.maxHops || defaultHops(preset)
+  if (!await restoreInputs(sc) || sc.id !== activeSavedScenarioId.value || !isSandboxMode.value) return
+  if (sc.shockKind === 'contagion') {
+    if (sc.objectSet) shockSetKey.value = sc.objectSet.id + '@' + sc.objectSet.revision
+    else shockContagionEntityId.value = sc.entityId ?? ''
+  }
+  executeSimulate(sc.actionSimulation)
 }
 
 function stageNewScenarioInDraft(): GraphSavedScenario | null {
@@ -6490,6 +6338,17 @@ function sceneLinkForEntity(entityType: string, recordId: string) {
   return sceneEntry(route.query, scenes.value, entityType, recordId)?.to
 }
 
+function actionHandoffLink(prop: GraphActionProposal) {
+  if (simulationIncomplete.value || !prop.sceneViewId || !prop.actionId || !prop.targetId) return undefined
+  return sceneActionHandoff(route.query, scenes.value, prop.sceneViewId, prop.targetEntity, prop.targetId, {
+    actionId: prop.actionId,
+    parameters: prop.suggestedParameters,
+    sourceGraphId: currentInstance.value?.id,
+    sourceRevision: currentInstance.value?.revision,
+    sourceScenarioId: activeSavedScenarioId.value || undefined,
+  })
+}
+
 function sortedNodeProperties(node: GraphNode): [string, unknown][] {
   return Object.entries(node.properties || {})
     .filter(([k, v]) => k !== 'provenance' && k !== 'evidence' && v !== null && v !== undefined && v !== '' && typeof v !== 'object')
@@ -6726,37 +6585,6 @@ function swapPathEndpoints() {
   pathTargetId.value = tmp
 }
 
-function applyScenario(id: string) {
-  const preset = simulatePreset.value
-  const scenario = preset?.scenarios?.find(item => item.id === id)
-  if (!preset || !scenario) return
-  activeShockPreset.value = scenario.id
-  activeSavedScenarioId.value = ''
-  simulatedActionSpec.value = null
-  const hops = preset.maxHops || 3
-  if (scenario.shock?.property) {
-    const asset = mitigantNodes.value[0] || numericShockCandidateNodes.value[0]
-    if (asset) {
-      shockKind.value = 'collateral'
-      shockEntityId.value = asset.id
-      shockPropertyKey.value = scenario.shock.property
-      syncShockPropertyForEntity()
-      shockDeltaPct.value = (scenario.shock.deltaPctBps ?? 0) / 100
-      shockMaxHops.value = hops
-      void executeSimulate()
-    }
-    return
-  }
-  const source = shockSourceNodes.value[1] || shockSourceNodes.value[0] || activeScopeCandidateNodes.value[0]
-  if (source) {
-    shockKind.value = 'contagion'
-    shockSetKey.value = ''
-    shockContagionEntityId.value = source.id
-    shockMaxHops.value = hops
-    void executeSimulate()
-  }
-}
-
 function hydrateDefaults(data: GraphOverview) {
   const allRels = (data.relationTypes ?? []).map(r => r.key)
   if (!selectedRelations.value.length) {
@@ -6779,7 +6607,6 @@ function hydrateDefaults(data: GraphOverview) {
   const orgs = nodes.filter(n => n.entityType === 'Organization')
   const persons = nodes.filter(n => n.entityType === 'NaturalPerson')
   const facilities = nodes.filter(n => n.entityType === 'CreditFacility')
-  const collaterals = nodes.filter(n => n.entityType === 'CollateralAsset')
 
   if (!primarySeedId.value) {
     primarySeedId.value = orgs[0]?.id || nodes[0]?.id || ''
@@ -6788,11 +6615,7 @@ function hydrateDefaults(data: GraphOverview) {
   if (!pathSourceId.value) pathSourceId.value = persons[0]?.id || orgs[1]?.id || nodes[0]?.id || ''
   if (!pathTargetId.value) pathTargetId.value = facilities[0]?.id || orgs[0]?.id || nodes[1]?.id || ''
   if (!penetrateTargetId.value) penetrateTargetId.value = nodes.find(isPenetrateTarget)?.id || ''
-  if (!shockEntityId.value) {
-    shockEntityId.value = collaterals[0]?.id || ''
-    syncShockPropertyForEntity()
-  }
-  if (!shockContagionEntityId.value) shockContagionEntityId.value = orgs[1]?.id || orgs[0]?.id || nodes[0]?.id || ''
+
 }
 
 const routeFocus = computed(() => {
@@ -6923,6 +6746,9 @@ async function refreshCurrentFacts() {
 
 function storeQueryResponse(req: GraphQueryRequest, resp: GraphQueryResponse) {
   if (req.mode === 'paths') shortestOnly.value = false
+  if (req.mode === 'simulate') {
+    lastSimulateRequest.value = { ...req, as_of: resp.as_of ?? req.as_of }
+  }
   modeResponses[req.mode] = resp
   lastRequestKeys[req.mode] = requestSignature(req)
   if (req.mode === 'paths' || req.mode === 'cycles' || req.mode === 'penetrate') {
@@ -6966,6 +6792,7 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
     storeQueryResponse(payload, resp)
     if (req.mode === 'simulate') {
       executedShockBadgeSuffix.value = badgeShockSuffix
+      pendingAction.value = undefined
       simulatedActionSpec.value = payload.actionSimulation ?? null
       const actClone = payload.actionSimulation
         ? {
@@ -6976,28 +6803,22 @@ async function runQuery(req: Parameters<typeof graphQuery>[0], badgeShockSuffix 
               : undefined
           }
         : undefined
-      lastExecutedSimSnapshot.value = payload.shock
-        ? {
-            shockKind: 'property',
-            entityId: payload.shock.entityId,
-            property: payload.shock.property,
-            deltaPctBps: payload.shock.deltaPctBps,
-            actionSimulation: actClone,
-            maxHops: payload.maxHops ?? shockMaxHops.value
-          }
-        : payload.objectSet
-          ? {
-              shockKind: 'contagion',
-              objectSet: { id: payload.objectSet.id, revision: payload.objectSet.revision },
-              actionSimulation: actClone,
-              maxHops: payload.maxHops ?? shockMaxHops.value
-            }
-          : {
-              shockKind: 'contagion',
-              entityId: payload.seedIds?.[0] ?? shockContagionEntityId.value,
-              actionSimulation: actClone,
-              maxHops: payload.maxHops ?? shockMaxHops.value
-            }
+      lastExecutedSimSnapshot.value = {
+        preset: payload.preset,
+        canvasOnly: !!payload.scopeNodeIds,
+        shockKind: payload.shock ? 'property' : payload.relationShock || payload.disabledEdgeIds?.length || payload.excludedBackingIds?.length ? 'relation' : 'contagion',
+        entityId: payload.shock?.entityId ?? payload.seedIds?.[0],
+        property: payload.shock?.property,
+        deltaPctBps: payload.shock?.deltaPctBps,
+        overrideValue: payload.shock?.overrideValue,
+        relationShock: payload.relationShock && { ...payload.relationShock, expectedValue: undefined },
+        disabledEdgeIds: payload.disabledEdgeIds,
+        excludedBackingIds: payload.excludedBackingIds,
+        relationAnchorId: payload.shock && wantsRelation.value && relationAnchor.value !== payload.shock.entityId ? relationAnchor.value : undefined,
+        objectSet: payload.objectSet,
+        actionSimulation: actClone,
+        maxHops: payload.maxHops ?? shockMaxHops.value
+      }
     }
     if (req.mode === 'expand') {
       activeMode.value = 'expand'
@@ -7104,32 +6925,14 @@ function buildRequest(mode: GraphReasoningMode): Parameters<typeof graphQuery>[0
     }
   }
   if (mode === 'simulate') {
-    if (shockKind.value === 'collateral') {
-      return {
-        mode: 'simulate',
-        preset: simulatePreset.value?.id,
-        maxHops: shockMaxHops.value,
-        shock: {
-          entityId: shockEntityId.value,
-          property: shockPropertyKey.value || defaultShockProperty(),
-          deltaPctBps: Math.round(shockDeltaPct.value * 100)
-        }
-      }
+    if (!simulatePreset.value) return null
+    const common = { mode, preset: simulatePreset.value.id, maxHops: shockMaxHops.value } as const
+    if (shockKind.value !== 'contagion') return scenarioEdit.value ? { ...common, ...scenarioEdit.value } : null
+    if (shockSetKey.value) {
+      if (!shockSetAsset.value || queryWithinSubgraph.value) return null
+      return { ...common, objectSet: { id: shockSetAsset.value.id, revision: shockSetAsset.value.revision } }
     }
-    if (shockSetAsset.value && !queryWithinSubgraph.value) {
-      return {
-        mode: 'simulate',
-        preset: simulatePreset.value?.id,
-        maxHops: shockMaxHops.value,
-        objectSet: { id: shockSetAsset.value.id, revision: shockSetAsset.value.revision }
-      }
-    }
-    return {
-      mode: 'simulate',
-      preset: simulatePreset.value?.id,
-      maxHops: shockMaxHops.value,
-      seedIds: [shockContagionEntityId.value]
-    }
+    return shockContagionEntityId.value ? { ...common, seedIds: [shockContagionEntityId.value] } : null
   }
   return null
 }
@@ -7699,70 +7502,24 @@ function clearSimulatedAction() {
 }
 
 function launchActionSandboxFromInspector(node: GraphNode, act: NodeActionCandidate) {
-  activeMode.value = 'simulate'
-  expandParamOpen.value = false
-  resultsCollapsed.value = false
-  resultsPanelHeight.value = Math.max(resultsPanelHeight.value, 312)
-  inspectorFactsCollapsedInSandbox.value = true
-  stageView.value = 'canvas'
-  if (shockKind.value === 'collateral' && !shockEntityId.value) {
-    shockEntityId.value = mitigantNodes.value[0]?.id || numericShockCandidateNodes.value[0]?.id || ''
-    syncShockPropertyForEntity()
-  }
-  executeSimulate({
-    actionId: act.actionId,
-    targetId: node.id,
-    parameters: act.suggestedParameters
-  })
+  if (!scenarioEntry.value) return flashVerifyHint('没有可用的情景推演方案')
+  selectSimulatePreset(scenarioEntry.value.id)
+  enterSandboxMode()
+  chooseObject(node.id, false)
+  pendingAction.value = { actionId: act.actionId, targetId: node.id, parameters: act.suggestedParameters }
 }
 
+const pendingAction = shallowRef<GraphActionSimulationInput>()
+
 function executeSimulate(actionOverride?: GraphActionSimulationInput | null) {
-  const activeAction =
-    actionOverride === undefined ? undefined : actionOverride === null ? undefined : actionOverride
-  if (shockKind.value === 'collateral') {
-    const suffix = ` ${shockDeltaPct.value}%`
-    void runQuery(
-      {
-        mode: 'simulate',
-        preset: simulatePreset.value?.id,
-        maxHops: shockMaxHops.value,
-        shock: {
-          entityId: shockEntityId.value,
-          property: shockPropertyKey.value || defaultShockProperty(),
-          deltaPctBps: Math.round(shockDeltaPct.value * 100)
-        },
-        actionSimulation: activeAction
-      },
-      suffix
-    )
-    return
-  }
-  if (shockSetAsset.value && !queryWithinSubgraph.value) {
-    void runQuery(
-      {
-        mode: 'simulate',
-        preset: simulatePreset.value?.id,
-        maxHops: shockMaxHops.value,
-        objectSet: {
-          id: shockSetAsset.value.id,
-          revision: shockSetAsset.value.revision
-        },
-        actionSimulation: activeAction
-      },
-      ''
-    )
-    return
-  }
-  void runQuery(
-    {
-      mode: 'simulate',
-      preset: simulatePreset.value?.id,
-      maxHops: shockMaxHops.value,
-      seedIds: [shockContagionEntityId.value],
-      actionSimulation: activeAction
-    },
-    ''
-  )
+  const request = buildRequest('simulate')
+  if (!request) return flashVerifyHint('请检查推演条件和当前可用范围')
+  const shock = request.shock
+  const suffix = shock?.deltaPctBps !== undefined ? ' ' + shock.deltaPctBps / 100 + '%'
+    : shock?.overrideValue !== undefined ? ' → ' + scenarioValue(shock.overrideValue, objectEdit.valueType) : ''
+  const actionSimulation = actionOverride === undefined ? pendingAction.value : actionOverride ?? undefined
+  invalidateSimulation()
+  void runQuery({ ...request, actionSimulation }, suffix)
 }
 
 // Export result entities to OSS Object Set Service
@@ -7925,16 +7682,7 @@ watch(
     } else if (!has(penetrateTargetId.value)) {
       penetrateTargetId.value = candidates[0]!.id
     }
-    const numericCands = candidates.filter(n =>
-      numericPropsForEntityType(n.entityType).some(p => typeof n.properties?.[p.key] === 'number')
-    )
-    if (numericCands.length && !numericCands.some(n => n.id === shockEntityId.value)) {
-      shockEntityId.value = numericCands[0]!.id
-      syncShockPropertyForEntity()
-    }
-    if (!has(shockContagionEntityId.value)) {
-      shockContagionEntityId.value = candidates[0]!.id
-    }
+
   }
 )
 
@@ -8014,24 +7762,34 @@ function showCopilotPreview(preview: GraphPreview, index = 0, shortest = false) 
 bindGraphCopilot({
   get documentKey() {
     return JSON.stringify([overview.value?.domain, overview.value?.modelVersion, currentInstance.value?.id,
-      currentInstance.value?.revision, isSandboxMode.value, hydratingGraph.value, loadingOverview.value])
+      currentInstance.value?.revision, isSandboxMode.value, Boolean(lastSimulateRequest.value), hydratingGraph.value, loadingOverview.value])
   },
-  get skills() { return isSandboxMode.value ? [] : overview.value?.skills ?? [] },
+  get skills() {
+    const list = overview.value?.skills ?? []
+    return isSandboxMode.value ? list.filter(s => s.mode === 'explain_rule' || s.mode === 'verify_link') : list
+  },
   get nodes() { return queryWithinSubgraph.value ? canvasGraph.value.nodes : displayGraph.value.nodes },
   get blocked() {
-    if (isSandboxMode.value) return '情景推演中，退出后可用事实查询技能'
     if (!overview.value || loadingOverview.value || hydratingGraph.value || runningQuery.value) return '正在更新画布，请稍候'
+    if (isSandboxMode.value && !lastSimulateRequest.value) return '请先在左侧运行一次情景推演，再查证试算规则或关系依据'
     return ''
   },
   snapshot() {
     const analysis = activeMode.value === 'cycles' || activeMode.value === 'penetrate'
       ? buildRequest(activeMode.value) : null
     const set = expandSourceKind.value === 'set' ? selectedSetAsset.value : undefined
+    const simReq = isSandboxMode.value ? lastSimulateRequest.value : null
     return {
+      as_of: simReq?.as_of,
       domain: overview.value?.domain ?? '', version: overview.value?.modelVersion ?? '',
       graphId: currentInstance.value?.id, revision: currentInstance.value?.revision,
       selected: selectionIds.value.slice(), canvasOnly: queryWithinSubgraph.value,
       canvas: queryWithinSubgraph.value ? canvasGraph.value.nodes.map(n => n.id) : undefined,
+      scenario: simReq ? {
+        stage: simReq.actionSimulation ? 'remediated' : 'shocked',
+        request: simReq,
+        linkId: selectedRelation.value?.id
+      } : undefined,
       paths: { sourceId: activeMode.value === 'paths' ? pathSourceId.value : undefined,
         targetId: activeMode.value === 'paths' ? pathTargetId.value : undefined, maxHops: pathMaxHops.value,
         direction: pathDirection.value, relations: pathRelations.value.slice() },
@@ -9029,6 +8787,7 @@ onBeforeUnmount(() => {
   min-width: 0;
 
   select,
+  input[type='text'],
   input[type='number'] {
     width: 100%;
     height: 33px;
@@ -9132,74 +8891,20 @@ onBeforeUnmount(() => {
   }
 }
 
-.gr-scenario-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.gr-sim-note {
+  color: var(--gr-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  &[role="alert"] { color: var(--gr-danger, #b91c1c); }
 }
-
-.gr-scenario-card {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--gr-border-strong);
-  background: var(--gr-surface);
-  text-align: left;
+.gr-link-btn {
+  color: var(--gr-primary);
   font: inherit;
+  font-size: 12px;
+  background: none;
+  border: none;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  &.active {
-    border: 1.5px solid var(--gr-primary);
-    background: #f5f8ff;
-  }
-
-  .gr-sc-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  strong {
-    font-size: 12px;
-    font-weight: 650;
-  }
-
-  .gr-sc-check {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--gr-primary);
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  small {
-    font-family: var(--gr-mono);
-    font-size: 11px;
-    color: var(--gr-faint);
-  }
-}
-
-.gr-range {
-  width: 100%;
-  accent-color: var(--gr-primary);
-  cursor: pointer;
-}
-
-.gr-range-ticks {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--gr-mono);
-  font-size: 10.5px;
-  color: var(--gr-faint);
 }
 
 .gr-hint {
@@ -9278,13 +8983,6 @@ onBeforeUnmount(() => {
   font-size: 10.5px;
   font-weight: 700;
   white-space: nowrap;
-}
-
-.gr-shock-preview-line {
-  width: 100%;
-  text-align: right;
-  font-weight: 650;
-  color: #92400e;
 }
 
 .gr-rail-caption {
@@ -11905,7 +11603,6 @@ html[data-theme='dark'] .gr-page {
     background: var(--gr-surface-low);
   }
 
-  .gr-scenario-card.active,
   .gr-lib-card.active,
   .gr-hist-row.selected,
   .gr-hop-grid button.active,
@@ -11919,10 +11616,6 @@ html[data-theme='dark'] .gr-page {
     background: rgba(239, 68, 68, 0.18);
     border-color: rgba(248, 113, 113, 0.45);
     color: #fca5a5;
-  }
-
-  .gr-shock-preview-line {
-    color: #fcd34d;
   }
 
   .gr-tool-pill,
@@ -12266,6 +11959,14 @@ html[data-theme='dark'] .gr-page {
   gap: 6px;
   flex-wrap: wrap;
 }
+.gr-derivation {
+  margin-top: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.gr-derivation summary { cursor: pointer; font-weight: 600; }
+.gr-derivation div { padding-top: 8px; }
+.gr-derivation small { display: block; font-size: inherit; line-height: 1.65; }
 </style>
 
 <style lang="scss">

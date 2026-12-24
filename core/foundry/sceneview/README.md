@@ -4,12 +4,13 @@
 
 ## 试用
 
-在仓库根目录分别启动以下两个进程。示例仅供本机开发，使用单独的 SQLite 库，关闭认证和助手外部模型调用。若端口已占用，请复用当前演示或同时调整服务地址与前端代理。
+在 `core/` 目录分别启动以下两个进程。示例仅供本机开发，使用临时 Supabase 服务和原生 CypherLite，关闭认证和助手外部模型调用。若端口已占用，请复用当前演示或同时调整服务地址与前端代理。
 
 ```sh
+make native
 demo_dir="$(mktemp -d)"
-COGNITIVE_AUTH_MODE=disabled go run ./cmd/cognitive \
-  --addr=127.0.0.1:19933 --store=sqlite --sqlite-dsn="$demo_dir/demo.db" \
+COGNITIVE_AUTH_MODE=disabled go run ./scripts/testdata/withsupabase go run ./cmd/cognitive \
+  --addr=127.0.0.1:19933 \
   --llm-config="$demo_dir/no-model.yaml" --pipeline-artifacts="$demo_dir/pipeline" \
   --model-pack=ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml
 ```

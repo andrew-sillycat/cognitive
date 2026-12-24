@@ -8,7 +8,7 @@ import (
 
 	"dintal.io/harvest/aip/reasoning"
 
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 type fakeQAIndex struct {

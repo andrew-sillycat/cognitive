@@ -3,7 +3,7 @@ package ontologydesign
 import (
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // validateTermRef 规范化并校验纯语义弱引用 term_ref（不触发任何运行时类型或数据校验）。

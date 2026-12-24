@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Column names are logical labels, not connection strings or SQL expressions.
@@ -91,13 +91,20 @@ func (s *Service) initializeProperties(ctx context.Context, m *schema.OntologyMo
 	return nil
 }
 
-// Project only unambiguous column mappings from a single logical source.
-// Imported binding descriptors may contain deployment-specific information.
+// Project only unambiguous column mappings from a single logical table source.
+// Document proof mappings (FieldProofs-only without FieldMap) do not obscure the table source.
 func entitySource(e schema.EntityTypeDef) (string, map[string]string) {
-	if len(e.BoundMappings) != 1 || !identifier.MatchString(e.BoundMappings[0].Key) {
+	var tableMappings []schema.SourceMappingDef
+	for _, bm := range e.BoundMappings {
+		if len(bm.FieldMap) == 0 && len(bm.FieldProofs) > 0 {
+			continue
+		}
+		tableMappings = append(tableMappings, bm)
+	}
+	if len(tableMappings) != 1 || !identifier.MatchString(tableMappings[0].Key) {
 		return "", nil
 	}
-	mapping := e.BoundMappings[0]
+	mapping := tableMappings[0]
 	columns := make(map[string]string, len(mapping.FieldMap))
 	for col, property := range mapping.FieldMap {
 		if _, dup := columns[property]; dup || !sourceColumn.MatchString(col) {

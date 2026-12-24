@@ -2,21 +2,21 @@ package pipeline
 
 import (
 	"context"
-	"database/sql"
 	"testing"
 	"time"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 )
 
 func TestSQLPipelineBackfillStore_PersistsAggregateAndCASRevision(t *testing.T) {
 	ctx := context.Background()
-	db, err := sql.Open("sqlite", "file:"+t.TempDir()+"/backfill.sqlite?_pragma=busy_timeout(5000)")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer db.Close()
-	store, err := NewSQLPipelineBackfillStore(ctx, db, PipelineStoreSQLite)
+	store, err := NewSQLPipelineBackfillStore(ctx, db)
 	if err != nil {
 		t.Fatal(err)
 	}

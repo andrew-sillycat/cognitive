@@ -2,9 +2,9 @@
 //
 // 数据通路（架构 [认知中心] §1.6）：
 //   - L0 EntityType / Property / Relation / Rule —— 通过 [本体契约] 加载 model_pack YAML
-//   - L1 Entity / RelationInstance               —— 通过 [事实消费] OAG，背后 = PostgreSQL/SQLite `entity` / `entity_relation`
+//   - L1 Entity / RelationInstance               —— 通过 [事实消费] OAG，背后 = Supabase `entity` / `entity_relation`
 //
-// 不再走内存仓库；启动需要可达的 PostgreSQL（或 --store=sqlite）。
+// 不再走内存仓库；启动需要可达的 Supabase。
 package main
 
 import (
@@ -14,13 +14,13 @@ import (
 	"log"
 	"net"
 	"net/http"
-	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
 
-	_ "github.com/jackc/pgx/v5/stdlib"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/cypherlite"
+
 	"gopkg.in/yaml.v3"
 
 	aipask "dintal.io/harvest/aip/ask"
@@ -73,35 +73,30 @@ import (
 	"dintal.io/harvest/platform/jobcenter"
 	"dintal.io/harvest/platform/modelcatalog"
 	"dintal.io/harvest/platform/transport"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/oag"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/schema"
-	graphsync "dintal.io/ontology/store/graph"
-	memgraphstore "dintal.io/ontology/store/graph/memgraph"
-	pgstore "dintal.io/ontology/store/postgres"
-	sqlitestore "dintal.io/ontology/store/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 
-	_ "modernc.org/sqlite"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 const (
-	defaultDSN                  = "postgres://ontology:ontology@127.0.0.1:5432/dintal_ontology?sslmode=disable"
-	defaultModelPack            = "ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml"
-	defaultListenAddr           = ":9902"
-	defaultLLMConfig            = "config.yaml"
-	defaultSQLiteDSN            = "file:dintal-ontology.sqlite?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
-	envDSN                      = "HARVEST_POSTGRES_DSN"
-	envListenAddr               = "HARVEST_LISTEN_ADDR"
-	envModelPack                = "HARVEST_MODEL_PACK"
-	envLLMConfig                = "HARVEST_LLM_CONFIG"
-	envAgentopsBaseURL          = "HARVEST_AGENTOPS_BASE_URL"
-	envAgentopsPubKey           = "HARVEST_AGENTOPS_PUBLIC_KEY"
-	envAgentopsSecKey           = "HARVEST_AGENTOPS_SECRET_KEY"
-	envStore                    = "HARVEST_STORE"             // postgres | sqlite
-	envMCPSecret                = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
-	envMCPTenant                = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
-	envSQLiteDSN                = "HARVEST_SQLITE_DSN"
+	defaultModelPack  = "ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml"
+	defaultListenAddr = ":9902"
+	defaultLLMConfig  = "config.yaml"
+
+	envDSN             = "SUPABASE_DB_URL"
+	envListenAddr      = "HARVEST_LISTEN_ADDR"
+	envModelPack       = "HARVEST_MODEL_PACK"
+	envLLMConfig       = "HARVEST_LLM_CONFIG"
+	envAgentopsBaseURL = "HARVEST_AGENTOPS_BASE_URL"
+	envAgentopsPubKey  = "HARVEST_AGENTOPS_PUBLIC_KEY"
+	envAgentopsSecKey  = "HARVEST_AGENTOPS_SECRET_KEY"
+
+	envMCPSecret = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
+	envMCPTenant = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
+
 	envOperatorPacks            = "HARVEST_OPERATOR_PACKS"
 	envPipelineArtifacts        = "HARVEST_PIPELINE_ARTIFACTS"
 	envDocumentExtractor        = "HARVEST_DOCUMENT_EXTRACTOR"
@@ -118,15 +113,15 @@ const (
 )
 
 func main() {
-	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "PostgreSQL DSN, env "+envDSN)
+	dsn := os.Getenv(envDSN)
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
 	pilotTenant := flag.String("pilot-tenant", "", "Isolated tenant for registered graph functions and existing-case submissions")
 	demoTenant := flag.String("osdk-demo-tenant", "", "OSDK local demo instance tenant (loopback with disabled auth only)")
-	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack, ontology.yaml, or declarative solution directory, env "+envModelPack)
+	modelPack := flag.String("model-pack", envOr(envModelPack, ""), "Path to model_pack, ontology.yaml, or declarative solution directory, env "+envModelPack+" (default "+defaultModelPack+")")
+	emptyWorkspace := flag.String("empty-workspace", "", "Local model pack directory for a new workspace without an installed ontology or sample data")
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
 	migrate := flag.Bool("migrate", true, "Run DB DDL migrations on startup")
-	storeKind := flag.String("store", envOr(envStore, "postgres"), "Storage driver: postgres|sqlite (sqlite for local testing without PostgreSQL), env "+envStore)
-	sqliteDSN := flag.String("sqlite-dsn", envOr(envSQLiteDSN, defaultSQLiteDSN), "SQLite DSN when --store=sqlite, env "+envSQLiteDSN)
+
 	operatorPacks := flag.String("operator-packs", envOr(envOperatorPacks, "operator_packs"), "Path to declarative pipeline operator packs, env "+envOperatorPacks)
 	pipelineArtifacts := flag.String("pipeline-artifacts", envOr(envPipelineArtifacts, "pipeline_artifacts"), "Path to immutable pipeline row artifacts, env "+envPipelineArtifacts)
 	logicCodeImage := flag.String("logic-code-image", envOr("HARVEST_LOGIC_CODE_IMAGE", ""), "Optional digest-pinned Docker image for Python Logic execution")
@@ -145,89 +140,60 @@ func main() {
 	agentopsPubKey := flag.String("agentops-public-key", envOr(envAgentopsPubKey, ""), "agentops public key, env "+envAgentopsPubKey)
 	agentopsSecKey := flag.String("agentops-secret-key", envOr(envAgentopsSecKey, ""), "agentops secret key, env "+envAgentopsSecKey)
 	flag.Parse()
+	if *emptyWorkspace != "" {
+		if *modelPack != "" || *demoTenant != "" || *pilotTenant != "" {
+			log.Fatal("-empty-workspace cannot be combined with a model pack or a demo/pilot tenant")
+		}
+	} else if *modelPack == "" {
+		*modelPack = defaultModelPack
+	}
 	if *demoTenant != "" && (!allowLocalBrowserDemo(*addr, os.Getenv(envAuthMode)) || strings.TrimSpace(*demoTenant) == "") {
 		log.Fatal("-osdk-demo-tenant requires a non-empty tenant, loopback listener and disabled authentication")
 	}
 
 	ctx := context.Background()
 
-	// 装配存储后端。postgres = 生产路径；sqlite = 本地单文件端到端测试。
-	storage := newStorageAdapter(*storeKind)
-	db, err := storage.open(ctx, *dsn, *sqliteDSN)
+	if !cypherlite.CypherLiteAvailable() {
+		log.Fatal("cognitive-server: native CypherLite required")
+	}
+	db, err := supabase.Open(ctx, dsn)
 	if err != nil {
-		log.Fatalf("cognitive-server: open db (%s): %v", *storeKind, err)
+		log.Fatalf("cognitive-server: %v", err)
 	}
 	defer db.Close()
 
 	if err := db.PingContext(ctx); err != nil {
-		log.Fatalf("cognitive-server: ping db (%s): %v", *storeKind, err)
+		log.Fatalf("cognitive-server: ping db (%s): %v", "supabase", err)
 	}
 
 	if *migrate {
-		if err := storage.migrate(ctx, db); err != nil {
+		if err := supabase.Migrate(ctx, db); err != nil {
 			log.Fatalf("cognitive-server: migrate: %v", err)
 		}
 	}
 
-	model, err := loadModel(*modelPack)
+	model, solutionPipelineTemplates, err := startupModel(ctx, db, *modelPack)
 	if err != nil {
-		log.Fatalf("cognitive-server: load model_pack %s: %v", *modelPack, err)
+		log.Fatalf("cognitive-server: %v", err)
 	}
-	solutionPipelineTemplates, err := pipeline.LoadSolutionDefinitionTemplates(*modelPack)
-	if err != nil {
-		log.Fatalf("cognitive-server: load solution pipeline templates %s: %v", *modelPack, err)
+	packRoot := *modelPack
+	if *emptyWorkspace != "" {
+		packRoot = *emptyWorkspace
+		if err := os.MkdirAll(packRoot, 0700); err != nil {
+			log.Fatalf("cognitive-server: create workspace: %v", err)
+		}
+		log.Print("Empty workspace, no active model pack")
 	}
 	if len(solutionPipelineTemplates) > 0 {
 		log.Printf("Solution Pipeline Registry loaded (%d templates)", len(solutionPipelineTemplates))
 	}
 
-	// 同步本体定义（含 bound_mappings）到 L0 表（幂等 UPSERT）
-	if err := storage.syncModel(ctx, db, model); err != nil {
-		log.Fatalf("cognitive-server: sync model to db: %v", err)
-	}
-
-	// 连接 Memgraph 图数据库（SQLite/无图库时软禁用，不 fatal —— T-025 端点不依赖图）。
-	var graphStore *memgraphstore.Store
-	if !storage.supportsGraph() {
-		log.Printf("cognitive-server: graph features disabled (%s storage adapter)", *storeKind)
-	} else {
-		var err error
-		graphStore, err = memgraphstore.New(memgraphstore.Config{URI: envOr("HARVEST_GRAPH_URI", "bolt://localhost:7687")})
-		if err != nil {
-			log.Printf("cognitive-server: memgraph connect: %v (graph features disabled)", err)
-			graphStore = nil
-		} else {
-			if err := graphStore.Ping(ctx); err != nil {
-				log.Printf("cognitive-server: memgraph ping: %v (graph features disabled)", err)
-				graphStore = nil
-			} else {
-				log.Println("cognitive-server: memgraph connected")
-				defer graphStore.Close(ctx)
-			}
-		}
-	}
-
-	regStore := storage.registryStore(db)
-	oagService := oag.NewService(model, regStore, regStore)
-
-	// 图同步：PostgreSQL → Memgraph（仅在图库可用时执行）
-	if graphStore != nil {
-		syncer := graphsync.NewSyncer(graphStore, regStore, regStore, graphsync.SyncConfig{
-			Ontology: model,
-		})
-		for entityType := range model.EntityTypes {
-			synced, err := syncer.BulkSync(ctx, entityType, "default")
-			if err != nil {
-				log.Printf("cognitive-server: graph sync %s: %v", entityType, err)
-			} else if synced > 0 {
-				log.Printf("cognitive-server: graph sync %s: %d nodes", entityType, synced)
-			}
-		}
-	}
+	regStore := supabase.NewRegistryStore(db)
 
 	// LiveSnapshot 是可热换的 SnapshotProvider：T-025 换包经 SetModel 原子提交，
 	// 全域依赖 CurrentModel() 的认知服务下次请求即见新模型（红线 2）。
 	snap := snapshot.NewLive(model)
+	oagService := oag.NewLiveService(snap.CurrentModel, regStore, regStore)
 	resourceRuntimeRegistry := catalog.NewRuntimeBusinessResourceRegistry()
 	oagClient := foundryoag.ServiceClient{Service: oagService}
 
@@ -286,7 +252,7 @@ func main() {
 			if encoder, ok := emb.(intent.Encoder); ok {
 				semanticIndex = intent.NewSemanticIndex(encoder, intent.SemanticIndexConfig{})
 				// 注入向量持久化缓存:命中则跳过远程 embedding,本体 reload 时同步刷新。
-				if vc := newSemanticVecCache(*storeKind, db); vc != nil {
+				if vc := newSemanticVecCache(db); vc != nil {
 					if err := vc.Migrate(ctx); err != nil {
 						log.Printf("warning: vec cache migrate: %v (cache disabled)", err)
 					} else {
@@ -346,39 +312,21 @@ func main() {
 	if agentopsClient != nil {
 		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
 	}
-	var qaIndex aipask.QAIndexWriter
-	if storage.kind() != "sqlite" {
-		qaIndex = &postgresQAIndexAdapter{store: pgstore.NewQAIndexStore(db)}
-	}
-
-	bindingStore := storage.bindingStore(db)
+	var qaIndex aipask.QAIndexWriter = &supabaseQAIndexAdapter{store: supabase.NewQAIndexStore(db)}
+	bindingStore := supabase.NewMappingStore(db)
 	overlayStore := entityworkbench.NewMemOverlayStore()
 	proposalStore := entityworkbench.NewMemProposalStore()
-	var schemaCache foundrydatasupply.DataSourceSchemaCache = foundrydatasupply.NewMemSchemaCache()
-	if storage.kind() == "sqlite" {
-		if sc, err := foundrydatasupply.NewSQLiteSchemaCache(ctx, db); err != nil {
-			log.Printf("warning: sqlite schema cache init failed, falling back to in-memory: %v", err)
-		} else {
-			schemaCache = sc
-		}
-	} else {
-		if sc, err := foundrydatasupply.NewPostgresSchemaCache(ctx, db); err != nil {
-			log.Printf("warning: postgres schema cache init failed, falling back to in-memory: %v", err)
-		} else {
-			schemaCache = sc
-		}
+	schemaCache, err := foundrydatasupply.NewSupabaseSchemaCache(ctx, db)
+	if err != nil {
+		log.Fatal("schema cache: ", err)
 	}
-	entityTypeProposalStore, err := entityworkbench.NewSQLEntityTypeProposalStore(ctx, db, storage.kind())
+	entityTypeProposalStore, err := entityworkbench.NewSQLEntityTypeProposalStore(ctx, db)
 	if err != nil {
 		log.Fatalf("cognitive-server: entity type proposal store: %v", err)
 	}
 	aiWorkbenchStore := factory.NewMemAIWorkbenchStore()
-	var termStore glossary.TermStore
-	var domainStore glossary.BusinessDomainStore
-	if storage.kind() != "sqlite" {
-		termStore = glossary.NewPostgresTermStore(db)
-		domainStore = glossary.NewPostgresBusinessDomainStore(db)
-	}
+	termStore := glossary.NewSupabaseTermStore(db)
+	domainStore := glossary.NewSupabaseBusinessDomainStore(db)
 	vocabularyService := glossary.NewVocabularyService(snap, termStore, domainStore, chatClient)
 	// 能力级 dry-run(供 Deps 与 AI 工作台卡片生成复用同一实例)
 	capabilityDryRun := capruntime.NewCapabilityDryRunService(snap, aiplogic.NewLogicDryRunService(snap, chatClient), oagClient)
@@ -396,60 +344,42 @@ func main() {
 
 	// 知识入图（T-023）：inbox 本地目录（Phase 1，真实 OBS 待 adapter）。
 	ingestInboxDir := envOr("HARVEST_INGEST_INBOX", "")
-	ingestTasks, err := factingestion.NewSQLIngestTaskStore(ctx, db, storage.kind())
+	ingestTasks, err := factingestion.NewSQLIngestTaskStore(ctx, db)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize ingest task store: %v", err)
 	}
 	ingestService := factingestion.NewIngestService(snap, ingestTasks, ingestInboxDir).
 		WithPipelineOperatorRegistry(operatorRegistry).
 		WithPipelineDefinitionTemplates(solutionPipelineTemplates)
-	if pipelineDraftStore, err := pipeline.NewSQLPipelineDefinitionStore(ctx, db, storage.kind()); err != nil {
-		log.Printf("warning: pipeline definition store init failed, falling back to in-memory: %v", err)
+	if pipelineDraftStore, err := pipeline.NewSQLPipelineDefinitionStore(ctx, db); err != nil {
+		log.Fatalf("cognitive-server: initialize pipeline definition store: %v", err)
 	} else {
 		ingestService.WithPipelineDefinitionStore(pipelineDraftStore).
 			WithPipelineVersionStore(pipelineDraftStore).
 			WithPipelineSampleRunStore(pipelineDraftStore).
 			WithPipelineProductionRunStore(pipelineDraftStore)
 	}
-	if backfillStore, err := pipeline.NewSQLPipelineBackfillStore(ctx, db, storage.kind()); err != nil {
-		log.Printf("warning: pipeline backfill store init failed, falling back to in-memory: %v", err)
+	if backfillStore, err := pipeline.NewSQLPipelineBackfillStore(ctx, db); err != nil {
+		log.Fatalf("cognitive-server: initialize pipeline backfill store: %v", err)
 	} else {
 		ingestService.WithPipelineBackfillStore(backfillStore)
 	}
 
-	var dataSupplyStore foundrydatasupply.DataSupplyStore
-	if storage.kind() == "sqlite" {
-		dataSupplyStore = foundrydatasupply.NewSQLiteDataSupplyStore(db)
-	} else {
-		dataSupplyStore = foundrydatasupply.NewPostgresDataSupplyStore(db)
-	}
+	dataSupplyStore := foundrydatasupply.NewSupabaseDataSupplyStore(db)
 	dataSupplyService := foundrydatasupply.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
 	businessResourceService := catalog.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
-	classificationStore, err := governance.NewSQLGovernanceClassificationStore(ctx, db, storage.kind())
+	classificationStore, err := governance.NewSQLGovernanceClassificationStore(ctx, db)
 	if err != nil {
-		log.Printf("warning: governance classification store init failed, falling back to in-memory: %v", err)
-		governanceProjection.WithClassificationStore(governance.NewMemGovernanceClassificationStore())
+		log.Fatal("classification store: ", err)
 	} else {
 		governanceProjection.WithClassificationStore(classificationStore)
 	}
 	governanceProjection.WithDataSupply(dataSupplyStore)
 	registerHTTPBusinessResource(resourceRuntimeRegistry, model.Version)
 
-	var sourceTermStore glossary.SourceTermStore
-	if storage.kind() == "sqlite" {
-		if st, err := glossary.NewSQLiteSourceTermStore(ctx, db); err != nil {
-			log.Printf("warning: source_term sqlite store, fallback to mem: %v", err)
-			sourceTermStore = glossary.NewMemSourceTermStore()
-		} else {
-			sourceTermStore = st
-		}
-	} else {
-		if st, err := glossary.NewPostgresSourceTermStore(ctx, db); err != nil {
-			log.Printf("warning: source_term postgres store, fallback to mem: %v", err)
-			sourceTermStore = glossary.NewMemSourceTermStore()
-		} else {
-			sourceTermStore = st
-		}
+	sourceTermStore, err := glossary.NewSupabaseSourceTermStore(ctx, db)
+	if err != nil {
+		log.Fatal("source terms: ", err)
 	}
 	groupService, err := groups.NewService(ctx, db)
 	if err != nil {
@@ -470,32 +400,18 @@ func main() {
 			log.Fatalf("Logic code executor: %v", err)
 		}
 	}
-	var dictStore glossary.DictionaryStore
-	if ds, err := glossary.NewSQLDictionaryStore(ctx, db); err != nil {
-		log.Printf("warning: source_dictionary sql store, fallback to mem: %v", err)
-		dictStore = glossary.NewMemDictionaryStore()
-	} else {
-		dictStore = ds
+	dictStore, err := glossary.NewSQLDictionaryStore(ctx, db)
+	if err != nil {
+		log.Fatal("dictionary: ", err)
 	}
 	sourceGlossaryService := glossary.NewSourceGlossaryService(snap, sourceTermStore, nil, dictStore)
 
 	assetStore := foundryassets.NewMemAssetStore()
 	assetService := foundryassets.NewAssetService(snap, assetStore)
-	// SQLite 未接入时间线存储，查询时明确返回不可用。
-	var instanceTimeline *instances.InstanceTimelineService
-	var capRunStore capruntime.CapabilityRunStore
-	var ruleTraceStore trace.RuleTraceStore
-	var actionLogStore trace.ActionLogStore
-	if storage.kind() == "sqlite" {
-		capRunStore = capruntime.NewMemCapabilityRunStore()
-		ruleTraceStore = trace.NewMemRuleTraceStore()
-		actionLogStore = trace.NewMemActionLogStore()
-	} else {
-		instanceTimeline = instances.NewInstanceTimelineService(ontologyTimelineStore{store: pgstore.NewEventStore(db)})
-		capRunStore = pgstore.NewCapabilityRunStore(db)
-		ruleTraceStore = ruleTraceStoreAdapter{store: pgstore.NewRuleTraceStore(db)}
-		actionLogStore = actionLogStoreAdapter{store: pgstore.NewActionLogStore(db)}
-	}
+	instanceTimeline := instances.NewInstanceTimelineService(ontologyTimelineStore{store: supabase.NewEventStore(db)})
+	capRunStore := supabase.NewCapabilityRunStore(db)
+	ruleTraceStore := ruleTraceStoreAdapter{store: supabase.NewRuleTraceStore(db)}
+	actionLogStore := actionLogStoreAdapter{store: supabase.NewActionLogStore(db)}
 	capEngine := capruntime.NewCapabilityEngine(snap, oagClient, capRunStore).WithAssets(assetService)
 
 	logicEngine := aiplogic.NewLogicEngine(snap, aiplogic.NewLogicDryRunService(snap, chatClient), ruleTraceStore)
@@ -511,11 +427,7 @@ func main() {
 	// 通用 CRUD Gateway 与作业运营对象空间受控提案协调器（严肃核验域唯一合法写门禁）
 	gatewayStore := foundrygateway.NewRegistryGatewayAdapter(regStore)
 	objectGateway := foundrygateway.NewObjectGateway(snap, gatewayStore)
-	if storage.kind() == "sqlite" {
-		objectGateway.SetProvenanceRecorder(sqlitestore.NewProvenanceStore(db))
-	} else {
-		objectGateway.SetProvenanceRecorder(pgstore.NewProvenanceStore(db))
-	}
+	objectGateway.SetProvenanceRecorder(supabase.NewProvenanceStore(db))
 	operationalCoordinator := operational.NewCoordinator(
 		snap,
 		operational.NewSQLStore(db),
@@ -617,7 +529,7 @@ func main() {
 		Provider:       envOr("HARVEST_KM_PROVIDER", envOr("HARVEST_KM_BACKEND", "disabled")), // HARVEST_KM_BACKEND is a legacy alias.
 		RagflowBaseURL: envOr("HARVEST_KM_RAGFLOW_BASE_URL", "http://127.0.0.1:9380"),
 		RagflowAPIKey:  envOr("HARVEST_KM_RAGFLOW_API_KEY", ""),
-		BindingDBPath:  envOr("HARVEST_KM_BINDING_DSN", filepath.Join(*pipelineArtifacts, "km_bindings.db")),
+		BindingDB:      db,
 	})
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize cognitive-km: %v", err)
@@ -656,7 +568,7 @@ func main() {
 
 	// 业务版图服务单独命名，供 Deps 与 CardService 复用同一实例。
 	businessMap := businessmap.NewBusinessMapService(snap, oagClient, bindingStore)
-	ontologyDesign, err := ontologydesign.New(ctx, db, storage.kind(), snap)
+	ontologyDesign, err := ontologydesign.New(ctx, db, snap)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize ontology design: %v", err)
 	}
@@ -664,7 +576,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("object sets: %v", err)
 	}
-	sceneViews, err := sceneview.New(ctx, db, storage.kind(), snap)
+	sceneViews, err := sceneview.New(ctx, db, snap)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize scene views: %v", err)
 	}
@@ -673,13 +585,13 @@ func main() {
 	cardService := businessmap.NewCardService(businessMap, lineageView)
 
 	// T-025 模型包装载工作台（8 端点）：依赖 model_pack 表（驱动无关）+ LiveSnapshot（热换）+
-	// 当前 model-pack 目录作导入导出的本地落点。SQLite/PostgreSQL 均可装配。
-	modelPackService := snapshot.NewModelPackService(db, snap, *modelPack)
+	// 当前 model-pack 目录作导入导出的本地落点。
+	modelPackService := snapshot.NewModelPackService(db, snap, packRoot)
 
 	dataSourceSvc := foundrydatasupply.NewDataSourceService(snap, bindingStore, schemaCache)
 
-	// Workspace 存储层(SQLite/PostgreSQL 共用主 db)
-	workspaceService := newWorkspaceService(ctx, storage.kind(), db)
+	// Workspace 存储层(Supabase 共用主 db)
+	workspaceService := newWorkspaceService(ctx, db)
 	var datasetRepo datasupplyports.IDatasetRepository
 	sqlDatasetRepo := datasupplyinfra.NewSQLDatasetRepo(db)
 	if err := sqlDatasetRepo.Migrate(ctx); err != nil {
@@ -759,6 +671,7 @@ func main() {
 		SceneViews:         sceneViews,
 		ObjectSets:         objectSets,
 		PilotTenant:        *pilotTenant,
+		ActionArtifacts:    pipelineArtifactStore,
 		GraphReasoning:     graphreasoning.New(db, snap, objectSets),
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
@@ -804,6 +717,7 @@ func main() {
 		CapRuntime:         capRuntime,
 		AIFoundation:       aiFoundation,
 		GraphTraverse:      graphTraverse,
+		OAG:                oagClient,
 		Vocabulary:         vocabularyService,
 		ObjectGateway:      objectGateway,
 		Operational:        operationalCoordinator,
@@ -878,7 +792,7 @@ func main() {
 		collector.NewUnconfiguredLister(), // 待接 T-026 OBS connector
 		collector.NewUnconfiguredParser(), // 待接 blob 取文件 + AnalyzeFile
 		collector.NewChatLLMProfiler(chatClient),
-		datasetRepo, // PostgreSQL / SQLite 持久化 Dataset 目录
+		datasetRepo, // Supabase 持久化 Dataset 目录
 		collectorTax,
 		func() string { return fmt.Sprintf("ds-%d", time.Now().UnixNano()) },
 	)
@@ -897,12 +811,9 @@ func main() {
 	collector.NewPresentationHandler(collectorSvc, collectorStore).Routes(mux)
 
 	// 采集调度（前端 harvestSchedule.api.ts 对接）：使用持久化计划和数据源注册表的真实对象范围。
-	var scheduleStore harvestschedule.ScheduleStore
-	if sqlStore, err := harvestschedule.NewSQLScheduleStore(ctx, db); err != nil {
-		log.Printf("warning: harvest schedule store init failed, falling back to memory: %v", err)
-		scheduleStore = harvestschedule.NewMemScheduleStore()
-	} else {
-		scheduleStore = sqlStore
+	scheduleStore, err := harvestschedule.NewSQLScheduleStore(ctx, db)
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize schedule store: %v", err)
 	}
 	scheduleSvc := harvestschedule.NewService(scheduleStore, jobCenter, jobStore, dataSupplyScheduleInfoProvider{store: dataSupplyStore}, jobIDGen)
 	// source_profile is the durable classification-image executor used by
@@ -939,7 +850,7 @@ func main() {
 	cronRunner := harvestschedule.NewCronRunner(scheduleSvc)
 	scheduleSvc.WithCronRunner(cronRunner)
 	if err := scheduleSvc.Restore(ctx); err != nil {
-		log.Printf("warning: restore harvest schedules: %v", err)
+		log.Fatalf("cognitive-server: restore harvest schedules: %v", err)
 	}
 	cronRunner.Start()
 	defer cronRunner.Stop()
@@ -958,7 +869,7 @@ func main() {
 		log.Fatalf("cognitive-server: configure API authentication: %v", err)
 	}
 	httpSrv := &http.Server{Addr: *addr, Handler: splitOSDK(serverHandler, transport.NewOSDKHandler(osdkRuntime))}
-	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, store=%s, dsn=%s, auth=%s)", displayAddr(*addr), model.Domain, model.Version, storage.kind(), redactDSN(*dsn), authMode)
+	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, store=supabase, auth=%s)", displayAddr(*addr), model.Domain, model.Version, authMode)
 	if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("cognitive-server: %v", err)
 	}
@@ -1055,19 +966,6 @@ func displayAddr(addr string) string {
 		host = "localhost"
 	}
 	return net.JoinHostPort(host, port)
-}
-
-// redactDSN 隐藏密码字段，支持 postgres://user:pass@host/db 与传统 DSN。
-func redactDSN(dsn string) string {
-	if u, err := url.Parse(dsn); err == nil && u.Scheme != "" {
-		return u.Redacted()
-	}
-	at := strings.Index(dsn, "@")
-	colon := strings.Index(dsn, ":")
-	if at == -1 || colon == -1 || colon >= at {
-		return dsn
-	}
-	return dsn[:colon+1] + "***" + dsn[at:]
 }
 
 func newTwinService(snap snapshot.Provider, oagClient foundryoag.Client, ds foundrydatasupply.DataSupplyStore, bs foundrydatasupply.MappingStore) *businessmap.TwinService {

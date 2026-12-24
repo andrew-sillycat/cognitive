@@ -1,8 +1,9 @@
+import './supabase-preview.mjs'
 // End-to-end Playwright + API + Blind-Spec (MoZi CE-1..CE-8) verification suite for Cognitive Graph Reasoning V2:
 // 1. GET-only initial load, Fact Mode visual purity (two-line minimal nodes, micro risk dot, zero text plasters/sticky boxes, zero sandbox bleed, collapsed vacant right rail)
 // 2. Progressive 3-section business inspector (clean Chinese banking terms, zero fx/Interface/bps/INT64/分/双签审批 leaks, state reset across nodes, blank-canvas click collapse)
 // 3. Vertex incremental canvas editing: right-click Search Around merge, Histogram Filter, Undo / Redo, draggable splitter, canvas pan & node drag
-// 4. Progressive research annotation editor + Save Subgraph Branch & v2 to SQLite + historical revision guard + GET-only reload persistence + polymorphic interface template (CreditSubject)
+// 4. Progressive research annotation editor + Save Subgraph Branch & v2 to Supabase + historical revision guard + GET-only reload persistence + polymorphic interface template (CreditSubject)
 // 5. Toolbar verification (查找路径 / 股权穿透 / 互保闭环) + parameter bar (工具条查证 + 参数条) + idempotent "并入底稿" + cross-app OSS Object Set roundtrip
 // 6. Explicit What-If Stress Sandbox boundary (amber dashed frame + watermark banner + before->after delta capsules + action remediation loop + undo stack isolation + 100% zero residual bleed on exit)
 // 7. Slide-over SceneViewPanel evidence drawer (inert + Escape focus return) + 4-viewport bounding-box & toolbar non-collision checks (1366, 1366+Copilot, 800, 390)
@@ -52,6 +53,267 @@ function resolveChromiumPath() {
   return undefined
 }
 
+function isSimulation(req) {
+  return req.method() === 'POST' && req.url().endsWith('/graph-reasoning/query') && req.postDataJSON().mode === 'simulate'
+}
+
+async function verifyManualScenarioInputs(browser, origin, overview) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 920 }, locale: 'zh-CN' })
+  page.setDefaultTimeout(10000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  let requests = 0
+  page.on('request', req => {
+    if (isSimulation(req)) requests++
+  })
+  const saved = overview.graphs.find(graph => graph.name === '青川集团担保圈与实控核查底稿')
+  assert.ok(saved)
+  await page.goto(origin + '/#/cognitive/graph?graphId=' + encodeURIComponent(saved.id))
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  const rail = page.locator('aside.gr-left-rail')
+  const run = rail.getByRole('button', { name: /运行情景推演/ })
+  const panel = page.locator('section[aria-label="情景三态对比"]')
+  const entity = rail.locator('#gr-sim-entity')
+  const property = rail.locator('#gr-sim-property')
+  const delta = rail.locator('#gr-sim-delta')
+  const options = select => select.locator('option').evaluateAll(items => items.map(i => i.value).filter(Boolean))
+  const execute = async () => {
+    const [response] = await Promise.all([
+      page.waitForResponse(r => isSimulation(r.request())),
+      run.click()
+    ])
+    assert.equal(response.status(), 200, await response.text())
+    const result = await response.json()
+    assert.equal(result.dependencyIncomplete, false)
+    assert.equal(result.simulation.readOnly, true)
+    assert.equal(result.simulation.state, 'evaluated')
+    await panel.waitFor()
+    return { request: response.request().postDataJSON(), result }
+  }
+
+  assert.equal(await entity.inputValue(), '')
+  assert.equal(await property.inputValue(), '')
+  assert.ok(await run.isDisabled())
+  const asset = overview.initialGraph.nodes.find(n => n.id === 'ASSET-A')
+  const assetType = overview.skeleton.entityTypes.find(t => t.key === asset.entityType)
+  await entity.selectOption(asset.id)
+  assert.equal(await property.inputValue(), '')
+  await property.locator('option[value="appraised_value_fen"]').waitFor({ state: 'attached' })
+  const available = await options(property)
+  assert.ok(available.includes('appraised_value_fen'))
+  for (const key of available) {
+    assert.ok(assetType.properties.some(p => p.key === key && p.numeric && !p.identity), key)
+    assert.ok(Number.isSafeInteger(asset.properties[key]), '不能把缺失的属性当成零值 ' + key)
+  }
+  await property.selectOption('appraised_value_fen')
+  assert.match(await rail.innerText(), /6,?000(?:\.0+)?\s*万/)
+  assert.equal(await delta.inputValue(), '')
+  assert.notEqual(await delta.getAttribute('type'), 'range')
+  assert.ok(await run.isDisabled())
+  await delta.fill('-25.49')
+  assert.equal(requests, 0, '输入参数不得自动运行情景')
+  const relative = await execute()
+  assert.deepEqual(relative.request.shock, { expectedValue: asset.properties.appraised_value_fen, entityId: asset.id, property: 'appraised_value_fen', deltaPctBps: -2549 })
+  const changed = relative.result.simulation.facilityImpacts.find(f => f.facilityId === 'FIN-A')
+  assert.equal(changed.beforeCollateralFen, asset.properties.appraised_value_fen)
+  assert.equal(changed.shockedCollateralFen, 4470600000)
+  assert.equal(changed.shockedLtvBps, 10066)
+
+  await rail.getByRole('button', { name: '指定金额', exact: true }).click()
+  await panel.waitFor({ state: 'hidden' })
+  const amount = rail.locator('#gr-sim-value')
+  assert.equal(await amount.inputValue(), '')
+  assert.ok(await run.isDisabled())
+  await amount.fill('4800.000001')
+  assert.equal(requests, 1)
+  const absolute = await execute()
+  assert.deepEqual(absolute.request.shock, { expectedValue: asset.properties.appraised_value_fen, entityId: asset.id, property: 'appraised_value_fen', overrideValue: 4800000001 })
+  assert.equal(absolute.result.simulation.facilityImpacts.find(f => f.facilityId === 'FIN-A').shockedCollateralFen, 4800000001)
+  await entity.selectOption('FIN-A')
+  await panel.waitFor({ state: 'hidden' })
+  assert.equal(await property.inputValue(), '')
+  assert.ok(!(await options(property)).includes('appraised_value_fen'))
+  await property.selectOption('exposure_amount_fen')
+  assert.match(await rail.innerText(), /4,?500(?:\.0+)?\s*万/)
+  assert.ok(await run.isDisabled(), '更换对象后不能沿用上一个假设')
+
+  const guarantee = overview.initialGraph.edges.find(e =>
+    e.relationType === 'external_guarantee' && e.from === 'ORG-B' && e.to === 'ORG-A')
+  assert.ok(guarantee)
+  await rail.getByRole('button', { name: '关系调整', exact: true }).click()
+  const anchor = rail.locator('#gr-sim-relation-entity')
+  const relation = rail.locator('#gr-sim-relation')
+  assert.equal(await anchor.inputValue(), '')
+  await anchor.selectOption(guarantee.from)
+  assert.equal(await relation.inputValue(), '')
+  assert.ok(await run.isDisabled())
+  await relation.selectOption('edge:' + guarantee.id)
+  assert.ok(await run.isDisabled(), '选中关系后应明确选择调整或排除')
+  assert.equal(requests, 2)
+  await rail.getByRole('button', { name: '调整数值' }).click()
+  const relationProperty = rail.locator('#gr-sim-relation-property')
+  assert.equal(await relationProperty.inputValue(), '')
+  await relationProperty.selectOption('amount_fen')
+  assert.equal(await relationProperty.locator('option:checked').innerText(), '担保责任金额')
+  const relationRatio = rail.locator('#gr-sim-relation-delta')
+  assert.equal(await relationRatio.inputValue(), '')
+  assert.match(await rail.innerText(), /3,?000万/)
+  await relationRatio.fill('-100.01')
+  assert.ok(await run.isDisabled())
+  await relationRatio.fill('-12.34')
+  const reduced = await execute()
+  assert.equal(reduced.request.relationShock.deltaPctBps, -1234)
+  assert.equal(reduced.result.graph.edges.find(edge => edge.id === guarantee.id).properties.amount_fen, 2629800000)
+  await rail.getByRole('button', { name: '指定金额', exact: true }).click()
+  const relationAmount = rail.locator('#gr-sim-relation-value')
+  assert.equal(await relationAmount.inputValue(), '')
+  await relationAmount.fill('2000.0000001')
+  assert.ok(await run.isDisabled())
+  await relationAmount.fill('2000')
+  const changedLink = await execute()
+  assert.equal(changedLink.request.disabledEdgeIds, undefined)
+  assert.deepEqual(changedLink.request.relationShock, {
+    edgeId: guarantee.id, property: 'amount_fen', expectedValue: guarantee.properties.amount_fen, overrideValue: 2000000000
+  })
+  assert.equal(changedLink.result.graph.edges.find(edge => edge.id === guarantee.id).properties.amount_fen, 2000000000)
+  assert.equal(changedLink.result.simulation.cycleAmplified, true, '金额变动应保留原担保关系')
+  await rail.getByRole('button', { name: '排除这笔关系' }).click()
+  const removed = await execute()
+  assert.deepEqual(removed.request.disabledEdgeIds, [guarantee.id])
+  assert.equal(removed.request.shock, undefined)
+  assert.equal(removed.result.simulation.cycleAmplified, false)
+  assert.ok(!removed.result.graph.edges.some(e => e.id === guarantee.id))
+  await anchor.selectOption(asset.id)
+  await panel.waitFor({ state: 'hidden' })
+  assert.equal(await relation.inputValue(), '')
+  assert.ok(!(await options(relation)).includes('edge:' + guarantee.id))
+  assert.ok(await run.isDisabled())
+  assert.equal(requests, 5)
+
+  await rail.getByRole('button', { name: '属性调整', exact: true }).click()
+  await rail.getByRole('button', { name: '仅画布对象' }).click()
+  assert.ok(!(await options(entity)).includes('ASSET-B'))
+  await entity.selectOption(asset.id)
+  await property.selectOption('appraised_value_fen')
+  await delta.fill('-25')
+  await rail.getByRole('checkbox', { name: '同时调整一笔关系' }).check()
+  await anchor.selectOption(guarantee.from)
+  await relation.selectOption('edge:' + guarantee.id)
+  await rail.getByRole('button', { name: '排除这笔关系' }).click()
+  const combined = await execute()
+  assert.ok(combined.request.scopeNodeIds.includes(asset.id))
+  assert.equal(combined.request.shock.deltaPctBps, -2500)
+  assert.equal(combined.result.simulation.cycleAmplified, false)
+  assert.equal(combined.result.simulation.stages[0].cycleAmplified, true)
+  assert.equal(combined.result.simulation.stages[0].cycleCount, 1)
+  assert.equal(combined.result.simulation.stages[1].cycleAmplified, false)
+  assert.equal(combined.result.simulation.stages[1].cycleCount, 0)
+  assert.ok(
+    combined.result.simulation.stages[1].changes.some(
+      c => c.port === 'cycle_amplified' && c.before?.value === 'true' && c.after?.value === 'false'
+    ),
+    'Expected topology cycle_detection diff cycle_amplified: true -> false in Stage 2 changes'
+  )
+  assert.match(await panel.locator('[data-stage="baseline"]').innerText(), /互保环 1 个/)
+  assert.match(await panel.locator('[data-stage="shocked"]').innerText(), /互保环已断开/)
+  assert.equal(combined.result.simulation.facilityImpacts.find(f => f.facilityId === 'FIN-A').shockedLtvBps, 10000)
+  assert.equal(requests, 6)
+
+  // Save inputs only and re-fetch from the server. Reopening must use the
+  // selected edge, the correct unit and the scope of the executed scenario.
+  const savedEdits = await page.request.post(origin + '/api/cognitive/graph-reasoning/graphs', {
+    data: { action: 'save', graph: {
+      name: '手工输入与范围重开验证', nodeIds: combined.request.scopeNodeIds,
+      scenarios: [
+        { name: '单笔金额重开', shockKind: 'relation', entityId: guarantee.from, maxHops: 3,
+          relationShock: changedLink.request.relationShock },
+        { name: '组合条件重开', shockKind: 'property', entityId: asset.id, maxHops: 3, canvasOnly: true,
+          relationAnchorId: guarantee.from, disabledEdgeIds: [guarantee.id], property: 'appraised_value_fen',
+          overrideValue: absolute.request.shock.overrideValue }
+      ]
+    } }
+  })
+  assert.equal(savedEdits.status(), 200, await savedEdits.text())
+  const stored = await savedEdits.json()
+  assert.equal(stored.scenarios[0].relationShock.expectedValue, undefined)
+  await page.goto(origin + '/#/cognitive/graph?graphId=' + encodeURIComponent(stored.id))
+  await page.reload()
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-canvas-toolbar button.scenario').click()
+  const reopen = async name => {
+    const [response] = await Promise.all([
+      page.waitForResponse(r => isSimulation(r.request())),
+      page.locator('.gr-scenario-pill', { hasText: name }).click()
+    ])
+    assert.equal(response.status(), 200, await response.text())
+    return response.request().postDataJSON()
+  }
+  assert.deepEqual((await reopen('单笔金额重开')).relationShock, changedLink.request.relationShock)
+  assert.equal(await relationAmount.inputValue(), '2000')
+  const reopened = await reopen('组合条件重开')
+  assert.deepEqual(reopened.shock, absolute.request.shock)
+  assert.deepEqual(reopened.disabledEdgeIds, [guarantee.id])
+  assert.deepEqual(reopened.scopeNodeIds.sort(), combined.request.scopeNodeIds.sort())
+  assert.equal(await amount.inputValue(), '4800.000001')
+
+  const current = await (await page.request.get(origin + '/api/cognitive/graph-reasoning/overview')).json()
+  assert.equal(current.initialGraph.nodes.find(n => n.id === asset.id).properties.appraised_value_fen, asset.properties.appraised_value_fen)
+  assert.equal(current.initialGraph.edges.find(e => e.id === guarantee.id).properties.amount_fen, guarantee.properties.amount_fen)
+  assert.deepEqual(errors, [])
+  await page.close()
+  console.log('Manual scenario inputs verified against the ontology, real values and guarantee edge')
+}
+
+async function verifyScenarioPrecision(browser, origin) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 920 }, locale: 'zh-CN' })
+  page.setDefaultTimeout(10000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  const cases = [[-2500, 7000, 'pass'], [-2549, 7046, 'breach'], [0, 5250, 'pass']]
+  const scenarios = cases.map(([deltaPctBps]) => ({
+    name: '估值变动 ' + deltaPctBps, shockKind: 'property', entityId: 'ASSET-A',
+    property: 'appraised_value_fen', deltaPctBps, maxHops: 3,
+    actionSimulation: { actionId: 'confirm_collateral_ltv_margin', targetId: 'FIN-A',
+      parameters: { adjusted_exposure_fen: 3150000000, supplement_margin_bps: 3700 } }
+  }))
+  const saved = await page.request.post(origin + '/api/cognitive/graph-reasoning/graphs', {
+    data: { action: 'save', graph: { name: '精确基点验证', nodeIds: ['FIN-A', 'ASSET-A'], scenarios } }
+  })
+  assert.equal(saved.status(), 200, await saved.text())
+  await page.goto(origin + '/#/cognitive/graph?graphId=' + encodeURIComponent((await saved.json()).id))
+  await page.getByText('v1 · 已保存').waitFor()
+  await page.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+  const input = page.locator('#gr-sim-delta')
+  for (const [delta, ratio, state] of cases) {
+    const response = page.waitForResponse(r => isSimulation(r.request()))
+    await page.locator('.gr-scenario-pill', { hasText: '估值变动 ' + delta + ' ' }).click()
+    const r = await response
+    assert.equal(r.request().postDataJSON().shock.deltaPctBps, delta)
+    assert.equal(r.status(), 200)
+    const body = await r.json()
+    assert.equal(body.dependencyIncomplete, false)
+    const f = body.simulation.facilityImpacts[0]
+    assert.equal(f.afterLtvBps, ratio)
+    assert.equal(f.afterState, state)
+    if (delta === -2549) {
+      assert.equal(f.shockedLtvBps, 10066)
+      assert.equal(body.simulation.stages[1].aggregateLtvBps, f.shockedLtvBps)
+    }
+    const card = page.locator('.gr-stage-card[data-stage="remediated"]', { hasText: (ratio / 100).toFixed(2) + '%' })
+    await card.waitFor()
+    const percent = await input.inputValue()
+    assert.notEqual(percent, '')
+    assert.equal(Number(percent), delta / 100)
+    assert.notEqual(await input.getAttribute('type'), 'range')
+    await card.locator('details summary').click()
+    assert.match(await card.innerText(), /RULE_FACILITY_COLLATERAL_LTV/)
+    await card.locator('details summary').click()
+    console.log('Reopened', delta, 'bps, LTV', ratio, 'bps, verdict', state)
+  }
+  assert.deepEqual(errors, [])
+}
+
 const { chromium } = loadPlaywright()
 const work = await mkdtemp(join(tmpdir(), 'cognitive-graph-reasoning-v2-'))
 const screenshotDir = process.env.GRAPH_SCREENSHOTS || join(work, 'screenshots')
@@ -59,10 +321,10 @@ await mkdir(screenshotDir, { recursive: true })
 
 const serverBin = join(work, 'cognitive-server')
 execFileSync('go', ['build', '-trimpath', '-o', serverBin, './cmd/cognitive'], {
-  env: { ...process.env, CGO_ENABLED: '0' },
+  env: { ...process.env, CGO_ENABLED: '1' },
   stdio: 'inherit'
 })
-const seedDir = execFileSync('go', ['run', './scripts/testdata/credit'], {
+const seedDir = execFileSync('go', ['run', './scripts/testdata/credit', '-test-saved-scenarios'], {
   env: { ...process.env, TMPDIR: work },
   encoding: 'utf8'
 }).trim()
@@ -85,8 +347,6 @@ const server = spawn(
   serverBin,
   [
     `-addr=127.0.0.1:${apiPort}`,
-    '-store=sqlite',
-    `-sqlite-dsn=${join(seedDir, 'demo.sqlite')}`,
     `-pipeline-artifacts=${join(seedDir, 'pipeline')}`,
     '-document-extractor=disabled',
     `-llm-config=${join(seedDir, 'absent.yml')}`,
@@ -148,6 +408,22 @@ try {
   assert.ok(nodeSearchJson.nodes?.length >= 2, `Expected >=2 Organization matches for 青川, got ${JSON.stringify(nodeSearchJson)}`)
 
   browser = await chromium.launch({ executablePath: resolveChromiumPath() })
+  await verifyManualScenarioInputs(browser, uiOrigin, overview)
+  if (process.argv.includes('--scenario-precision')) {
+    await verifyScenarioPrecision(browser, uiOrigin)
+  } else {
+    await verifyGraph(browser, overview)
+  }
+} finally {
+  await browser?.close().catch(() => {})
+  vite.kill('SIGTERM')
+  server.kill('SIGTERM')
+  if (!process.env.GRAPH_SCREENSHOTS) {
+    await rm(work, { recursive: true, force: true }).catch(() => {})
+  }
+}
+
+async function verifyGraph(browser, overview) {
   const page = await browser.newPage({
     viewport: { width: 1366, height: 860 },
     locale: 'zh-CN',
@@ -307,7 +583,7 @@ try {
     const panel = assistantPage.locator('#global-copilot')
     const skills = panel.getByLabel('助手技能')
     await skills.waitFor()
-    assert.deepEqual(await skills.locator('option').allTextContents(), ['技能 · 自动', '查找路径', '展开关联', '股权穿透', '互保闭环'])
+    assert.deepEqual(await skills.locator('option').allTextContents(), ['技能 · 自动', '查找路径', '展开关联', '股权穿透', '互保闭环', '解释规则命中', '核查关系依据'])
     const query = panel.getByLabel('向全局助手提问')
     const messages = panel.locator('.graph-report')
     const results = assistantPage.locator('.gr-result-card')
@@ -346,6 +622,16 @@ try {
     await panel.locator('.matches button').filter({ hasText: 'ASSET-A' }).click()
     await ask('', '9 条路径')
     assert.equal(queryCount, 8, '每次回答只请求一次，画布不重复查图')
+    // S3.1: K05 & K06 read-only deterministic basis skills in Fact Mode and Scenario Mode
+    await ask('FIN-A为什么标红', '75.00%')
+    await assistantPage.locator('.gr-canvas-toolbar').getByRole('button', { name: /^情景推演/ }).click()
+    await assistantPage.locator('.gr-canvas-area.is-sandbox').waitFor()
+    assert.deepEqual(await skills.locator('option').allTextContents(), ['技能 · 自动', '解释规则命中', '核查关系依据'])
+    await assistantPage.locator('.gr-scenarios-strip').getByRole('button', { name: /情景 1：一号厂房估值折价 -25%/ }).click()
+    await assistantPage.locator('section[aria-label="情景三态对比"] [data-stage="shocked"]', { hasText: 'LTV 100.00%' }).waitFor()
+    await ask('查找林甲到一号厂房的路径', '仅支持「解释规则命中」与「核查关系依据」')
+    await ask('FIN-A为什么标红', '试算假设阶段 · 未写入正式账本')
+    assert.match(await messages.last().innerText(), /100\.00%/)
     await assistantPage.goto(objectHome)
     await skills.waitFor({ state: 'detached' })
   } finally {
@@ -635,7 +921,7 @@ try {
   await page.getByText('v1 · 历史快照 (最新 v2)').waitFor()
   assert.equal(await page.getByRole('button', { name: '保存版本', exact: true }).count(), 0, '保存版本 must be hidden on historical revision')
 
-  // Full page reload must remain GET-only and persist in SQLite (not localStorage)
+  // Full page reload must remain GET-only and persist in Supabase (not localStorage)
   guardedMutations.length = 0
   guardGetOnly = true
   await page.reload()
@@ -1183,11 +1469,15 @@ try {
   assert.equal(await page.locator('.gr-canvas-area.is-sandbox').count(), 1, '明细行拦截后推演虚线框必须保留')
   await page.locator('.gr-canvas-toolbar').getByRole('button', { name: '关系画布', exact: true }).click()
 
-  // Changing slider without executing must NOT falsify the executed shock badge on canvas
+  // Changing a draft invalidates every result from the previous run.
   await page.locator('#gr-sim-delta').fill('-50')
-  assert.equal(await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -50%' }).count(), 0, 'Un-executed slider change must not alter canvas shock badge')
-  await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -25%' }).waitFor()
+  await threeStagePanel.waitFor({ state: 'hidden' })
+  assert.equal(await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源' }).count(), 0)
+  assert.equal(await page.locator('.gr-action-prop-card').count(), 0)
   await page.locator('#gr-sim-delta').fill('-25')
+  await page.locator('aside.gr-left-rail').getByRole('button', { name: /运行情景推演/ }).click()
+  await threeStagePanel.waitFor()
+  await page.locator('.gr-svg .gr-node-status-text', { hasText: '冲击源 -25%' }).waitFor()
 
   // Execute Ontology Action confirm_collateral_ltv_margin in-memory -> LTV drops 100.00% -> 70.00% (规则通过)!
   const ltvActionCard = page.locator('.gr-action-prop-card', { hasText: '核定押品增信与保证金补足' })
@@ -1201,6 +1491,26 @@ try {
   const remStageText = await threeStagePanel.locator('[data-stage="remediated"]').innerText()
   assert.ok(remStageText.includes('LTV 70.00%') && remStageText.includes('恢复合规') && remStageText.includes('-30.00%'), `Stage 3 remediated must show LTV 70.00% (-30.00% 恢复合规): ${remStageText}`)
   assert.ok((await ltvActionCard.getByRole('link', { name: '打开场景视图 →' }).getAttribute('href'))?.includes('credit-facility-review'), 'Expected deep link to published credit-facility-review scene view')
+  // S3.2: Scenario proposed action handoff strips shock assumptions and auto-runs read-only live-ledger preflight
+  {
+    const actionHandoffHref = await ltvActionCard.getByTestId('handoff-formal-preflight').getAttribute('href')
+    assert.ok(actionHandoffHref?.includes('credit-facility-review') && actionHandoffHref.includes('handoffAction=confirm_collateral_ltv_margin'), `Expected handoff link to carry confirm_collateral_ltv_margin, got ${actionHandoffHref}`)
+    assert.ok(!actionHandoffHref.includes('deltaPctBps') && !actionHandoffHref.includes('appraised_value_fen'), `Handoff link must strip shock parameters: ${actionHandoffHref}`)
+    const handoffPage = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'zh-CN' })
+    handoffPage.setDefaultTimeout(12000)
+    handoffPage.on('pageerror', err => pageErrors.push(err.message))
+    try {
+      await handoffPage.goto(new URL(actionHandoffHref, uiOrigin).toString())
+      await handoffPage.getByTestId('handoff-live-preflight-notice').waitFor()
+      const actionCard = handoffPage.locator('.svp-action-card', { hasText: 'confirm_collateral_ltv_margin' })
+      await actionCard.getByText('预检通过').waitFor()
+      assert.match(await actionCard.innerText(), /3,150,000,000/)
+      assert.equal(await actionCard.getByRole('button', { name: '2. 提交变更提案', exact: true }).isEnabled(), true, 'Read-only live preflight should enable manual apply without auto-submitting')
+      assert.equal(await actionCard.getByText('提案编号').count(), 0, 'Handoff must never auto-submit an action proposal')
+    } finally {
+      await handoffPage.close()
+    }
+  }
   await page.screenshot({ path: join(screenshotDir, 'graph-v3-1366-simulate-action.png'), animations: 'disabled' })
 
   // Revert simulated action -> restores 100.00% breach state cleanly
@@ -1981,11 +2291,4 @@ try {
   assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`)
   console.log('Graph Reasoning V2 (渐进减负 + 现状查证/情景推演三态隔离 + 墨子 CE-1..CE-8) E2E passed across all modes and 4 viewports.')
   console.log('Screenshots saved to:', screenshotDir)
-} finally {
-  await browser?.close().catch(() => {})
-  vite.kill('SIGTERM')
-  server.kill('SIGTERM')
-  if (!process.env.GRAPH_SCREENSHOTS) {
-    await rm(work, { recursive: true, force: true }).catch(() => {})
-  }
 }

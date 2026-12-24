@@ -6,7 +6,7 @@ import (
 	"sort"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // SourceSupplyService 来源供给覆盖只读聚合（架构 [事实消费] SourceSupplyView / G4）。

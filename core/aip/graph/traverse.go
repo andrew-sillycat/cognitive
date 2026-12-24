@@ -4,7 +4,7 @@ package graph
 import (
 	"context"
 
-	"dintal.io/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 )
 
 type QueryClient interface {

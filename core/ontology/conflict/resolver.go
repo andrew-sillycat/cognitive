@@ -3,8 +3,8 @@ package conflict
 import (
 	"context"
 
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 )
 
 // Candidate 冲突候选值

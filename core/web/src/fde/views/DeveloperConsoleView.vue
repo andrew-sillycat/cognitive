@@ -3,7 +3,6 @@
     <!-- Left Functional Rail -->
     <aside class="console-rail" aria-label="开发者控制台导航">
       <div class="rail-brand">
-        <span class="rail-eyebrow">DEVELOPER CONSOLE</span>
         <h1>开发者控制台</h1>
       </div>
 
@@ -75,9 +74,27 @@
       <!-- Empty State when 0 Apps -->
       <div v-if="!loading && !apps.length" class="empty-hero">
         <div class="empty-box">
-          <h2>尚未创建 OSDK 应用</h2>
-          <p>按应用最小权限裁剪对象、关系、接口、函数、规则与行动子集，一键生成强类型 TypeScript SDK、OpenAPI 3.1 契约及应用级 Ontology MCP 服务。</p>
-          <button type="button" class="btn primary" @click="openCreateModal">＋ 创建第一个 OSDK 应用</button>
+          <div class="empty-head">
+            <div>
+              <h2>创建你的第一个 OSDK 与 Ontology MCP 应用</h2>
+              <p>按应用最小权限裁剪对象、关系、接口、函数、规则与行动子集，确定性生成强类型 TypeScript SDK、OpenAPI 3.1 契约及零越权 Ontology MCP 服务端点。</p>
+            </div>
+            <button type="button" class="btn primary" @click="openCreateModal">＋ 创建第一个 OSDK 应用</button>
+          </div>
+          <div class="empty-pillars">
+            <div class="pillar-card">
+              <strong>1. 最小权限范围闭包裁剪</strong>
+              <span>勾选应用允许访问的对象、关联与行动子集，自动校验跨对象引用闭包，未授权资源一律拦截返回 403。</span>
+            </div>
+            <div class="pillar-card">
+              <strong>2. 强类型 SDK 与 OpenAPI 3.1</strong>
+              <span>基于生效本体版本纯函数生成字节级确定性 TypeScript 类型声明、REST v2 客户端与标准接口文档。</span>
+            </div>
+            <div class="pillar-card">
+              <strong>3. 应用级 Ontology MCP 服务</strong>
+              <span>一键向 Claude Code、DinTal Claw 或第三方 Agent 暴露受控只读查询与沙箱预演工具集。</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -926,6 +943,7 @@ const credForm = reactive({
 
 const allPermissions: Array<{ id: OSDKPermission; label: string; highRisk?: boolean }> = [
   { id: 'objects:read', label: '读取对象与关联关系' },
+  { id: 'evidence:read', label: '读取逐笔关系的证据引用（需同时授权读取对象）' },
   { id: 'queries:execute', label: '执行确定性函数' },
   { id: 'rules:evaluate', label: '评估规则逻辑' },
   { id: 'actions:validate', label: '行动门禁预演 (VALIDATE_ONLY)' },
@@ -2738,18 +2756,44 @@ onBeforeUnmount(() => {
 }
 
 .empty-hero {
+  flex: 1;
   display: flex;
-  justify-content: center;
-  padding: 48px 16px;
+  flex-direction: column;
   .empty-box {
-    max-width: 480px;
-    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
     background: var(--panel, #fff);
     border: 1px solid var(--line, #e2e8f0);
     border-radius: 14px;
-    padding: 28px 24px;
-    h2 { margin: 0 0 8px; font-size: 18px; }
-    p { margin: 0 0 16px; font-size: 13px; color: var(--muted, #64748b); line-height: 1.55; }
+    padding: 26px 28px;
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0; max-width: 72ch; font-size: 13px; color: var(--muted, #64748b); line-height: 1.55; }
+  }
+  .empty-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .empty-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: auto;
+  }
+  .pillar-card {
+    display: grid;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: 11px;
+    border: 1px solid var(--line, #e2e8f0);
+    background: var(--paper-2, #f8fafc);
+    strong { font-size: 13.5px; }
+    span { font-size: 12px; color: var(--muted, #64748b); line-height: 1.52; }
   }
 }
 

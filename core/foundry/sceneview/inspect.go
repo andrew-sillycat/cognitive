@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"gopkg.in/yaml.v3"
 )
 

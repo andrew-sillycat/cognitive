@@ -119,7 +119,7 @@ func (s *server) handleCopilot(w http.ResponseWriter, r *http.Request) {
 				fail(503, "view_unavailable", "场景视图未启用。")
 				return
 			}
-			scope := sceneview.Scope{Tenant: tenant, Org: org, User: user, Evaluator: sceneEvaluator{s}}
+			scope := sceneview.Scope{Tenant: tenant, Org: org, User: user, Evaluator: sceneEvaluator{server: s}}
 			if realm == "demo" {
 				scope.DemoTenant = s.deps.OSDKDemoTenant
 			}

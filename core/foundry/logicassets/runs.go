@@ -10,7 +10,7 @@ type Active struct {
 	Revision int64  `json:"revision"`
 }
 
-func (s *Store) GetActive(ctx context.Context, space, id string) (*Active, error) {
+func (s *Reader) GetActive(ctx context.Context, space, id string) (*Active, error) {
 	var a Active
 	err := s.db.QueryRowContext(ctx, `SELECT version,revision FROM ontology_logic_active WHERE space_id=? AND id=?`, space, id).Scan(&a.Version, &a.Revision)
 	return &a, err

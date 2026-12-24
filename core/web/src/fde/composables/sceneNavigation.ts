@@ -16,6 +16,60 @@ export function sceneForRecord(query: LocationQuery, base: string, view: SceneVi
   }
 }
 
+export interface SceneActionHandoffSpec {
+  actionId: string
+  parameters?: Record<string, unknown>
+  sourceGraphId?: string
+  sourceRevision?: number
+  sourceScenarioId?: string
+}
+
+export function sanitizeHandoffParameters(params?: Record<string, unknown>): Record<string, string | number | boolean> {
+  const out: Record<string, string | number | boolean> = {}
+  if (!params) return out
+  for (const [k, v] of Object.entries(params)) {
+    if (!k || k === '__proto__' || k === 'constructor' || k === 'prototype') continue
+    if (typeof v === 'string' || typeof v === 'boolean') {
+      out[k] = v
+    } else if (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= Number.MAX_SAFE_INTEGER) {
+      out[k] = Object.is(v, -0) ? 0 : v
+    }
+  }
+  return out
+}
+
+// Contract C2: forward ONLY the published action and scalar parameters to live
+// SceneView preflight. Hypothetical valuation/link shocks are never forwarded.
+export function sceneActionHandoff(
+  query: LocationQuery,
+  catalog: SceneCatalog | undefined,
+  viewId: string | undefined,
+  entity: string,
+  record: string,
+  spec: SceneActionHandoffSpec
+) {
+  if (!catalog || !viewId || !entity || !record || !spec.actionId) return
+  const views = publishedInstanceViews(catalog, entity)
+  const targetView = views.find(v => v.id === viewId)
+  if (!targetView) return
+  const cleanParams = sanitizeHandoffParameters(spec.parameters)
+  return {
+    name: 'CognitiveSceneViewPublished',
+    params: { viewId: targetView.id },
+    query: {
+      ...workspaceQuery(query),
+      base: catalog.base,
+      revision: targetView.published_revision,
+      record,
+      handoffAction: spec.actionId,
+      ...(Object.keys(cleanParams).length ? { handoffParams: JSON.stringify(cleanParams) } : {}),
+      ...(spec.sourceGraphId ? { sourceGraphId: spec.sourceGraphId } : {}),
+      ...(spec.sourceRevision ? { sourceRevision: String(spec.sourceRevision) } : {}),
+      ...(spec.sourceScenarioId ? { sourceScenarioId: spec.sourceScenarioId } : {}),
+    },
+  }
+}
+
 export function sceneEntry(query: LocationQuery, catalog: SceneCatalog | undefined, entity: string, record: string) {
   if (!catalog || !entity || !record) return
   const views = publishedInstanceViews(catalog, entity)

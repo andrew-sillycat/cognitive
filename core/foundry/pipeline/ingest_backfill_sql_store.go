@@ -8,34 +8,22 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // 回填 SQL 持久化自 cognitive/ingest_pipeline_backfill_sql_store.go 迁入 foundry/pipeline。
 
 type SQLPipelineBackfillStore struct {
-	db      *sqlutil.DB
-	dialect string
+	db *sqlutil.DB
 }
 
-func NewSQLPipelineBackfillStore(ctx context.Context, db *sql.DB, dialect string) (*SQLPipelineBackfillStore, error) {
+func NewSQLPipelineBackfillStore(ctx context.Context, db *sql.DB) (*SQLPipelineBackfillStore, error) {
 	if db == nil {
 		return nil, fmt.Errorf("pipeline backfill store: db required")
 	}
-	store := &SQLPipelineBackfillStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
+	store := &SQLPipelineBackfillStore{db: sqlutil.Wrap(db)}
 	var ddl string
-	switch dialect {
-	case PipelineStoreSQLite:
-		ddl = `CREATE TABLE IF NOT EXISTS pipeline_backfill (
-			id TEXT PRIMARY KEY,
-			tenant_id TEXT NOT NULL,
-			backfill_json TEXT NOT NULL,
-			revision INTEGER NOT NULL,
-			created_at TEXT NOT NULL,
-			updated_at TEXT NOT NULL
-		)`
-	case PipelineStorePostgres:
-		ddl = `CREATE TABLE IF NOT EXISTS pipeline_backfill (
+	ddl = `CREATE TABLE IF NOT EXISTS pipeline_backfill (
 			id VARCHAR(191) PRIMARY KEY,
 			tenant_id VARCHAR(191) NOT NULL,
 			backfill_json JSONB NOT NULL,
@@ -43,9 +31,6 @@ func NewSQLPipelineBackfillStore(ctx context.Context, db *sql.DB, dialect string
 			created_at TIMESTAMPTZ NOT NULL,
 			updated_at TIMESTAMPTZ NOT NULL
 		)`
-	default:
-		return nil, fmt.Errorf("pipeline backfill store: unsupported dialect %q", dialect)
-	}
 	if _, err := db.ExecContext(ctx, ddl); err != nil {
 		return nil, fmt.Errorf("pipeline backfill store migrate: %w", err)
 	}

@@ -4,8 +4,8 @@ import (
 	"dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/entityworkbench"
 	"dintal.io/harvest/foundry/snapshot"
-	ontologyoag "dintal.io/ontology/oag"
-	"dintal.io/ontology/schema"
+	ontologyoag "github.com/andrew-sillycat/cognitive/core/ontology/oag"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 type SnapshotProvider = snapshot.Provider

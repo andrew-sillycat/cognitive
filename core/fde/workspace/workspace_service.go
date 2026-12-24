@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	storeworkspace "dintal.io/ontology/store/workspace"
+	storeworkspace "github.com/andrew-sillycat/cognitive/core/ontology/store/workspace"
 	"github.com/google/uuid"
 )
 

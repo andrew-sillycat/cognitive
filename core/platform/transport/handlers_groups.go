@@ -14,7 +14,7 @@ import (
 
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/platform/authn"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // Namespace uses verified identity, never a tenant/organization supplied in JSON

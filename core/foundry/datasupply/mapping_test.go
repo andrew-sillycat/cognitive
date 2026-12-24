@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // memMappingStore 内存实现，验证 MappingService 的校验门 + CRUD 编排，不碰 DB。

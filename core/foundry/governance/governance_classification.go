@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/cluster"
-	"dintal.io/ontology/schema"
-	"dintal.io/ontology/store/sqlutil"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 // GovernanceClassificationStore persists classification runs and human
@@ -137,15 +137,14 @@ func (s *MemGovernanceClassificationStore) ListDecisions(_ context.Context, runI
 // the payload together makes the contract forward compatible while the
 // indexed identity/status fields remain available for operational queries.
 type SQLGovernanceClassificationStore struct {
-	db      *sqlutil.DB
-	dialect string
+	db *sqlutil.DB
 }
 
-func NewSQLGovernanceClassificationStore(ctx context.Context, db *sql.DB, dialect string) (*SQLGovernanceClassificationStore, error) {
+func NewSQLGovernanceClassificationStore(ctx context.Context, db *sql.DB) (*SQLGovernanceClassificationStore, error) {
 	if db == nil {
 		return nil, fmt.Errorf("governance classification: nil database")
 	}
-	s := &SQLGovernanceClassificationStore{db: sqlutil.WrapWithDialect(db, dialect), dialect: dialect}
+	s := &SQLGovernanceClassificationStore{db: sqlutil.Wrap(db)}
 	if err := s.ensureSchema(ctx); err != nil {
 		return nil, err
 	}
@@ -153,7 +152,7 @@ func NewSQLGovernanceClassificationStore(ctx context.Context, db *sql.DB, dialec
 }
 
 func (s *SQLGovernanceClassificationStore) ensureSchema(ctx context.Context) error {
-	// VARCHAR/TEXT are standard across PostgreSQL and SQLite. Avoid
+	// VARCHAR/TEXT are standard across Supabase. Avoid
 	// dialect-specific timestamp functions; the application writes RFC3339.
 	statements := []string{
 		`CREATE TABLE IF NOT EXISTS governance_classification_run (

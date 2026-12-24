@@ -5,7 +5,7 @@ import (
 
 	aipask "dintal.io/harvest/aip/ask"
 	instances "dintal.io/harvest/foundry/instances"
-	pgstore "dintal.io/ontology/store/postgres"
+	pgstore "github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
 )
 
 type ontologyTimelineStore struct {
@@ -58,11 +58,11 @@ func convertTimelineEvidenceRefs(refs []pgstore.TimelineEvidenceRef) []instances
 	return out
 }
 
-type postgresQAIndexAdapter struct {
+type supabaseQAIndexAdapter struct {
 	store *pgstore.QAIndexStore
 }
 
-func (a *postgresQAIndexAdapter) Insert(ctx context.Context, records []aipask.QAIndexRecord) error {
+func (a *supabaseQAIndexAdapter) Insert(ctx context.Context, records []aipask.QAIndexRecord) error {
 	rows := make([]pgstore.QAIndexRecord, 0, len(records))
 	for _, r := range records {
 		rows = append(rows, pgstore.QAIndexRecord{

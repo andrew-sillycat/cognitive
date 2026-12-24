@@ -10,9 +10,9 @@ import (
 	"strings"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/loader"
-	"dintal.io/ontology/modelcheck"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"gopkg.in/yaml.v3"
 )
 
@@ -75,10 +75,11 @@ type PublishRequest struct {
 }
 
 type PublishOutcome struct {
-	Document        *Document
-	PreviousBase    string
-	PreviousVersion string
-	MigratedViews   int
+	Document         *Document
+	PreviousBase     string
+	PreviousVersion  string
+	MigratedViews    int
+	ProvisionedViews []string
 }
 
 func (s *Service) CanPublish() bool {
@@ -517,6 +518,64 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 			})
 		}
 	}
+
+	// 7. Business Blueprints (BA swimlane + compiled materials/rules)
+	origBlueprints := map[string]schema.BlueprintDef{}
+	for _, bp := range base.Blueprints {
+		if bp.ID != "" {
+			origBlueprints[bp.ID] = bp
+		}
+	}
+	curBlueprints := map[string]schema.BlueprintDef{}
+	for _, bp := range next.Blueprints {
+		if bp.ID != "" {
+			curBlueprints[bp.ID] = bp
+		}
+	}
+	bpKeys := map[string]bool{}
+	for k := range origBlueprints {
+		bpKeys[k] = true
+	}
+	for k := range curBlueprints {
+		bpKeys[k] = true
+	}
+	sortedBPs := make([]string, 0, len(bpKeys))
+	for k := range bpKeys {
+		sortedBPs = append(sortedBPs, k)
+	}
+	sort.Strings(sortedBPs)
+	for _, k := range sortedBPs {
+		obp, ohad := origBlueprints[k]
+		cbp, chas := curBlueprints[k]
+		switch {
+		case !ohad && chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "blueprint",
+				Action: "added",
+				Key:    k,
+				Label:  nonempty(cbp.Name, k),
+				Details: []string{fmt.Sprintf("%d 个阶段 · %d 条权责连线 · %d 项供数对账契约",
+					len(cbp.Stages), len(cbp.Edges), len(cbp.SupplyBindings))},
+			})
+		case ohad && !chas:
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "blueprint",
+				Action: "deleted",
+				Key:    k,
+				Label:  nonempty(obp.Name, k),
+			})
+		case ohad && chas && !sameDefinition(obp, cbp):
+			diffs = append(diffs, DraftDiffItem{
+				Kind:   "blueprint",
+				Action: "modified",
+				Key:    k,
+				Label:  nonempty(cbp.Name, k),
+				Details: []string{fmt.Sprintf("更新业务蓝图（%d 个阶段 · %d 条权责连线 · %d 项供数对账契约）",
+					len(cbp.Stages), len(cbp.Edges), len(cbp.SupplyBindings))},
+			})
+		}
+	}
+
 	return append(diffs, templateDiffs(base, next)...)
 }
 
@@ -532,7 +591,7 @@ func (s *Service) Precheck(ctx context.Context, tenant, org, base string, revisi
 }
 
 func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draft) (*PrecheckReport, error) {
-	doc := d.document()
+	doc := s.designDocumentForScope(ctx, d, tenant, org)
 	report := &PrecheckReport{
 		Domain:           d.model.Domain,
 		CurrentVersion:   d.published.Version,
@@ -610,6 +669,30 @@ func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draf
 			Status: "passed",
 			Detail: fmt.Sprintf("已校验 %d 个对象、%d 条关系与 %d 个结构体，主键、基数与双向契约完整", len(doc.Entities), len(doc.Relations), len(doc.Structs)),
 		})
+	}
+
+	// Gate 1b: Business Blueprint four-source supply & governance gate (DataGap == 0)
+	if len(candidate.Blueprints) > 0 {
+		gapCount, gapReasons := s.EvaluateAllBlueprintSupplyGaps(ctx, candidate)
+		if gapCount > 0 {
+			report.Gates = append(report.Gates, PrecheckGate{
+				ID:     "blueprint_supply_gaps",
+				Label:  "业务蓝图四源供数与门禁完整性",
+				Status: "blocked",
+				Detail: fmt.Sprintf("存在 %d 项未消解供数缺口（DataGap），请先在「本体与供数投影」完成接源或槽位绑定：%s", gapCount, strings.Join(gapReasons, "；")),
+			})
+		} else {
+			totalBindings := 0
+			for _, bp := range candidate.Blueprints {
+				totalBindings += len(bp.SupplyBindings)
+			}
+			report.Gates = append(report.Gates, PrecheckGate{
+				ID:     "blueprint_supply_gaps",
+				Label:  "业务蓝图四源供数与门禁完整性",
+				Status: "passed",
+				Detail: fmt.Sprintf("已核验 %d 张业务蓝图、%d 项四源供数与材料收件槽契约，DataGap 清零且异人门禁闭合", len(candidate.Blueprints), totalBindings),
+			})
+		}
 	}
 
 	// Gate 2: Deployment neutrality & credential scan
@@ -776,6 +859,25 @@ func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draf
 			report.WarningCount++
 		}
 	}
+	if len(candidate.Blueprints) > 0 {
+		invalidEdges, unverifiedAI, archDetails := s.EvaluateAllSolutionArchIssues(candidate)
+		if invalidEdges > 0 || unverifiedAI > 0 {
+			report.Gates = append(report.Gates, PrecheckGate{
+				ID:     "solution_arch_validity",
+				Label:  "方案全栈架构连线与 AI 草稿核实",
+				Status: "blocked",
+				Detail: fmt.Sprintf("存在 %d 条非法架构连线、%d 个待核实 AI 节点：%s", invalidEdges, unverifiedAI, strings.Join(archDetails, "；")),
+			})
+			report.BlockingCount++
+		} else {
+			report.Gates = append(report.Gates, PrecheckGate{
+				ID:     "solution_arch_validity",
+				Label:  "方案全栈架构连线与 AI 草稿核实",
+				Status: "passed",
+				Detail: "所有方案全栈架构连线（Edge Validity）与节点状态核验通过，发布后将同步生成可执行场景工作台",
+			})
+		}
+	}
 	report.Ready = doc.Dirty && report.BlockingCount == 0 && s.CanPublish()
 	return report, nil
 }
@@ -845,6 +947,11 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 	prevBase, prevVersion := d.base, d.published.Version
 	pub.SetModel(candidate)
 
+	var provisioned []string
+	if prov, ok := s.views.(SolutionViewProvisioner); ok && strings.TrimSpace(org) != "" && len(candidate.Blueprints) > 0 {
+		provisioned, _ = prov.ProvisionSolutionViews(ctx, tenant, org, candidate)
+	}
+
 	nextDoc, err := s.ReadForScope(ctx, tenant, org)
 	if err != nil {
 		return nil, err
@@ -852,9 +959,10 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 	// Ensure clean slice initialisation if an earlier draft existed on the same target digest.
 	_ = slices.Clone(nextDoc.Entities)
 	return &PublishOutcome{
-		Document:        nextDoc,
-		PreviousBase:    prevBase,
-		PreviousVersion: prevVersion,
-		MigratedViews:   migrated,
+		Document:         nextDoc,
+		PreviousBase:     prevBase,
+		PreviousVersion:  prevVersion,
+		MigratedViews:    migrated,
+		ProvisionedViews: provisioned,
 	}, nil
 }

@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"dintal.io/harvest/foundry/snapshot"
-	"dintal.io/ontology/operational"
-	"dintal.io/ontology/provenance"
-	"dintal.io/ontology/registry"
-	"dintal.io/ontology/schema"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
+	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
 // --- 通用 CRUD Gateway ---
@@ -43,6 +43,8 @@ type ObjectWriteResponse struct {
 
 // RelationWriteRequest 关系写入请求
 type RelationWriteRequest struct {
+	EffectiveFrom time.Time              `json:"effective_from,omitempty"`
+	EffectiveTo   *time.Time             `json:"effective_to,omitempty"`
 	RelationType  string                 `json:"relation_type"`
 	TenantID      string                 `json:"tenant_id"`
 	FromEntityID  string                 `json:"from_entity_id"`
@@ -398,6 +400,9 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 	if relDef == nil {
 		return nil, fmt.Errorf("gateway: relation_type %q not defined", req.RelationType)
 	}
+	if relDef.Mapping != nil && relDef.Mapping.Mode == "backing_object" {
+		return nil, fmt.Errorf("gateway: %q is projected from backing objects", req.RelationType)
+	}
 	if relDef.LinkKind == schema.LinkKindDerivedClue && req.DiscoveryMode != "rule_based" {
 		return nil, fmt.Errorf("gateway: relation_type %q has link_kind=derived_clue and can only be emitted by rule_based engine", req.RelationType)
 	}
@@ -418,6 +423,8 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 
 	// 4. 写入
 	rel := &registry.RelationInstance{
+		EffectiveFrom:  req.EffectiveFrom,
+		EffectiveTo:    req.EffectiveTo,
 		ID:             relID,
 		TenantID:       req.TenantID,
 		FromEntityID:   req.FromEntityID,

@@ -2,16 +2,17 @@ package infrastructure
 
 import (
 	"context"
-	"database/sql"
 	"testing"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/ports"
-	_ "modernc.org/sqlite"
 )
 
 func TestSQLDatasetRepoPersistsProfileAndSupportsVersionFilters(t *testing.T) {
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
+	db, err := testsupabase.Open(t, "")
+
 	if err != nil {
 		t.Fatal(err)
 	}

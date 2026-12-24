@@ -1,9 +1,6 @@
 // Package vecstore 本体语义向量持久化缓存。
 //
-// 设计:向量用 gob 编码存 BLOB,不用 sqlite_vec 扩展(CLAUDE.md 禁止 CGo,
-// sqlite_vec 官方是 C 扩展,纯 Go 绑定拉取受阻)。量小(本体 schema ~230 条),
-// KNN 查询在 Go 内存算余弦(<1ms),无需 ANN 索引。
-//
+// 小型向量缓存经 gob 编码存入 Supabase 的 BYTEA 列。
 // 核心收益:启动时按 model_version 命中缓存则跳过远程 embedding 调用;
 // 本体 reload 时同步刷新(rebuildSemanticVectors 调 PutVectors)。
 package vecstore
@@ -32,7 +29,7 @@ type VecItem struct {
 	Vec  []float64
 }
 
-// Store 向量缓存存储接口。由 sqlite/mysql 各自实现。
+// Store 向量缓存存储接口。由 Supabase 实现。
 type Store interface {
 	// LoadByModel 按 model_version 拉全量向量。空切片=未命中。
 	LoadByModel(ctx context.Context, modelVersion string) ([]VecItem, error)
@@ -42,7 +39,7 @@ type Store interface {
 	DeleteByModel(ctx context.Context, modelVersion string) error
 }
 
-// encodeVec gob 编码 []float64 为 BLOB。
+// encodeVec gob 编码 []float64 为 BYTEA。
 func encodeVec(v []float64) ([]byte, error) {
 	var buf bytes.Buffer
 	if err := gob.NewEncoder(&buf).Encode(v); err != nil {
@@ -51,7 +48,7 @@ func encodeVec(v []float64) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// decodeVec gob 解码 BLOB 为 []float64。
+// decodeVec gob 解码 BYTEA 为 []float64。
 func decodeVec(b []byte) ([]float64, error) {
 	if len(b) == 0 {
 		return nil, nil
