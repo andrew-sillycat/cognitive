@@ -1,0 +1,18 @@
+schema_version: "1.0"
+domain: logic-review
+specs:
+  - id: AC-LOGIC-REVIEW
+    requirement: "FR-L01/02/05/06/07/10: AIP Logic 极简三段块编排、按需调试、L/R 版本对比与一键发布 Function API"
+    acceptance_criteria: "函数目录统一通过新建函数选择 AIP Logic 或 Expression；分值整数精确比较与互斥集合完整性对账成立；缺证、截断与 LLM 集合外幻觉 ID 均阻断放行；L/R 版本对比识别阈值漂移并锁死 Publish；Publish 生成 OSDK Function API 与可选 Skill/MCP 工具绑定"
+    category: unit
+    status: enforced
+    principles: [T01, T02, T03, T06, T09, T10]
+    invariants: [INV-01, INV-04, INV-05, INV-06, INV-08]
+    positive_tests:
+      - web:web/src/fde/components/logic-review/__tests__/studio.test.ts
+      - go:cmd/cognitive:TestOSDKAIPLogicPublishAndExecute
+      - go:cmd/cognitive:TestGeneralAIPLogicBlocksLLMAndPublishGate
+    negative_tests:
+      - web:web/src/fde/components/logic-review/__tests__/studio.test.ts
+      - go:cmd/cognitive:TestOSDKAIPLogicPublishAndExecute
+      - go:cmd/cognitive:TestGeneralAIPLogicBlocksLLMAndPublishGate

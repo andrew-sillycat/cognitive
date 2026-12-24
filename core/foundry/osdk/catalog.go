@@ -123,7 +123,13 @@ type ResolvedApplication struct {
 }
 
 func Ready(def functions.Definition) bool {
-	return def.BindingStatus == "ready" && def.Spec.Deterministic && def.Spec.Mode == "calculation" && def.Implementation.Kind == "expression" && strings.HasPrefix(def.Spec.ImplementationRef, "expr://")
+	if def.BindingStatus != "ready" {
+		return false
+	}
+	if def.Spec.Deterministic && def.Spec.Mode == "calculation" && def.Implementation.Kind == "expression" && strings.HasPrefix(def.Spec.ImplementationRef, "expr://") {
+		return true
+	}
+	return def.Implementation.Kind == "aip_logic" && strings.HasPrefix(def.Spec.ImplementationRef, "aip-logic://") && def.Implementation.LogicGraph != nil
 }
 func ruleInfo(version *logicassets.Version) (Rule, error) {
 	var config struct {
@@ -305,6 +311,21 @@ func (store *Store) resolve(ctx context.Context, ns string, app Application, all
 		}
 		if !item.Ready && !all {
 			missing = append(missing, "function:"+item.ID)
+		}
+		if !all && spec.Mode == "ontology_query" {
+			for _, readScope := range spec.AllowedReads {
+				if !slices.Contains(app.Objects, readScope.ObjectType) {
+					missing = append(missing, "object:"+readScope.ObjectType)
+				}
+				for _, lk := range readScope.Links {
+					hasLink := slices.Contains(app.Links, lk) || slices.ContainsFunc(catalog.Links, func(l Link) bool {
+						return l.Key == lk || l.Forward == lk
+					})
+					if !hasLink {
+						missing = append(missing, "link:"+lk)
+					}
+				}
+			}
 		}
 		catalog.Functions = append(catalog.Functions, item)
 	}

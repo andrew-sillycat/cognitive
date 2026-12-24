@@ -437,6 +437,7 @@
       </section>
 
       <!-- 规则逻辑 (Foundry Rules 三段式工作台) -->
+      <LogicReview v-else-if="LogicReview && activePage === 'logic' && route.query.studio === 'review'" />
       <RuleLogicWorkbench v-else-if="activePage === 'logic'" />
 
       <!-- 行动类型契约编辑器 -->
@@ -452,7 +453,7 @@ import { useEventListener } from '@vueuse/core'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
 import { NButton, NDrawer, NDrawerContent, NInput, NSelect } from 'naive-ui'
 import { setsRequest, type Result as ObjectSetResult } from '../api/objectSets'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   getBusinessMapEntities,
@@ -486,6 +487,9 @@ const definitionPages: BusinessMapPage[] = ['entities', 'relations', 'logic', 'a
 
 const router = useRouter()
 const route = useRoute()
+const LogicReview = import.meta.env.DEV
+  ? defineAsyncComponent(() => import('../components/logic-review/LogicStudio.vue'))
+  : null
 const requestedPage = String(route.query.page || '') as BusinessMapPage
 const activePage = ref<BusinessMapPage>(definitionPages.includes(requestedPage) ? requestedPage : 'overview')
 const overviewSub = ref<'biz' | 'base'>('biz')

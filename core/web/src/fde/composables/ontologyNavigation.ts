@@ -3,14 +3,14 @@ import type { InjectionKey, ShallowRef } from 'vue'
 import type { LocationQuery, RouteLocationNormalizedLoaded } from 'vue-router'
 
 type Category = 'entity' | 'relation' | 'struct'
-export type OntologySection = Category | 'blueprints' | 'shared' | 'interfaces' | 'properties' | 'glossary' | 'groups' | 'overview' | 'logic' | 'actions' | 'functions' | 'journeys'
+export type OntologySection = Category | 'blueprints' | 'shared' | 'interfaces' | 'properties' | 'glossary' | 'groups' | 'overview' | 'logic' | 'actions' | 'functions' | 'skills' | 'journeys'
 
 // The sidebar reflects only the open editor's draft, never a second fetch or cached counts from another model.
 export type DefinitionCounts = Record<Category, number>
 export const definitionCountsKey: InjectionKey<ShallowRef<DefinitionCounts | undefined>> = Symbol('definitionCounts')
 
 // Only show counts reported by the corresponding model or workspace, never inferred from draft field names.
-export type ResourceCounts = Partial<Record<'blueprints' | 'properties' | 'interfaces' | 'shared' | 'glossary' | 'groups' | 'logic' | 'actions' | 'functions' | 'journeys', number>>
+export type ResourceCounts = Partial<Record<'blueprints' | 'properties' | 'interfaces' | 'shared' | 'glossary' | 'groups' | 'logic' | 'actions' | 'functions' | 'skills' | 'journeys', number>>
 export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceCounts')
 
 export interface DraftCountSource {
@@ -76,6 +76,7 @@ const sections: Record<string, OntologySection> = {
   CognitiveOntologyDefinitionLibrary: 'overview',
   CognitiveBusinessMap: 'overview',
   CognitiveFunctions: 'functions',
+  CognitiveOntologySkills: 'skills',
   CognitiveJourneyDefinitions: 'journeys',
   CognitiveEntityWorkbench: 'entity',
   CognitiveCreateEntity: 'entity',

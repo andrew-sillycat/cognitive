@@ -104,6 +104,16 @@ func TestFunctionWorkbenchTypedPersistentWorkflow(t *testing.T) {
 	if got.Outputs["days"] != float64(7) || got.Passed == nil || !*got.Passed || got.Digest == "" {
 		t.Fatalf("test output %s", w.Body.String())
 	}
+	runsResp := request("GET", "/api/cognitive/functions/overdue_days/runs"+scope, nil, 200)
+	var runsList struct {
+		Items []functions.FunctionRunRecord `json:"items"`
+		Total int                           `json:"total"`
+	}
+	if err := json.Unmarshal(runsResp.Body.Bytes(), &runsList); err != nil || runsList.Total < 1 {
+		t.Fatalf("expected persisted run record, got %s (%v)", runsResp.Body.String(), err)
+	}
+	request("DELETE", "/api/cognitive/functions/overdue_days/runs/"+runsList.Items[0].RunID+scope, nil, 204)
+	request("DELETE", "/api/cognitive/functions/overdue_days/runs/"+runsList.Items[0].RunID+scope, nil, 404)
 	test(saved, inputs, map[string]any{"days": 8}, 200)
 	test(saved, map[string]any{"due_date": "2026-10-13"}, nil, 422)
 	test(saved, map[string]any{"due_date": 13, "as_of": "2026-10-20"}, nil, 422)
@@ -330,9 +340,23 @@ func TestFunctionModesAndOntologyReadContracts(t *testing.T) {
 	}
 	published.Spec.Status = "draft"
 	request("PATCH", "/api/cognitive/functions/summarize_project", published, 409)
+	// Immutable published versions cannot be deleted (409 Conflict).
+	sendQuery := func(method, urlPath string, want int) {
+		t.Helper()
+		req := httptest.NewRequest(method, urlPath, nil)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		if rec.Code != want {
+			t.Fatalf("%s %s: %d, want %d: %s", method, urlPath, rec.Code, want, rec.Body.String())
+		}
+	}
+	sendQuery("DELETE", "/api/cognitive/functions/summarize_project"+scope+"&version=1.0.0", 409)
 	published.Spec.Version = "1.1.0"
 	published.Revision = 0
 	request("POST", "/api/cognitive/functions", published, 200)
+	// Draft versions can be deleted cleanly by their owner (204 No Content), then return 404.
+	sendQuery("DELETE", "/api/cognitive/functions/summarize_project"+scope+"&version=1.1.0", 204)
+	sendQuery("GET", "/api/cognitive/functions/summarize_project"+scope+"&version=1.1.0", 404)
 	// A catalog is not fabricated for hosts without ontology snapshots.
 	unbound, err := functions.NewService(ctx, db, nil)
 	if err != nil {

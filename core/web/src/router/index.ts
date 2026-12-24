@@ -56,6 +56,7 @@ const routes: RouteRecordRaw[] = [
       { path: 'ai-orchestration', name: 'CognitiveAiOrchestration', component: () => import('@/fde/views/AiOrchestrationView.vue') },
       { path: 'developer-console', name: 'CognitiveDeveloperConsole', component: () => import('@/fde/views/DeveloperConsoleView.vue') },
       { path: 'ontology/functions', name: 'CognitiveFunctions', component: () => import('@/fde/views/FunctionsView.vue') },
+      { path: 'ontology/skills', name: 'CognitiveOntologySkills', component: () => import('@/fde/views/OntologySkillsView.vue') },
       { path: 'settings/groups', name: 'CognitiveGroups', component: () => import('@/fde/views/GroupsView.vue') },
       {
         path: 'settings',

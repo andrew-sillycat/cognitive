@@ -15,6 +15,7 @@ import (
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/copilot"
+	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/aip/logicruntime"
@@ -58,6 +59,7 @@ type Deps struct {
 	LogicRuntime       *logicruntime.Runtime
 	LogicAssets        *logicassets.Store
 	Functions          *functions.Service
+	FunctionLLM        aipfunction.LLMCompleter
 	Groups             *groups.Service
 	Skeleton           *businessmap.SkeletonService
 	Instance           *instances.InstanceService

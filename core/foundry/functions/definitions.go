@@ -23,20 +23,94 @@ var ErrConflict = errors.New("function revision changed or version already exist
 var namePattern = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_]*$`)
 var versionPattern = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9.-]+)?$`)
 
+type QueryFilterSpec struct {
+	Property string `json:"property"`
+	Operator string `json:"operator"`
+	Value    any    `json:"value"`
+}
+
+type QueryTraversalSpec struct {
+	RelationType string `json:"relation_type"`
+	Direction    string `json:"direction"`
+	TargetType   string `json:"target_type"`
+}
+
+type LogicBlock struct {
+	ID              string               `json:"id"`
+	Kind            string               `json:"kind"`
+	Title           string               `json:"title,omitempty"`
+	OutputVar       string               `json:"output_var"`
+	EntityType      string               `json:"entity_type,omitempty"`
+	IDFromInput     string               `json:"id_from_input,omitempty"`
+	Filters         []QueryFilterSpec    `json:"filters,omitempty"`
+	Traversals      []QueryTraversalSpec `json:"traversals,omitempty"`
+	ExtractFields   []string             `json:"extract_fields,omitempty"`
+	Aggregate       string               `json:"aggregate,omitempty"`
+	MetricField     string               `json:"metric_field,omitempty"`
+	ReturnLimit     int                  `json:"return_limit,omitempty"`
+	FunctionRef     string               `json:"function_ref,omitempty"`
+	FunctionVersion string               `json:"function_version,omitempty"`
+	ArgBindings     map[string]string    `json:"arg_bindings,omitempty"`
+	Expression      string               `json:"expression,omitempty"`
+	ConditionExpr   string               `json:"condition_expr,omitempty"`
+	ThenExpr        string               `json:"then_expr,omitempty"`
+	ElseExpr        string               `json:"else_expr,omitempty"`
+	OverVar         string               `json:"over_var,omitempty"`
+	ItemVar         string               `json:"item_var,omitempty"`
+	FilterExpr      string               `json:"filter_expr,omitempty"`
+	MapExpr         string               `json:"map_expr,omitempty"`
+	ReduceOp        string               `json:"reduce_op,omitempty"`
+	EvidenceLimit   int                  `json:"evidence_span_limit,omitempty"`
+	PinnedModel     string               `json:"pinned_model,omitempty"`
+	SystemPrompt    string               `json:"system_prompt,omitempty"`
+	PromptVars      []string             `json:"task_prompt_variables,omitempty"`
+	EnforceSetIDs   bool                 `json:"enforce_input_set_ids,omitempty"`
+	FallbackExpr    string               `json:"fallback_expr,omitempty"`
+	ThresholdFen    int64                `json:"threshold_fen,omitempty"`
+	Inclusive       bool                 `json:"inclusive,omitempty"`
+}
+
+type LogicGraph struct {
+	Blocks         []LogicBlock      `json:"blocks"`
+	OutputMode     string            `json:"output_mode,omitempty"`
+	OutputBindings map[string]string `json:"output_bindings,omitempty"`
+}
+
+type UnitTestCase struct {
+	ID       string         `json:"id"`
+	Name     string         `json:"name"`
+	Inputs   map[string]any `json:"inputs"`
+	Expected map[string]any `json:"expected"`
+}
+
 type Implementation struct {
-	Kind       string `json:"kind"`
-	Source     string `json:"source"`
-	Body       string `json:"body,omitempty"`
-	EntryPoint string `json:"entry_point"`
-	Reference  string `json:"reference"`
+	Kind       string      `json:"kind"`
+	Source     string      `json:"source"`
+	Body       string      `json:"body,omitempty"`
+	EntryPoint string      `json:"entry_point"`
+	Reference  string      `json:"reference"`
+	LogicGraph *LogicGraph `json:"logic_graph,omitempty"`
 }
 type Definition struct {
 	Spec           schema.FunctionSpec `json:"spec"`
 	Implementation Implementation      `json:"implementation"`
+	UnitTests      []UnitTestCase      `json:"unit_tests,omitempty"`
 	Revision       int64               `json:"revision"`
 	UpdatedAt      string              `json:"updated_at"`
 	BindingStatus  string              `json:"binding_status"`
 }
+
+type FunctionRunRecord struct {
+	RunID      string         `json:"run_id"`
+	FunctionID string         `json:"function_id"`
+	Version    string         `json:"version"`
+	Inputs     map[string]any `json:"inputs"`
+	Outputs    map[string]any `json:"outputs"`
+	Digest     string         `json:"digest"`
+	DurationMS float64        `json:"duration_ms"`
+	CreatedAt  string         `json:"created_at"`
+}
+
 type Service struct {
 	db    *sqlutil.DB
 	model snapshot.Provider
@@ -47,7 +121,25 @@ func NewService(ctx context.Context, db *sql.DB, model snapshot.Provider) (*Serv
 	if err != nil {
 		return nil, err
 	}
+	_, err = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS ontology_function_run(namespace VARCHAR(64) NOT NULL,run_id VARCHAR(80) NOT NULL,function_id VARCHAR(192) NOT NULL,version VARCHAR(80) NOT NULL,inputs TEXT NOT NULL,outputs TEXT NOT NULL,digest VARCHAR(96) NOT NULL,duration_ms DOUBLE PRECISION NOT NULL,created_at VARCHAR(48) NOT NULL,PRIMARY KEY(namespace,run_id))`)
+	if err != nil {
+		return nil, err
+	}
 	return &Service{db: sqlutil.Wrap(db), model: model}, nil
+}
+
+func (s *Service) RawDB() *sql.DB {
+	if s == nil || s.db == nil {
+		return nil
+	}
+	return s.db.Raw()
+}
+
+func (s *Service) CurrentModel() *schema.OntologyModel {
+	if s == nil || s.model == nil {
+		return nil
+	}
+	return s.model.CurrentModel()
 }
 func (s *Service) Get(ctx context.Context, ns, id, version string) (*Definition, error) {
 	return s.GetRevision(ctx, ns, id, version, 0)
@@ -155,6 +247,9 @@ func (s *Service) Validate(ctx context.Context, ns string, d *Definition) error 
 	if err := s.validateOntology(d); err != nil {
 		return err
 	}
+	if f.Inputs == nil {
+		f.Inputs = []schema.FunctionPort{}
+	}
 	if len(f.Inputs) > 32 || len(f.Outputs) < 1 || len(f.Outputs) > 16 {
 		return bad("参数最多 32 个，返回值为 1–16 个")
 	}
@@ -232,9 +327,143 @@ func (s *Service) Validate(ctx context.Context, ns string, d *Definition) error 
 		if d.Implementation.EntryPoint != "" && !namePattern.MatchString(d.Implementation.EntryPoint) {
 			return bad("Python 入口应为函数名称")
 		}
+	case "aip_logic":
+		if err := validateLogicGraph(f, d.Implementation.LogicGraph); err != nil {
+			return err
+		}
+		if err := validateUnitTests(d.UnitTests); err != nil {
+			return err
+		}
+		if scalarPorts(f.Inputs) && scalarPorts(f.Outputs) {
+			f.ImplementationRef = "aip-logic://" + f.ID + "@" + f.Version
+			d.BindingStatus = "ready"
+		}
 	case "registered":
 	default:
 		return bad("未知实现类型")
+	}
+	return nil
+}
+
+func validateUnitTests(cases []UnitTestCase) error {
+	if len(cases) > 64 {
+		return fmt.Errorf("%w: 单元测试数量最多 64 条", ErrInvalid)
+	}
+	seen := map[string]bool{}
+	for _, tc := range cases {
+		id := strings.TrimSpace(tc.ID)
+		if id == "" || len(id) > 64 || seen[id] {
+			return fmt.Errorf("%w: 单元测试标识无效或重复", ErrInvalid)
+		}
+		seen[id] = true
+		if tc.Inputs == nil || tc.Expected == nil {
+			return fmt.Errorf("%w: 单元测试 %s 缺少输入或预期输出", ErrInvalid, id)
+		}
+	}
+	return nil
+}
+
+func validateLogicGraph(f *schema.FunctionSpec, g *LogicGraph) error {
+	bad := func(message string) error { return fmt.Errorf("%w: %s", ErrInvalid, message) }
+	if g == nil || len(g.Blocks) == 0 || len(g.Blocks) > 32 {
+		return bad("AIP Logic 必须包含 1–32 个计算块")
+	}
+	if g.OutputMode != "" && g.OutputMode != "value" && g.OutputMode != "proposed_actions" {
+		return bad("AIP Logic 输出模式无效")
+	}
+	allowedObjects := map[string]bool{}
+	for _, rs := range f.AllowedReads {
+		allowedObjects[rs.ObjectType] = true
+	}
+	seenID := map[string]bool{}
+	seenOut := map[string]bool{}
+	hasQuery := false
+	for i := range g.Blocks {
+		b := &g.Blocks[i]
+		if !namePattern.MatchString(b.ID) || len(b.ID) > 128 || seenID[b.ID] {
+			return bad("逻辑块标识无效或重复")
+		}
+		seenID[b.ID] = true
+		if !namePattern.MatchString(b.OutputVar) || len(b.OutputVar) > 128 || seenOut[b.OutputVar] {
+			return bad("逻辑块输出变量名无效或重复")
+		}
+		seenOut[b.OutputVar] = true
+		switch b.Kind {
+		case "object_query":
+			if f.Mode != "ontology_query" || len(f.AllowedReads) == 0 {
+				return bad("包含对象查询块的函数必须声明 ontology_query 模式与 allowed_reads 读取上限")
+			}
+			if strings.TrimSpace(b.EntityType) == "" || !allowedObjects[b.EntityType] {
+				return bad("对象查询块的 entity_type 必须在 allowed_reads 白名单内: " + b.EntityType)
+			}
+			if b.ReturnLimit == 0 {
+				b.ReturnLimit = 500
+			}
+			if b.ReturnLimit < 1 || b.ReturnLimit > 5000 {
+				return bad("对象查询块返回上限须为 1–5000 条")
+			}
+			switch b.Aggregate {
+			case "", "first", "count", "sum", "max", "min":
+			default:
+				return bad("未知对象查询聚合方式: " + b.Aggregate)
+			}
+			hasQuery = true
+		case "ontology_query":
+			if f.Mode != "ontology_query" || len(f.AllowedReads) == 0 {
+				return bad("包含本体查询块的函数必须声明 ontology_query 模式与 allowed_reads 读取上限")
+			}
+			if b.ReturnLimit == 0 {
+				b.ReturnLimit = 500
+			}
+			if b.ReturnLimit < 1 || b.ReturnLimit > 5000 {
+				return bad("本体查询块返回上限须为 1–5000 条")
+			}
+			hasQuery = true
+		case "call_function":
+			if !namePattern.MatchString(b.FunctionRef) || !versionPattern.MatchString(b.FunctionVersion) {
+				return bad("调用子函数块必须指定合法的 function_ref 与固定 function_version")
+			}
+			if b.FunctionRef == f.ID && b.FunctionVersion == f.Version {
+				return bad("禁止直接自递归调用同一函数版本")
+			}
+		case "use_llm":
+			if f.Mode == "calculation" || f.Deterministic {
+				return bad("确定性纯计算模式禁止包含 Use LLM 推理块")
+			}
+			if b.EvidenceLimit == 0 {
+				b.EvidenceLimit = 20
+			}
+			if b.EvidenceLimit < 1 || b.EvidenceLimit > 200 || len(b.SystemPrompt) > 8000 {
+				return bad("Use LLM 块参数超出安全范围")
+			}
+		case "decision_rule":
+			if b.ThresholdFen < 0 {
+				return bad("裁决阈值不能为负数")
+			}
+		case "expression":
+			expr := strings.TrimSpace(b.Expression)
+			if expr == "" || len(expr) > 8192 || strings.Count(expr, "(") > 128 {
+				return bad("表达式块内容无效或过长")
+			}
+		case "conditional":
+			if strings.TrimSpace(b.ConditionExpr) == "" || strings.TrimSpace(b.ThenExpr) == "" || strings.TrimSpace(b.ElseExpr) == "" {
+				return bad("条件分支块必须完整配置 condition_expr、then_expr 与 else_expr")
+			}
+		case "loop":
+			if !namePattern.MatchString(b.OverVar) || !namePattern.MatchString(b.ItemVar) {
+				return bad("集合循环块必须指定合法的 over_var 与 item_var")
+			}
+			switch b.ReduceOp {
+			case "count", "sum", "max", "min", "any", "all":
+			default:
+				return bad("集合循环块 reduce_op 须为 count/sum/max/min/any/all")
+			}
+		default:
+			return bad("未知逻辑块类型: " + b.Kind)
+		}
+	}
+	if f.Mode == "ontology_query" && !hasQuery {
+		return bad("ontology_query 模式下的 AIP Logic 至少需包含一个查询块 (object_query 或 ontology_query)")
 	}
 	return nil
 }
@@ -353,6 +582,179 @@ func (s *Service) Save(ctx context.Context, ns string, actor groups.Actor, d Def
 		return nil, err
 	}
 	return &d, nil
+}
+
+// Publish freezes a ready draft version as an immutable published Function API revision.
+func (s *Service) Publish(ctx context.Context, ns string, actor groups.Actor, id, version string) (*Definition, error) {
+	if strings.TrimSpace(id) == "" || strings.TrimSpace(version) == "" {
+		return nil, fmt.Errorf("%w: 发布需要指定函数标识与版本号", ErrInvalid)
+	}
+	if actor.ID == "" {
+		return nil, groups.ErrForbidden
+	}
+	current, err := s.Get(ctx, ns, id, version)
+	if err != nil {
+		return nil, err
+	}
+	if !actor.Admin && current.Spec.Owner != actor.ID {
+		return nil, groups.ErrForbidden
+	}
+	if current.BindingStatus != "ready" {
+		return nil, fmt.Errorf("%w: 函数执行器尚未就绪，不可发布为 API", ErrInvalid)
+	}
+	if current.Spec.Status == "published" {
+		return current, nil
+	}
+	next := *current
+	next.Spec.Status = "published"
+	next.Revision = current.Revision + 1
+	next.UpdatedAt = time.Now().UTC().Format(time.RFC3339Nano)
+	payload, err := json.Marshal(next)
+	if err != nil {
+		return nil, err
+	}
+	_, err = s.db.ExecContext(ctx, `INSERT INTO ontology_function_revision(namespace,id,version,revision,payload) VALUES(?,?,?,?,?)`, ns, next.Spec.ID, next.Spec.Version, next.Revision, string(payload))
+	if err != nil {
+		if strings.Contains(strings.ToLower(err.Error()), "unique") || strings.Contains(strings.ToLower(err.Error()), "duplicate") {
+			return nil, ErrConflict
+		}
+		return nil, err
+	}
+	return &next, nil
+}
+
+// Delete removes a draft function version owned by the actor while protecting immutable published versions.
+func (s *Service) Delete(ctx context.Context, ns string, actor groups.Actor, id, version string) error {
+	id = strings.TrimSpace(id)
+	version = strings.TrimSpace(version)
+	if id == "" || version == "" {
+		return fmt.Errorf("%w: 删除草稿需要指定函数标识与版本号", ErrInvalid)
+	}
+	if actor.ID == "" {
+		return groups.ErrForbidden
+	}
+	current, err := s.Get(ctx, ns, id, version)
+	if err != nil {
+		return err
+	}
+	if !actor.Admin && current.Spec.Owner != actor.ID {
+		return groups.ErrForbidden
+	}
+	if current.Spec.Status == "published" {
+		return fmt.Errorf("%w: 已发布的版本化 Function API 不可删除", ErrConflict)
+	}
+	res, err := s.db.ExecContext(ctx, `DELETE FROM ontology_function_revision WHERE namespace=? AND id=? AND version=?`, ns, id, version)
+	if err != nil {
+		return err
+	}
+	affected, err := res.RowsAffected()
+	if err == nil && affected == 0 {
+		return sql.ErrNoRows
+	}
+	return nil
+}
+
+// RecordRun persists a real server-side function evaluation run record.
+func (s *Service) RecordRun(ctx context.Context, ns string, rec FunctionRunRecord) (*FunctionRunRecord, error) {
+	rec.FunctionID = strings.TrimSpace(rec.FunctionID)
+	if rec.FunctionID == "" {
+		return nil, fmt.Errorf("%w: 运行记录缺少函数标识", ErrInvalid)
+	}
+	if strings.TrimSpace(rec.Version) == "" {
+		rec.Version = "draft"
+	}
+	now := time.Now().UTC()
+	if strings.TrimSpace(rec.RunID) == "" {
+		rec.RunID = fmt.Sprintf("RUN-%d", now.UnixNano())
+	}
+	if strings.TrimSpace(rec.CreatedAt) == "" {
+		rec.CreatedAt = now.Format(time.RFC3339Nano)
+	}
+	if rec.Inputs == nil {
+		rec.Inputs = map[string]any{}
+	}
+	if rec.Outputs == nil {
+		rec.Outputs = map[string]any{}
+	}
+	inRaw, err := json.Marshal(rec.Inputs)
+	if err != nil {
+		return nil, err
+	}
+	outRaw, err := json.Marshal(rec.Outputs)
+	if err != nil {
+		return nil, err
+	}
+	_, err = s.db.ExecContext(
+		ctx,
+		`INSERT INTO ontology_function_run(namespace,run_id,function_id,version,inputs,outputs,digest,duration_ms,created_at) VALUES(?,?,?,?,?,?,?,?,?)`,
+		ns,
+		rec.RunID,
+		rec.FunctionID,
+		rec.Version,
+		string(inRaw),
+		string(outRaw),
+		rec.Digest,
+		rec.DurationMS,
+		rec.CreatedAt,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return &rec, nil
+}
+
+// ListRuns returns real persisted execution runs for a function, newest first.
+func (s *Service) ListRuns(ctx context.Context, ns, functionID string) ([]FunctionRunRecord, error) {
+	functionID = strings.TrimSpace(functionID)
+	rows, err := s.db.QueryContext(
+		ctx,
+		`SELECT run_id,function_id,version,inputs,outputs,digest,duration_ms,created_at FROM ontology_function_run WHERE namespace=? AND function_id=? ORDER BY created_at DESC,run_id DESC LIMIT 50`,
+		ns,
+		functionID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []FunctionRunRecord{}
+	for rows.Next() {
+		var rec FunctionRunRecord
+		var inRaw, outRaw string
+		if err := rows.Scan(&rec.RunID, &rec.FunctionID, &rec.Version, &inRaw, &outRaw, &rec.Digest, &rec.DurationMS, &rec.CreatedAt); err != nil {
+			return nil, err
+		}
+		_ = json.Unmarshal([]byte(inRaw), &rec.Inputs)
+		_ = json.Unmarshal([]byte(outRaw), &rec.Outputs)
+		if rec.Inputs == nil {
+			rec.Inputs = map[string]any{}
+		}
+		if rec.Outputs == nil {
+			rec.Outputs = map[string]any{}
+		}
+		out = append(out, rec)
+	}
+	return out, rows.Err()
+}
+
+// DeleteRun removes a single persisted function execution run record.
+func (s *Service) DeleteRun(ctx context.Context, ns string, actor groups.Actor, functionID, runID string) error {
+	if actor.ID == "" {
+		return groups.ErrForbidden
+	}
+	functionID = strings.TrimSpace(functionID)
+	runID = strings.TrimSpace(runID)
+	if functionID == "" || runID == "" {
+		return fmt.Errorf("%w: 删除运行记录需要函数标识与运行号", ErrInvalid)
+	}
+	res, err := s.db.ExecContext(ctx, `DELETE FROM ontology_function_run WHERE namespace=? AND function_id=? AND run_id=?`, ns, functionID, runID)
+	if err != nil {
+		return err
+	}
+	affected, err := res.RowsAffected()
+	if err == nil && affected == 0 {
+		return sql.ErrNoRows
+	}
+	return nil
 }
 
 // ValidateValues enforces built-in scalar types and inline ValidationDef contracts without external ValueType registries.

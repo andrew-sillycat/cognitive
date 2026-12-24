@@ -17,7 +17,8 @@ Cognitive 和尽调中心用 Supabase 保存事实，Claw 单机使用 SQLite，
 |命令|用途|
 |---|---|
 |`make build`、`make run`|在 core 构建和启动服务，产物位于 core/bin|
-|`make check`|产品布局、脚本测试、Go 静态检查、平台测试与构建，独立于行业方案|
+|`make check`|产品布局、测试规格、功能台账、脚本与 Web 单测、Go 静态检查、平台测试与构建；行业验收另跑|
+|`make progress`、`make progress-check`|生成离线进度看板、检查[功能台账](core/docs/engineering/progress/README.md)与变更登记|
 |[分层测试](core/testing/README.md)|`make test-unit`、`make test-contract`、`make test-integration`、`make test-e2e`|
 |`make test-industry`、`make test-localpack`|单独验收行业方案和开发机安装的模型包|
 |`make web`、`make web-check`、`make web-build`|启动前端、检查 Web 类型、构建生产包|
@@ -27,7 +28,7 @@ Cognitive 和尽调中心用 Supabase 保存事实，Claw 单机使用 SQLite，
 |`make insight-check`|运行研究案例，使用合成数据|
 |`make image`|仅以 core 为构建上下文，需本地模型包|
 
-首次安装前端依赖用 `cd core && pnpm install --frozen-lockfile`。直接运行 Go、pnpm、开发脚本或 Compose 时先进入 core。Compose 默认项目名仍为 cognitive，以便沿用原有数据卷。
+`make check` 和进度看板需要完整 Git 历史及前端依赖，首次安装用 `cd core && pnpm install --frozen-lockfile`。直接运行 Go、pnpm、开发脚本或 Compose 时先进入 core。Compose 默认项目名仍为 cognitive，以便沿用原有数据卷。
 
 ## 迁移后的路径
 

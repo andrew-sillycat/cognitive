@@ -1,5 +1,7 @@
 # Cognitive 文档
 
+**工程进度**　[功能台账与变更登记规范](engineering/progress/README.md) · [台账数据](engineering/progress/ledger.json) · `make progress` 生成离线功能树、依赖图和变更记录。
+
 **功能架构**　[各应用设计覆盖情况](architecture/README.md#产品功能架构) · [关系探索评审稿](architecture/业务探索/关系探索/README.md) · [页面技能与全局助手](architecture/09-方案运行时/08-页面技能与全局助手.md) · [后续功能设计模板](architecture/10-工程方法/功能架构设计模板.md)
 
 **当前工程计划**　[本体管理、全局助手与模型能力治理](engineering/2026-12-12-llm-capability-and-kernel-plan.md) · [Copilot 服务接口](../aip/copilot/README.md) · [Palantir AIP 接入与评测调研](../../insight/reports/2026-12-12-Palantir-LLM接入与能力治理.md)

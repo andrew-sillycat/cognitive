@@ -39,7 +39,8 @@ func (s *server) handleFunctions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	permission := "factory:read"
-	if r.Method != "GET" && !(r.Method == "POST" && r.URL.Path == "/api/cognitive/functions/test") {
+	isReadEval := r.Method == "POST" && (r.URL.Path == "/api/cognitive/functions/test" || r.URL.Path == "/api/cognitive/functions/run-tests")
+	if r.Method != "GET" && !isReadEval {
 		permission = "factory:write"
 	}
 	if !factoryPermissionOK(w, r, permission) {
@@ -48,6 +49,17 @@ func (s *server) handleFunctions(w http.ResponseWriter, r *http.Request) {
 	ns, ok := groupNamespace(w, r)
 	if !ok {
 		return
+	}
+	resolveEvalScope := func() aipfunction.EvalScope {
+		tenant := TenantID(r.Context())
+		if s.deps.LocalBrowserDemo && tenant == "" {
+			if s.deps.OSDKDemoTenant != "" {
+				tenant = s.deps.OSDKDemoTenant
+			} else {
+				tenant = s.deps.PilotTenant
+			}
+		}
+		return aipfunction.EvalScope{TenantID: tenant, LLM: s.deps.FunctionLLM}
 	}
 	id := strings.TrimPrefix(strings.TrimPrefix(r.URL.Path, "/api/cognitive/functions"), "/")
 	if id == "catalog" {
@@ -73,15 +85,109 @@ func (s *server) handleFunctions(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "invalid test JSON", 400)
 			return
 		}
-		result, err := aipfunction.TestDefinition(r.Context(), s.deps.Functions, ns, request)
+		result, err := aipfunction.TestDefinitionWithScope(r.Context(), s.deps.Functions, ns, request, resolveEvalScope())
 		if err != nil {
 			functionError(w, err)
 			return
 		}
+		if !result.Paused && strings.TrimSpace(request.Definition.Spec.ID) != "" {
+			_, _ = s.deps.Functions.RecordRun(r.Context(), ns, functions.FunctionRunRecord{
+				FunctionID: request.Definition.Spec.ID,
+				Version:    request.Definition.Spec.Version,
+				Inputs:     request.Inputs,
+				Outputs:    result.Outputs,
+				Digest:     result.Digest,
+				DurationMS: result.DurationMS,
+			})
+		}
 		writeJSON(w, result)
 		return
 	}
-	if strings.Contains(id, "/") {
+	if id == "run-tests" {
+		if r.Method != "POST" {
+			http.Error(w, "method not allowed", 405)
+			return
+		}
+		var request struct {
+			Definition functions.Definition `json:"definition"`
+		}
+		if err := groupJSON(r, &request); err != nil {
+			http.Error(w, "invalid run-tests JSON", 400)
+			return
+		}
+		results, allPassed, err := aipfunction.RunUnitTestSuite(r.Context(), s.deps.Functions, ns, request.Definition, resolveEvalScope())
+		if err != nil {
+			functionError(w, err)
+			return
+		}
+		writeJSON(w, map[string]any{"all_passed": allPassed, "results": results})
+		return
+	}
+	if baseID, subAction, hasSlash := strings.Cut(id, "/"); hasSlash {
+		if subAction == "publish" && r.Method == "POST" && baseID != "" && !strings.Contains(subAction, "/") {
+			var req struct {
+				Version string `json:"version"`
+			}
+			if r.ContentLength != 0 {
+				if err := groupJSON(r, &req); err != nil {
+					http.Error(w, "invalid publish JSON", 400)
+					return
+				}
+			}
+			version := strings.TrimSpace(req.Version)
+			if version == "" {
+				version = strings.TrimSpace(r.URL.Query().Get("version"))
+			}
+			candidate, getErr := s.deps.Functions.Get(r.Context(), ns, baseID, version)
+			if getErr != nil {
+				functionError(w, getErr)
+				return
+			}
+			if len(candidate.UnitTests) > 0 {
+				suiteRes, allPassed, suiteErr := aipfunction.RunUnitTestSuite(r.Context(), s.deps.Functions, ns, *candidate, resolveEvalScope())
+				if suiteErr != nil {
+					functionError(w, suiteErr)
+					return
+				}
+				if !allPassed {
+					failedIDs := []string{}
+					for _, row := range suiteRes {
+						if !row.Passed {
+							failedIDs = append(failedIDs, row.ID)
+						}
+					}
+					writeJSONStatus(w, 422, map[string]any{
+						"message": "服务端单元测试门禁未通过，禁止发布: " + strings.Join(failedIDs, ", "),
+						"results": suiteRes,
+					})
+					return
+				}
+			}
+			published, err := s.deps.Functions.Publish(r.Context(), ns, groupActor(r), baseID, version)
+			if err != nil {
+				functionError(w, err)
+				return
+			}
+			writeJSON(w, published)
+			return
+		}
+		if subAction == "runs" && r.Method == "GET" && baseID != "" {
+			runs, err := s.deps.Functions.ListRuns(r.Context(), ns, baseID)
+			if err != nil {
+				functionError(w, err)
+				return
+			}
+			writeJSON(w, map[string]any{"items": runs, "total": len(runs)})
+			return
+		}
+		if runID, okRun := strings.CutPrefix(subAction, "runs/"); okRun && r.Method == "DELETE" && baseID != "" && runID != "" && !strings.Contains(runID, "/") {
+			if err := s.deps.Functions.DeleteRun(r.Context(), ns, groupActor(r), baseID, runID); err != nil {
+				functionError(w, err)
+				return
+			}
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
 		http.NotFound(w, r)
 		return
 	}
@@ -139,6 +245,16 @@ func (s *server) handleFunctions(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		writeJSON(w, result)
+	case "DELETE":
+		if id == "" {
+			http.Error(w, "invalid route", 400)
+			return
+		}
+		if err := s.deps.Functions.Delete(r.Context(), ns, groupActor(r), id, r.URL.Query().Get("version")); err != nil {
+			functionError(w, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
 	default:
 		http.Error(w, "method not allowed", 405)
 	}

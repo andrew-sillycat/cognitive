@@ -27,7 +27,15 @@ type Runtime struct {
 	Reader      *instances.ScopedReader
 	Logic       *logicruntime.Runtime
 	Operational *operational.Coordinator
+	LLM         function.LLMCompleter
 	key         [32]byte
+}
+
+func (runtime *Runtime) WithLLM(llm function.LLMCompleter) *Runtime {
+	if runtime != nil {
+		runtime.LLM = llm
+	}
+	return runtime
 }
 
 func New(store *scope.Store, reader *instances.ScopedReader, logic *logicruntime.Runtime, coordinator *operational.Coordinator) *Runtime {
@@ -276,7 +284,20 @@ func (session *Session) query(ctx context.Context, id string, params map[string]
 		if err != nil || def.Revision != fn.Revision || !scope.Ready(*def) {
 			return nil, scope.Stale
 		}
-		result, err := function.EvaluateDefinition(ctx, session.Store.Functions, session.Cred.Namespace, *def, params)
+		if def.Spec.Mode == "ontology_query" && !session.Cred.Has("objects:read") {
+			return nil, scope.Denied
+		}
+		allowedLinks := make([]string, 0, len(session.Catalog.Links)*2)
+		for _, lk := range session.Catalog.Links {
+			allowedLinks = append(allowedLinks, lk.Key, lk.Forward)
+		}
+		evalScope := function.EvalScope{
+			TenantID:     session.Cred.Tenant,
+			AllowedTypes: slices.Clone(session.App.Objects),
+			AllowedLinks: allowedLinks,
+			LLM:          session.LLM,
+		}
+		result, err := function.EvaluateDefinitionWithScope(ctx, session.Store.Functions, session.Cred.Namespace, *def, params, evalScope)
 		if err != nil {
 			return nil, scope.Invalid("函数参数或输出不符合契约")
 		}

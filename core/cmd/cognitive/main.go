@@ -26,6 +26,7 @@ import (
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/copilot"
+	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/graph"
 	"dintal.io/harvest/aip/intent"
 	"dintal.io/harvest/aip/km"
@@ -654,9 +655,14 @@ func main() {
 	if err != nil {
 		log.Fatalf("OSDK repository: %v", err)
 	}
-	osdkRuntime := aiposdk.New(osdkStore, instances.NewScopedReader(db), logicRuntime, operationalCoordinator)
+	var fnLLM aipfunction.LLMCompleter
+	if chatClient != nil {
+		fnLLM = openAILogicCompleter{base: chatClient}
+	}
+	osdkRuntime := aiposdk.New(osdkStore, instances.NewScopedReader(db), logicRuntime, operationalCoordinator).WithLLM(fnLLM)
 	cognitiveHandler := transport.NewHandler(transport.Deps{
 		OSDK:               osdkRuntime,
+		FunctionLLM:        fnLLM,
 		OSDKDemoTenant:     *demoTenant,
 		Skeleton:           businessmap.NewSkeletonService(snap, oagClient),
 		Instance:           instances.NewInstanceService(snap, oagClient),
@@ -880,6 +886,30 @@ func envOr(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+type openAILogicCompleter struct {
+	base reasoning.ChatClient
+}
+
+func (c openAILogicCompleter) CompleteLogicPrompt(ctx context.Context, model, systemPrompt, userPrompt string) (string, error) {
+	if c.base == nil {
+		return "", fmt.Errorf("llm client not configured")
+	}
+	if oai, ok := c.base.(*reasoning.OpenAIChatClient); ok && oai != nil {
+		clone := *oai
+		if m := strings.TrimSpace(model); m != "" {
+			clone.Model = m
+		}
+		if sys := strings.TrimSpace(systemPrompt); sys != "" {
+			clone.SystemPrompt = sys
+		}
+		return clone.Chat(ctx, userPrompt)
+	}
+	if sys := strings.TrimSpace(systemPrompt); sys != "" {
+		return c.base.Chat(ctx, sys+"\n\n"+userPrompt)
+	}
+	return c.base.Chat(ctx, userPrompt)
 }
 
 func resolveRuntimeDir(configured string) string {

@@ -161,5 +161,9 @@ describe('Solution Designer & Ontology Management left-rail directory isolation'
       ontologySection({ name: 'CognitiveBusinessMap', query: { page: 'actions' } } as unknown as RouteLocationNormalizedLoaded),
       'actions',
     )
+    assert.equal(
+      ontologySection({ name: 'CognitiveOntologySkills', query: {} } as unknown as RouteLocationNormalizedLoaded),
+      'skills',
+    )
   })
 })

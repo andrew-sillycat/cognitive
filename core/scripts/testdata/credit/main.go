@@ -759,15 +759,78 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 				Body: "    # 受限遍历 AllowedReads 声明的 Organization.external_guarantee 关联边\n    return 0",
 			},
 		},
+		{
+			Spec: schema.FunctionSpec{
+				DefinitionEnvelope: schema.DefinitionEnvelope{
+					ID:          "guarantee_review",
+					Name:        "关联担保复核",
+					Version:     "1.2.0",
+					Description: "核查主体共同控制关系与对外担保合同台账，输出复核结论、完整度、敞口金额及证据引用。",
+				},
+				Mode:            "ontology_query",
+				OntologyVersion: "2.1.0",
+				Deterministic:   false,
+				AllowedReads: []schema.FunctionReadScope{
+					{
+						ObjectType: "Organization",
+						Properties: []string{"credit_code", "legal_name", "net_assets_fen"},
+						Links:      []string{"actual_control", "external_guarantee"},
+					},
+				},
+				Inputs: []schema.FunctionPort{
+					{Kind: "value", Name: "subject_id", Type: "string", Required: true},
+					{Kind: "value", Name: "as_of", Type: "date", Required: true},
+				},
+				Outputs: []schema.FunctionPort{
+					{Kind: "value", Name: "decision_code", Type: "string", Required: true},
+					{Kind: "value", Name: "decision_label", Type: "string", Required: true},
+					{Kind: "value", Name: "coverage", Type: "string", Required: true},
+					{Kind: "value", Name: "total_guarantee_fen", Type: "money_fen", TermRef: "对外担保敞口", Required: true},
+					{Kind: "value", Name: "review_hit_count", Type: "integer", Required: true},
+					{Kind: "value", Name: "gap_count", Type: "integer", Required: true},
+					{Kind: "value", Name: "evidence_summary", Type: "string", Required: true},
+				},
+			},
+			Implementation: functions.Implementation{
+				Kind: "aip_logic",
+				LogicGraph: &functions.LogicGraph{
+					OutputMode: "value",
+					Blocks: []functions.LogicBlock{
+						{ID: "query_guarantees", Kind: "ontology_query", Title: "查询实控人与担保台账", OutputVar: "guarantees", ReturnLimit: 500},
+						{ID: "review_analysis", Kind: "use_llm", Title: "受控条款抽取", OutputVar: "clause_signals", PinnedModel: "Qwen-3.8-Max", EvidenceLimit: 20, EnforceSetIDs: false, SystemPrompt: "仅从已核实担保合同提取连带责任与反担保条款。"},
+						{ID: "review_decision", Kind: "decision_rule", Title: "关联担保复核裁决", OutputVar: "review_result", ThresholdFen: 100000000, Inclusive: true},
+					},
+				},
+			},
+			UnitTests: []functions.UnitTestCase{
+				{
+					ID:       "UT01",
+					Name:     "青川制造 (ORG-A) 同控关联担保命中复核",
+					Inputs:   map[string]any{"subject_id": "ORG-A", "as_of": "2026-12-24"},
+					Expected: map[string]any{"decision_code": "review", "total_guarantee_fen": int64(4800000000), "review_hit_count": int64(2), "gap_count": int64(0)},
+				},
+				{
+					ID:       "UT02",
+					Name:     "星桥供应链 (ORG-C) 无实控关系未命中",
+					Inputs:   map[string]any{"subject_id": "ORG-C", "as_of": "2026-12-24"},
+					Expected: map[string]any{"decision_code": "clear_in_scope", "review_hit_count": int64(0)},
+				},
+			},
+		},
 	}
 	var savedLtv *functions.Definition
+	localDevActor := groups.Actor{ID: "local-developer", Admin: true}
 	for _, fd := range fnDefs {
-		saved, saveErr := fnSvc.Save(ctx, ns, actor, fd, true)
+		saveActor := actor
+		if fd.Spec.ID == "guarantee_review" {
+			saveActor = localDevActor
+		}
+		saved, saveErr := fnSvc.Save(ctx, ns, saveActor, fd, true)
 		check(saveErr)
 		if saved.Spec.ID == "calc_collateral_ltv_bps" {
 			savedLtv = saved
 		}
-		_, saveErr = fnSvc.Save(ctx, creditScope.Namespace(), actor, fd, true)
+		_, saveErr = fnSvc.Save(ctx, creditScope.Namespace(), saveActor, fd, true)
 		check(saveErr)
 	}
 	testRes, err := aipfunction.TestDefinition(ctx, fnSvc, ns, aipfunction.TestRequest{

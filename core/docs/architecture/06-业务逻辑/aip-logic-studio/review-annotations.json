@@ -1,0 +1,9 @@
+{
+  "schemaVersion":"1.0","featureVersion":"0.1.0",
+  "annotations":[
+    {"id":"NOTE-L01","route":"/cognitive/business-map?page=logic&studio=review","anchor":"[data-review-id='design']","placement":"top-left","title":"逻辑设计","requirementIds":["FR-L01","FR-L02","FR-L03","FR-L04"]},
+    {"id":"NOTE-L02","route":"/cognitive/business-map?page=logic&studio=review","anchor":"[data-review-id='tests']","placement":"top-left","title":"调测与验收","requirementIds":["FR-L05","FR-L06","FR-L07"]},
+    {"id":"NOTE-L03","route":"/cognitive/business-map?page=logic&studio=review","anchor":"[data-review-id='runs']","placement":"top-left","title":"审计与重放","requirementIds":["FR-L08","FR-L09"]},
+    {"id":"NOTE-L04","route":"/cognitive/business-map?page=logic&studio=review","anchor":"[data-review-id='deploy']","placement":"top-left","title":"发布与回退","requirementIds":["FR-L10","FR-L11","FR-L12"]}
+  ]
+}

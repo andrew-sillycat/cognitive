@@ -28,10 +28,12 @@ type RunRequest struct {
 }
 
 type RunResponse struct {
-	FunctionID        string         `json:"function_id"`
-	Outputs           map[string]any `json:"outputs"`
-	ImplementationRef string         `json:"implementation_ref,omitempty"`
-	Deterministic     bool           `json:"deterministic"`
+	FunctionID        string           `json:"function_id"`
+	Outputs           map[string]any   `json:"outputs"`
+	ImplementationRef string           `json:"implementation_ref,omitempty"`
+	Deterministic     bool             `json:"deterministic"`
+	Steps             []BlockStepTrace `json:"steps,omitempty"`
+	Paused            bool             `json:"paused,omitempty"`
 }
 
 func NewRuntime(snapshot ModelProvider) *Runtime { return &Runtime{snapshot: snapshot} }

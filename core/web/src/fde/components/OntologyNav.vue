@@ -100,6 +100,8 @@ const items = computed<Item[]>(() => {
       icon: 'M14 2 4 14h7l-1 8 10-12h-7Z' },
     { id: 'functions', label: '函数', term: 'Functions', route: 'CognitiveFunctions', query: context, count: resources.functions,
       icon: 'M14 4c-3-2-5 0-5.5 3L6 18c-.5 3-2 4-4 3M4 11h8M14 12l7 8M21 12l-7 8' },
+    { id: 'skills', label: '智能体技能', term: 'Skills', route: 'CognitiveOntologySkills', query: context, count: resources.skills,
+      icon: 'M12 3a4 4 0 0 1 4 4v1h2a2 2 0 0 1 2 2v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7a2 2 0 0 1 2-2h2V7a4 4 0 0 1 4-4Zm-3 9h.01M15 12h.01M9.5 16c1.5 1 3.5 1 5 0' },
     { id: 'journeys', label: '智能体旅程', term: 'Agent Journeys', route: 'CognitiveJourneyDefinitions', query: context, count: resources.journeys,
       icon: 'M6 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM18 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM8.5 4.5H16a3.75 3.75 0 0 1 0 7.5H8a3.75 3.75 0 0 0 0 7.5h7.5' },
     { id: 'glossary', label: '术语词典', term: 'Glossary', route: 'CognitiveGlossary', query: context, count: resources.glossary, divider: true,

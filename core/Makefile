@@ -78,7 +78,17 @@ test-specs-report:
 test-specs-test:
 	python3 scripts/test_check_test_specs.py
 
-check: layout layout-test archive-test test-specs test-specs-test web-test vet test build
+.PHONY: progress progress-check progress-test
+progress:
+	node docs/engineering/progress/build.mjs $(ARGS)
+
+progress-check:
+	node docs/engineering/progress/build.mjs --check
+
+progress-test:
+	node --test docs/engineering/progress/build.test.mjs
+
+check: layout layout-test archive-test test-specs test-specs-test progress-check progress-test web-test vet test build
 
 .PHONY: test-dsh
 test-dsh:

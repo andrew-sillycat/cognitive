@@ -16,6 +16,7 @@ import (
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 
 	"dintal.io/harvest/aip/logicruntime"
+	"dintal.io/harvest/aip/reasoning"
 	runtime "dintal.io/harvest/aip/osdk"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/groups"
@@ -336,4 +337,437 @@ func TestOSDKCredit(t *testing.T) {
 	send("GET", orgs, demoTok, "", "", 401, "OSDK_UNAUTHORIZED")
 	send("DELETE", appPath, "", "", "", 200, "true")
 	send("GET", orgs, token, "", "", 401, "OSDK_UNAUTHORIZED")
+}
+
+func TestOSDKAIPLogicPublishAndExecute(t *testing.T) {
+	ctx := t.Context()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
+	cmd.Dir = "../.."
+	dsn := testsupabase.DSN(t, "credit_aip_logic")
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir(), "COGNITIVE_FIXTURE_DB_URL="+dsn)
+	cmd.Stderr = os.Stderr
+	raw, err := cmd.Output()
+	must(err)
+	dir := strings.TrimSpace(string(raw))
+	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
+	must(err)
+	snap := snapshot.NewLive(model)
+	db, err := supabase.Open(ctx, dsn)
+	must(err)
+	defer db.Close()
+	fn, err := functions.NewService(ctx, db, snap)
+	must(err)
+	rules, err := logicassets.NewStore(ctx, db)
+	must(err)
+	store, err := osdk.NewStore(ctx, db, snap, fn, rules)
+	must(err)
+	logic := &logicruntime.Runtime{Store: rules}
+	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
+	service := runtime.New(store, instances.NewScopedReader(db), logic, ops)
+	control := transport.NewHandler(transport.Deps{
+		Functions:        fn,
+		OSDK:             service,
+		OSDKDemoTenant:   "synthetic-credit",
+		LocalBrowserDemo: true,
+	})
+	handler := splitOSDK(control, transport.NewOSDKHandler(service))
+
+	send := func(method, path, token, body string, want int, contains string) string {
+		t.Helper()
+		req := httptest.NewRequest(method, path, strings.NewReader(body))
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, req)
+		text := w.Body.String()
+		if w.Code != want || !strings.Contains(text, contains) {
+			t.Fatalf("%s %s: expected %d containing %q; got %d %.1000s", method, path, want, contains, w.Code, text)
+		}
+		return text
+	}
+
+	// 1. Author & test new AIP Logic Function version v1.3.0 against real tenant facts
+	draftPayload := `{
+		"spec": {
+			"id": "guarantee_review",
+			"name": "关联担保复核",
+			"version": "1.3.0",
+			"description": "核查共同控制关系与对外担保台账并输出复核结论",
+			"mode": "ontology_query",
+			"ontology_version": "2.1.0",
+			"deterministic": false,
+			"allowed_reads": [{
+				"object_type": "Organization",
+				"properties": ["credit_code", "legal_name", "net_assets_fen"],
+				"links": ["actual_control", "external_guarantee"]
+			}],
+			"inputs": [
+				{"kind": "value", "name": "subject_id", "type": "string", "required": true},
+				{"kind": "value", "name": "as_of", "type": "date", "required": true}
+			],
+			"outputs": [
+				{"kind": "value", "name": "decision_code", "type": "string", "required": true},
+				{"kind": "value", "name": "decision_label", "type": "string", "required": true},
+				{"kind": "value", "name": "coverage", "type": "string", "required": true},
+				{"kind": "value", "name": "total_guarantee_fen", "type": "money_fen", "required": true},
+				{"kind": "value", "name": "review_hit_count", "type": "integer", "required": true},
+				{"kind": "value", "name": "gap_count", "type": "integer", "required": true},
+				{"kind": "value", "name": "evidence_summary", "type": "string", "required": true}
+			]
+		},
+		"implementation": {
+			"kind": "aip_logic",
+			"source": "",
+			"entry_point": "",
+			"reference": "",
+			"logic_graph": {
+				"output_mode": "value",
+				"blocks": [
+					{"id": "query_guarantees", "kind": "ontology_query", "output_var": "guarantees", "return_limit": 500},
+					{"id": "review_analysis", "kind": "use_llm", "output_var": "clause_signals", "pinned_model": "Qwen-3.8-Max", "evidence_span_limit": 20, "enforce_input_set_ids": true},
+					{"id": "review_decision", "kind": "decision_rule", "output_var": "review_result", "threshold_fen": 100000000, "inclusive": true}
+				]
+			}
+		}
+	}`
+	createdRaw := send("POST", "/api/cognitive/functions", "", draftPayload, 200, `"binding_status":"ready"`)
+	send("POST", "/api/cognitive/functions/test", "", `{"definition":`+createdRaw+`,"inputs":{"subject_id":"ORG-A","as_of":"2026-12-24"}}`, 200, `"total_guarantee_fen":4800000000`)
+
+	// 2. Publish immutable Function API v1.3.0 and verify subsequent PATCH is rejected with 409
+	pubRaw := send("POST", "/api/cognitive/functions/guarantee_review/publish", "", `{"version":"1.3.0"}`, 200, `"status":"published"`)
+	var pubDef functions.Definition
+	must(json.Unmarshal([]byte(pubRaw), &pubDef))
+	pubDef.Spec.Status = "draft"
+	patchBody, _ := json.Marshal(pubDef)
+	send("PATCH", "/api/cognitive/functions/guarantee_review", "", string(patchBody), 409, "function revision changed or version already exists")
+
+	// 3. Closure check: OSDK App missing required link ("actual_control") cannot bind guarantee_review@1.3.0
+	const appPath = "/api/cognitive/osdk/apps/APP_CREDIT_DD_OSDK"
+	var app osdk.Application
+	must(json.Unmarshal([]byte(send("GET", appPath, "", "", 200, "APP_CREDIT_DD_OSDK")), &app))
+	badApp := app
+	badApp.Links = []string{"credit_obligation", "facility_mitigation", "guarantee"}
+	badApp.Functions = append(slices.Clone(app.Functions), osdk.Ref{ID: "guarantee_review", Version: "1.3.0", Revision: pubDef.Revision})
+	badJSON, _ := json.Marshal(badApp)
+	send("PUT", appPath, "", string(badJSON), 422, "link:actual_control")
+
+	// 4. Authorize guarantee_review@1.3.0 on APP_CREDIT_DD_OSDK
+	app.Functions = append(app.Functions, osdk.Ref{ID: "guarantee_review", Version: "1.3.0", Revision: pubDef.Revision})
+	app.MCP = true
+	goodJSON, _ := json.Marshal(app)
+	send("PUT", appPath, "", string(goodJSON), 200, "guarantee_review")
+
+	// 5. Issue OSDK Bearer tokens and verify REST v2 Gateway + Ontology MCP Gateway execution
+	var credFull, credNoObj struct{ Token string }
+	must(json.Unmarshal([]byte(send("POST", appPath+"/credentials", "", `{"name":"full","permissions":["objects:read","queries:execute","mcp:connect"],"expiresInHours":1}`, 201, "osdk_")), &credFull))
+	must(json.Unmarshal([]byte(send("POST", appPath+"/credentials", "", `{"name":"no-obj","permissions":["queries:execute"],"expiresInHours":1}`, 201, "osdk_")), &credNoObj))
+
+	const execURL = "/api/osdk/v2/ontologies/njcb_corporate_credit_dd/queries/guarantee_review/execute"
+	// Missing objects:read permission is blocked even if queries:execute is granted
+	send("POST", execURL, credNoObj.Token, `{"parameters":{"subject_id":"ORG-A","as_of":"2026-12-24"}}`, 403, "OSDK_SCOPE_DENIED")
+	// ORG-A (controlled by PER-A, 4800 万元 total guarantees) -> decision_code=review
+	send("POST", execURL, credFull.Token, `{"parameters":{"subject_id":"ORG-A","as_of":"2026-12-24"}}`, 200, `"decision_code":"review"`)
+	send("POST", execURL, credFull.Token, `{"parameters":{"subject_id":"ORG-A","as_of":"2026-12-24"}}`, 200, `"total_guarantee_fen":4800000000`)
+	// ORG-C (no actual_control edge on ORG-C) -> decision_code=clear_in_scope
+	send("POST", execURL, credFull.Token, `{"parameters":{"subject_id":"ORG-C","as_of":"2026-12-24"}}`, 200, `"decision_code":"clear_in_scope"`)
+	// Non-existent / out-of-scope organization fails closed
+	send("POST", execURL, credFull.Token, `{"parameters":{"subject_id":"ORG-UNKNOWN","as_of":"2026-12-24"}}`, 400, "OSDK_INVALID_ARGUMENT")
+
+	// Ontology MCP tools/list & tools/call query_guarantee_review
+	const mcpURL = "/api/osdk/v2/apps/APP_CREDIT_DD_OSDK/mcp"
+	send("POST", mcpURL, credFull.Token, `{"jsonrpc":"2.0","method":"tools/list","id":1}`, 200, "query_guarantee_review")
+	send("POST", mcpURL, credFull.Token, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"query_guarantee_review","arguments":{"subject_id":"ORG-A","as_of":"2026-12-24"}},"id":2}`, 200, `"decision_code\":\"review\"`)
+}
+
+func TestGeneralAIPLogicBlocksLLMAndPublishGate(t *testing.T) {
+	ctx := t.Context()
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Real HTTP mock OpenAI-compatible LLM server for Use LLM block verification
+	llmServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/chat/completions" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"choices":[{"message":{"content":"{\"value\":\"已核对M56评估底稿与一顺位抵押\"}"}}]}`))
+	}))
+	defer llmServer.Close()
+
+	chatClient := &reasoning.OpenAIChatClient{
+		BaseURL: llmServer.URL + "/v1",
+		APIKey:  "test-key",
+		Model:   "Qwen-3.8-Max",
+	}
+	fnLLM := openAILogicCompleter{base: chatClient}
+
+	cmd := exec.CommandContext(ctx, "go", "run", "./scripts/testdata/credit")
+	cmd.Dir = "../.."
+	dsn := testsupabase.DSN(t, "credit_general_logic")
+	cmd.Env = append(os.Environ(), "TMPDIR="+t.TempDir(), "COGNITIVE_FIXTURE_DB_URL="+dsn)
+	cmd.Stderr = os.Stderr
+	raw, err := cmd.Output()
+	must(err)
+	dir := strings.TrimSpace(string(raw))
+	model, err := loader.LoadYAML(filepath.Join(dir, "ontology.yaml"))
+	must(err)
+	snap := snapshot.NewLive(model)
+	db, err := supabase.Open(ctx, dsn)
+	must(err)
+	defer db.Close()
+	fn, err := functions.NewService(ctx, db, snap)
+	must(err)
+	rules, err := logicassets.NewStore(ctx, db)
+	must(err)
+	store, err := osdk.NewStore(ctx, db, snap, fn, rules)
+	must(err)
+	logic := &logicruntime.Runtime{Store: rules}
+	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), nil)
+	service := runtime.New(store, instances.NewScopedReader(db), logic, ops).WithLLM(fnLLM)
+	control := transport.NewHandler(transport.Deps{
+		Functions:        fn,
+		FunctionLLM:      fnLLM,
+		OSDK:             service,
+		OSDKDemoTenant:   "synthetic-credit",
+		LocalBrowserDemo: true,
+	})
+	handler := splitOSDK(control, transport.NewOSDKHandler(service))
+
+	send := func(method, path, token, body string, want int, contains string) string {
+		t.Helper()
+		req := httptest.NewRequest(method, path, strings.NewReader(body))
+		if token != "" {
+			req.Header.Set("Authorization", "Bearer "+token)
+		}
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, req)
+		text := w.Body.String()
+		if w.Code != want || !strings.Contains(text, contains) {
+			t.Fatalf("%s %s: expected %d containing %q; got %d %.1000s", method, path, want, contains, w.Code, text)
+		}
+		return text
+	}
+
+	// Brand-new non-guarantee function using object_query + loop + call_function + use_llm + conditional + expression
+	buildCollateralFn := func(expectedLtv int) string {
+		payload := map[string]any{
+			"spec": map[string]any{
+				"id":               "collateral_ltv_check",
+				"name":             "押品抵质押率与集团净资产核查",
+				"version":          "1.0.0",
+				"description":      "通用多块编排：查询融资项与押品、调用抵质押率子函数、汇总集团净资产、调大模型生成摘要并按条件分支裁决",
+				"mode":             "ontology_query",
+				"ontology_version": "2.1.0",
+				"deterministic":    false,
+				"allowed_reads": []map[string]any{
+					{"object_type": "CreditFacility", "properties": []string{"exposure_amount_fen", "nominal_amount_fen", "margin_ratio_bps"}},
+					{"object_type": "CollateralAsset", "properties": []string{"appraised_value_fen", "discount_cap_bps", "lien_rank"}},
+					{"object_type": "Organization", "properties": []string{"net_assets_fen", "is_lgfv"}},
+				},
+				"inputs": []map[string]any{
+					{"kind": "value", "name": "facility_id", "type": "string", "required": true},
+					{"kind": "value", "name": "collateral_id", "type": "string", "required": true},
+				},
+				"outputs": []map[string]any{
+					{"kind": "value", "name": "ltv_bps", "type": "rate_bps", "required": true},
+					{"kind": "value", "name": "risk_verdict", "type": "string", "required": true},
+					{"kind": "value", "name": "strong_org_assets_fen", "type": "money_fen", "required": true},
+					{"kind": "value", "name": "llm_summary", "type": "string", "required": true},
+				},
+			},
+			"implementation": map[string]any{
+				"kind": "aip_logic",
+				"logic_graph": map[string]any{
+					"output_mode": "value",
+					"output_bindings": map[string]string{
+						"ltv_bps":               "ltv_bps",
+						"risk_verdict":          "risk_verdict",
+						"strong_org_assets_fen": "strong_org_assets_fen",
+						"llm_summary":           "llm_note",
+					},
+					"blocks": []map[string]any{
+						{
+							"id":             "q_facility",
+							"kind":           "object_query",
+							"title":          "读取融资敞口",
+							"entity_type":    "CreditFacility",
+							"id_from_input":  "facility_id",
+							"extract_fields": []string{"exposure_amount_fen"},
+							"output_var":     "facility_row",
+						},
+						{
+							"id":             "q_collateral",
+							"kind":           "object_query",
+							"title":          "读取押品估值",
+							"entity_type":    "CollateralAsset",
+							"id_from_input":  "collateral_id",
+							"extract_fields": []string{"appraised_value_fen", "lien_rank"},
+							"output_var":     "collateral_row",
+						},
+						{
+							"id":               "calc_ltv",
+							"kind":             "call_function",
+							"title":            "调用抵质押率标准函数",
+							"function_ref":     "calc_collateral_ltv_bps",
+							"function_version": "1.0.0",
+							"arg_bindings": map[string]string{
+								"exposure_amount_fen": "exposure_amount_fen",
+								"appraised_value_fen": "appraised_value_fen",
+							},
+							"output_var": "ltv_bps",
+						},
+						{
+							"id":          "q_orgs",
+							"kind":        "object_query",
+							"title":       "查询全部主体净资产集合",
+							"entity_type": "Organization",
+							"aggregate":   "count",
+							"output_var":  "org_set",
+						},
+						{
+							"id":          "loop_strong_orgs",
+							"kind":        "loop",
+							"title":       "循环汇总净资产 >= 2000万 的主体",
+							"over_var":    "org_set",
+							"item_var":    "org",
+							"filter_expr": "org_net_assets_fen >= 2000000000",
+							"map_expr":    "org_net_assets_fen",
+							"reduce_op":   "sum",
+							"output_var":  "strong_org_assets_fen",
+						},
+						{
+							"id":                    "llm_audit_note",
+							"kind":                  "use_llm",
+							"title":                 "受控推理生成核查说明",
+							"pinned_model":          "Qwen-3.8-Max",
+							"system_prompt":         "输出 JSON 格式核查备注",
+							"task_prompt_variables": []string{"ltv_bps", "lien_rank"},
+							"fallback_expr":         "'离线确定性备注'",
+							"output_var":            "llm_note",
+						},
+						{
+							"id":             "branch_verdict",
+							"kind":           "conditional",
+							"title":          "抵质押率 70% 红线分流",
+							"condition_expr": "ltv_bps > 7000",
+							"then_expr":      "'需追加保证金'",
+							"else_expr":      "'抵质押率合规'",
+							"output_var":     "risk_verdict",
+						},
+					},
+				},
+			},
+			"unit_tests": []map[string]any{
+				{
+					"id":       "UT_LTV_01",
+					"name":     "FIN-A 与一号厂房 ASSET-A 抵质押率 7500 bps 超限分流",
+					"inputs":   map[string]any{"facility_id": "FIN-A", "collateral_id": "ASSET-A"},
+					"expected": map[string]any{"ltv_bps": expectedLtv, "risk_verdict": "需追加保证金", "strong_org_assets_fen": 11700000000},
+				},
+			},
+		}
+		b, _ := json.Marshal(payload)
+		return string(b)
+	}
+
+	// 1. Save with intentionally wrong expected LTV (5000 vs actual 7500) -> Server Publish Gate MUST reject with 422!
+	draftBadTest := send("POST", "/api/cognitive/functions", "", buildCollateralFn(5000), 200, `"binding_status":"ready"`)
+	// Verify breakpoint pause (max_steps=2) returns real 7-block trace with 2 completed & 5 waiting
+	send("POST", "/api/cognitive/functions/test", "", `{"definition":`+draftBadTest+`,"inputs":{"facility_id":"FIN-A","collateral_id":"ASSET-A"},"max_steps":2}`, 200, `"paused":true`)
+	// Server-side Publish gate blocks release when UT_LTV_01 fails!
+	send("POST", "/api/cognitive/functions/collateral_ltv_check/publish", "", `{"version":"1.0.0"}`, 422, "UT_LTV_01")
+
+	// 2. Fix unit test expectation to 7500, PATCH revision 1, run-tests passes, and Publish succeeds!
+	var savedDef functions.Definition
+	must(json.Unmarshal([]byte(draftBadTest), &savedDef))
+	savedDef.UnitTests[0].Expected["ltv_bps"] = 7500
+	fixedRaw, _ := json.Marshal(savedDef)
+	patchedRaw := send("PATCH", "/api/cognitive/functions/collateral_ltv_check", "", string(fixedRaw), 200, `"revision":2`)
+	send("POST", "/api/cognitive/functions/run-tests", "", `{"definition":`+patchedRaw+`}`, 200, `"all_passed":true`)
+	pubRaw := send("POST", "/api/cognitive/functions/collateral_ltv_check/publish", "", `{"version":"1.0.0"}`, 200, `"status":"published"`)
+	var pubDef functions.Definition
+	must(json.Unmarshal([]byte(pubRaw), &pubDef))
+
+	// 3. Bind collateral_ltv_check@1.0.0 to APP_CREDIT_DD_OSDK and invoke via OSDK REST v2 & Ontology MCP!
+	const appPath = "/api/cognitive/osdk/apps/APP_CREDIT_DD_OSDK"
+	var app osdk.Application
+	must(json.Unmarshal([]byte(send("GET", appPath, "", "", 200, "APP_CREDIT_DD_OSDK")), &app))
+	app.Functions = append(app.Functions, osdk.Ref{ID: "collateral_ltv_check", Version: "1.0.0", Revision: pubDef.Revision})
+	appJSON, _ := json.Marshal(app)
+	send("PUT", appPath, "", string(appJSON), 200, "collateral_ltv_check")
+
+	var cred struct{ Token string }
+	must(json.Unmarshal([]byte(send("POST", appPath+"/credentials", "", `{"name":"ltv-e2e","permissions":["objects:read","queries:execute","mcp:connect"],"expiresInHours":1}`, 201, "osdk_")), &cred))
+
+	const execURL = "/api/osdk/v2/ontologies/njcb_corporate_credit_dd/queries/collateral_ltv_check/execute"
+	resText := send("POST", execURL, cred.Token, `{"parameters":{"facility_id":"FIN-A","collateral_id":"ASSET-A"}}`, 200, `"ltv_bps":7500`)
+	if !strings.Contains(resText, `"risk_verdict":"需追加保证金"`) || !strings.Contains(resText, `"strong_org_assets_fen":11700000000`) || !strings.Contains(resText, `"已核对M56评估底稿与一顺位抵押"`) {
+		t.Fatalf("unexpected general AIP Logic output: %s", resText)
+	}
+
+	const mcpURL = "/api/osdk/v2/apps/APP_CREDIT_DD_OSDK/mcp"
+	send("POST", mcpURL, cred.Token, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"query_collateral_ltv_check","arguments":{"facility_id":"FIN-A","collateral_id":"ASSET-A"}},"id":1}`, 200, `7500`)
+
+	// 4. Published collateral_ltv_check@1.0.0 is immutable and cannot be deleted (409 Conflict)
+	send("DELETE", "/api/cognitive/functions/collateral_ltv_check?version=1.0.0", "", "", 409, "已发布的版本化 Function API 不可删除")
+
+	// 5. Seeded guarantee_review@1.2.0 draft is directly editable by local-developer:
+	//    delete use_llm block, delete unit test UT02, PATCH to DB, and confirm persistence on GET!
+	grRaw := send("GET", "/api/cognitive/functions/guarantee_review?version=1.2.0", "", "", 200, `"id":"guarantee_review"`)
+	var grDef functions.Definition
+	must(json.Unmarshal([]byte(grRaw), &grDef))
+	grDef.Implementation.LogicGraph.Blocks = []functions.LogicBlock{
+		grDef.Implementation.LogicGraph.Blocks[0],
+		grDef.Implementation.LogicGraph.Blocks[2],
+	}
+	grDef.UnitTests = grDef.UnitTests[:1]
+	grBody, _ := json.Marshal(grDef)
+	send("PATCH", "/api/cognitive/functions/guarantee_review", "", string(grBody), 200, `"revision":2`)
+	reloadedGr := send("GET", "/api/cognitive/functions/guarantee_review?version=1.2.0", "", "", 200, `"revision":2`)
+	if strings.Contains(reloadedGr, `"review_analysis"`) || strings.Contains(reloadedGr, `"UT02"`) {
+		t.Fatalf("deleted block or unit test reappeared after DB reload: %s", reloadedGr)
+	}
+
+	// 6. Zero-input draft AIP Logic function: create, execute (persisting run), delete run, and delete draft function!
+	zeroInputFn := `{
+		"spec": {
+			"id": "const_policy_cap",
+			"name": "授信常量上限",
+			"version": "1.0.0",
+			"mode": "calculation",
+			"deterministic": true,
+			"inputs": [],
+			"outputs": [{"kind": "value", "name": "cap_bps", "type": "rate_bps", "required": true}]
+		},
+		"implementation": {
+			"kind": "aip_logic",
+			"logic_graph": {
+				"output_mode": "value",
+				"output_bindings": {"cap_bps": "step_1"},
+				"blocks": [{"id": "b1", "kind": "expression", "title": "基准上限", "output_var": "step_1", "expression": "7000"}]
+			}
+		}
+	}`
+	createdZero := send("POST", "/api/cognitive/functions", "", zeroInputFn, 200, `"binding_status":"ready"`)
+	send("POST", "/api/cognitive/functions/test", "", `{"definition":`+createdZero+`,"inputs":{}}`, 200, `"cap_bps":7000`)
+	runsText := send("GET", "/api/cognitive/functions/const_policy_cap/runs", "", "", 200, `"total":1`)
+	var runsPayload struct {
+		Items []functions.FunctionRunRecord `json:"items"`
+	}
+	must(json.Unmarshal([]byte(runsText), &runsPayload))
+	send("DELETE", "/api/cognitive/functions/const_policy_cap/runs/"+runsPayload.Items[0].RunID, "", "", 204, "")
+	send("GET", "/api/cognitive/functions/const_policy_cap/runs", "", "", 200, `"total":0`)
+	send("DELETE", "/api/cognitive/functions/const_policy_cap?version=1.0.0", "", "", 204, "")
+	send("GET", "/api/cognitive/functions/const_policy_cap?version=1.0.0", "", "", 404, "Function not found")
 }

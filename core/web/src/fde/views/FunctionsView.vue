@@ -1,18 +1,29 @@
 <template>
-  <section class="functions-page" aria-label="函数">
+  <section v-if="inAipLogicStudio" class="functions-page studio-host" aria-label="函数与 AIP Logic 编辑器">
+    <LogicStudio
+      embedded
+      :function-id="activeStudioFn.id"
+      :function-version="activeStudioFn.version"
+      :function-name="activeStudioFn.name"
+      @back-to-catalog="exitStudioAndReload"
+      @open-skills-route="openSkillsBoundary"
+    />
+  </section>
+  <section v-else class="functions-page" aria-label="函数">
     <!-- Top Hero Governance & Filter Card -->
     <div class="hero-card">
       <header class="bar">
         <div class="title-group">
           <h1>函数</h1>
-          <span class="subtitle-chip">Functions · 确定性标量计算与本体受限查询契约</span>
+          <span class="subtitle-chip">Functions · 业务计算能力与 Function API</span>
           <span class="status-pill" :class="{ ok: readyCount > 0 }">
             <i class="status-dot" aria-hidden="true" />
-            {{ items.length }} 项函数契约 · {{ readyCount }} 项可服务端求值
+            {{ allCatalogCount }} 项函数 · {{ readyCount }} 项可在线调用
           </span>
         </div>
         <div class="bar-tools">
           <GroupFilter kind="function" />
+          <router-link class="ghost-link" :to="{ name: 'CognitiveOntologySkills', query: context }">智能体技能 ↗</router-link>
           <router-link class="ghost-link" :to="{ name: 'CognitiveGlossary', query: { ...context, tab: 'compliance' } }">术语贯标 ↗</router-link>
           <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">规则逻辑 ↗</router-link>
           <button type="button" class="btn" :disabled="loading" @click="loadAll">刷新</button>
@@ -21,9 +32,12 @@
       </header>
 
       <div class="filter-bar">
-        <div class="mode-pills" role="group" aria-label="按执行模式筛选">
+        <div class="mode-pills" role="group" aria-label="按实现方式筛选">
           <button type="button" :class="{ active: modeFilter === 'all' }" @click="modeFilter = 'all'">
-            全部 <small>{{ items.length }}</small>
+            全部 <small>{{ allCatalogCount }}</small>
+          </button>
+          <button type="button" :class="{ active: modeFilter === 'aip_logic' }" @click="modeFilter = 'aip_logic'">
+            AIP Logic 复合逻辑 <small>{{ logicItems.length }}</small>
           </button>
           <button type="button" :class="{ active: modeFilter === 'calculation' }" @click="modeFilter = 'calculation'">
             确定性纯计算 Calculation <small>{{ countByMode('calculation') }}</small>
@@ -52,12 +66,56 @@
       <!-- Left Catalog Rail -->
       <aside class="catalog-rail" aria-label="函数契约目录">
         <div v-if="loading && !items.length" class="empty-card">正在读取函数定义目录…</div>
-        <div v-else-if="!filteredItems.length" class="empty-card">
+        <div v-else-if="!filteredItems.length && !filteredLogicItems.length" class="empty-card">
           <OntologyBadge resource="function" :size="32" />
-          <strong>{{ items.length ? '没有匹配筛选条件的函数' : '当前工作区尚未定义函数契约' }}</strong>
-          <p>支持内置领域标量（如 money_fen / rate_bps / credit_code）的无副作用确定性表达式计算，以及显式声明对象读取上限的 Ontology Query 契约。</p>
+          <strong>{{ allCatalogCount ? '没有匹配筛选条件的函数' : '当前工作区尚未定义函数契约' }}</strong>
+          <p>支持通过 AIP Logic 可视化构建复合业务逻辑并发布为 API，或编写无副作用确定性标量表达式。</p>
           <button type="button" class="btn primary" @click="openCreateModal">＋ 新建第一个函数</button>
         </div>
+
+        <article
+          v-for="lf in filteredLogicItems"
+          :key="fnKey(lf)"
+          class="fn-card logic-card"
+          :data-fn-id="lf.spec.id"
+        >
+          <div class="fc-top">
+            <span class="mode-tag aip_logic">AIP Logic</span>
+            <span class="status-tag" :class="lf.spec.status === 'published' ? 'ready' : 'pending'">
+              {{ lf.spec.status === 'published' ? '已发布 API' : '草稿' }} · v{{ lf.spec.version }}
+            </span>
+          </div>
+          <button
+            type="button"
+            class="fn-card-open"
+            @click="openLogicFunction(lf.spec.id, lf.spec.version)"
+          >
+            <strong class="fc-name">{{ lf.spec.name }}</strong>
+            <code class="fc-id">{{ lf.spec.id }}</code>
+          </button>
+          <div class="fc-foot">
+            <code class="sig-preview">{{ formatSignatureShort(lf) }}</code>
+            <div class="fc-foot-actions">
+              <button
+                v-if="lf.spec.status !== 'published' && !isSeededBaseline(lf)"
+                type="button"
+                class="card-del-btn"
+                :disabled="saving"
+                :aria-label="`删除草稿 ${lf.spec.id}@${lf.spec.version}`"
+                @click.stop="deleteDraftFunction(lf)"
+              >
+                删除
+              </button>
+              <button
+                type="button"
+                class="open-hint-btn"
+                @click="openLogicFunction(lf.spec.id, lf.spec.version)"
+              >
+                进入编辑器 →
+              </button>
+            </div>
+          </div>
+        </article>
 
         <button
           v-for="fn in filteredItems"
@@ -73,7 +131,7 @@
               {{ fn.spec.mode === 'ontology_query' ? '本体查询 Query' : '纯计算 Calc' }}
             </span>
             <span class="status-tag" :class="fn.binding_status === 'ready' ? 'ready' : 'pending'">
-              {{ fn.binding_status === 'ready' ? '可执行' : '待绑定执行器' }} · v{{ fn.spec.version }}
+              {{ fn.spec.status === 'published' ? '已发布' : fn.binding_status === 'ready' ? '可执行草稿' : '待绑定执行器' }} · v{{ fn.spec.version }}
             </span>
           </div>
           <strong class="fc-name">{{ fn.spec.name }}</strong>
@@ -100,12 +158,33 @@
             </div>
 
             <div class="dh-actions">
+              <span v-if="isSeededBaseline(current)" class="status-tag pending">
+                预置基线 · {{ current.spec.owner }}
+              </span>
               <AssetGroups
                 v-if="current.revision > 0"
                 :asset="{ kind: 'function', id: current.spec.id, version: current.spec.version }"
                 @changed="loadAll"
               />
-              <button type="button" class="btn primary" :disabled="saving" @click="saveCurrent">
+              <button
+                v-if="!isSeededBaseline(current) && current.revision > 0 && current.spec.status !== 'published'"
+                type="button"
+                class="btn danger"
+                :disabled="saving"
+                @click="deleteDraftFunction(current)"
+              >
+                删除草稿
+              </button>
+              <button
+                v-if="isSeededBaseline(current)"
+                type="button"
+                class="btn primary"
+                :disabled="saving"
+                @click="forkAsEditableDraft"
+              >
+                {{ saving ? '派生中…' : '派生为我的草稿' }}
+              </button>
+              <button v-else type="button" class="btn primary" :disabled="saving" @click="saveCurrent">
                 {{ saving ? '保存中…' : '保存草稿' }}
               </button>
             </div>
@@ -249,54 +328,78 @@
     </div>
 
     <!-- Create Function Modal -->
-    <dialog v-if="showCreateModal" open class="modal-backdrop" aria-label="新建函数契约" @click.self="showCreateModal = false">
+    <dialog v-if="showCreateModal" open class="modal-backdrop" aria-label="新建函数" @click.self="showCreateModal = false">
       <form class="modal-card" @submit.prevent="confirmCreateFunction">
-        <h3>新建函数契约 (Function)</h3>
-        <p class="muted">定义基于内置领域标量与内联校验的无副作用纯计算表达式函数，可被规则逻辑与指标分析直接复用。</p>
+        <h3>新建函数 (Function)</h3>
+        <p class="muted">先定义业务计算能力，再选择实现方式；发布后统一暴露为可版本化调用的 Function API。</p>
 
         <label class="modal-field">
           <span>函数名称</span>
-          <input v-model="createForm.name" type="text" required aria-label="新函数名称" placeholder="如：计算净敞口覆盖倍数" />
+          <input v-model="createForm.name" type="text" required aria-label="新函数名称" placeholder="如：关联担保复核 / 计算净敞口覆盖倍数" />
         </label>
 
-        <div class="modal-two">
-          <label class="modal-field">
-            <span>入参 1 名称与标量类型</span>
-            <div class="inline-pair">
-              <input v-model="createForm.in1Name" type="text" required aria-label="新函数入参1" placeholder="amount_a" />
-              <select v-model="createForm.in1Type" aria-label="新函数入参1标量类型">
-                <option v-for="st in scalarTypeOptions" :key="st.value" :value="st.value">
-                  {{ st.label }}
-                </option>
-              </select>
-            </div>
-          </label>
-          <label class="modal-field">
-            <span>返回值名称与标量类型</span>
-            <div class="inline-pair">
-              <input v-model="createForm.outName" type="text" required aria-label="新函数返回值" placeholder="result_val" />
-              <select v-model="createForm.outType" aria-label="新函数返回值类型">
-                <option v-for="st in scalarTypeOptions" :key="st.value" :value="st.value">
-                  {{ st.label }}
-                </option>
-              </select>
-            </div>
-          </label>
+        <div class="modal-field">
+          <span>实现方式</span>
+          <div class="impl-choice-grid" role="radiogroup" aria-label="选择函数实现方式">
+            <label class="impl-choice" :class="{ active: createForm.implKind === 'aip_logic' }">
+              <input v-model="createForm.implKind" type="radio" value="aip_logic" />
+              <div>
+                <strong>AIP Logic（推荐）</strong>
+                <small>三段式块编排（本体查询 + 受控推理 + 规则公式），试跑后一键 Publish 为 API</small>
+              </div>
+            </label>
+            <label class="impl-choice" :class="{ active: createForm.implKind === 'expression' }">
+              <input v-model="createForm.implKind" type="radio" value="expression" />
+              <div>
+                <strong>Expression 标量公式</strong>
+                <small>单行无副作用确定性算术表达式（如抵质押率、折算额度计算）</small>
+              </div>
+            </label>
+          </div>
         </div>
 
-        <label class="modal-field">
-          <span>初始求值表达式</span>
-          <input v-model="createForm.expr" type="text" required aria-label="新函数表达式" placeholder="如 round(amount_a / 100, 0)" />
-        </label>
+        <template v-if="createForm.implKind === 'expression'">
+          <div class="modal-two">
+            <label class="modal-field">
+              <span>入参 1 名称与标量类型</span>
+              <div class="inline-pair">
+                <input v-model="createForm.in1Name" type="text" required aria-label="新函数入参1" placeholder="amount_a" />
+                <select v-model="createForm.in1Type" aria-label="新函数入参1标量类型">
+                  <option v-for="st in scalarTypeOptions" :key="st.value" :value="st.value">
+                    {{ st.label }}
+                  </option>
+                </select>
+              </div>
+            </label>
+            <label class="modal-field">
+              <span>返回值名称与标量类型</span>
+              <div class="inline-pair">
+                <input v-model="createForm.outName" type="text" required aria-label="新函数返回值" placeholder="result_val" />
+                <select v-model="createForm.outType" aria-label="新函数返回值类型">
+                  <option v-for="st in scalarTypeOptions" :key="st.value" :value="st.value">
+                    {{ st.label }}
+                  </option>
+                </select>
+              </div>
+            </label>
+          </div>
+
+          <label class="modal-field">
+            <span>初始求值表达式</span>
+            <input v-model="createForm.expr" type="text" required aria-label="新函数表达式" placeholder="如 round(amount_a / 100, 0)" />
+          </label>
+        </template>
 
         <div class="auto-id-bar">
-          <span>系统自动分配标识</span>
+          <span>API 函数标识</span>
           <code data-generated-fn-id>{{ previewGeneratedFnId }}@1.0.0</code>
         </div>
 
         <footer class="modal-foot">
           <button type="button" class="btn" @click="showCreateModal = false">取消</button>
-          <button type="submit" class="btn primary">创建并打开测试台</button>
+          <button type="submit" class="btn primary">
+            {{ createForm.implKind === 'aip_logic' ? '创建并进入 AIP Logic 编辑器' : '创建并打开测试台' }}
+          </button>
         </footer>
       </form>
     </dialog>
@@ -305,9 +408,10 @@
 
 <script setup lang="ts">
 import { computed, inject, onMounted, reactive, ref, watch } from 'vue'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import AssetGroups from '../components/AssetGroups.vue'
 import GroupFilter from '../components/GroupFilter.vue'
+import LogicStudio from '../components/logic-review/LogicStudio.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import { cognitiveFetch } from '../api/cognitiveFetch'
 import { groupScope } from '../api/groups.api'
@@ -336,6 +440,7 @@ interface FunctionDefinition {
     id: string
     name: string
     version: string
+    owner?: string
     status?: string
     description?: string
     mode?: string
@@ -352,14 +457,64 @@ interface FunctionDefinition {
     body?: string
     entry_point: string
     reference: string
+    logic_graph?: Record<string, unknown>
   }
+  unit_tests?: Array<Record<string, unknown>>
   revision: number
   updated_at?: string
   binding_status: string
 }
 
 const route = useRoute()
+const router = useRouter()
 const context = computed(() => workspaceQuery(route.query))
+const inAipLogicStudio = computed(() => route.query.studio === 'aip-logic')
+
+const activeStudioFn = computed(() => {
+  const qid = String(route.query.function_id || 'guarantee_review')
+  const qver = String(route.query.version || '')
+  const candidates = items.value.filter(f => f.spec.id === qid && f.implementation.kind === 'aip_logic')
+  const exact = qver ? candidates.find(f => f.spec.version === qver) : null
+  const picked =
+    exact ||
+    candidates.find(f => f.spec.status !== 'published') ||
+    candidates[candidates.length - 1] ||
+    null
+  return {
+    id: picked?.spec.id || qid,
+    name: picked?.spec.name || qid,
+    version: picked?.spec.version || qver || ''
+  }
+})
+
+function setStudioMode(open: boolean, fnId?: string, fnVersion?: string) {
+  const nextQuery: Record<string, any> = { ...route.query }
+  if (open) {
+    nextQuery.studio = 'aip-logic'
+    nextQuery.function_id = fnId || activeStudioFn.value.id
+    if (fnVersion) nextQuery.version = fnVersion
+    else delete nextQuery.version
+  } else {
+    delete nextQuery.studio
+    delete nextQuery.version
+  }
+  void router.replace({ query: nextQuery })
+}
+
+function exitStudioAndReload() {
+  setStudioMode(false)
+  void loadAll()
+}
+
+function openLogicFunction(id: string, version?: string) {
+  if (dirty.value && !window.confirm('当前函数有未保存修改，确定放弃修改并进入 AIP Logic 编辑器？')) return
+  dirty.value = false
+  setStudioMode(true, id, version)
+}
+
+function openSkillsBoundary() {
+  void router.push({ name: 'CognitiveOntologySkills', query: context.value })
+}
 const scope = computed(() => groupScope(route.query))
 const resourceCounts = inject(resourceCountsKey, {})
 
@@ -376,7 +531,7 @@ const dirty = ref(false)
 const errorMsg = ref('')
 const noticeMsg = ref('')
 
-const modeFilter = ref<'all' | 'calculation' | 'ontology_query'>('all')
+const modeFilter = ref<'all' | 'aip_logic' | 'calculation' | 'ontology_query'>('all')
 const keyword = ref('')
 
 const testInputs = reactive<Record<string, string>>({})
@@ -385,6 +540,7 @@ const testOutput = ref<{ ok: boolean; badge: string; meta: string; detail: strin
 const showCreateModal = ref(false)
 const createForm = reactive({
   name: '',
+  implKind: 'aip_logic' as 'aip_logic' | 'expression',
   in1Name: 'exposure_fen',
   in1Type: 'money_fen',
   outName: 'ratio_bps',
@@ -396,20 +552,54 @@ function fnKey(d: FunctionDefinition) {
   return `${d.spec.id}@${d.spec.version}`
 }
 
+function isSeededBaseline(fn: FunctionDefinition | null): boolean {
+  if (!fn || fn.revision === 0) return false
+  const owner = (fn.spec.owner || '').trim()
+  return owner !== '' && owner !== 'local-developer'
+}
+
 function entityName(key: string): string {
   return catalogObjects.value.find(o => o.id === key)?.name || key
 }
 
+const logicItems = computed(() =>
+  items.value.filter(i => i.implementation.kind === 'aip_logic')
+)
+
+const nonLogicItems = computed(() =>
+  items.value.filter(i => i.implementation.kind !== 'aip_logic')
+)
+
+const allCatalogCount = computed(() => items.value.length)
 const readyCount = computed(() => items.value.filter(i => i.binding_status === 'ready').length)
 
 function countByMode(m: 'calculation' | 'ontology_query'): number {
-  return items.value.filter(i => (i.spec.mode || 'calculation') === m).length
+  return nonLogicItems.value.filter(i => (i.spec.mode || 'calculation') === m).length
 }
 
-const filteredItems = computed(() => {
+const filteredLogicItems = computed(() => {
+  if (modeFilter.value !== 'all' && modeFilter.value !== 'aip_logic') return []
   const q = keyword.value.trim().toLowerCase()
   const objQuery = String(route.query.object_type || '')
-  return items.value.filter(fn => {
+  return logicItems.value.filter(lf => {
+    if (objQuery) {
+      const touchesObj =
+        lf.spec.inputs.some(p => p.object_type_ref === objQuery) ||
+        lf.spec.allowed_reads?.some(r => r.object_type === objQuery)
+      if (!touchesObj) return false
+    }
+    if (!q) return true
+    return `${lf.spec.name} ${lf.spec.id} ${lf.spec.description || ''} ${formatSignatureShort(lf)}`
+      .toLowerCase()
+      .includes(q)
+  })
+})
+
+const filteredItems = computed(() => {
+  if (modeFilter.value === 'aip_logic') return []
+  const q = keyword.value.trim().toLowerCase()
+  const objQuery = String(route.query.object_type || '')
+  return nonLogicItems.value.filter(fn => {
     const m = fn.spec.mode || 'calculation'
     if (modeFilter.value !== 'all' && m !== modeFilter.value) return false
     if (objQuery) {
@@ -431,15 +621,16 @@ const filteredItems = computed(() => {
 })
 
 const previewGeneratedFnId = computed(() => {
+  const prefix = createForm.implKind === 'aip_logic' ? 'logic' : 'calc'
   const ascii = (createForm.name.match(/[A-Za-z][A-Za-z0-9]*/g) || []).join('_').toLowerCase().slice(0, 22)
   const existing = new Set(items.value.map(i => i.spec.id.toLowerCase()))
   if (ascii.length >= 2) {
-    const base = `calc_${ascii}`
+    const base = `${prefix}_${ascii}`
     if (!existing.has(base)) return base
   }
   let seq = 1
-  while (existing.has(`calc_credit_metric_${String(seq).padStart(2, '0')}`)) seq++
-  return `calc_credit_metric_${String(seq).padStart(2, '0')}`
+  while (existing.has(`${prefix}_credit_fn_${String(seq).padStart(2, '0')}`)) seq++
+  return `${prefix}_credit_fn_${String(seq).padStart(2, '0')}`
 })
 
 function formatSignatureShort(fn: FunctionDefinition): string {
@@ -531,10 +722,11 @@ async function loadAll() {
     if (fnRes.status === 'fulfilled') {
       const list: FunctionDefinition[] = Array.isArray(fnRes.value?.items) ? fnRes.value.items : []
       items.value = list
+      const scalarList = list.filter(i => i.implementation.kind !== 'aip_logic')
       resourceCounts.functions = list.length
 
       const requestedId = String(route.query.function_id || current.value?.spec.id || '')
-      const target = list.find(f => f.spec.id === requestedId) || list[0] || null
+      const target = scalarList.find(f => f.spec.id === requestedId) || scalarList[0] || null
       current.value = target ? JSON.parse(JSON.stringify(target)) : null
       dirty.value = false
       if (current.value) hydrateTestDefaults(current.value)
@@ -569,10 +761,76 @@ async function saveCurrent() {
     dirty.value = false
     noticeMsg.value = `函数契约已保存 · 修订 r${saved.revision}`
   } catch (e) {
-    errorMsg.value = e instanceof Error ? `保存失败：${e.message}` : '保存失败'
+    const rawMsg = e instanceof Error ? e.message : ''
+    if (rawMsg.includes('group maintenance permission required')) {
+      errorMsg.value = '保存失败：当前函数为预置基线或其他责任人资产，请点击右上角「派生为我的草稿」后再修改保存。'
+    } else {
+      errorMsg.value = rawMsg ? `保存失败：${rawMsg}` : '保存失败'
+    }
   } finally {
     saving.value = false
   }
+}
+
+async function deleteDraftFunction(fn: FunctionDefinition) {
+  if (saving.value || fn.revision === 0) return
+  saving.value = true
+  errorMsg.value = ''
+  noticeMsg.value = ''
+  try {
+    const params = new URLSearchParams()
+    if (scope.value.scope) params.set('scope', scope.value.scope)
+    if (scope.value.workspace_id) params.set('workspace_id', scope.value.workspace_id)
+    params.set('version', fn.spec.version)
+    const res = await cognitiveFetch(
+      `/api/cognitive/functions/${encodeURIComponent(fn.spec.id)}?${params.toString()}`,
+      { method: 'DELETE' }
+    )
+    if (!res.ok) {
+      let msg = ''
+      try {
+        const b = await res.json()
+        msg = b.message || ''
+      } catch {
+        msg = await res.text()
+      }
+      throw new Error(msg || `删除失败 (${res.status})`)
+    }
+    const targetKey = fnKey(fn)
+    items.value = items.value.filter(i => fnKey(i) !== targetKey)
+    resourceCounts.functions = items.value.length
+    if (current.value && fnKey(current.value) === targetKey) {
+      const nextScalar = nonLogicItems.value[0] || null
+      current.value = nextScalar ? JSON.parse(JSON.stringify(nextScalar)) : null
+      dirty.value = false
+      if (current.value) hydrateTestDefaults(current.value)
+    }
+    noticeMsg.value = `已从数据库删除函数草稿 ${fn.spec.id}@${fn.spec.version}`
+  } catch (e) {
+    errorMsg.value = e instanceof Error ? `删除失败：${e.message}` : '删除失败'
+  } finally {
+    saving.value = false
+  }
+}
+
+function forkAsEditableDraft() {
+  if (!current.value || saving.value) return
+  const baseId = current.value.spec.id.replace(/_draft(_\d+)?$/, '')
+  const existing = new Set(items.value.map(i => i.spec.id.toLowerCase()))
+  let candidate = `${baseId}_draft`
+  let n = 2
+  while (existing.has(candidate.toLowerCase())) {
+    candidate = `${baseId}_draft_${n++}`
+  }
+  const copy: FunctionDefinition = JSON.parse(JSON.stringify(current.value))
+  copy.spec.id = candidate
+  copy.spec.name = `${copy.spec.name.replace(/（草稿.*）$/, '')}（草稿）`
+  copy.spec.status = 'draft'
+  delete copy.spec.owner
+  copy.revision = 0
+  current.value = copy
+  dirty.value = true
+  void saveCurrent()
 }
 
 async function runServerTest() {
@@ -614,12 +872,71 @@ async function runServerTest() {
 
 function openCreateModal() {
   createForm.name = ''
+  createForm.implKind = 'aip_logic'
   showCreateModal.value = true
 }
 
-function confirmCreateFunction() {
-  if (!createForm.name.trim() || !createForm.in1Type || !createForm.outType) return
+async function confirmCreateFunction() {
+  if (!createForm.name.trim() || saving.value) return
   const id = previewGeneratedFnId.value
+  if (createForm.implKind === 'aip_logic') {
+    saving.value = true
+    errorMsg.value = ''
+    try {
+      const qs = scopeQueryString()
+      const payload: FunctionDefinition = {
+        spec: {
+          id,
+          name: createForm.name.trim(),
+          version: '1.0.0',
+          status: 'draft',
+          description: '',
+          mode: 'calculation',
+          deterministic: true,
+          inputs: [{ kind: 'value', name: 'input_value', type: 'integer', required: true }],
+          outputs: [{ kind: 'value', name: 'result_value', type: 'integer', required: true }]
+        },
+        implementation: {
+          kind: 'aip_logic',
+          source: '',
+          entry_point: '',
+          reference: '',
+          logic_graph: {
+            output_mode: 'value',
+            output_bindings: { result_value: 'step_1_out' },
+            blocks: [
+              {
+                id: 'step_1',
+                kind: 'expression',
+                title: '初始公式块',
+                output_var: 'step_1_out',
+                expression: 'input_value'
+              }
+            ]
+          }
+        },
+        unit_tests: [],
+        revision: 0,
+        binding_status: 'ready'
+      }
+      const saved: FunctionDefinition = await fetchJson(`/api/cognitive/functions${qs}`, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      })
+      items.value.unshift(saved)
+      resourceCounts.functions = items.value.length
+      showCreateModal.value = false
+      dirty.value = false
+      setStudioMode(true, saved.spec.id, saved.spec.version)
+    } catch (e) {
+      errorMsg.value = e instanceof Error ? `创建函数失败：${e.message}` : '创建函数失败'
+    } finally {
+      saving.value = false
+    }
+    return
+  }
+
+  if (!createForm.in1Type || !createForm.outType) return
   const created: FunctionDefinition = {
     spec: {
       id,
@@ -692,6 +1009,9 @@ onMounted(() => {
   color: var(--ink-main);
   font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
   font-variant-numeric: tabular-nums;
+}
+.functions-page.studio-host {
+  padding: 0;
 }
 html[data-theme='dark'] .functions-page {
   --soft: #111827;
@@ -768,6 +1088,8 @@ html[data-theme='dark'] .status-pill.ok { color: #34d399; }
 .btn:hover:enabled, .ghost-link:hover { border-color: var(--accent); color: var(--accent); background: var(--wash); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.primary:hover:enabled { filter: brightness(0.94); color: #fff; background: var(--accent); }
+.btn.danger { color: #b91c1c; border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
+.btn.danger:hover:enabled { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); color: #991b1b; }
 .btn.small { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
 .btn:disabled { opacity: 0.52; cursor: not-allowed; }
 .push-right { margin-left: auto; }
@@ -880,7 +1202,90 @@ html[data-theme='dark'] .status-pill.ok { color: #34d399; }
   color: #6d28d9;
   background: rgba(124, 58, 237, 0.11);
 }
+.mode-tag.aip_logic {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
 html[data-theme='dark'] .mode-tag.ontology_query { color: #c4b5fd; }
+html[data-theme='dark'] .mode-tag.aip_logic {
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+.open-hint, .open-hint-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.fn-card-open {
+  display: grid;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fc-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-del-btn {
+  border: 0;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card-del-btn:hover:enabled {
+  background: rgba(239, 68, 68, 0.12);
+}
+.impl-choice-grid {
+  display: grid;
+  gap: 8px;
+}
+.impl-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.impl-choice.active {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+.impl-choice input {
+  width: auto !important;
+  height: auto !important;
+  margin-top: 3px;
+}
+.impl-choice div {
+  display: grid;
+  gap: 2px;
+}
+.impl-choice strong {
+  color: var(--ink-main);
+  font-size: 13px;
+}
+.impl-choice small {
+  color: var(--ink-sub);
+  font-size: 11.5px;
+}
 
 .status-tag {
   padding: 2px 8px;
