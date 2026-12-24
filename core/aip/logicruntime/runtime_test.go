@@ -179,3 +179,107 @@ func TestIntegerEditorComparisons(t *testing.T) {
 		t.Fatal(got, err)
 	}
 }
+
+func TestReplayHistoricalVersionAfterUpgradeAndNegativeGuards(t *testing.T) {
+	ctx := t.Context()
+	db, err := testsupabase.Open(t, "replay_hist")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	store, err := logicassets.NewStore(ctx, db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rt := &Runtime{Store: store}
+
+	// Publish 1.0.0: LTV <= 7000 bps passes.
+	draft, err := store.SaveDraft(ctx, "credit-space", "architect", logicassets.Draft{
+		Definition: logicassets.Definition{
+			ID:       "RULE_LTV_GATE",
+			Name:     "抵质押率红线",
+			Purpose:  "LTV 准入校验",
+			Contract: json.RawMessage(`{"inputs":[{"name":"ltv_bps","type":"Integer","required":true}],"output":{"name":"pass","type":"Boolean"}}`),
+			Implementation: logicassets.Implementation{
+				Kind:   "rule",
+				Config: json.RawMessage(`{"editor":{"ruleMode":"expression","expression":"ltv_bps <= 7000"}}`),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.SaveVersion(ctx, "credit-space", draft.ID, "architect", "1.0.0", draft.Revision); err != nil {
+		t.Fatal(err)
+	}
+	active, err := rt.Activate(ctx, "credit-space", draft.ID, "1.0.0", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Upgrade to 2.0.0: tighten LTV <= 5000 bps and activate 2.0.0.
+	draft.Implementation.Config = json.RawMessage(`{"editor":{"ruleMode":"expression","expression":"ltv_bps <= 5000"}}`)
+	draft, err = store.SaveDraft(ctx, "credit-space", "architect", *draft)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.SaveVersion(ctx, "credit-space", draft.ID, "architect", "2.0.0", draft.Revision); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := rt.Activate(ctx, "credit-space", draft.ID, "2.0.0", active.Revision); err != nil {
+		t.Fatal(err)
+	}
+
+	// Live RunPinned("1.0.0") must still reject with ErrConflict once 2.0.0 is active.
+	if _, err := rt.RunPinned(ctx, "credit-space", draft.ID, "1.0.0", "auditor", map[string]any{"ltv_bps": int64(5250)}, false); !errors.Is(err, logicassets.ErrConflict) {
+		t.Fatalf("expected live RunPinned conflict on superseded version, got %v", err)
+	}
+
+	// Live Run evaluates 2.0.0 -> false (5250 > 5000) and persists 1 run.
+	live, err := rt.Run(ctx, "credit-space", draft.ID, "officer", map[string]any{"ltv_bps": int64(5250)})
+	if err != nil || live.Version != "2.0.0" || live.Output != false {
+		t.Fatalf("unexpected live 2.0.0 run: %+v %v", live, err)
+	}
+
+	// Historical replay of 1.0.0 reproduces true (5250 <= 7000) and writes ZERO run rows!
+	replayed, err := rt.ReplayHistoricalVersion(ctx, "credit-space", draft.ID, "1.0.0", "auditor", map[string]any{"ltv_bps": int64(5250)})
+	if err != nil || replayed.Status != "completed" || replayed.Version != "1.0.0" || replayed.Output != true {
+		t.Fatalf("historical replay failed: %+v %v", replayed, err)
+	}
+	runs, err := store.ListRuns(ctx, "credit-space", draft.ID)
+	if err != nil || len(runs) != 1 || runs[0].ID != live.ID {
+		t.Fatalf("historical replay must not write run ledger rows, got %d", len(runs))
+	}
+
+	// Negative guards: blank version, unknown version, cross-space leak, and code implementation refusal.
+	if _, err := rt.ReplayHistoricalVersion(ctx, "credit-space", draft.ID, "", "auditor", map[string]any{"ltv_bps": int64(5250)}); !errors.Is(err, logicassets.ErrInvalid) {
+		t.Fatalf("accepted blank replay version: %v", err)
+	}
+	if _, err := rt.ReplayHistoricalVersion(ctx, "credit-space", draft.ID, "9.9.9", "auditor", map[string]any{"ltv_bps": int64(5250)}); !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("accepted unknown replay version: %v", err)
+	}
+	if _, err := rt.ReplayHistoricalVersion(ctx, "other-space", draft.ID, "1.0.0", "auditor", map[string]any{"ltv_bps": int64(5250)}); !errors.Is(err, sql.ErrNoRows) {
+		t.Fatalf("cross-space replay leaked: %v", err)
+	}
+	codeDraft, err := store.SaveDraft(ctx, "credit-space", "architect", logicassets.Draft{
+		Definition: logicassets.Definition{
+			ID:       "CODE_ASSET",
+			Name:     "External Code",
+			Purpose:  "Non-replayable code",
+			Contract: json.RawMessage(`{"inputs":[],"output":{"name":"ok","type":"Boolean"}}`),
+			Implementation: logicassets.Implementation{
+				Kind:   "code",
+				Config: json.RawMessage(`{"editor":{"codeLanguage":"python","codeEntry":"run","codeRuntime":"sha256:demo","codeSource":"def run(x): return True"}}`),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.SaveVersion(ctx, "credit-space", codeDraft.ID, "architect", "1.0.0", codeDraft.Revision); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := rt.ReplayHistoricalVersion(ctx, "credit-space", codeDraft.ID, "1.0.0", "auditor", map[string]any{}); !errors.Is(err, logicassets.ErrInvalid) {
+		t.Fatalf("accepted external code asset in historical replay: %v", err)
+	}
+}

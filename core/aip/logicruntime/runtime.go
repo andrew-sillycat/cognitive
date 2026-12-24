@@ -331,6 +331,24 @@ func (r *Runtime) RunTransactionalRule(ctx context.Context, reader *logicassets.
 	}
 	return r.runVersion(ctx, reader, space, id, pinned, actor, inputs, false, true)
 }
+// ReplayHistoricalVersion evaluates an explicit immutable snapshot version in
+// read-only mode (persist=false) without requiring it to still be the active
+// live version. Blank version tags and external Docker code assets are refused,
+// and zero rows are written to the run ledger.
+func (r *Runtime) ReplayHistoricalVersion(ctx context.Context, space, id, version, actor string, inputs map[string]any) (*logicassets.Run, error) {
+	if r == nil || r.Store == nil || strings.TrimSpace(space) == "" || strings.TrimSpace(id) == "" || strings.TrimSpace(version) == "" {
+		return nil, logicassets.ErrInvalid
+	}
+	v, err := r.Store.GetVersion(ctx, space, id, version)
+	if err != nil {
+		return nil, err
+	}
+	if v.ID != id || v.Implementation.Kind == "code" {
+		return nil, invalid("historical replay requires a deterministic non-code immutable version")
+	}
+	return r.executePreparedVersion(ctx, space, v, actor, inputs, false)
+}
+
 func (r *Runtime) runVersion(ctx context.Context, reader *logicassets.Reader, space, id, pinned, actor string, inputs map[string]any, persist, ruleOnly bool) (*logicassets.Run, error) {
 	active, err := reader.GetActive(ctx, space, id)
 	if err != nil {
@@ -346,6 +364,11 @@ func (r *Runtime) runVersion(ctx context.Context, reader *logicassets.Reader, sp
 	if ruleOnly && (v.ID != id || v.Implementation.Kind != "rule") {
 		return nil, logicassets.ErrConflict
 	}
+	return r.executePreparedVersion(ctx, space, v, actor, inputs, persist)
+}
+
+func (r *Runtime) executePreparedVersion(ctx context.Context, space string, v *logicassets.Version, actor string, inputs map[string]any, persist bool) (*logicassets.Run, error) {
+	id := v.ID
 	p, err := r.prepare(ctx, space, v, map[string]bool{})
 	if err != nil {
 		return nil, err

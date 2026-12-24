@@ -228,28 +228,31 @@ specs:
 
   - id: AC-CORE-INV-10
     requirement: "ARCH-TECH-DUAL-RUNTIME: 单机 SQLite+CypherLite 与中心 Supabase+CypherLite 双模式结果一致"
-    acceptance_criteria: "同一套担保与尽调验收套件在本地 SQLite 适配器与服务端 Supabase 适配器上执行，对象集、互保路径、精确金额与局部范围完整性标记逐项一致"
+    acceptance_criteria: "同一套三案例担保与尽调验收套件在本地 SQLite+CypherLite 与服务端 Supabase+CypherLite 上执行，对象集去重汇总、互保闭环路径、>53-bit 精确分金额、微秒级有效期切面、局部范围边界完整性标记及伪造跨边溯源拦截逐项一致"
     category: integration
-    status: gap_tracked
-    principles: [T04, T05, T06, T07, T12]
+    status: enforced
+    principles: [T01, T02, T03, T04, T05, T06, T07, T09, T12]
     invariants: [INV-10]
     positive_tests:
+      - go:ontology/store/sqlite:TestDualRuntimeGuaranteeParity
       - go:ontology/query:TestSnapshotObjectSet
       - go:ontology/oag:TestGuaranteeContract
-    negative_tests: []
-    gap_reason: "当前 Supabase+CypherLite 契约测试已完备，但 Claw 单机模式的 SQLite Registry/Fact 适配器对等验收套件尚待补齐"
-    remediation_target: "Batch T2：在 core/ontology/store 建立 SQLite vs Supabase 共享业务契约对等测试套"
+    negative_tests:
+      - go:ontology/store/sqlite:TestDualRuntimePartialScopeAndNegativeGuards
+      - go:ontology/store/sqlite:TestSQLiteLedgerNegativeGuards
 
   - id: AC-CORE-INV-11
     requirement: "ARCH-TECH-REPRODUCIBILITY: 模型包与规则版本升级后的历史封签案件精确复现"
-    acceptance_criteria: "规则逻辑或本体模型包发布新版本后，历史已封签案件按原冻结基线与钉死规则版本重放结果 100% 不变，同时支持与新版本做结构化差异对比"
+    acceptance_criteria: "规则逻辑或本体模型包发布新版本后，历史已封签案件按原冻结封签摘要、五锚点原件与钉死规则不可变版本只读重放结果 100% 不变且零新写入，同时支持与新规则做结构化差异对比，任何事后改写、覆盖版本或篡改原件均被阻断"
     category: integration
-    status: gap_tracked
-    principles: [T05, T06, T10, T11]
+    status: enforced
+    principles: [T01, T02, T05, T06, T08, T10, T11]
     invariants: [INV-11]
     positive_tests:
+      - go:cmd/cognitive:TestSealedCaseHistoricalReplayAcrossModelAndRuleUpgrade
+      - go:aip/logicruntime:TestReplayHistoricalVersionAfterUpgradeAndNegativeGuards
       - go:foundry/logicassets:TestImmutableVersionsAndStructuredComparison
       - go:aip/eval:TestReleaseRollbackSupabase
-    negative_tests: []
-    gap_reason: "规则资产不可变版本对比与回滚已具备测试，尚缺模型包跨大版本升级后已签发报告全链路重放不变性的端到端断言"
-    remediation_target: "Batch T2/D3：在 core/cmd/cognitive 补齐跨模型版本历史封签案件原基线重放与差异解释验收测试"
+    negative_tests:
+      - go:cmd/cognitive:TestSealedCaseUpgradeRejectsRetroactiveMutationAndTamper
+      - go:foundry/snapshot:TestT025_SwitchRejectsUnloadable
