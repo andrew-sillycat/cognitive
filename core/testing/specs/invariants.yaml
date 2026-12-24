@@ -81,9 +81,12 @@ specs:
       - go:ontology/modelcheck:TestValidateModel_CleanModel
       - go:foundry/ontologydesign:TestSolutionDesignerThreeStateGraphEdgeValidityCritiqueAndPack
       - go:foundry/sceneview:TestProvisionSolutionViewsCompilesExecutableMultiStageWorkbench
+      - go:testing/contracts:TestTransportContract_OntologyPublishReceiptsAndStrictPayload
       - web:web/src/fde/composables/__tests__/ontology-relation-design.test.ts
     negative_tests:
       - go:testing/contracts:TestReferenceContract
+      - go:foundry/sceneview:TestProvisionSolutionViewsDetailedReceiptsAndAtomicRollback
+      - go:foundry/ontologydesign:TestPublishSolutionViewsFailureCompensatesAndPreservesActiveModel
       - go:ontology/modelcheck:TestValidateModel_DanglingRelationAndLogic
       - go:ontology/modelcheck:TestValidateModel_IdentityNotClosed
       - go:ontology/modelcheck:TestMoziBlindCounterExamples_APlusTypeSystem
@@ -239,13 +242,15 @@ specs:
       - go:ontology/derivation:BenchmarkDerivationRecordValidate50Steps
       - go:aip/logicruntime:BenchmarkRuleExactExpressionEval
       - go:aip/logicruntime:BenchmarkReplayHistoricalVersion
+      - go:testing/contracts:TestPerfGate_OverlaySubgraphSelectionSublinearScaling
+      - go:testing/contracts:TestPerfGate_DerivationDAGValidationLinearBound
     negative_tests:
       - go:foundry/graphreasoning:TestExpandAndPathLimits
       - go:ontology/scenario:TestNoPartialRun
 
   - id: AC-CORE-PERF-02
     requirement: "ARCH-TECH-PERF-QUERY: OAG 多跳遍历、双模式对象集精确聚合与 CypherLite 环路检测性能基准"
-    acceptance_criteria: "建立 OAG 多跳带证据遍历、SQLite/Supabase 对象集 >53-bit 精确求和、CypherLite 批量有向图投影、互保环路检测及本体模型校验基准门禁，并在超步数预算时确定性熔断"
+    acceptance_criteria: "建立 OAG 多跳带证据遍历、SQLite/Supabase 对象集 >53-bit 精确求和、CypherLite 批量有向图投影、互保环路检测及本体模型校验基准门禁，强制金融精确算术零堆分配与超步数确定性熔断阈值"
     category: performance
     status: enforced
     principles: [T02, T03, T05, T08, T11]
@@ -258,6 +263,7 @@ specs:
       - go:ontology/query:BenchmarkSupabaseSnapshotFilterAndExactSum
       - go:ontology/query:BenchmarkSnapshotMultiHopIntersection
       - go:ontology/query:BenchmarkExactInt64Accumulation
+      - go:testing/contracts:TestPerfGate_ExactMoneyArithmeticZeroAlloc
       - go:ontology/query/graphwalk:BenchmarkCyclesMutualGuaranteeRing
       - go:ontology/query/graphwalk:BenchmarkPathsBoundedMultiHop
       - go:ontology/store/cypherlite:BenchmarkCypherLiteBatchProjectionAndMatch
@@ -267,6 +273,7 @@ specs:
       - go:ontology/modelcheck:BenchmarkValidateCreditOntologyModel
     negative_tests:
       - go:ontology/query/graphwalk:BenchmarkCyclesDenseClusterBounded
+      - go:testing/contracts:TestPerfGate_GraphwalkDenseCycleBudgetCircuitBreaker
       - go:ontology/store/sqlite:TestDualRuntimePartialScopeAndNegativeGuards
 
   - id: AC-CORE-INV-10
@@ -285,17 +292,19 @@ specs:
       - go:ontology/store/sqlite:TestSQLiteLedgerNegativeGuards
 
   - id: AC-CORE-INV-11
-    requirement: "ARCH-TECH-REPRODUCIBILITY: 模型包与规则版本升级后的历史封签案件精确复现"
-    acceptance_criteria: "规则逻辑或本体模型包发布新版本后，历史已封签案件按原冻结封签摘要、五锚点原件与钉死规则不可变版本只读重放结果 100% 不变且零新写入，同时支持与新规则做结构化差异对比，任何事后改写、覆盖版本或篡改原件均被阻断"
+    requirement: "ARCH-TECH-REPRODUCIBILITY: 模型包与规则版本升级后的历史封签案件与签发报告自动完整复现"
+    acceptance_criteria: "规则逻辑或本体模型包发布新版本后，历史已封签案件无需调用方手工提供事实输入，即可从封签账本与原件自动恢复前置/后置规则输入并重建逐字节一致的签发报告与摘要，同时输出与现行模型/规则的结构化差异；任何磁盘原件或库内行篡改均在重算中失败阻断"
     category: integration
     status: enforced
-    principles: [T01, T02, T05, T06, T08, T10, T11]
+    principles: [T01, T02, T05, T06, T08, T09, T10, T11]
     invariants: [INV-11]
     positive_tests:
       - go:cmd/cognitive:TestSealedCaseHistoricalReplayAcrossModelAndRuleUpgrade
+      - go:testing/contracts:TestTransportContract_SealedReportStatusAndIsolationMatrix
       - go:aip/logicruntime:TestReplayHistoricalVersionAfterUpgradeAndNegativeGuards
       - go:foundry/logicassets:TestImmutableVersionsAndStructuredComparison
       - go:aip/eval:TestReleaseRollbackSupabase
     negative_tests:
       - go:cmd/cognitive:TestSealedCaseUpgradeRejectsRetroactiveMutationAndTamper
+      - go:testing/contracts:TestTransportContract_SealedReportStatusAndIsolationMatrix
       - go:foundry/snapshot:TestT025_SwitchRejectsUnloadable

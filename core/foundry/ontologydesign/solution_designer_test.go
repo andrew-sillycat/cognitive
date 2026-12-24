@@ -223,3 +223,95 @@ func TestSolutionDesignerThreeStateGraphEdgeValidityCritiqueAndPack(t *testing.T
 		t.Fatalf("invalid exported SolutionPack YAML: err=%v parsed=%+v", err, parsed)
 	}
 }
+
+type failingProvisionViewStore struct {
+	*memSolutionViewStore
+	failProvision bool
+	purgedDigests int
+}
+
+func (f *failingProvisionViewStore) ProvisionSolutionViewsDetailed(_ context.Context, _, _ string, model *schema.OntologyModel) ([]SolutionViewReceipt, error) {
+	if f.failProvision {
+		return []SolutionViewReceipt{{
+			BlueprintID: model.Blueprints[0].ID,
+			ViewID:      SolutionViewID(model.Blueprints[0].ID),
+			Status:      "failed",
+			Reason:      "模拟场景落库失败",
+		}}, errors.New("scene_view database unavailable")
+	}
+	ids, err := f.memSolutionViewStore.ProvisionSolutionViews(context.Background(), "", "", model)
+	out := make([]SolutionViewReceipt, 0, len(ids))
+	for i, id := range ids {
+		out = append(out, SolutionViewReceipt{
+			BlueprintID: model.Blueprints[i].ID,
+			ViewID:      id,
+			Revision:    1,
+			Status:      "provisioned",
+		})
+	}
+	return out, err
+}
+
+func (f *failingProvisionViewStore) PurgeModelViews(_ context.Context, _, _ string, _ *schema.OntologyModel) error {
+	f.purgedDigests++
+	return nil
+}
+
+func TestPublishSolutionViewsFailureCompensatesAndPreservesActiveModel(t *testing.T) {
+	ctx := t.Context()
+	baseModel := &schema.OntologyModel{
+		Domain:      "enterprise-operating-analysis",
+		Version:     "0.1.0",
+		EntityTypes: map[string]schema.EntityTypeDef{},
+	}
+	snap := snapshot.NewLive(baseModel)
+	vs := &failingProvisionViewStore{memSolutionViewStore: newMemSolutionViewStore(), failProvision: true}
+	svc := openStore(t, ":memory:", snap).WithRelationCatalog(newBloatedBankCatalog(10)).WithViewStore(vs)
+
+	refs := svc.ListReferenceSolutions(ctx, "tenant_a")
+	var tpl ReferenceSolutionTemplate
+	for _, r := range refs {
+		if r.ID == "huasheng-enterprise-operating-analysis" {
+			tpl = r
+			break
+		}
+	}
+
+	doc, err := svc.ReadForScope(ctx, "tenant_a", "org_hq")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err = svc.ChangeForScope(ctx, "tenant_a", "org_hq", "architect", Change{
+		Base: doc.Base, Revision: doc.Revision, Kind: "blueprint", Action: "create", Key: tpl.Blueprint.ID, Label: tpl.Blueprint.Name,
+		Blueprint: &tpl.Blueprint,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Provisioning fails -> Publish MUST return error, invoke PurgeModelViews compensation,
+	// and NEVER flip snap.CurrentModel() away from baseModel (0.1.0)!
+	if _, err := svc.Publish(ctx, "tenant_a", "org_hq", "architect", PublishRequest{
+		Base: doc.Base, Revision: doc.Revision, Version: "0.2.0",
+	}); err == nil {
+		t.Fatal("expected Publish to fail when ProvisionSolutionViewsDetailed fails")
+	}
+	if vs.purgedDigests != 1 {
+		t.Fatalf("expected PurgeModelViews compensation called once, got %d", vs.purgedDigests)
+	}
+	if snap.CurrentModel() != baseModel || snap.CurrentModel().Version != "0.1.0" {
+		t.Fatalf("active model was mutated despite failed scene provisioning: %+v", snap.CurrentModel())
+	}
+
+	// Once storage recovers, Publish succeeds and returns structured ViewReceipts!
+	vs.failProvision = false
+	outcome, err := svc.Publish(ctx, "tenant_a", "org_hq", "architect", PublishRequest{
+		Base: doc.Base, Revision: doc.Revision, Version: "0.2.0",
+	})
+	if err != nil {
+		t.Fatalf("Publish after recovery failed: %v", err)
+	}
+	if snap.CurrentModel().Version != "0.2.0" || len(outcome.ViewReceipts) != 1 || outcome.ViewReceipts[0].Status != "provisioned" {
+		t.Fatalf("unexpected PublishOutcome after recovery: %+v", outcome)
+	}
+}

@@ -162,3 +162,117 @@ func TestProvisionSolutionViewsCompilesExecutableMultiStageWorkbench(t *testing.
 		t.Fatalf("expected executable action bp_credit_stage_01_entry bound on view, got %v", view.PublishedActions)
 	}
 }
+
+func TestProvisionSolutionViewsDetailedReceiptsAndAtomicRollback(t *testing.T) {
+	ctx := t.Context()
+	db, err := testsupabase.Open(t, "provision_receipts_rollback")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+
+	model := &schema.OntologyModel{
+		Domain:  "credit_dd",
+		Version: "1.0.0",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"CreditFacility": {
+				Alias:          "融资项",
+				IdentityFields: []string{"facility_id"},
+				Properties: map[string]schema.PropertyDef{
+					"facility_id":     {Type: "string", Required: true},
+					"business_status": {Type: "string"},
+				},
+			},
+		},
+		Blueprints: []schema.BlueprintDef{
+			{
+				ID:            "bp_valid",
+				Name:          "合格授信方案",
+				TrackedEntity: "CreditFacility",
+				Stages: []schema.BlueprintStageDef{
+					{ID: "s1", Name: "初审", Activities: []schema.BlueprintActivityDef{{ID: "a1", Name: "录入", Lane: schema.BlueprintLaneHuman}}},
+				},
+			},
+			{
+				ID:            "bp_no_anchor",
+				Name:          "未绑定跟踪对象草稿",
+				TrackedEntity: "",
+				SubjectEntity: "",
+			},
+			{
+				ID:            "bp_tombstoned",
+				Name:          "已删除工作台方案",
+				TrackedEntity: "CreditFacility",
+				Stages: []schema.BlueprintStageDef{
+					{ID: "s1", Name: "复核", Activities: []schema.BlueprintActivityDef{{ID: "a1", Name: "复核", Lane: schema.BlueprintLaneHuman}}},
+				},
+			},
+		},
+	}
+
+	snap := snapshot.NewLive(model)
+	svc, err := New(ctx, db, snap)
+	if err != nil {
+		t.Fatal(err)
+	}
+	scope := Scope{Tenant: "tenant_bank", Org: "branch_nj", User: "lead"}
+	base, err := modelDigest(model)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Pre-seed a deletion tombstone for bp_tombstoned on this digest.
+	if _, err := db.ExecContext(ctx,
+		`INSERT INTO scene_view (tenant_id,org_id,base_digest,view_id,revision,definition) VALUES($1,$2,$3,$4,1,'')`,
+		scope.Tenant, scope.Org, base, SolutionViewID("bp_tombstoned"),
+	); err != nil {
+		t.Fatal(err)
+	}
+
+	receipts, err := svc.ProvisionSolutionViewsDetailed(ctx, scope, model)
+	if err != nil {
+		t.Fatalf("ProvisionSolutionViewsDetailed failed: %v", err)
+	}
+	if len(receipts) != 3 ||
+		receipts[0].Status != ProvisionStatusProvisioned || receipts[0].Revision != 1 ||
+		receipts[1].Status != ProvisionStatusSkippedIncomplete || receipts[1].Reason == "" ||
+		receipts[2].Status != ProvisionStatusSkippedTombstone {
+		t.Fatalf("unexpected per-blueprint receipts: %+v", receipts)
+	}
+
+	// Force a database constraint failure on the second writable blueprint and verify
+	// that the first blueprint's update in the same batch rolls back atomically!
+	model2 := schema.CloneOntologyModel(model)
+	model2.Version = "1.1.0"
+	model2.Blueprints = []schema.BlueprintDef{
+		model.Blueprints[0], // bp_valid
+		{
+			ID:            "bp_second_fail",
+			Name:          "第二套方案触发写库失败",
+			TrackedEntity: "CreditFacility",
+			Stages: []schema.BlueprintStageDef{
+				{ID: "s1", Name: "终审", Activities: []schema.BlueprintActivityDef{{ID: "a1", Name: "终审", Lane: schema.BlueprintLaneHuman}}},
+			},
+		},
+	}
+	if _, err := db.ExecContext(ctx,
+		`ALTER TABLE scene_view ADD CONSTRAINT reject_second_bp CHECK (view_id <> 'sv_sol_bp_second_fail')`,
+	); err != nil {
+		t.Fatal(err)
+	}
+	failedReceipts, err := svc.ProvisionSolutionViewsDetailed(ctx, scope, model2)
+	if err == nil {
+		t.Fatal("expected ProvisionSolutionViewsDetailed to fail on DB constraint")
+	}
+	if len(failedReceipts) != 2 || failedReceipts[0].Status != ProvisionStatusFailed || failedReceipts[1].Status != ProvisionStatusFailed {
+		t.Fatalf("expected rolled-back failure receipts on both blueprints, got %+v", failedReceipts)
+	}
+	base2, _ := modelDigest(model2)
+	var partialCount int
+	if err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM scene_view WHERE base_digest=$1`, base2).Scan(&partialCount); err != nil {
+		t.Fatal(err)
+	}
+	if partialCount != 0 {
+		t.Fatalf("atomic transaction violated: %d partial scene_view rows remained on failed batch", partialCount)
+	}
+}

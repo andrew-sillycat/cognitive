@@ -61,12 +61,13 @@ type precheckResponse struct {
 
 type publishResponse struct {
 	*ontologydesign.Document
-	CanWrite         bool     `json:"can_write"`
-	CanPublish       bool     `json:"can_publish"`
-	PreviousBase     string   `json:"previous_base"`
-	PreviousVersion  string   `json:"previous_version"`
-	MigratedViews    int      `json:"migrated_views"`
-	ProvisionedViews []string `json:"provisioned_views,omitempty"`
+	CanWrite         bool                                 `json:"can_write"`
+	CanPublish       bool                                 `json:"can_publish"`
+	PreviousBase     string                               `json:"previous_base"`
+	PreviousVersion  string                               `json:"previous_version"`
+	MigratedViews    int                                  `json:"migrated_views"`
+	ProvisionedViews []string                             `json:"provisioned_views,omitempty"`
+	ViewReceipts     []ontologydesign.SolutionViewReceipt `json:"view_receipts,omitempty"`
 }
 
 // A nil *string alone cannot distinguish an omitted PATCH field from JSON
@@ -268,6 +269,7 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 					PreviousVersion:  outcome.PreviousVersion,
 					MigratedViews:    outcome.MigratedViews,
 					ProvisionedViews: outcome.ProvisionedViews,
+					ViewReceipts:     outcome.ViewReceipts,
 				})
 				return
 			}

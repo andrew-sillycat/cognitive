@@ -22,7 +22,9 @@ var (
 	ErrOperationalObjectInDomainGate = errors.New("operational: operational object is physically isolated from domain entity registry and business graph")
 	ErrCaseNotFound                  = errors.New("operational: dd_case not found")
 	ErrCaseSealed                    = errors.New("operational: dd_case is already sealed and immutable")
+	ErrCaseNotSealed                 = errors.New("operational: dd_case is not sealed yet")
 	ErrCaseSealBlocked               = errors.New("operational: dd_case cannot be sealed while blocking issues or pending/applying proposals remain")
+	ErrSealedDigestTampered          = errors.New("operational: sealed case snapshot digest or action basis verification failed")
 	ErrCrossBranchAccessDenied       = errors.New("operational: cross-branch case access denied under branch_org isolation")
 	ErrSoDViolation                  = errors.New("operational: segregation-of-duties violation (independent manager assignment and assigned reviewer required)")
 	ErrHumanAdjudicationRequired     = errors.New("operational: target requires independent human adjudication; automated pipeline/agent approval is forbidden")
@@ -94,6 +96,7 @@ type DDCase struct {
 	ReviewerAssignedBy   string     `json:"reviewer_assigned_by,omitempty"`
 	Status               string     `json:"status"` // Draft -> InReview -> Mitigating -> ReadyToSeal -> Sealed
 	SealedSnapshotDigest string     `json:"sealed_snapshot_digest,omitempty"`
+	SealedModelVersion   string     `json:"sealed_model_version,omitempty"`
 	SealedAt             *time.Time `json:"sealed_at,omitempty"`
 	CreatedAt            time.Time  `json:"created_at"`
 	UpdatedAt            time.Time  `json:"updated_at"`

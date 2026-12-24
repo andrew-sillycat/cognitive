@@ -47,3 +47,32 @@ func (a designViewStore) ProvisionSolutionViews(ctx context.Context, tenant, org
 	}
 	return a.views.ProvisionSolutionViews(ctx, sceneview.Scope{Tenant: tenant, Org: org}, model)
 }
+
+func (a designViewStore) ProvisionSolutionViewsDetailed(ctx context.Context, tenant, org string, model *schema.OntologyModel) ([]ontologydesign.SolutionViewReceipt, error) {
+	if a.views == nil {
+		return nil, nil
+	}
+	items, err := a.views.ProvisionSolutionViewsDetailed(ctx, sceneview.Scope{Tenant: tenant, Org: org}, model)
+	out := make([]ontologydesign.SolutionViewReceipt, 0, len(items))
+	for _, it := range items {
+		out = append(out, ontologydesign.SolutionViewReceipt{
+			BlueprintID:   it.BlueprintID,
+			BlueprintName: it.BlueprintName,
+			ViewID:        it.ViewID,
+			AnchorEntity:  it.AnchorEntity,
+			Revision:      it.Revision,
+			Status:        string(it.Status),
+			ActionsBound:  it.ActionsBound,
+			ChecksBound:   it.ChecksBound,
+			Reason:        it.Reason,
+		})
+	}
+	return out, err
+}
+
+func (a designViewStore) PurgeModelViews(ctx context.Context, tenant, org string, model *schema.OntologyModel) error {
+	if a.views == nil {
+		return nil
+	}
+	return a.views.PurgeModelViews(ctx, sceneview.Scope{Tenant: tenant, Org: org}, model)
+}

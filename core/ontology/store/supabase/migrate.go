@@ -79,6 +79,7 @@ var alterMigrations = []string{
 	`CREATE INDEX IF NOT EXISTS idx_entity_relation_review ON entity_relation (review_state, created_at)`,
 	`CREATE INDEX IF NOT EXISTS idx_entity_relation_effective ON entity_relation (from_entity_id, relation_type, to_entity_id, effective_from)`,
 	`ALTER TABLE op_dd_case ADD COLUMN IF NOT EXISTS reviewer_assigned_by VARCHAR(128) NOT NULL DEFAULT ''`,
+	`ALTER TABLE op_dd_case ADD COLUMN IF NOT EXISTS sealed_model_version VARCHAR(64) NOT NULL DEFAULT ''`,
 	`ALTER TABLE op_dd_case ALTER COLUMN title TYPE TEXT`,
 }
 
@@ -866,6 +867,7 @@ var migrations = []string{
 		reviewer_assigned_by   VARCHAR(128) NOT NULL DEFAULT '',
 		status                 VARCHAR(32) NOT NULL CHECK (status IN ('Draft','InReview','Mitigating','ReadyToSeal','Sealed')),
 		sealed_snapshot_digest VARCHAR(128) NOT NULL DEFAULT '',
+		sealed_model_version   VARCHAR(64) NOT NULL DEFAULT '',
 		sealed_at              TIMESTAMPTZ,
 		created_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 		updated_at             TIMESTAMPTZ NOT NULL DEFAULT NOW(),

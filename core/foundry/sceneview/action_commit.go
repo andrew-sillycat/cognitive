@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"strings"
 	"time"
 
@@ -207,6 +208,16 @@ func (s *Service) AcceptAction(ctx context.Context, ops *operational.Coordinator
 				return decision, ErrDrift
 			}
 		}
+		beforeInputs, okBefore := detail.inputs(plan.gates[0].Bindings)
+		afterDetail := detail
+		afterDetail.Record.Values = maps.Clone(detail.Record.Values)
+		for _, e := range b.Edits {
+			afterDetail.Record.Values[e.Property] = e.Value
+		}
+		afterInputs, okAfter := afterDetail.inputs(plan.gates[0].Bindings)
+		if !okBefore || !okAfter {
+			return decision, ErrDrift
+		}
 
 		anchor, err := confirmEvidence(ctx, files, arts, p, detail)
 		if err != nil {
@@ -237,7 +248,9 @@ func (s *Service) AcceptAction(ctx context.Context, ops *operational.Coordinator
 		decision.Basis, err = json.Marshal(map[string]any{
 			"proposer": b.Owner, "request": b.Request, "case_rev": dep.Case,
 			"view": b.View, "view_revision": b.Revision, "base": b.Base, "facts": facts, "edges": dep.Edges,
-			"rule": b.Runs[0], "rule_revision": dep.Rule, "rule_digest": dep.RuleDigest, "evidence": anchor,
+			"rule": b.Runs[0], "rule_revision": dep.Rule, "rule_digest": dep.RuleDigest,
+			"rule_inputs_before": beforeInputs, "rule_inputs_after": afterInputs,
+			"evidence": anchor,
 		})
 		return decision, err
 	})

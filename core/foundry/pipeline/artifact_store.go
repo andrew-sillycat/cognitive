@@ -159,6 +159,12 @@ func (s *FilePipelineArtifactStore) GetBlob(_ context.Context, artifact Artifact
 	return content, nil
 }
 
+// ReadVerifiedBlob reads a pipeline artifact .blob and verifies its path safety
+// and SHA-256 content digest without requiring a pre-known byte length.
+func (s *FilePipelineArtifactStore) ReadVerifiedBlob(_ context.Context, uri, digest string) ([]byte, error) {
+	return s.getArtifact(ArtifactRef{URI: uri, Digest: digest}, ".blob")
+}
+
 func (s *FilePipelineArtifactStore) getArtifact(artifact ArtifactRef, extension string) ([]byte, error) {
 	if s == nil {
 		return nil, fmt.Errorf("pipeline artifact store is nil")

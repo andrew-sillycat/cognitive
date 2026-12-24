@@ -173,13 +173,15 @@ func (s *MemoryStore) SealCaseAtomic(_ context.Context, tenantID, caseID string,
 	}
 	sort.Slice(caseProposals, func(i, j int) bool { return caseProposals[i].ID < caseProposals[j].ID })
 
-	digest, err := digestFn(cloneCase(c), caseArtifacts, caseIssues, caseProposals)
+	lockedCopy := cloneCase(c)
+	digest, err := digestFn(lockedCopy, caseArtifacts, caseIssues, caseProposals)
 	if err != nil {
 		return nil, err
 	}
 	ts := sealedAt.UTC()
 	c.Status = schema.CaseStatusSealed
 	c.SealedSnapshotDigest = digest
+	c.SealedModelVersion = lockedCopy.SealedModelVersion
 	c.SealedAt = &ts
 	c.UpdatedAt = ts
 	return cloneCase(c), nil
@@ -542,7 +544,7 @@ func (s *SQLStore) lockUnsealedCaseForSeal(ctx context.Context, tx *sqlutil.Tx, 
 
 // A sealed case still permits reading an authorized, already committed receipt.
 func (s *SQLStore) lockCase(ctx context.Context, tx *sqlutil.Tx, tenantID, caseID string) (*DDCase, error) {
-	query := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
+	query := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''), CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
  FROM op_dd_case WHERE tenant_id=? AND id=?`
 	query += " FOR UPDATE"
 	dd, err := scanCase(tx.QueryRowContext(ctx, query, tenantID, caseID))
@@ -554,11 +556,11 @@ func (s *SQLStore) lockCase(ctx context.Context, tx *sqlutil.Tx, tenantID, caseI
 
 func (s *SQLStore) InsertCase(ctx context.Context, c *DDCase) error {
 	res, err := s.db.ExecContext(ctx,
-		`INSERT INTO op_dd_case (id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, sealed_at, created_at, updated_at)
-		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		`INSERT INTO op_dd_case (id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, sealed_model_version, sealed_at, created_at, updated_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		 ON CONFLICT (tenant_id, id) DO NOTHING`,
 		c.ID, c.TenantID, c.BranchOrgID, c.SubjectEntityID, c.Title,
-		c.OwnerActorID, c.ReviewerActorID, c.ReviewerAssignedBy, c.Status, c.SealedSnapshotDigest,
+		c.OwnerActorID, c.ReviewerActorID, c.ReviewerAssignedBy, c.Status, c.SealedSnapshotDigest, c.SealedModelVersion,
 		formatOptionalTime(c.SealedAt), formatTime(c.CreatedAt), formatTime(c.UpdatedAt),
 	)
 	if err != nil {
@@ -681,8 +683,8 @@ func (s *SQLStore) SealCaseAtomic(ctx context.Context, tenantID, caseID string, 
 
 	ts := formatTime(sealedAt)
 	if _, err := tx.ExecContext(ctx,
-		`UPDATE op_dd_case SET status = ?, sealed_snapshot_digest = ?, sealed_at = ?, updated_at = ? WHERE tenant_id = ? AND id = ?`,
-		schema.CaseStatusSealed, digest, ts, ts, tenantID, caseID,
+		`UPDATE op_dd_case SET status = ?, sealed_snapshot_digest = ?, sealed_model_version = ?, sealed_at = ?, updated_at = ? WHERE tenant_id = ? AND id = ?`,
+		schema.CaseStatusSealed, digest, ddCase.SealedModelVersion, ts, ts, tenantID, caseID,
 	); err != nil {
 		return nil, err
 	}
@@ -694,7 +696,7 @@ func (s *SQLStore) SealCaseAtomic(ctx context.Context, tenantID, caseID string, 
 
 func (s *SQLStore) GetCase(ctx context.Context, tenantID, caseID string) (*DDCase, error) {
 	row := s.db.QueryRowContext(ctx,
-		`SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
+		`SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''), CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
 		 FROM op_dd_case WHERE tenant_id = ? AND id = ?`,
 		tenantID, caseID,
 	)
@@ -706,7 +708,7 @@ func (s *SQLStore) GetCase(ctx context.Context, tenantID, caseID string) (*DDCas
 }
 
 func (s *SQLStore) ListCases(ctx context.Context, tenantID, branchOrgID string) ([]*DDCase, error) {
-	q := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
+	q := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''), CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
 	      FROM op_dd_case WHERE tenant_id = ?`
 	args := []any{tenantID}
 	if branchOrgID != "" {
@@ -1178,7 +1180,7 @@ func scanCase(sc scanner) (*DDCase, error) {
 	var sealedAt sql.NullString
 	var createdAt, updatedAt string
 	if err := sc.Scan(&c.ID, &c.TenantID, &c.BranchOrgID, &c.SubjectEntityID, &c.Title,
-		&c.OwnerActorID, &c.ReviewerActorID, &c.ReviewerAssignedBy, &c.Status, &c.SealedSnapshotDigest,
+		&c.OwnerActorID, &c.ReviewerActorID, &c.ReviewerAssignedBy, &c.Status, &c.SealedSnapshotDigest, &c.SealedModelVersion,
 		&sealedAt, &createdAt, &updatedAt); err != nil {
 		return nil, err
 	}

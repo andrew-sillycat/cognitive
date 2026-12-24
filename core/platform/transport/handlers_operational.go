@@ -150,6 +150,15 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 
+	if len(tail) == 2 && tail[1] == "sealed-report" {
+		if r.Method != http.MethodGet {
+			writeJSONStatus(w, http.StatusMethodNotAllowed, map[string]string{"error": "method not allowed"})
+			return
+		}
+		s.handleSealedCaseReport(w, r, caseID)
+		return
+	}
+
 	if len(tail) == 2 && r.Method == http.MethodPost {
 		switch tail[1] {
 		case "reviewer":

@@ -80,6 +80,7 @@ type PublishOutcome struct {
 	PreviousVersion  string
 	MigratedViews    int
 	ProvisionedViews []string
+	ViewReceipts     []SolutionViewReceipt
 }
 
 func (s *Service) CanPublish() bool {
@@ -940,17 +941,57 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 	}
 
 	migrated := 0
+	var provisioned []string
+	var receipts []SolutionViewReceipt
+	compensateViews := func() {
+		if comp, ok := s.views.(DetailedSolutionViewProvisioner); ok && strings.TrimSpace(org) != "" {
+			_ = comp.PurgeModelViews(ctx, tenant, org, candidate)
+		}
+	}
+
+	// Stage view carry-forward and blueprint SceneView provisioning on candidate's
+	// base_digest BEFORE flipping the active model pointer. Any error compensates
+	// candidate views and aborts publication while preserving d.published intact.
 	if s.views != nil && strings.TrimSpace(org) != "" {
-		migrated, _ = s.views.CarryForwardViews(ctx, tenant, org, d.published, candidate)
+		var carryErr error
+		migrated, carryErr = s.views.CarryForwardViews(ctx, tenant, org, d.published, candidate)
+		if carryErr != nil {
+			compensateViews()
+			return nil, fmt.Errorf("迁移既有场景视图失败，已中止发布并回滚候选视图：%w", carryErr)
+		}
+		if len(candidate.Blueprints) > 0 {
+			if detailed, ok := s.views.(DetailedSolutionViewProvisioner); ok {
+				var provErr error
+				receipts, provErr = detailed.ProvisionSolutionViewsDetailed(ctx, tenant, org, candidate)
+				if provErr != nil {
+					compensateViews()
+					return nil, fmt.Errorf("自动生成方案场景工作台失败，已回滚候选视图并保留原生效本体：%w", provErr)
+				}
+				for _, r := range receipts {
+					if r.Status == "provisioned" {
+						provisioned = append(provisioned, r.ViewID)
+					}
+				}
+			} else if prov, ok := s.views.(SolutionViewProvisioner); ok {
+				var provErr error
+				provisioned, provErr = prov.ProvisionSolutionViews(ctx, tenant, org, candidate)
+				if provErr != nil {
+					compensateViews()
+					return nil, fmt.Errorf("自动生成方案场景工作台失败，已保留原生效本体：%w", provErr)
+				}
+				for _, vid := range provisioned {
+					receipts = append(receipts, SolutionViewReceipt{ViewID: vid, Status: "provisioned"})
+				}
+			}
+		}
+	}
+	if s.snap.CurrentModel() != d.published {
+		compensateViews()
+		return nil, ErrConflict
 	}
 
 	prevBase, prevVersion := d.base, d.published.Version
 	pub.SetModel(candidate)
-
-	var provisioned []string
-	if prov, ok := s.views.(SolutionViewProvisioner); ok && strings.TrimSpace(org) != "" && len(candidate.Blueprints) > 0 {
-		provisioned, _ = prov.ProvisionSolutionViews(ctx, tenant, org, candidate)
-	}
 
 	nextDoc, err := s.ReadForScope(ctx, tenant, org)
 	if err != nil {
@@ -964,5 +1005,6 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 		PreviousVersion:  prevVersion,
 		MigratedViews:    migrated,
 		ProvisionedViews: provisioned,
+		ViewReceipts:     receipts,
 	}, nil
 }

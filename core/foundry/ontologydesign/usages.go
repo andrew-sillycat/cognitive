@@ -37,11 +37,32 @@ type ViewStore interface {
 	CarryForwardViews(ctx context.Context, tenant, org string, active, candidate *schema.OntologyModel) (int, error)
 }
 
+// SolutionViewReceipt describes the per-blueprint SceneView compile & publish
+// result returned during ontology / solution publication.
+type SolutionViewReceipt struct {
+	BlueprintID   string `json:"blueprint_id"`
+	BlueprintName string `json:"blueprint_name,omitempty"`
+	ViewID        string `json:"view_id"`
+	AnchorEntity  string `json:"anchor_entity,omitempty"`
+	Revision      int    `json:"revision,omitempty"`
+	Status        string `json:"status"`
+	ActionsBound  int    `json:"actions_bound,omitempty"`
+	ChecksBound   int    `json:"checks_bound,omitempty"`
+	Reason        string `json:"reason,omitempty"`
+}
+
 // SolutionViewProvisioner is an optional capability of ViewStore that compiles
 // and publishes executable multi-stage SceneView workbenches when a Solution
 // Designer blueprint is published.
 type SolutionViewProvisioner interface {
 	ProvisionSolutionViews(ctx context.Context, tenant, org string, model *schema.OntologyModel) ([]string, error)
+}
+
+// DetailedSolutionViewProvisioner extends SolutionViewProvisioner with
+// per-blueprint structured receipts and compensation cleanup on failed publish.
+type DetailedSolutionViewProvisioner interface {
+	ProvisionSolutionViewsDetailed(ctx context.Context, tenant, org string, model *schema.OntologyModel) ([]SolutionViewReceipt, error)
+	PurgeModelViews(ctx context.Context, tenant, org string, model *schema.OntologyModel) error
 }
 
 func (s *Service) WithViewStore(v ViewStore) *Service {

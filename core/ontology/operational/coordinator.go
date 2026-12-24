@@ -103,6 +103,7 @@ func (c *Coordinator) CreateCase(ctx context.Context, ddCase *DDCase) (*DDCase, 
 		return nil, validationErr("new dd_case must start in %q status", schema.CaseStatusDraft)
 	}
 	out.SealedSnapshotDigest = ""
+	out.SealedModelVersion = ""
 	out.SealedAt = nil
 	out.CreatedAt = now
 	out.UpdatedAt = now
@@ -334,8 +335,104 @@ func (c *Coordinator) SealCase(ctx context.Context, tenantID, caseID, sealingAct
 		if missing := materialBlockers(spec, lockedCase, artifacts, c.nowFn()); len(missing) > 0 {
 			return "", fmt.Errorf("%w: %s", ErrCaseSealBlocked, strings.Join(missing, "、"))
 		}
+		lockedCase.SealedModelVersion = model.Version
 		return computeCaseSealDigest(model.Version, lockedCase, artifacts, issues, proposals), nil
 	})
+}
+
+// CaseActionLogRecord carries a committed formal action row recorded in action_log
+// for a due-diligence case so sealed case reports can recover historical inputs
+// and derivations automatically without caller-supplied facts.
+type CaseActionLogRecord struct {
+	LogID           string          `json:"log_id"`
+	TxSeq           int64           `json:"tx_seq"`
+	ActionID        string          `json:"action_id"`
+	ActionName      string          `json:"action_name"`
+	ActionVersion   string          `json:"action_version"`
+	ModelVersion    string          `json:"model_version"`
+	ProposalID      string          `json:"proposal_id"`
+	TriggeredByRule string          `json:"triggered_by_rule"`
+	Approver        string          `json:"approver"`
+	Reason          string          `json:"reason"`
+	CommandID       string          `json:"command_id"`
+	PreflightDigest string          `json:"preflight_digest"`
+	TypedParameters json.RawMessage `json:"typed_parameters,omitempty"`
+	DecisionBasis   json.RawMessage `json:"decision_basis,omitempty"`
+	AtomicChangeset json.RawMessage `json:"atomic_changeset,omitempty"`
+}
+
+func nilIfEmptySlice[T any](in []T) []T {
+	if len(in) == 0 {
+		return nil
+	}
+	return in
+}
+
+// VerifySealedCaseDossier enforces tenant and branch-org isolation, verifies the
+// case is in Sealed status, and independently recomputes SealedSnapshotDigest
+// against the persisted case, artifacts, issues, and proposals.
+func (c *Coordinator) VerifySealedCaseDossier(ctx context.Context, tenantID, callerBranchOrgID, caseID string) (*CaseDossier, []CaseActionLogRecord, error) {
+	dossier, err := c.GetCaseDossier(ctx, tenantID, callerBranchOrgID, caseID)
+	if err != nil {
+		return nil, nil, err
+	}
+	if dossier.Case == nil || dossier.Case.Status != schema.CaseStatusSealed || strings.TrimSpace(dossier.Case.SealedSnapshotDigest) == "" {
+		return nil, nil, ErrCaseNotSealed
+	}
+
+	var actions []CaseActionLogRecord
+	if sqlStore, ok := c.store.(*SQLStore); ok {
+		rows, qErr := sqlStore.db.QueryContext(ctx,
+			`SELECT log_id, COALESCE(tx_seq,0), action_id, COALESCE(action_name,''), COALESCE(action_version,''),
+			        COALESCE(model_version,''), COALESCE(capability_run_id,''), COALESCE(triggered_by_rule,''),
+			        COALESCE(approver,''), COALESCE(reason,''), COALESCE(command_id,''), COALESCE(preflight_digest,''),
+			        COALESCE(typed_parameters,'{}'), COALESCE(decision_basis,'{}'), COALESCE(atomic_changeset,'{}')
+			 FROM action_log WHERE tenant_id = ? AND case_id = ? AND status = 'applied' ORDER BY tx_seq ASC, log_id ASC`,
+			tenantID, caseID,
+		)
+		if qErr != nil {
+			return nil, nil, qErr
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var rec CaseActionLogRecord
+			var paramsRaw, basisRaw, changesRaw string
+			if sErr := rows.Scan(
+				&rec.LogID, &rec.TxSeq, &rec.ActionID, &rec.ActionName, &rec.ActionVersion,
+				&rec.ModelVersion, &rec.ProposalID, &rec.TriggeredByRule,
+				&rec.Approver, &rec.Reason, &rec.CommandID, &rec.PreflightDigest,
+				&paramsRaw, &basisRaw, &changesRaw,
+			); sErr != nil {
+				return nil, nil, sErr
+			}
+			rec.TypedParameters = json.RawMessage(paramsRaw)
+			rec.DecisionBasis = json.RawMessage(basisRaw)
+			rec.AtomicChangeset = json.RawMessage(changesRaw)
+			actions = append(actions, rec)
+		}
+		if rErr := rows.Err(); rErr != nil {
+			return nil, nil, rErr
+		}
+	}
+
+	pinnedModelVer := strings.TrimSpace(dossier.Case.SealedModelVersion)
+	if pinnedModelVer == "" && len(actions) > 0 {
+		pinnedModelVer = strings.TrimSpace(actions[len(actions)-1].ModelVersion)
+	}
+	if pinnedModelVer != "" {
+		recomputed := computeCaseSealDigest(
+			pinnedModelVer,
+			dossier.Case,
+			nilIfEmptySlice(dossier.Artifacts),
+			nilIfEmptySlice(dossier.Issues),
+			nilIfEmptySlice(dossier.Proposals),
+		)
+		if recomputed != dossier.Case.SealedSnapshotDigest {
+			return nil, nil, fmt.Errorf("%w: expected %s, recomputed %s", ErrSealedDigestTampered, dossier.Case.SealedSnapshotDigest, recomputed)
+		}
+		dossier.Case.SealedModelVersion = pinnedModelVer
+	}
+	return dossier, actions, nil
 }
 
 // --- 2. DocumentArtifact 收件文档生命周期（强制新鲜度上限 Minor 2）、时效计算与同租户跨案授权 ---
@@ -1063,6 +1160,7 @@ func computeCaseSealDigest(modelVersion string, ddCase *DDCase, artifacts []*Doc
 		"tenant_id":            ddCase.TenantID,
 		"branch_org_id":        ddCase.BranchOrgID,
 		"subject_id":           ddCase.SubjectEntityID,
+		"title":                ddCase.Title,
 		"owner_id":             ddCase.OwnerActorID,
 		"reviewer_id":          ddCase.ReviewerActorID,
 		"reviewer_assigned_by": ddCase.ReviewerAssignedBy,
