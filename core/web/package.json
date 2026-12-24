@@ -14,6 +14,7 @@
     "build:test": "vite build --mode test",
     "build:prod": "vite build --mode prod",
     "preview": "vite preview",
+    "test:unit": "node --import ./scripts/ts-test-loader.mjs --test 'src/**/__tests__/*.test.ts'",
     "type-check": "vue-tsc --noEmit",
     "clean": "rm -rf dist"
   },

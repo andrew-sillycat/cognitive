@@ -81,11 +81,13 @@ specs:
       - go:ontology/modelcheck:TestValidateModel_CleanModel
       - go:foundry/ontologydesign:TestSolutionDesignerThreeStateGraphEdgeValidityCritiqueAndPack
       - go:foundry/sceneview:TestProvisionSolutionViewsCompilesExecutableMultiStageWorkbench
+      - web:web/src/fde/composables/__tests__/ontology-relation-design.test.ts
     negative_tests:
       - go:testing/contracts:TestReferenceContract
       - go:ontology/modelcheck:TestValidateModel_DanglingRelationAndLogic
       - go:ontology/modelcheck:TestValidateModel_IdentityNotClosed
       - go:ontology/modelcheck:TestMoziBlindCounterExamples_APlusTypeSystem
+      - web:web/src/fde/composables/__tests__/ontology-relation-design.test.ts
 
   - id: AC-CORE-INV-02
     requirement: "ARCH-07-TEMPORAL: 事实与关系业务时点（as_of）时序有效性契约"
@@ -114,9 +116,11 @@ specs:
       - go:ontology/store/supabase:TestLineageStoreLinksBothDirections
       - go:ontology/derivation:TestRecordBoundaries
       - go:ontology/scenario:TestTraceAlignment
+      - web:web/src/fde/components/composite/__tests__/truth-leases.test.ts
     negative_tests:
       - go:ontology/scenario:TestNoPartialRun
       - go:aip/eval:TestFrozenFileMustMatchIndependentDigest
+      - web:web/src/fde/components/composite/__tests__/truth-leases.test.ts
 
   - id: AC-CORE-INV-04
     requirement: "ARCH-09-TRUSTGATE: AI 提案隔离、单次消费门禁与异人复核（SoD）"
@@ -147,9 +151,11 @@ specs:
       - go:ontology/query/exact:TestExactAmounts
       - go:ontology/scenario:TestAdjust
       - go:foundry/graphreasoning:TestGuaranteeOSSAndOAG
+      - web:web/src/fde/components/composite/__tests__/lossless-money.test.ts
     negative_tests:
       - go:ontology/schema:TestIntegralFinancialValues
       - go:aip/eval:TestInvalidInputsCannotPass
+      - web:web/src/fde/components/composite/__tests__/lossless-money.test.ts
 
   - id: AC-CORE-INV-06
     requirement: "ARCH-02-COMPLETENESS: 缺失证据、供数缺口（DataGap）与查询截断禁判"
@@ -177,10 +183,12 @@ specs:
       - go:ontology/overlay:TestFrozenBranches
       - go:foundry/graphreasoning:TestSupabaseBaseline
       - eval:testing/evals/backed.yaml:EV-EVAL-01
+      - web:web/src/fde/composables/__tests__/scenario-visible-relations.test.ts
     negative_tests:
       - go:cmd/cognitive:TestScenarioActionHandoffStripsShockAndPreflightsLiveLedger
       - go:ontology/scenario:TestStageIsolationAndTrace
       - eval:testing/evals/binary.yaml:EV-REL-03
+      - web:web/src/fde/composables/__tests__/scenario-visible-relations.test.ts
 
   - id: AC-CORE-INV-08
     requirement: "ARCH-09-EVAL: 确定性业务计算与模型可替换评测门禁"
@@ -214,17 +222,52 @@ specs:
       - go:cmd/cognitive:TestAtomicActionSupabase
 
   - id: AC-CORE-PERF-01
-    requirement: "ARCH-TECH-PERF: 万边图投影与情景闭包推演性能基准"
-    acceptance_criteria: "建立高扇出关系投影与情景推演闭包的原生基准测试，持续监控内存分配与单次推演耗时"
+    requirement: "ARCH-TECH-PERF-OVERLAY: 万边 Overlay 派生、情景三态推演与历史规则重放性能基准"
+    acceptance_criteria: "建立万边 Overlay 冻结/分支/子集读取、Scenario 三态推导对齐、50 步推导链校验与历史不可变规则重放的原生基准测试，持续监控内存分配与单次推演耗时"
     category: performance
     status: enforced
     principles: [T03, T05, T11]
-    invariants: [INV-07, INV-08]
+    invariants: [INV-03, INV-07, INV-08, INV-11]
     positive_tests:
       - go:foundry/graphreasoning:BenchmarkProjectionFanout
       - go:cmd/cognitive:BenchmarkScenarioClosure
+      - go:ontology/overlay:BenchmarkOverlay10kEdgesFreezeAndFork
+      - go:ontology/overlay:BenchmarkOverlay10kEdgesReadSelectedAndDiff
+      - go:ontology/overlay:BenchmarkOverlayExportAndRestore
+      - go:ontology/scenario:BenchmarkScenarioThreeStageRunAndTrace
+      - go:ontology/scenario:BenchmarkScenarioExactAdjust
+      - go:ontology/derivation:BenchmarkDerivationRecordValidate50Steps
+      - go:aip/logicruntime:BenchmarkRuleExactExpressionEval
+      - go:aip/logicruntime:BenchmarkReplayHistoricalVersion
     negative_tests:
       - go:foundry/graphreasoning:TestExpandAndPathLimits
+      - go:ontology/scenario:TestNoPartialRun
+
+  - id: AC-CORE-PERF-02
+    requirement: "ARCH-TECH-PERF-QUERY: OAG 多跳遍历、双模式对象集精确聚合与 CypherLite 环路检测性能基准"
+    acceptance_criteria: "建立 OAG 多跳带证据遍历、SQLite/Supabase 对象集 >53-bit 精确求和、CypherLite 批量有向图投影、互保环路检测及本体模型校验基准门禁，并在超步数预算时确定性熔断"
+    category: performance
+    status: enforced
+    principles: [T02, T03, T05, T08, T11]
+    invariants: [INV-01, INV-05, INV-06, INV-10]
+    positive_tests:
+      - go:ontology/oag:BenchmarkOAGMultiHopTraverseSQLite
+      - go:ontology/oag:BenchmarkOAGRelationLookupWithEvidence
+      - go:ontology/oag:BenchmarkOAGGraphCatalogProjection
+      - go:ontology/query:BenchmarkSQLiteSnapshotFilterAndExactSum
+      - go:ontology/query:BenchmarkSupabaseSnapshotFilterAndExactSum
+      - go:ontology/query:BenchmarkSnapshotMultiHopIntersection
+      - go:ontology/query:BenchmarkExactInt64Accumulation
+      - go:ontology/query/graphwalk:BenchmarkCyclesMutualGuaranteeRing
+      - go:ontology/query/graphwalk:BenchmarkPathsBoundedMultiHop
+      - go:ontology/store/cypherlite:BenchmarkCypherLiteBatchProjectionAndMatch
+      - go:ontology/store/sqlite:BenchmarkSQLiteReadRelationsWithEvidence
+      - go:ontology/registry:BenchmarkComputeScopedRelationID
+      - go:ontology/registry:BenchmarkNormalizeFeatureStorage
+      - go:ontology/modelcheck:BenchmarkValidateCreditOntologyModel
+    negative_tests:
+      - go:ontology/query/graphwalk:BenchmarkCyclesDenseClusterBounded
+      - go:ontology/store/sqlite:TestDualRuntimePartialScopeAndNegativeGuards
 
   - id: AC-CORE-INV-10
     requirement: "ARCH-TECH-DUAL-RUNTIME: 单机 SQLite+CypherLite 与中心 Supabase+CypherLite 双模式结果一致"

@@ -43,6 +43,15 @@ class CheckTestSpecsTests(unittest.TestCase):
             encoding="utf-8",
         )
         (core / "scripts" / "verify-demo.mjs").write_text("// playwright suite\n", encoding="utf-8")
+        (core / "web" / "src" / "__tests__").mkdir(parents=True)
+        (core / "web" / "src" / "__tests__" / "demo.test.ts").write_text(
+            "import { it } from 'node:test'\nit('works', () => {})\n",
+            encoding="utf-8",
+        )
+        (core / "web" / "src" / "__tests__" / "commented.test.ts").write_text(
+            "// it('commented out', () => {})\n",
+            encoding="utf-8",
+        )
         (core / "testing" / "evals" / "demo.yaml").write_text(
             "eval_cases:\n  - id: EV-DEMO-01\n",
             encoding="utf-8",
@@ -74,6 +83,7 @@ class CheckTestSpecsTests(unittest.TestCase):
             "    positive_tests:\n"
             "      - go:pkg/alpha:TestAlphaPositive\n"
             "      - playwright:scripts/verify-demo.mjs\n"
+            "      - web:web/src/__tests__/demo.test.ts\n"
             "      - eval:testing/evals/demo.yaml:EV-DEMO-01\n"
             "    negative_tests:\n"
             "      - go:pkg/alpha:TestAlphaNegativeReject\n"
@@ -91,7 +101,7 @@ class CheckTestSpecsTests(unittest.TestCase):
             core = self._make_minimal_workspace(Path(td))
             errors, summary = gate.check_test_specs(core)
             self.assertEqual(errors, [])
-            self.assertEqual(summary["anchors_verified"], 4)
+            self.assertEqual(summary["anchors_verified"], 5)
 
     def test_enforced_spec_requires_negative_tests_t02(self) -> None:
         extra = textwrap.dedent(
@@ -149,6 +159,7 @@ class CheckTestSpecsTests(unittest.TestCase):
                   - eval:testing/evals/demo.yaml:EV-NON-EXISTENT
                 negative_tests:
                   - playwright:scripts/verify-missing.mjs
+                  - web:web/src/__tests__/commented.test.ts
             """
         )
         with tempfile.TemporaryDirectory() as td:
@@ -156,6 +167,7 @@ class CheckTestSpecsTests(unittest.TestCase):
             errors, _ = gate.check_test_specs(core)
             self.assertTrue(any("EV-NON-EXISTENT" in e for e in errors), errors)
             self.assertTrue(any("verify-missing.mjs" in e for e in errors), errors)
+            self.assertTrue(any("commented.test.ts" in e and "no executable" in e for e in errors), errors)
 
     def test_gap_tracked_requires_reason_and_remediation(self) -> None:
         extra = textwrap.dedent(

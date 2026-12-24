@@ -4,12 +4,12 @@ ARGS ?=
 DSH_ROOT ?= ../../harness/deepseek-harness
 DSH_NODE ?= node
 
-.PHONY: build test vet layout layout-test archive-test test-specs test-specs-report test-specs-test check run image
+.PHONY: build test bench web-test vet layout layout-test archive-test test-specs test-specs-report test-specs-test check run image
 .PHONY: native
 native:
 	bash scripts/ensure-cypherlite.sh
 
-build test vet eval eval-supabase test-unit test-contract test-integration test-e2e test-industry test-localpack: native
+build test bench vet eval eval-supabase test-unit test-contract test-integration test-e2e test-industry test-localpack: native
 
 build:
 	mkdir -p bin
@@ -17,6 +17,12 @@ build:
 
 test:
 	$(GO) test -p 3 -count=1 ./ontology/... ./...
+
+bench:
+	$(GO) test -run='^$$' -bench=. -benchmem -benchtime=3x ./ontology/query ./ontology/query/graphwalk ./ontology/oag ./ontology/overlay ./ontology/scenario ./ontology/derivation ./ontology/registry ./ontology/modelcheck ./ontology/store/cypherlite ./ontology/store/sqlite ./foundry/graphreasoning ./aip/logicruntime
+
+web-test:
+	pnpm --filter @dintal/web test:unit
 
 .PHONY: eval eval-supabase
 eval-supabase:
@@ -72,7 +78,7 @@ test-specs-report:
 test-specs-test:
 	python3 scripts/test_check_test_specs.py
 
-check: layout layout-test archive-test test-specs test-specs-test vet test build
+check: layout layout-test archive-test test-specs test-specs-test web-test vet test build
 
 .PHONY: test-dsh
 test-dsh:

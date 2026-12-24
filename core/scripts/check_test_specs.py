@@ -341,6 +341,17 @@ def _verify_anchor(
             return f"{spec_id}: eval case {case_id!r} not found in {rel_yaml}"
         return None
 
+    if kind == "web":
+        if not rest or ".." in Path(rest).parts or not rest.endswith((".test.ts", ".test.mts", ".test.mjs")):
+            return f"{spec_id}: invalid web unit test path in {anchor!r}"
+        test_path = core_root / rest
+        if not test_path.is_file():
+            return f"{spec_id}: web unit test file not found: {rest}"
+        stripped = strip_go_code_literals_and_comments(test_path.read_text(encoding="utf-8", errors="replace"))
+        if not re.search(r"\b(?:it|test)\s*\(", stripped):
+            return f"{spec_id}: web unit test file {rest} contains no executable it()/test() cases"
+        return None
+
     if kind == "solution":
         if not rest or ".." in Path(rest).parts:
             return f"{spec_id}: invalid solution test path in {anchor!r}"
@@ -568,6 +579,21 @@ def collect_live_pyramid_distribution(core_root: Path) -> dict[str, Any]:
 
     pw_scripts = sorted((core_root / "scripts").glob("verify-*.mjs"))
     counts["e2e"] += len(pw_scripts)
+
+    web_unit_cases = 0
+    web_src = core_root / "web" / "src"
+    if web_src.is_dir():
+        web_it_re = re.compile(r"\b(?:it|test)\s*\(")
+        for ts_test in sorted(web_src.rglob("*.test.ts")):
+            rel_parts = ts_test.relative_to(core_root).parts
+            if any(part in skip or part.startswith(".") for part in rel_parts):
+                continue
+            stripped = strip_go_code_literals_and_comments(
+                ts_test.read_text(encoding="utf-8", errors="replace")
+            )
+            web_unit_cases += len(web_it_re.findall(stripped))
+    counts["unit"] += web_unit_cases
+
     total = max(1, sum(counts.values()))
 
     git_commit = "unknown"
@@ -600,6 +626,7 @@ def collect_live_pyramid_distribution(core_root: Path) -> dict[str, Any]:
     return {
         "git_commit": git_commit,
         "total_executable_cases": sum(counts.values()),
+        "web_unit_cases": web_unit_cases,
         "playwright_suites": len(pw_scripts),
         "categories": breakdown,
     }
