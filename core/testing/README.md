@@ -4,6 +4,7 @@
 
 | 范围 | 命令 | 失败时先检查 |
 |---|---|---|
+| L0 测试规格与不变量追溯 | `make test-specs` | [specs/invariants.yaml](specs/invariants.yaml) 中的 `T01–T12`、`INV-01–INV-11` 映射、正反覆盖（`T02`）及代码锚点。规范见 [测试规格资产与质量门禁规范](../docs/architecture/10-工程方法/测试规格资产与质量门禁规范.md) |
 | L1 包内测试 | `make test-unit` | 对应包的代码和测试数据。保留历史包内集成测试 |
 | L2 本体契约 | `make test-contract` | 字段、类型引用、关系和身份声明 |
 | L3 数据接入 | `make test-integration` | 模型映射、CSV 解析、候选行和试运行回执 |

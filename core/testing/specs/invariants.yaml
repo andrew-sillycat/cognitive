@@ -1,0 +1,255 @@
+# Cognitive 测试规格资产与不变量追溯总表
+# 由 scripts/check_test_specs.py 静态校验（已纳入 make check）。
+# 规则：
+# 1. T01..T12 与 INV-01..INV-11 必须完整登记且 100% 被至少一条 AC 规格覆盖。
+# 2. status: enforced 的条目必须同时具备非空 positive_tests 与 negative_tests（T02 正反覆盖），且所有代码锚点真实存在。
+# 3. 尚未完全闭环的能力必须诚实标记为 status: gap_tracked，并声明 gap_reason 与 remediation_target。
+
+schema_version: "1.0"
+domain: cognitive-core
+
+principles:
+  - id: T01
+    name: 需求驱动
+  - id: T02
+    name: 正反覆盖
+  - id: T03
+    name: 边界覆盖
+  - id: T04
+    name: 独立性
+  - id: T05
+    name: 可重复性
+  - id: T06
+    name: 可判定性
+  - id: T07
+    name: 数据隔离
+  - id: T08
+    name: 异常恢复
+  - id: T09
+    name: 权限验证
+  - id: T10
+    name: 回归保护
+  - id: T11
+    name: 可追溯性
+  - id: T12
+    name: 业务真实性
+
+invariants:
+  - id: INV-01
+    name: 本体一致性
+    summary: 实体、属性、结构体、关系与方案连线严格符合元模型定义
+  - id: INV-02
+    name: 时序正确性
+    summary: 历史业务时点事实不被最新写入或终止操作覆盖
+  - id: INV-03
+    name: 双线溯源
+    summary: 客观事实可追至原件五锚点，业务判定可追至推导链与规则版本
+  - id: INV-04
+    name: AI 权限隔离
+    summary: Agent/Skill 仅允许提交候选提案，禁止代替人工核实或绕过审批直写账本
+  - id: INV-05
+    name: 金额精确性
+    summary: 金额（分）与比例（基点）全程精确整数计算，零浮点近似
+  - id: INV-06
+    name: 缺失不推断
+    summary: 缺证据、存在供数缺口或查询截断时禁止自动补数或判定通过
+  - id: INV-07
+    name: 假设隔离
+    summary: Overlay 沙盘推演与情景分支严禁污染正式事实库与图投影
+  - id: INV-08
+    name: 模型可替换
+    summary: 确定性业务计算与图推理结果不随底层大模型切换而漂移
+  - id: INV-09
+    name: 断 AI 可用
+    summary: 大模型离线或禁用时人工仍可完整办理查询、核实、建模与审批闭环
+  - id: INV-10
+    name: 双模式一致
+    summary: 单机 SQLite+CypherLite 与中心 Supabase+CypherLite 在相同输入下结果一致
+  - id: INV-11
+    name: 历史可复现
+    summary: 模型包或规则升级后，历史已签发案件按原冻结基线可精确复现
+
+specs:
+  - id: AC-CORE-INV-01
+    requirement: "ARCH-05-ONTOLOGY: 本体元模型、复合结构体与方案架构图静态一致性门禁"
+    acceptance_criteria: "合法模型与三态方案图编译通过；缺失主键、悬空关系引用、类型越界或非法架构连线在预检/加载阶段精确报错阻断"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T03, T06]
+    invariants: [INV-01]
+    positive_tests:
+      - go:ontology/modelcheck:TestValidateModel_CleanModel
+      - go:foundry/ontologydesign:TestSolutionDesignerThreeStateGraphEdgeValidityCritiqueAndPack
+      - go:foundry/sceneview:TestProvisionSolutionViewsCompilesExecutableMultiStageWorkbench
+    negative_tests:
+      - go:testing/contracts:TestReferenceContract
+      - go:ontology/modelcheck:TestValidateModel_DanglingRelationAndLogic
+      - go:ontology/modelcheck:TestValidateModel_IdentityNotClosed
+      - go:ontology/modelcheck:TestMoziBlindCounterExamples_APlusTypeSystem
+
+  - id: AC-CORE-INV-02
+    requirement: "ARCH-07-TEMPORAL: 事实与关系业务时点（as_of）时序有效性契约"
+    acceptance_criteria: "按指定历史 as_of 查询对象集、担保折算与互保闭环时，后续终止或变更记录不覆盖历史时点状态；非法有效区间直接拒绝"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T03, T05, T07]
+    invariants: [INV-02]
+    positive_tests:
+      - go:ontology/store/supabase:TestFactStoreReadsFactAtBusinessTime
+      - go:foundry/objectset:TestSupabaseValidityAndAmounts
+      - eval:testing/evals/binary.yaml:EV-REL-01
+      - eval:testing/evals/backed.yaml:EV-OBJLINK-01
+    negative_tests:
+      - eval:testing/evals/binary.yaml:EV-REL-02
+      - go:cmd/cognitive:TestTerminationHTTPSupabase
+
+  - id: AC-CORE-INV-03
+    requirement: "ARCH-07-PROVENANCE: 原件五锚点血缘与业务判断推导链双线溯源"
+    acceptance_criteria: "事实可双向追溯原件锚点，业务判定完整记录采信事实、精确参数与规则版本；不完整或越界的推导记录被拒绝"
+    category: unit
+    status: enforced
+    principles: [T01, T02, T06, T11]
+    invariants: [INV-03]
+    positive_tests:
+      - go:ontology/store/supabase:TestLineageStoreLinksBothDirections
+      - go:ontology/derivation:TestRecordBoundaries
+      - go:ontology/scenario:TestTraceAlignment
+    negative_tests:
+      - go:ontology/scenario:TestNoPartialRun
+      - go:aip/eval:TestFrozenFileMustMatchIndependentDigest
+
+  - id: AC-CORE-INV-04
+    requirement: "ARCH-09-TRUSTGATE: AI 提案隔离、单次消费门禁与异人复核（SoD）"
+    acceptance_criteria: "已声明且经人工审批的提案受控单次落账；未声明 Action、自审自批（Maker=Checker）、跨案件越权及 OSDK 超范围调用一律拦截"
+    category: security
+    status: enforced
+    principles: [T01, T02, T09, T10]
+    invariants: [INV-04]
+    positive_tests:
+      - go:aip/capability:TestDeclaredAction_UnaffectedByEnforceMode
+      - go:cmd/cognitive:TestOSDKCredit
+      - playwright:scripts/verify-business-blueprints.mjs
+    negative_tests:
+      - go:foundry/gateway:TestObjectGateway_EnforcesProposalWriteGateSingleUseAndImmutableIdentity
+      - go:aip/capability:TestUndeclaredAction_EnforceMode
+      - go:foundry/ontologydesign:TestBlueprintGovernanceRedlinesAndAnchorModeSwitch
+      - go:foundry/osdk:TestGatePolarityAndRequiredFacts
+      - eval:testing/evals/binary.yaml:EV-REL-02
+
+  - id: AC-CORE-INV-05
+    requirement: "ARCH-05-EXACT: 金融金额（money_fen）与比例（rate_bps）精确整数计算"
+    acceptance_criteria: "金额汇总、股权穿透与情景参数调整全程保持 int64 精确分/基点语义；非整数浮点金额、溢出或非法数值输入在加载与查询层精确拒绝"
+    category: unit
+    status: enforced
+    principles: [T01, T02, T03, T05, T06]
+    invariants: [INV-05]
+    positive_tests:
+      - go:ontology/query/exact:TestExactAmounts
+      - go:ontology/scenario:TestAdjust
+      - go:foundry/graphreasoning:TestGuaranteeOSSAndOAG
+    negative_tests:
+      - go:ontology/schema:TestIntegralFinancialValues
+      - go:aip/eval:TestInvalidInputsCannotPass
+
+  - id: AC-CORE-INV-06
+    requirement: "ARCH-02-COMPLETENESS: 缺失证据、供数缺口（DataGap）与查询截断禁判"
+    acceptance_criteria: "四源供数齐备且图完整时正常判定并允许发布；存在 DataGap、缺失权重或图查询超限截断时必须阻断发布或拒绝输出误导性通过结论"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T03, T08, T10]
+    invariants: [INV-06]
+    positive_tests:
+      - go:foundry/graphreasoning:TestPathsOrderBeforeTruncation
+      - go:foundry/ontologydesign:TestBlueprintColdStartAntiBloatDataGapAndAtomicPublish
+    negative_tests:
+      - go:foundry/graphreasoning:TestExpandAndPathLimits
+      - go:foundry/graphreasoning:TestPenetrationFallbackAndMissingWeight
+      - go:ontology/store/testsupabase:TestRejectIncompleteSupabaseBeforeSchemaCreation
+
+  - id: AC-CORE-INV-07
+    requirement: "ARCH-08-OVERLAY: 情景沙盘推演（Overlay）与正式账本严格隔离"
+    acceptance_criteria: "Overlay 分支可基于冻结基线精确计算担保解除与估值折价后的风险变化，且全程对正式 entity/relation/action_log 零写入，跨案件复用快照直接拒绝"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T04, T07, T09]
+    invariants: [INV-07]
+    positive_tests:
+      - go:ontology/overlay:TestFrozenBranches
+      - go:foundry/graphreasoning:TestSupabaseBaseline
+      - eval:testing/evals/backed.yaml:EV-EVAL-01
+    negative_tests:
+      - go:cmd/cognitive:TestScenarioActionHandoffStripsShockAndPreflightsLiveLedger
+      - go:ontology/scenario:TestStageIsolationAndTrace
+      - eval:testing/evals/binary.yaml:EV-REL-03
+
+  - id: AC-CORE-INV-08
+    requirement: "ARCH-09-EVAL: 确定性业务计算与模型可替换评测门禁"
+    acceptance_criteria: "关系闭环、承载对象折叠、股权穿透与规则求值由确定性内核保证结果恒定；评测套件摘要篡改或必需用例缺失时直接阻断门禁"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T05, T06, T11, T12]
+    invariants: [INV-08]
+    positive_tests:
+      - go:aip/eval:TestPinnedCasesSupabase
+      - go:aip/eval:TestContractScenarioSupabase
+      - go:aip/eval:TestBackingReplaySupabase
+      - solution:solutions/solutions/futian-economic-analysis/tests/suite.yaml
+    negative_tests:
+      - go:aip/eval:TestLostSuiteCannotShrinkTheGate
+      - go:aip/eval:TestFrozenFileMustMatchIndependentDigest
+
+  - id: AC-CORE-INV-09
+    requirement: "ARCH-00-NO-LLM-FALLBACK: 断 AI 模式（LLM 禁用/离线）全业务流程可用性"
+    acceptance_criteria: "在 -llm-config=absent.yml 且禁用文档抽取算子条件下，本体管理、方案设计、场景视图、接口概览及受控行动闭环均可正常人工办理；空空间启动不静默塞入隐藏模型"
+    category: e2e
+    status: enforced
+    principles: [T01, T02, T05, T08]
+    invariants: [INV-09]
+    positive_tests:
+      - go:testing/e2e:TestReferenceOverviewHTTP
+      - playwright:scripts/verify-ontology-resources.mjs
+      - playwright:scripts/verify-business-blueprints.mjs
+    negative_tests:
+      - go:cmd/cognitive:TestEmptyWorkspaceDoesNotInstallOrHideAModel
+      - go:cmd/cognitive:TestAtomicActionSupabase
+
+  - id: AC-CORE-PERF-01
+    requirement: "ARCH-TECH-PERF: 万边图投影与情景闭包推演性能基准"
+    acceptance_criteria: "建立高扇出关系投影与情景推演闭包的原生基准测试，持续监控内存分配与单次推演耗时"
+    category: performance
+    status: enforced
+    principles: [T03, T05, T11]
+    invariants: [INV-07, INV-08]
+    positive_tests:
+      - go:foundry/graphreasoning:BenchmarkProjectionFanout
+      - go:cmd/cognitive:BenchmarkScenarioClosure
+    negative_tests:
+      - go:foundry/graphreasoning:TestExpandAndPathLimits
+
+  - id: AC-CORE-INV-10
+    requirement: "ARCH-TECH-DUAL-RUNTIME: 单机 SQLite+CypherLite 与中心 Supabase+CypherLite 双模式结果一致"
+    acceptance_criteria: "同一套担保与尽调验收套件在本地 SQLite 适配器与服务端 Supabase 适配器上执行，对象集、互保路径、精确金额与局部范围完整性标记逐项一致"
+    category: integration
+    status: gap_tracked
+    principles: [T04, T05, T06, T07, T12]
+    invariants: [INV-10]
+    positive_tests:
+      - go:ontology/query:TestSnapshotObjectSet
+      - go:ontology/oag:TestGuaranteeContract
+    negative_tests: []
+    gap_reason: "当前 Supabase+CypherLite 契约测试已完备，但 Claw 单机模式的 SQLite Registry/Fact 适配器对等验收套件尚待补齐"
+    remediation_target: "Batch T2：在 core/ontology/store 建立 SQLite vs Supabase 共享业务契约对等测试套"
+
+  - id: AC-CORE-INV-11
+    requirement: "ARCH-TECH-REPRODUCIBILITY: 模型包与规则版本升级后的历史封签案件精确复现"
+    acceptance_criteria: "规则逻辑或本体模型包发布新版本后，历史已封签案件按原冻结基线与钉死规则版本重放结果 100% 不变，同时支持与新版本做结构化差异对比"
+    category: integration
+    status: gap_tracked
+    principles: [T05, T06, T10, T11]
+    invariants: [INV-11]
+    positive_tests:
+      - go:foundry/logicassets:TestImmutableVersionsAndStructuredComparison
+      - go:aip/eval:TestReleaseRollbackSupabase
+    negative_tests: []
+    gap_reason: "规则资产不可变版本对比与回滚已具备测试，尚缺模型包跨大版本升级后已签发报告全链路重放不变性的端到端断言"
+    remediation_target: "Batch T2/D3：在 core/cmd/cognitive 补齐跨模型版本历史封签案件原基线重放与差异解释验收测试"

@@ -4,7 +4,7 @@ ARGS ?=
 DSH_ROOT ?= ../../harness/deepseek-harness
 DSH_NODE ?= node
 
-.PHONY: build test vet layout layout-test archive-test check run image
+.PHONY: build test vet layout layout-test archive-test test-specs test-specs-report test-specs-test check run image
 .PHONY: native
 native:
 	bash scripts/ensure-cypherlite.sh
@@ -63,7 +63,16 @@ layout-test:
 archive-test:
 	python3 scripts/test_archive_helper.py
 
-check: layout layout-test archive-test vet test build
+test-specs:
+	python3 scripts/check_test_specs.py
+
+test-specs-report:
+	python3 scripts/check_test_specs.py --summary
+
+test-specs-test:
+	python3 scripts/test_check_test_specs.py
+
+check: layout layout-test archive-test test-specs test-specs-test vet test build
 
 .PHONY: test-dsh
 test-dsh:
