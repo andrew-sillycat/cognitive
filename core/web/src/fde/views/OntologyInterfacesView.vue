@@ -1,206 +1,255 @@
 <template>
-  <section class="contracts" :aria-label="title">
-    <!-- Top Hero Governance & Polymorphic Summary Card -->
-    <div class="hero-card">
-      <header class="bar">
-        <div class="title-group">
+  <section class="contracts oma-page" :aria-label="title">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: FULL-WIDTH BORDERLESS CATALOG (Interfaces or Shared Props)     -->
+    <!-- ======================================================================= -->
+    <template v-if="shared || !selectedInterface">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
           <h1>{{ title }}</h1>
-          <span class="subtitle-chip">
-            {{ shared ? 'Shared properties · 跨对象多态共享字段契约' : 'Interfaces · 多态对象抽象契约与实现矩阵' }}
-          </span>
-          <span class="status-pill" :class="{ ok: Boolean(model) }">
-            <i class="status-dot" aria-hidden="true" />
-            <template v-if="model">{{ model.domain }} {{ model.version }} · </template>生效模型 · 只读
-          </span>
+          <span class="oma-count">({{ rows.length }})</span>
+          <span v-if="model" class="oma-badge ok">{{ model.domain }} {{ model.version }} · 生效模型</span>
         </div>
-        <div class="bar-actions">
-          <div class="mode-switch" role="group" aria-label="契约视角切换">
-            <router-link
-              class="switch-pill"
-              :class="{ active: !shared }"
-              :to="{ name: 'CognitiveOntologyInterfaces', query: context }"
-            >
-              接口类型 <small v-if="model">{{ contracts.length }}</small>
-            </router-link>
-            <router-link
-              class="switch-pill"
-              :class="{ active: shared }"
-              :to="{ name: 'CognitiveSharedProperties', query: context }"
-            >
-              共享属性 <small v-if="model">{{ totalSharedCount }}</small>
-            </router-link>
-          </div>
+
+        <div class="oma-tools">
+          <select
+            v-if="shared && contracts.length"
+            :value="focus"
+            class="oma-select"
+            aria-label="按声明接口筛选"
+            @change="setInterfaceFilter(($event.target as HTMLSelectElement).value)"
+          >
+            <option value="">全部声明接口 ({{ contracts.length }})</option>
+            <option v-for="c in contracts" :key="c.name" :value="c.name">
+              {{ c.alias || c.name }} ({{ c.shared_properties.length }})
+            </option>
+          </select>
+
+          <label class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              v-model="filters[shared ? 'shared' : 'interfaces']"
+              type="search"
+              aria-label="搜索接口、共享属性或实现对象"
+              placeholder="搜索接口、共享属性或实现对象…"
+            />
+          </label>
+
           <router-link
-            class="draft-link"
+            class="oma-btn"
             :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', manageInterfaces: '1' } }"
           >
             在草稿中管理接口 →
           </router-link>
-          <button type="button" class="refresh-btn" :disabled="loading" @click="load">刷新</button>
+          <button type="button" class="oma-btn" :disabled="loading" @click="load">刷新</button>
         </div>
       </header>
 
-      <p class="intro">
-        {{ shared
-          ? '按声明接口查看跨对象统一语义的共享属性契约。不同接口下的同名属性保持独立命名空间，不会隐式合并。'
-          : '接口定义多态业务角色（如授信主体、担保提供方）的抽象属性契约，可供多种对象类型实现并被关系与行动统一消费。' }}
-      </p>
+      <div v-if="loading" class="oma-empty" role="status">正在读取生效模型…</div>
+      <div v-else-if="error" class="oma-empty" role="alert">{{ error }}</div>
 
-      <div v-if="model" class="filter-row">
-        <div class="summary-chips">
-          <span class="metric-chip">接口契约 <b>{{ contracts.length }}</b></span>
-          <span class="metric-chip">共享属性声明 <b>{{ totalSharedCount }}</b></span>
-          <span class="metric-chip">多态对象实现 <b>{{ totalImplCount }}</b></span>
-        </div>
-
-        <label class="search">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-          <input
-            v-model="filters[shared ? 'shared' : 'interfaces']"
-            type="search"
-            aria-label="搜索接口、共享属性或实现对象"
-            placeholder="搜索接口、共享属性或实现对象…"
-          />
-          <span class="count-status" role="status">{{ term ? '匹配' : '共' }} {{ rows.length }} 项</span>
-        </label>
-      </div>
-    </div>
-
-    <p v-if="loading" class="state-msg" role="status">正在读取生效模型…</p>
-    <p v-else-if="error" class="state-msg err" role="alert">{{ error }}</p>
-
-    <div v-else-if="model" class="contracts-work" :class="{ 'has-aside': contracts.length > 0 }">
-      <div class="catalog">
-        <div v-if="focus" class="tools">
-          <span>当前聚焦声明接口 · <b>{{ focus }}</b></span>
-          <router-link class="clear-focus" :to="{ path: route.path, query: context }">查看全部</router-link>
-        </div>
-
-        <div v-if="!rows.length" class="empty" role="status">
+      <template v-else-if="model">
+        <div v-if="!rows.length" class="oma-empty" role="status">
           <OntologyBadge :resource="shared ? 'shared' : 'interface'" :size="32" />
-          <p v-if="term || focus">没有匹配的{{ title }}。</p>
-          <template v-else-if="shared">
-            <p>当前生效模型尚未声明共享属性。</p>
-            <router-link class="draft-link" :to="{ name: 'CognitiveOntologyInterfaces', query: context }">查看接口类型 →</router-link>
-          </template>
-          <p v-else>当前生效模型未定义接口。</p>
+          <strong>{{ term || focus ? `没有匹配的${title}` : `当前生效模型未定义${title}` }}</strong>
+          <router-link v-if="shared && !term && !focus" class="oma-btn" :to="{ name: 'CognitiveOntologyInterfaces', query: context }">
+            查看接口类型 →
+          </router-link>
         </div>
 
-        <div v-else class="rows-wrap">
-          <div class="columns" aria-hidden="true">
-            <span>{{ shared ? '共享属性标识 (Shared Property)' : '接口契约 (Interface)' }}</span>
-            <span>{{ shared ? '所属声明接口 (Declaring Interface)' : '声明共享属性 (Shared Properties)' }}</span>
-            <span>多态实现对象 (Implementations)</span>
-          </div>
-
-          <article v-for="{ contract, property } in page.items" :key="JSON.stringify([contract.name, property])" class="contract-row">
-            <template v-if="shared">
-              <div class="primary-cell">
-                <OntologyBadge :kind="property" resource="shared" :size="28" />
-                <div class="cell-meta">
-                  <strong><code class="prop-code">{{ property }}</code></strong>
-                  <small class="sub">覆盖 {{ contract.implementations.length }} 类实现对象</small>
-                </div>
-              </div>
-              <div class="middle-cell">
-                <span class="mobile">声明接口</span>
-                <router-link class="iface-link" :to="{ name: 'CognitiveOntologyInterfaces', query: { ...context, interface: contract.name } }">
-                  <OntologyBadge :kind="contract.name" resource="interface" :size="18" />
-                  <span>{{ contract.alias || contract.name }}</span>
-                  <code v-if="contract.alias && contract.alias !== contract.name">{{ contract.name }}</code>
-                </router-link>
-              </div>
-            </template>
-
-            <template v-else>
-              <div class="primary-cell">
-                <OntologyBadge :kind="contract.name" resource="interface" :size="30" />
-                <div class="cell-meta">
-                  <div class="name-line">
-                    <strong>{{ contract.alias || contract.name }}</strong>
-                    <code v-if="contract.alias && contract.alias !== contract.name" class="api-chip">{{ contract.name }}</code>
-                  </div>
-                  <small class="sub">{{ contract.shared_properties.length }} 项共享属性 · {{ contract.implementations.length }} 类对象实现</small>
-                </div>
-              </div>
-              <div class="middle-cell">
-                <span class="mobile">共享属性</span>
-                <span v-if="!contract.shared_properties.length" class="sub">未声明共享属性</span>
-                <div v-else class="chip-list">
-                  <router-link
-                    v-for="key in contract.shared_properties"
-                    :key="key"
-                    class="prop-chip"
-                    :to="{ name: 'CognitiveSharedProperties', query: { ...context, interface: contract.name } }"
-                  >
-                    <code>{{ key }}</code>
-                  </router-link>
-                </div>
-              </div>
-            </template>
-
-            <div class="impl-cell">
-              <span class="mobile">实现对象</span>
-              <span v-if="!contract.implementations.length" class="sub">暂无实现对象</span>
-              <div v-else class="chip-list">
-                <router-link
-                  v-for="entity in contract.implementations"
-                  :key="entity"
-                  class="entity-chip"
-                  :style="{ '--hue': objectTone(entity) }"
-                  :title="'查看对象草稿 · ' + entity"
-                  :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: entity } }"
+        <template v-else>
+          <div class="oma-table-wrap">
+            <table class="oma-table" :aria-label="title + '检索表'">
+              <thead>
+                <tr>
+                  <th>{{ shared ? '共享属性标识' : '接口契约名称' }}</th>
+                  <th>{{ shared ? '所属声明接口' : '声明共享属性' }}</th>
+                  <th>多态实现对象</th>
+                  <th v-if="!shared" class="col-right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="{ contract, property } in page.items"
+                  :key="JSON.stringify([contract.name, property])"
+                  @click="!shared && openInterfaceDetail(contract.name)"
                 >
-                  <OntologyBadge :kind="entity" :size="17" />
-                  <span>{{ entityLabels.get(entity) || entity }}</span>
-                  <code>{{ entity }}</code>
-                </router-link>
-              </div>
-            </div>
-          </article>
+                  <template v-if="shared">
+                    <td>
+                      <div class="oma-name-cell">
+                        <OntologyBadge :kind="property" resource="shared" :size="22" />
+                        <div class="oma-name-stack">
+                          <strong><code>{{ property }}</code></strong>
+                          <code class="oma-mono">覆盖 {{ contract.implementations.length }} 类实现对象</code>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <router-link class="iface-link" :to="{ name: 'CognitiveOntologyInterfaces', query: { ...context, interface: contract.name } }">
+                        <OntologyBadge :kind="contract.name" resource="interface" :size="18" />
+                        <span>{{ contract.alias || contract.name }}</span>
+                        <code v-if="contract.alias && contract.alias !== contract.name">{{ contract.name }}</code>
+                      </router-link>
+                    </td>
+                  </template>
+
+                  <template v-else>
+                    <td>
+                      <div class="oma-name-cell">
+                        <OntologyBadge :kind="contract.name" resource="interface" :size="24" />
+                        <div class="oma-name-stack">
+                          <strong>{{ contract.alias || contract.name }}</strong>
+                          <code>{{ contract.name }}</code>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span v-if="!contract.shared_properties.length" class="sub">未声明共享属性</span>
+                      <div v-else class="chip-list" @click.stop>
+                        <router-link
+                          v-for="key in contract.shared_properties"
+                          :key="key"
+                          class="prop-chip"
+                          :to="{ name: 'CognitiveSharedProperties', query: { ...context, interface: contract.name } }"
+                        >
+                          <code>{{ key }}</code>
+                        </router-link>
+                      </div>
+                    </td>
+                  </template>
+
+                  <td @click.stop>
+                    <span v-if="!contract.implementations.length" class="sub">暂无实现对象</span>
+                    <div v-else class="chip-list">
+                      <router-link
+                        v-for="entity in contract.implementations"
+                        :key="entity"
+                        class="entity-chip"
+                        :style="{ '--hue': objectTone(entity) }"
+                        :title="'查看对象草稿 · ' + entity"
+                        :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: entity } }"
+                      >
+                        <OntologyBadge :kind="entity" :size="16" />
+                        <span>{{ entityLabels.get(entity) || entity }}</span>
+                      </router-link>
+                    </div>
+                  </td>
+
+                  <td v-if="!shared" class="col-right" @click.stop>
+                    <button type="button" class="oma-btn" @click="openInterfaceDetail(contract.name)">打开 →</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ListPagination v-bind="page.controls" :label="title + '分页'" />
+        </template>
+      </template>
+    </template>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-INTERFACE DETAIL (1:1 Facility View)       -->
+    <!-- ======================================================================= -->
+    <template v-else-if="selectedInterface">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>{{ interfaceTabTitle }}</h1>
+          <code class="oma-mono">{{ selectedInterface.name }}</code>
+          <span class="oma-badge ok">生效模型 · 只读</span>
         </div>
 
-        <div class="pager-pin">
-          <ListPagination v-bind="page.controls" :label="title + '分页'" />
+        <div class="oma-tools">
+          <router-link
+            class="oma-btn primary"
+            :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', manageInterfaces: '1' } }"
+          >
+            在草稿中管理接口映射 →
+          </router-link>
+        </div>
+      </header>
+
+      <div v-if="activeDetailTab === 'overview'" class="oma-section-body" aria-label="接口概览">
+        <div class="oma-kv-table">
+          <div class="oma-kv-cell">
+            <span>接口显示名</span>
+            <b>{{ selectedInterface.alias || selectedInterface.name }}</b>
+          </div>
+          <div class="oma-kv-cell">
+            <span>API 标识</span>
+            <code>{{ selectedInterface.name }}</code>
+          </div>
+          <div class="oma-kv-cell">
+            <span>声明共享属性</span>
+            <b>{{ selectedInterface.shared_properties.length }} 项</b>
+          </div>
+          <div class="oma-kv-cell">
+            <span>多态实现对象</span>
+            <b>{{ selectedInterface.implementations.length }} 类对象</b>
+          </div>
         </div>
       </div>
 
-      <aside v-if="contracts.length" class="poly-aside" aria-label="多态实现对齐矩阵">
-        <div class="aside-panel matrix-panel">
-          <div class="panel-head">
-            <h2>多态实现覆盖矩阵</h2>
-            <span>{{ polymorphicMatrix.length }}/{{ model.entity_types.length }} 类对象参与多态</span>
-          </div>
-          <p class="panel-note">展示生效模型中各实体对象实现的接口契约与映射共享字段规模，便于统一 OSDK 多态查询与跨对象行动编排。</p>
-          <div v-if="polymorphicMatrix.length" class="matrix-list">
-            <div v-for="entry in polymorphicMatrix" :key="entry.entity" class="matrix-row">
-              <div class="matrix-entity">
-                <OntologyBadge :kind="entry.entity" :size="20" />
-                <div>
-                  <strong>{{ entry.alias }}</strong>
-                  <code>{{ entry.entity }}</code>
-                </div>
-              </div>
-              <div class="matrix-ifaces">
-                <span v-for="iface in entry.interfaces" :key="iface.name" class="matrix-tag">
-                  {{ iface.alias }} · {{ iface.propCount }} 字段
-                </span>
-              </div>
-            </div>
-          </div>
-          <p v-else class="sub">当前接口尚未绑定任何具体对象类型。</p>
+      <div v-else-if="activeDetailTab === 'shared_props'" class="oma-section-body" aria-label="接口共享属性">
+        <div v-if="selectedInterface.shared_properties.length" class="oma-table-wrap">
+          <table class="oma-table">
+            <thead>
+              <tr>
+                <th>共享属性标识</th>
+                <th>所属接口</th>
+                <th>多态实现覆盖</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="propKey in selectedInterface.shared_properties" :key="propKey">
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="propKey" resource="shared" :size="20" />
+                    <code class="oma-mono">{{ propKey }}</code>
+                  </div>
+                </td>
+                <td><code>{{ selectedInterface.name }}</code></td>
+                <td>{{ selectedInterface.implementations.length }} 类对象实现</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+        <p v-else class="sub">当前接口尚未声明共享属性。</p>
+      </div>
 
-        <div class="aside-panel guide-panel">
-          <h3>多态契约治理准则</h3>
-          <ul class="guide-list">
-            <li><b>命名空间隔离</b>：共享属性隶属于声明接口，同名字段跨接口互不隐式合并。</li>
-            <li><b>多态消费</b>：关系端点、ObjectSet 检索与 Action 参数可直接面向接口编程。</li>
-            <li><b>草稿演进</b>：新增或解除对象实现需通过共享草稿预检发布，保障下游视图零断裂。</li>
-          </ul>
+      <div v-else-if="activeDetailTab === 'implementations'" class="oma-section-body" aria-label="多态实现对象">
+        <div v-if="selectedInterface.implementations.length" class="oma-table-wrap">
+          <table class="oma-table">
+            <thead>
+              <tr>
+                <th>实现对象类型</th>
+                <th>API 标识</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="entity in selectedInterface.implementations" :key="entity">
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="entity" :size="22" />
+                    <strong>{{ entityLabels.get(entity) || entity }}</strong>
+                  </div>
+                </td>
+                <td><code class="oma-mono">{{ entity }}</code></td>
+                <td class="col-right">
+                  <router-link
+                    class="oma-btn"
+                    :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: entity } }"
+                  >
+                    查看对象定义 →
+                  </router-link>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </aside>
-    </div>
+        <p v-else class="sub">当前接口暂无实现对象。</p>
+      </div>
+    </template>
   </section>
 </template>
 
@@ -208,14 +257,16 @@
 import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import { objectTone } from '../composables/objectTone'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { useLocalList } from '../composables/useLocalList'
 import { computed, inject, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { operationalApi, OperationalApiError, type OperationalOverviewResponse } from '../api/operational.api'
 import { catalogFiltersKey, emptyCatalogFilters, resourceCountsKey } from '../composables/ontologyNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
 const route = useRoute()
+const router = useRouter()
 const shared = computed(() => route.name === 'CognitiveSharedProperties')
 const title = computed(() => (shared.value ? '共享属性' : '接口类型'))
 const context = computed(() => workspaceQuery(route.query))
@@ -225,26 +276,61 @@ const model = shallowRef<Pick<OperationalOverviewResponse, 'domain' | 'version' 
 const loading = ref(false)
 const error = ref('')
 const contracts = computed(() => model.value?.interfaces || [])
-const totalSharedCount = computed(() => contracts.value.reduce((n, i) => n + i.shared_properties.length, 0))
-const totalImplCount = computed(() => contracts.value.reduce((n, i) => n + i.implementations.length, 0))
 const entityLabels = computed(() => new Map(model.value?.entity_types.map(e => [e.name, e.alias])))
-const polymorphicMatrix = computed(() => {
-  const byEntity = new Map<string, Array<{ name: string; alias: string; propCount: number }>>()
-  for (const c of contracts.value) {
-    for (const ent of c.implementations) {
-      const list = byEntity.get(ent) ?? []
-      list.push({ name: c.name, alias: c.alias || c.name, propCount: c.shared_properties.length })
-      byEntity.set(ent, list)
-    }
-  }
-  return [...byEntity.entries()].map(([entity, interfaces]) => ({
-    entity,
-    alias: entityLabels.value.get(entity) || entity,
-    interfaces,
-  }))
-})
 const term = computed(() => (shared.value ? filters.shared : filters.interfaces).trim().toLowerCase())
 const focus = computed(() => (typeof route.query.interface === 'string' ? route.query.interface : ''))
+
+type InterfaceDetailTab = 'overview' | 'shared_props' | 'implementations'
+const activeDetailTab = ref<InterfaceDetailTab>('overview')
+const selectedInterface = computed(() =>
+  !shared.value && focus.value ? contracts.value.find(c => c.name === focus.value) ?? null : null,
+)
+const interfaceTabTitle = computed(() => {
+  switch (activeDetailTab.value) {
+    case 'overview': return '接口概览'
+    case 'shared_props': return '声明共享属性'
+    case 'implementations': return '多态实现对象'
+  }
+})
+
+function setInterfaceFilter(name: string) {
+  const nextQuery: Record<string, any> = { ...context.value }
+  if (name) nextQuery.interface = name
+  void router.replace({ query: nextQuery })
+}
+
+function openInterfaceDetail(name: string) {
+  activeDetailTab.value = 'overview'
+  void router.replace({ query: { ...context.value, interface: name } })
+}
+
+function backToInterfaces() {
+  void router.replace({ query: context.value })
+}
+
+useOntologyDetailNav(() => {
+  if (!selectedInterface.value) return null
+  const iface = selectedInterface.value
+  return {
+    backLabel: '返回接口类型',
+    title: iface.alias || iface.name,
+    subtitle: iface.name,
+    badgeKind: iface.name,
+    badgeResource: 'interface',
+    statusLabel: '生效模型',
+    statusTone: 'ok',
+    tabs: [
+      { id: 'overview', label: '接口概览', icon: 'M4 6h16M4 12h16M4 18h10' },
+      { id: 'shared_props', label: '声明共享属性', count: iface.shared_properties.length, icon: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z' },
+      { id: 'implementations', label: '多态实现对象', count: iface.implementations.length, icon: 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
+    ],
+    activeTab: activeDetailTab.value,
+    onBack: backToInterfaces,
+    onSelectTab: (tabId: string) => {
+      activeDetailTab.value = tabId as InterfaceDetailTab
+    },
+  }
+})
 
 // Each declaration belongs to one interface. Equal names do not imply a global shared identity or a binding.
 const rows = computed(() =>
@@ -401,14 +487,7 @@ h1 { font-size: 20px; font-weight: 720; letter-spacing: -0.2px; }
 html[data-theme='dark'] .status-pill.ok { color: #34d399; }
 .status-dot { width: 6.5px; height: 6.5px; border-radius: 999px; background: currentColor; }
 
-.mode-switch {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  gap: 3px;
-}
+.col-right { text-align: right; white-space: nowrap; }
 .switch-pill {
   display: inline-flex;
   align-items: center;
@@ -504,11 +583,10 @@ html[data-theme='dark'] .status-pill.ok { color: #34d399; }
 
 /* Catalog Table Card & Polymorphic Matrix Split */
 .contracts-work {
-  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
-  min-height: 0;
+  align-items: start;
 }
 @container (min-width: 1020px) {
   .contracts-work.has-aside {
@@ -518,15 +596,55 @@ html[data-theme='dark'] .status-pill.ok { color: #34d399; }
 .catalog {
   display: flex;
   flex-direction: column;
-  flex: 1;
   min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
 }
-.rows-wrap { flex: 1; }
-.pager-pin { margin-top: auto; border-top: 1px solid var(--border); background: var(--surface-2); }
+.rows-wrap { display: flex; flex-direction: column; }
+.poly-coverage-dock {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+  display: grid;
+  gap: 10px;
+}
+.poly-dock-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.poly-dock-head strong { font-size: 12.5px; font-weight: 660; color: var(--ink-main); }
+.poly-dock-head span { font-size: 11.5px; color: var(--ink-sub); }
+.poly-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .poly-dock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.poly-dock-tile {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.poly-dock-tile:hover { border-color: var(--accent); }
+.pdt-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pdt-obj { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.pdt-obj strong { font-size: 12px; font-weight: 650; color: var(--ink-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdt-cnt { font-size: 11px; font-weight: 620; color: var(--accent); background: var(--wash); padding: 1px 7px; border-radius: 999px; flex: none; }
+.poly-dock-tile small { font-size: 11px; color: var(--ink-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pager-pin { border-top: 1px solid var(--border); background: var(--surface-2); }
 .poly-aside {
   display: flex;
   flex-direction: column;

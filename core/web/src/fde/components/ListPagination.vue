@@ -90,8 +90,6 @@ function changeSize(event: Event) {
 .pager-nav { margin-left: auto; }
 .pager-info, .compact, .pager-seg { white-space: nowrap; }
 .pager .pg, .pager select {
-  display: inline-grid;
-  place-items: center;
   flex: none;
   width: auto;
   height: 30px;
@@ -105,6 +103,14 @@ function changeSize(event: Event) {
   background: var(--panel, white);
   font: inherit;
   cursor: pointer;
+}
+.pager .pg {
+  display: inline-grid;
+  place-items: center;
+}
+.pager select {
+  padding: 0 8px;
+  white-space: nowrap;
 }
 .pager .pg[aria-current], .pager .pg:hover:not(:disabled) {
   color: var(--source, #2156c2);

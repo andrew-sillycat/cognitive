@@ -30,7 +30,7 @@ type AssetRef struct {
 
 func (a AssetRef) Valid() bool {
 	switch a.Kind {
-	case "terminology", "value_type", "object_type", "logic", "link_type", "action_type", "function":
+	case "terminology", "value_type", "object_type", "logic", "link_type", "action_type", "function", "skill":
 	default:
 		return false
 	}

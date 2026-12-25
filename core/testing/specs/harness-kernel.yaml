@@ -1,0 +1,38 @@
+schema_version: "1.0"
+domain: harness-kernel
+specs:
+  - id: AC-HARNESS-H0-PROTOCOL
+    requirement: "ARCH-09-HARNESS-H0: 本体独立内核依赖闭包门禁、多厂商工具 Schema 净化与统一 Token 预算计量"
+    acceptance_criteria: "ontology 内核机械依赖闭包严禁反向引用 harvest 业务包或未批准第三方 SDK，核心领域叶包保持零存储耦合；外发工具 Schema 保留合法 null 实例值与字段原序，拦截根级 oneOf/anyOf/allOf 与未声明必填项，消除全 DeferLoading 工具面报错；统一 Token 计量不重复累加思考 Token，且精确识别代码块外的伪造 <tool_call> 正文调用"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T03, T06, T10]
+    invariants: [INV-01, INV-08]
+    positive_tests:
+      - go:ontology:TestOntologyImportClosureWhitelist
+      - go:ontology:TestOntologyCoreDomainLeavesStayStorageFree
+      - go:aip/llm:TestPrepareToolSchemaForWireSanitizesAndPreservesOrder
+      - go:aip/llm:TestNormalizeDeferredSurfacePreventsAllDeferredRejection
+      - go:aip/llm:TestTokenUsageCanonicalTotalAndBudget
+    negative_tests:
+      - go:ontology:TestEvaluateOntologyClosureRejectsLeakedPackages
+      - go:aip/llm:TestPrepareToolSchemaForWireRejectsRootCombinatorsAndUndeclaredRequired
+      - go:aip/llm:TestTokenUsageCanonicalTotalAndBudget
+      - go:aip/llm:TestHasTextualToolAttemptDistinguishesHallucinationFromCodeFence
+
+  - id: AC-HARNESS-H1-CONTRACT
+    requirement: "ARCH-09-HARNESS-H1: 受控 Harness 技能阶段工具面收窄、按请求实时撤权上下文与无进展死循环熔断"
+    acceptance_criteria: "Skill 执行契约在缺参消歧阶段仅暴露 ask_user，齐参首轮仅暴露锁定版本 Function，终态解读暴露零工具，缺失契约直接拒绝；ScopedContext 在每步调用前实时校验授权，撤权后零外呼阻断且预算超限明确标记 Truncated；ToolLoopGuard 对同工具同规范参数同错误累计 4 次或连续空进展执行确定性熔断，且不误伤人工拒绝与无人值守 policy_denied 边界"
+    category: security
+    status: enforced
+    principles: [T01, T02, T04, T06, T08, T09, T10]
+    invariants: [INV-04, INV-06, INV-08]
+    positive_tests:
+      - go:aip/harness:TestSkillExecutionContractNarrowsSurfaceAcrossAllPhases
+      - go:aip/harness:TestPermissionModesAndMCPPrefixSanitization
+      - go:aip/skillplaybook:TestInvokePlaybookEnforcesHarnessSurfaceAcrossClarificationAndExecution
+    negative_tests:
+      - go:aip/harness:TestSkillExecutionContractFailsClosedWhenIncomplete
+      - go:aip/harness:TestScopedContextBindingRevokesMidRunAndFlagsTruncation
+      - go:aip/harness:TestToolLoopGuardBreaksOnlyOnEvidenceOfNoProgress
+      - go:aip/skillplaybook:TestInvokePlaybookAbortsOnRevokedScopedContext

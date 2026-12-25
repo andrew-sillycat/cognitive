@@ -7,12 +7,63 @@
     class="ontology-rail" :class="{ compact: collapsed }" aria-label="本体管理功能栏" @click.self="closeDrawer">
     <div class="rail-content">
       <div v-if="mobile" class="drawer-head">
-        本体管理
+        {{ detailCtx ? detailCtx.title : '本体管理' }}
         <button type="button" aria-label="关闭本体功能" @click="closeDrawer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <nav aria-label="本体功能">
+
+      <!-- Palantir OMA State 2: Single-Resource Contextual Sidebar (← Back + Asset Header + Sub-tabs) -->
+      <div v-if="detailCtx" class="context-rail">
+        <button
+          type="button"
+          class="ctx-back-btn"
+          :title="collapsed ? detailCtx.backLabel : undefined"
+          @click="handleContextBack"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+          <span v-if="!collapsed">{{ detailCtx.backLabel }}</span>
+        </button>
+
+        <div class="ctx-asset-head" :class="{ compact: collapsed }" :title="collapsed ? detailCtx.title : undefined">
+          <OntologyBadge
+            :kind="detailCtx.badgeKind || detailCtx.subtitle || detailCtx.title"
+            :resource="detailCtx.badgeResource || 'cube'"
+            :size="collapsed ? 26 : 30"
+          />
+          <div v-if="!collapsed" class="ctx-asset-meta">
+            <strong class="ctx-asset-title">{{ detailCtx.title }}</strong>
+            <div class="ctx-asset-sub">
+              <code v-if="detailCtx.subtitle">{{ detailCtx.subtitle }}</code>
+              <span v-if="detailCtx.statusLabel" class="ctx-status-dot" :class="detailCtx.statusTone || 'pending'">
+                {{ detailCtx.statusLabel }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="ctx-tabs" aria-label="当前资产子导航">
+          <button
+            v-for="tab in detailCtx.tabs"
+            :key="tab.id"
+            type="button"
+            class="ctx-tab-btn"
+            :class="{ active: detailCtx.activeTab === tab.id }"
+            :aria-current="detailCtx.activeTab === tab.id ? 'page' : undefined"
+            :title="collapsed ? tab.label : undefined"
+            @click="handleContextTab(tab.id)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path :d="tab.icon || 'M4 6h16M4 12h16M4 18h10'" />
+            </svg>
+            <span v-if="!collapsed" class="ctx-tab-label">{{ tab.label }}</span>
+            <small v-if="!collapsed && tab.count !== undefined">{{ tab.count }}</small>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Palantir OMA State 1: Global Ontology Resource Categories -->
+      <nav v-else aria-label="本体功能">
         <template v-for="item in items" :key="item.id">
           <hr v-if="item.divider" />
           <router-link v-slot="{ href, navigate }" custom :to="{ name: item.route, query: item.query }">
@@ -50,7 +101,9 @@ import { useEventListener } from '@vueuse/core'
 import { computed, inject, ref } from 'vue'
 import { isNavigationFailure, NavigationFailureType, useRoute, type LocationQuery, type NavigationFailure } from 'vue-router'
 import { ontologySection, resourceCountsKey, type DefinitionCounts, type OntologySection } from '../composables/ontologyNavigation'
+import { ontologyDetailNavKey } from '../composables/ontologyDetailNav'
 import { workspaceQuery } from '../composables/workspaceQuery'
+import OntologyBadge from './OntologyBadge.vue'
 
 const props = defineProps<{ counts?: DefinitionCounts; mobile: boolean; collapsed: boolean; docked: boolean }>()
 const emit = defineEmits<{ toggle: []; navigate: [] }>()
@@ -58,6 +111,18 @@ const route = useRoute()
 const active = computed(() => ontologySection(route))
 const rail = ref<HTMLElement>()
 const resources = inject(resourceCountsKey, {})
+const detailCtx = inject(ontologyDetailNavKey, undefined)
+
+function handleContextBack() {
+  detailCtx?.value?.onBack()
+  closeDrawer()
+  emit('navigate')
+}
+
+function handleContextTab(tabId: string) {
+  detailCtx?.value?.onSelectTab(tabId)
+  closeDrawer()
+}
 
 interface Item {
   id: OntologySection
@@ -205,4 +270,128 @@ dialog.ontology-rail { top: 0; max-height: 100dvh; height: 100dvh; width: min(29
 dialog.ontology-rail::backdrop { background: rgb(15 23 42 / 36%); }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 16px; margin: 0 3px 12px 12px; }
 .drawer-head button { width: 40px; }
+
+/* Palantir OMA Contextual Resource Sidebar */
+.context-rail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: -14px -10px 0;
+}
+.ctx-back-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--nav-line);
+  color: var(--nav-sub);
+  font-size: 12.5px;
+  font-weight: 550;
+  gap: 8px;
+}
+.ctx-back-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.ctx-back-btn:hover {
+  color: var(--nav-ink);
+  background: var(--nav-hover);
+}
+.ctx-asset-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--nav-line);
+}
+.ctx-asset-head.compact {
+  justify-content: center;
+  padding: 12px 6px;
+}
+.ctx-asset-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 4px;
+}
+.ctx-asset-title {
+  font-size: 13.5px;
+  font-weight: 660;
+  line-height: 1.3;
+  color: var(--nav-ink);
+  overflow-wrap: anywhere;
+}
+.ctx-asset-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.ctx-asset-sub code {
+  font: 11px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--nav-sub);
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctx-status-dot {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 620;
+  background: var(--nav-hover);
+  color: var(--nav-sub);
+}
+.ctx-status-dot.ok {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.12);
+}
+.ctx-status-dot.pending {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+}
+.ctx-tabs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ctx-tab-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  gap: 10px;
+  color: var(--nav-body);
+}
+.ctx-tab-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.ctx-tab-label {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ctx-tab-btn.active {
+  color: var(--nav-blue);
+  background: var(--nav-selected);
+  font-weight: 620;
+}
+.ctx-tab-btn.active small {
+  color: inherit;
+}
 </style>

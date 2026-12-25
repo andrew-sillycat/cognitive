@@ -45,6 +45,7 @@ import (
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/sceneview"
+	"dintal.io/harvest/foundry/skills"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/modelcatalog"
 	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
@@ -59,6 +60,7 @@ type Deps struct {
 	LogicRuntime       *logicruntime.Runtime
 	LogicAssets        *logicassets.Store
 	Functions          *functions.Service
+	Skills             *skills.Service
 	FunctionLLM        aipfunction.LLMCompleter
 	Groups             *groups.Service
 	Skeleton           *businessmap.SkeletonService
@@ -160,6 +162,9 @@ func (deps Deps) GraphService() *graphreasoning.Service {
 
 // NewHandler 把 cognitive 服务层投影成 /api/cognitive/... 路由,返回可挂载的 http.Handler。
 func NewHandler(deps Deps) http.Handler {
+	if deps.Skills == nil && deps.Functions != nil && deps.Functions.RawDB() != nil {
+		deps.Skills, _ = skills.NewService(context.Background(), deps.Functions.RawDB(), deps.Snapshot, deps.Functions)
+	}
 	if deps.SceneViews != nil && (deps.Functions != nil || deps.LogicAssets != nil) {
 		deps.SceneViews = deps.SceneViews.WithAssets(deps.Functions, deps.LogicAssets)
 	}
@@ -177,6 +182,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/groups/", s.handleGroups)
 	mux.HandleFunc("/api/cognitive/value-types", s.handleValueTypes)
 	mux.HandleFunc("/api/cognitive/functions", s.handleFunctions)
+	mux.HandleFunc("/api/cognitive/skills", s.handleSkills)
+	mux.HandleFunc("/api/cognitive/skills/", s.handleSkills)
 	mux.HandleFunc("/api/cognitive/logic-assets/drafts/", s.handleLogicAssetDraft)
 	mux.HandleFunc("/api/cognitive/logic-assets/drafts", s.handleLogicAssetDraft)
 	mux.HandleFunc("/api/cognitive/logic-assets/versions/", s.handleLogicAssetVersion)

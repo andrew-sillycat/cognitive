@@ -416,6 +416,10 @@ html[data-theme='dark'] .als-shell .als-btn.primary:hover:not(:disabled) {
   grid-template-columns: minmax(0, 1fr) 340px 42px;
 }
 
+.als-workspace.is-skill-live {
+  grid-template-columns: minmax(0, 1fr) 390px;
+}
+
 .als-workspace.has-debugger {
   grid-template-columns: 172px minmax(0, 1fr) 276px 334px 42px;
 }
@@ -724,6 +728,88 @@ html[data-theme='dark'] .als-shell .als-btn.primary:hover:not(:disabled) {
 .als-danger-zone small {
   color: var(--als-ink-2);
   font-size: 11.5px;
+}
+
+.als-skill-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.als-skill-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--als-line);
+  background: var(--als-surface-subtle);
+  color: var(--als-ink-2);
+  font-size: 12px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.als-skill-tab.active {
+  background: var(--als-blue-soft);
+  border-color: var(--als-blue-border);
+  color: var(--als-blue);
+  font-weight: 650;
+}
+
+.als-skill-tab small {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.als-inline-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.als-skill-param-card {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--als-line);
+  background: var(--als-bg);
+  display: grid;
+  gap: 8px;
+}
+
+.als-skill-receipt {
+  display: grid;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--als-line);
+}
+
+.als-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 16px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: rgba(15, 23, 42, 0.44) !important;
+  display: grid;
+  place-items: center;
+}
+
+.als-modal-card {
+  width: min(520px, 100%);
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--als-line);
+  background: var(--als-surface);
+  display: grid;
+  gap: 12px;
 }
 
 .als-var-name {
@@ -1673,6 +1759,9 @@ html[data-theme='dark'] .als-shell .als-btn.primary:hover:not(:disabled) {
   .als-workspace.has-debugger.is-embedded {
     grid-template-columns: minmax(0, 1fr) 310px 42px;
   }
+  .als-workspace.is-skill-live {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
   .als-leftrail {
     grid-column: 1 / -1;
     flex-direction: row;
@@ -1711,7 +1800,8 @@ html[data-theme='dark'] .als-shell .als-btn.primary:hover:not(:disabled) {
   .als-workspace.has-debugger,
   .als-workspace.has-debugger.is-embedded,
   .als-workspace.is-skill,
-  .als-workspace.is-skill.is-embedded {
+  .als-workspace.is-skill.is-embedded,
+  .als-workspace.is-skill-live {
     display: flex;
     flex-direction: column;
   }

@@ -1,9 +1,9 @@
 ---
 title: Cognitive Harness 底座与 Skill 统一管理和发布
 status: Draft
-version: v0.2
+version: v0.3
 designed_at: 2026-12-17
-last_updated: 2026-12-17
+last_updated: 2026-12-25
 approved_at: null
 parent: ../README.md
 ---
@@ -372,7 +372,23 @@ sequenceDiagram
 | [aip/copilot](../../../aip/copilot/service.go) 与 [图技能](../../../aip/copilot/graph.go) | 会话、模型分类、历史隔离与摘要 | 把通用发现、补参、调度、记录移到任务运行模块。删除图专用的 `skill.NewEngine()` 和固定版本。处理器注册独立于包加载，避免 `RegisterExplicit` 与同名 YAML 重复注册 |
 | [图查询](../../../foundry/graphreasoning/query.go) 与 [模板发布](../../../foundry/ontologydesign/publish.go) | 原算法、模板预检、草稿和发布权限 | 在启动处接入兼容检查。图适配器保留消歧、参数映射和结果解释。服务端按调用身份生成受限请求，替代在普通参数中传 `graphCall` 的做法 |
 | [全局助手](../../../web/src/fde/components/GlobalCopilot.vue) 与 [页面上下文](../../../web/src/fde/composables/graphCopilot.ts) | 常驻输入框、选区、页面生命周期、结果定位 | 通用页面注册替代图专用注入，职责分为读取上下文、生成表单和处理结果。图页面只提供自己的对象搜索和画布操作 |
-| [AI 编排](../../../web/src/fde/views/AiOrchestrationView.vue) | 现有导航入口 | 增加服务端技能草稿、预检、发布及执行记录。参考[按修订保存不可变版本](../../../foundry/logicassets/versions.go)。浏览器本地 Agent 草稿只能显式导入为新草稿 |
+| [AI 编排](../../../web/src/fde/views/AiOrchestrationView.vue) | 现有导航入口（已升级为目录优先双态） | 先进入全宽 Agent 编排目录（整合工作区草稿与生效本体旅程基线），点「＋ 新建 Agent 编排」或条目才进入 `Agents / Harness / 测试与评估` 构建页。后续 H4 增加服务端版本化发布及执行记录 |
+
+### 8.1 内化受控 Harness 内核（H0–H4 分批落地方案）
+
+2026-12-25 架构决议：对照集团内部 Go 运行时内核（`engine-core`）的成熟机制与本仓 [工程独立性边界](../../engineering/2026-12-12-llm-capability-and-kernel-plan.md#L15)，**不采用 `go.mod` 跨仓整包依赖，也不引入宿主机 Shell、本地文件修改或桌面端重依赖**，而是在 `core/` 内按纯标准库契约分五批（H0–H4）内化受控 Harness 内核，与 `AI.01`（AI 编排工作台）、`AI.13`（智能体技能执业规程工作台）及新增台账项 `AI.14`（受控 Harness 执行契约与协议门禁）对齐：
+
+| 批次 | 代码位置 | 核心职责与权限边界 | 状态（Implemented / Planned） |
+|---|---|---|---|
+| **H0 · 本体闭包与协议净化计量底座** | [ontology/archguard_test.go](../../../ontology/archguard_test.go) · [aip/llm](../../../aip/llm) | 1）在 `go test` 中机械校验 `ontology/...` 传递依赖闭包白名单与叶子包纯洁度，阻断向 `dintal.io/harvest` 反向依赖及未批准第三方 SDK 泄漏；2）`SanitizeToolSchema` 与 `PrepareToolSchemaForWire` 在外发前静态拦截根级 `oneOf/anyOf/allOf`、清理空 Schema 关键字、保留原始属性顺序并消除全 `DeferLoading` 工具面导致的供应商 400 错误；3）`TokenUsage.WithCanonicalTotal` 统一各厂商缓存输入与思考输出 Token 预算计量；4）`HasTextualToolAttempt` 拦截正文伪造 `<tool_call>` 文本调用（保留代码块示例原文） | **Implemented**（含正反单测与契约规格 `AC-HARNESS-H0-PROTOCOL`） |
+| **H1 · Skill 执行契约、实时撤权与防死循环** | [aip/harness](../../../aip/harness) · [aip/skillplaybook/runtime.go](../../../aip/skillplaybook/runtime.go) | 1）`SkillExecutionContract` 原子绑定技能版本与锁定的 `Function@Version`，缺失契约直接 fail-closed；2）`ProjectToolSurface` 与 `ValidateTurnToolCalls` 按运行阶段在协议层硬性裁剪可见工具面：缺参或同名主体消歧阶段仅暴露 `ask_user`、齐参首轮仅暴露锁定函数、终态解释阶段暴露 `0` 工具（行动仅产出 `propose_only` 候选提案）；3）`ScopedContextBinding` 按请求装入受控上下文并在每步调用前执行 `check` 实时复核授权与修订，撤权后零外呼阻断且预算超限明确标记 `Truncated`（严禁伪装成空记录）；4）`ToolLoopGuard` 基于「工具名 + 规范化参数 + 完整错误」SHA-256 指纹对累计 4 次无进展报错或连续 4 轮参数解析失败执行确定性熔断，同时区分 `always_ask` 与 `dont_ask` 无人值守模式 | **Implemented**（已接入 `InvokePlaybook` 返回 `harness_surface` 协议回执，规格 `AC-HARNESS-H1-CONTRACT`） |
+| **H2 · 双模崩溃意图日志与类型化恢复** | `aip/harness`（规划） | 将副作用前意图日志（`intent → outcome`）抽象为支持 SQLite 与 PostgreSQL 的双模 `IntentJournalStore`，结合 `ask_user` / `action_proposal` 类型化中断恢复，防止进程重启后盲目重放外部动作 | **Planned** |
+| **H3 · AG-UI 流式宿主层与断线重放** | `aip/agui` · `platform/aguihost`（规划） | 提供单调密集 `seq`、`RunBuffer` 10 分钟窗口 `Last-Event-ID` 无损续传与 JSON Schema + Golden 录制流前后端契约门禁 | **Planned** |
+| **H4 · AI 编排服务端发布与在线评测** | [AiOrchestrationView.vue](../../../web/src/fde/views/AiOrchestrationView.vue) · `foundry/`（规划） | 将「AI 编排」目录中的工作区草稿升级为服务端不可变版本发布，在「测试与评估」页直接驱动 `aip/harness` 试跑并输出完整推导链，无需外部 Node `DeepSeek Harness` 常驻进程即可闭环 | **Planned** |
+
+**SaaS 页面与 AI Skill 在 H0/H1 下的协作核对：**
+- **SaaS 页面操作（无需开放给助手的写操作）**：在 [AiOrchestrationView.vue](../../../web/src/fde/views/AiOrchestrationView.vue)（AI 编排目录 → 新建/构建）、[SkillBoundaryStudio.vue](../../../web/src/fde/components/logic-review/SkillBoundaryStudio.vue)（智能体技能目录 → 编辑与实测）、[SceneViewsView.vue](../../../web/src/fde/views/SceneViewsView.vue) 与 [DeveloperConsoleView.vue](../../../web/src/fde/views/DeveloperConsoleView.vue) 中，所有新建、修改锁定函数版本、设置审批门禁与发布操作均只对具名授权用户在 SaaS 页面开放，不注册为 Agent 工具，防止智能体篡改自身权限边界。
+- **Skill / Harness 运行时（共用确定性服务）**：无论是智能体技能在线实测台还是助手会话调用 `InvokePlaybook`，均通过 `aip/harness` 生成不可变 `SkillExecutionContract` 与 `TurnSurfaceReceipt`，共用 `aip/function` 执行锁定的已发布函数版本，保证缺参必补问、撤权即停算、零直写正式账本。
 
 ### 哪些改动需要开发
 

@@ -1,39 +1,68 @@
 <template>
-  <section class="glossary-page" aria-label="术语词典">
-    <!-- Top Hero Governance & Filter Card (1:1 aligned with FunctionsView & JourneyDefinitionCatalogView) -->
-    <div class="hero-card">
-      <header class="bar">
-        <div class="title-group">
+  <section class="glossary-page oma-page" aria-label="术语词典">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS GLOSSARY / DICT / BINDINGS  -->
+    <!-- ======================================================================= -->
+    <template v-if="!inDictDetail">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
           <h1>术语词典</h1>
-          <span class="subtitle-chip">Glossary · 标准业务词条、同义词与编码码表</span>
-          <span class="status-pill" :class="{ ok: totalTermCount > 0 }">
-            <i class="status-dot" aria-hidden="true" />
-            {{ totalTermCount }} 项标准词条 · {{ standardTermCount }} 项国标/行标 · {{ bindingRows.length }} 处字段已贯标
+          <span class="oma-count">({{ activeViewCount }})</span>
+          <span class="oma-badge ok">
+            {{ standardTermCount }} 项国标/行标 · {{ bindingRows.length }} 处已贯标
           </span>
         </div>
 
-        <div class="bar-tools">
-          <router-link class="ghost-link" :to="{ name: 'CognitiveOntologyProperties', query: context }">属性目录 ↗</router-link>
-          <router-link class="ghost-link" :to="{ name: 'CognitiveFunctions', query: context }">函数 ↗</router-link>
-          <button type="button" class="btn" :disabled="loading" @click="reloadAll">
-            {{ loading ? '读取中…' : '刷新' }}
-          </button>
+        <div class="oma-tools">
+          <select
+            :value="activeTab"
+            class="oma-select"
+            aria-label="术语词典模块切换"
+            @change="selectTab(($event.target as HTMLSelectElement).value as GlossaryTab)"
+          >
+            <option :value="GlossaryTabEnum.Term">标准词条 ({{ totalTermCount }})</option>
+            <option :value="GlossaryTabEnum.Dictionary">编码码表 ({{ dictList.length }})</option>
+            <option :value="GlossaryTabEnum.Compliance">贯标追溯 ({{ bindingRows.length }})</option>
+          </select>
+
+          <select
+            v-if="activeTab === GlossaryTabEnum.Term"
+            :value="onlyStandardTerms ? 'standard' : 'all'"
+            class="oma-select"
+            aria-label="词条标准筛选"
+            @change="onlyStandardTerms = ($event.target as HTMLSelectElement).value === 'standard'"
+          >
+            <option value="all">全部词条 ({{ totalTermCount }})</option>
+            <option value="standard">仅国标/行标 ({{ standardTermCount }})</option>
+          </select>
+
+          <label class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              v-model="activeSearch"
+              type="search"
+              :aria-label="searchPlaceholder"
+              :placeholder="searchPlaceholder"
+            />
+          </label>
+
+          <button type="button" class="oma-btn" :disabled="loading" @click="reloadAll">刷新</button>
 
           <button
             v-if="activeTab === GlossaryTabEnum.Term"
             type="button"
-            class="btn primary"
+            class="oma-btn primary"
             @click="openTermModal()"
           >
             ＋ 新建词条
           </button>
           <template v-else-if="activeTab === GlossaryTabEnum.Dictionary">
-            <button type="button" class="btn" @click="openImportModal">导入码表</button>
-            <button type="button" class="btn primary" @click="openCreateDictModal">＋ 新建码表</button>
+            <button type="button" class="oma-btn" @click="openImportModal">导入码表</button>
+            <button type="button" class="oma-btn primary" @click="openCreateDictModal">＋ 新建码表</button>
           </template>
           <router-link
             v-else
-            class="btn primary"
+            class="oma-btn primary"
             :to="{ name: 'CognitiveOntologyDesign', query: context }"
           >
             去本体设计绑定 ↗
@@ -41,143 +70,71 @@
         </div>
       </header>
 
-      <div class="filter-bar">
-        <div class="mode-pills" role="group" aria-label="术语词典模块切换">
-          <button
-            type="button"
-            :class="{ active: activeTab === GlossaryTabEnum.Term }"
-            @click="selectTab(GlossaryTabEnum.Term)"
-          >
-            词条 Terms <small>{{ totalTermCount }}</small>
-          </button>
-          <button
-            type="button"
-            :class="{ active: activeTab === GlossaryTabEnum.Dictionary }"
-            @click="selectTab(GlossaryTabEnum.Dictionary)"
-          >
-            码表字典 Dictionaries <small>{{ dictList.length }}</small>
-          </button>
-          <button
-            type="button"
-            :class="{ active: activeTab === GlossaryTabEnum.Compliance }"
-            @click="selectTab(GlossaryTabEnum.Compliance)"
-          >
-            贯标追溯 Compliance <small>{{ bindingRows.length }}</small>
-          </button>
+      <p v-if="errorMsg" role="alert" class="flat-banner err">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="flat-banner info">{{ noticeMsg }}</p>
 
-          <template v-if="activeTab === GlossaryTabEnum.Term">
-            <span class="sep" aria-hidden="true">|</span>
-            <button
-              type="button"
-              :class="{ active: onlyStandardTerms }"
-              :aria-pressed="onlyStandardTerms"
-              @click="onlyStandardTerms = !onlyStandardTerms"
-            >
-              仅看国标/行标 <small>{{ standardTermCount }}</small>
-            </button>
-          </template>
+      <!-- ── View 1: 标准词条 ── -->
+      <template v-if="activeTab === GlossaryTabEnum.Term">
+        <div v-if="loading && !termRows.length" class="oma-empty" role="status">正在读取标准业务词条与同义词…</div>
+        <div v-else-if="!filteredTermRows.length" class="oma-empty" role="status">
+          <OntologyBadge resource="terminology" :size="32" />
+          <strong>{{ termRows.length ? '没有匹配筛选条件的业务词条' : '当前工作区尚未定义业务词条' }}</strong>
+          <button v-if="!termRows.length" type="button" class="oma-btn primary" @click="openTermModal()">
+            ＋ 新建第一个词条
+          </button>
         </div>
 
-        <label class="search">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-          <input
-            v-model="activeSearch"
-            type="search"
-            :aria-label="searchPlaceholder"
-            :placeholder="searchPlaceholder"
-          />
-          <button v-if="hasActiveFilter" type="button" class="clear-btn" @click="clearCurrentFilters">
-            清除
-          </button>
-        </label>
-      </div>
-    </div>
-
-    <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
-    <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
-
-    <!-- ── View 1: 词条 Terms（内聚同义词别名 + 国标编号 + 落标角标） ── -->
-    <div v-show="activeTab === GlossaryTabEnum.Term" class="catalog-section">
-      <div v-if="loading && !termRows.length" class="empty-box" role="status">正在读取标准业务词条与同义词…</div>
-      <div v-else-if="!filteredTermRows.length" class="empty-box" role="status">
-        <OntologyBadge resource="terminology" :size="34" />
-        <strong>{{ termRows.length ? '没有匹配筛选条件的业务词条' : '当前工作区尚未定义业务词条' }}</strong>
-        <span>
-          {{
-            termRows.length
-              ? '请尝试更换搜索关键词或清除「仅看国标/行标」筛选。'
-              : '点击右上角「＋ 新建词条」，统一沉淀标准释义、AI 问答同义词及国家/行业数据元编号。'
-          }}
-        </span>
-        <button v-if="!termRows.length" type="button" class="btn primary" @click="openTermModal()">
-          ＋ 新建第一个词条
-        </button>
-      </div>
-
-      <article v-else class="detail-panel" aria-label="标准业务词条目录">
-        <header class="section-bar">
-          <div class="stage-head">
-            <span class="stage-num">1</span>
-            <strong>标准词条与同义词目录</strong>
-            <span class="muted">同义词实时驱动 AI 问答口语消歧与源端采集列名归一；标准编号用于本体字段贯标审计</span>
+        <template v-else>
+          <div class="oma-table-wrap">
+            <table class="oma-table" aria-label="标准业务词条目录">
+              <thead>
+                <tr>
+                  <th>标准词</th>
+                  <th>同义词 / 别名</th>
+                  <th>标准编号</th>
+                  <th>业务释义</th>
+                  <th>口径与责任备注</th>
+                  <th class="col-right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in pagedTermRows" :key="row.id" @click="openTermModal(row)">
+                  <td>
+                    <div class="term-cell">
+                      <strong>{{ row.term }}</strong>
+                      <button
+                        v-if="termBoundCount(row) > 0"
+                        type="button"
+                        class="oma-badge ok clickable"
+                        :title="`点击查看关联「${row.term}」的本体字段`"
+                        @click.stop="jumpToTermBindings(row.term)"
+                      >
+                        已落标 · {{ termBoundCount(row) }}
+                      </button>
+                    </div>
+                  </td>
+                  <td>
+                    <div v-if="row.aliases.length" class="chip-wrap">
+                      <span v-for="alias in row.aliases" :key="alias" class="alias-pill">{{ alias }}</span>
+                    </div>
+                    <span v-else class="muted">—</span>
+                  </td>
+                  <td>
+                    <code v-if="row.standard_code" class="vt-port">{{ row.standard_code }}</code>
+                    <span v-else class="muted">—</span>
+                  </td>
+                  <td><span class="prose-cell">{{ row.definition || '—' }}</span></td>
+                  <td><span class="note-cell">{{ row.note || '—' }}</span></td>
+                  <td class="col-right" @click.stop>
+                    <div class="row-actions">
+                      <button type="button" class="oma-btn" @click="openTermModal(row)">编辑</button>
+                      <button type="button" class="oma-btn danger" @click="requestDeleteTerm(row)">删除</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <span class="stage-meta">共 {{ filteredTermRows.length }} 项</span>
-        </header>
-
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th style="width: 18%">标准词</th>
-                <th style="width: 21%">同义词 / 别名</th>
-                <th style="width: 14%">标准编号</th>
-                <th style="width: 25%">业务释义</th>
-                <th style="width: 14%">口径与责任备注</th>
-                <th class="ops-col">操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in pagedTermRows" :key="row.id">
-                <td>
-                  <div class="term-cell">
-                    <strong class="term-name">{{ row.term }}</strong>
-                    <button
-                      v-if="termBoundCount(row) > 0"
-                      type="button"
-                      class="status-tag ready clickable"
-                      :title="`点击查看关联「${row.term}」的本体字段`"
-                      @click="jumpToTermBindings(row.term)"
-                    >
-                      已落标 · {{ termBoundCount(row) }}
-                    </button>
-                  </div>
-                </td>
-                <td>
-                  <div v-if="row.aliases.length" class="chip-wrap">
-                    <span v-for="alias in row.aliases" :key="alias" class="alias-pill">{{ alias }}</span>
-                  </div>
-                  <span v-else class="muted">—</span>
-                </td>
-                <td>
-                  <code v-if="row.standard_code" class="vt-port">{{ row.standard_code }}</code>
-                  <span v-else class="muted">—</span>
-                </td>
-                <td>
-                  <span class="prose-cell">{{ row.definition || '—' }}</span>
-                </td>
-                <td>
-                  <span class="note-cell">{{ row.note || '—' }}</span>
-                </td>
-                <td class="ops-cell">
-                  <button type="button" class="btn small" @click="openTermModal(row)">编辑</button>
-                  <button type="button" class="btn small danger-text" @click="requestDeleteTerm(row)">删除</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <footer class="panel-foot">
           <ListPagination
             v-model:offset="termOffset"
             v-model:limit="termLimit"
@@ -185,170 +142,72 @@
             count-suffix="条"
             page-size-label="每页"
           />
-        </footer>
-      </article>
-    </div>
+        </template>
+      </template>
 
-    <!-- ── View 2: 码表字典 Dictionaries（左卡右详 Master-Detail，与 FunctionsView 一致） ── -->
-    <div v-show="activeTab === GlossaryTabEnum.Dictionary" class="workspace-grid">
-      <aside class="catalog-rail" aria-label="编码码表目录">
-        <div v-if="loading && !dictList.length" class="empty-card">正在读取码表目录…</div>
-        <div v-else-if="!dictList.length" class="empty-card">
+      <!-- ── View 2: 编码码表目录 ── -->
+      <template v-else-if="activeTab === GlossaryTabEnum.Dictionary">
+        <div v-if="loading && !dictList.length" class="oma-empty">正在读取码表目录…</div>
+        <div v-else-if="!filteredDictList.length" class="oma-empty">
           <OntologyBadge resource="terminology" :size="32" />
-          <strong>当前工作区尚未配置编码码表</strong>
-          <p>支持查看随模型包发布的只读码表，或创建持久化工作区扩展码表供数据接入映射使用。</p>
-          <button type="button" class="btn primary" @click="openCreateDictModal">＋ 新建码表</button>
+          <strong>{{ dictList.length ? '没有匹配筛选条件的编码码表' : '当前工作区尚未配置编码码表' }}</strong>
+          <button v-if="!dictList.length" type="button" class="oma-btn primary" @click="openCreateDictModal">＋ 新建码表</button>
         </div>
 
-        <template v-else>
-          <div v-if="modelPackDicts.length" class="rail-group-title">
-            模型包内置 · 随版本只读 ({{ modelPackDicts.length }})
-          </div>
-          <button
-            v-for="dict in modelPackDicts"
-            :key="dict.key"
-            type="button"
-            class="fn-card"
-            :class="{ active: selectedDictKey === dict.key }"
-            @click="onSelectDict(dict.key)"
-          >
-            <div class="fc-top">
-              <span class="mode-tag ontology_query">模型包内置 Pack</span>
-              <span class="status-tag pending">只读 · {{ dict.entry_count }} 项</span>
-            </div>
-            <strong class="fc-name">{{ dict.alias || dict.key }}</strong>
-            <code class="fc-id">{{ dict.key }}</code>
-          </button>
-
-          <div class="rail-group-title">
-            工作区扩展 · 持久化可写 ({{ workspaceDicts.length }})
-          </div>
-          <div v-if="!workspaceDicts.length" class="empty-card compact">
-            <span class="muted">暂无工作区扩展码表，点击右上角「＋ 新建码表」或「导入码表」创建。</span>
-          </div>
-          <button
-            v-for="dict in workspaceDicts"
-            :key="dict.key"
-            type="button"
-            class="fn-card"
-            :class="{ active: selectedDictKey === dict.key }"
-            @click="onSelectDict(dict.key)"
-          >
-            <div class="fc-top">
-              <span class="mode-tag calculation">工作区扩展 Workspace</span>
-              <span class="status-tag ready">可编辑 · {{ dict.entry_count }} 项</span>
-            </div>
-            <strong class="fc-name">{{ dict.alias || dict.key }}</strong>
-            <code class="fc-id">{{ dict.key }}</code>
-          </button>
-        </template>
-      </aside>
-
-      <article v-if="selectedDictKey" class="detail-panel" aria-label="编码码表明细">
-        <header class="detail-head">
-          <div class="dh-top">
-            <div class="dh-identity">
-              <h2>{{ selectedDictLabel }}</h2>
-              <code class="id-chip">{{ selectedDictKey }}</code>
-              <span v-if="selectedDictReadOnly" class="mode-tag ontology_query">
-                Model Pack · 模型包内置只读（通过 target_bindings.dict_ref 消费）
-              </span>
-              <span v-else class="status-tag ready">
-                Workspace · Supabase 持久化可编辑
-              </span>
-            </div>
-
-            <div v-if="!selectedDictReadOnly" class="dh-actions">
-              <button type="button" class="btn small danger-text" @click="requestDeleteDictionary">
-                删除码表
-              </button>
-              <button type="button" class="btn primary small" @click="openEntryModal()">
-                ＋ 新增码值
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <div class="table-scroll">
-          <table class="data-table">
+        <div v-else class="oma-table-wrap">
+          <table class="oma-table" aria-label="编码码表目录">
             <thead>
               <tr>
-                <th style="width: 22%">源端编码 (Code)</th>
-                <th style="width: 28%">标准显示值 (Label)</th>
-                <th :style="{ width: selectedDictReadOnly ? '50%' : '36%' }">业务口径说明 (Meaning)</th>
-                <th v-if="!selectedDictReadOnly" class="ops-col">操作</th>
+                <th>码表名称</th>
+                <th>码表标识</th>
+                <th>来源与维护权限</th>
+                <th>码值条目数</th>
+                <th class="col-right">操作</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="row in pagedEntryRows" :key="row.code">
-                <td><code class="key-chip">{{ row.code }}</code></td>
-                <td><strong>{{ row.label }}</strong></td>
-                <td><span class="note-cell">{{ row.meaning || '—' }}</span></td>
-                <td v-if="!selectedDictReadOnly" class="ops-cell">
-                  <button type="button" class="btn small" @click="openEntryModal(row)">编辑</button>
-                  <button type="button" class="btn small danger-text" @click="requestDeleteEntry(row)">删除</button>
+              <tr v-for="dict in filteredDictList" :key="dict.key" @click="openDictDetail(dict.key)">
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="dict.key" resource="terminology" :size="22" />
+                    <strong>{{ dict.alias || dict.key }}</strong>
+                  </div>
                 </td>
-              </tr>
-              <tr v-if="!filteredEntryRows.length">
-                <td :colspan="selectedDictReadOnly ? 3 : 4" class="empty-td">
-                  {{ entrySearch.trim() ? '没有匹配的编码条目' : '当前码表暂无编码条目' }}
+                <td><code class="oma-mono">{{ dict.key }}</code></td>
+                <td>
+                  <span v-if="dict.read_only || dict.source === 'model_pack'" class="oma-badge">
+                    模型包内置 · 只读
+                  </span>
+                  <span v-else class="oma-badge ok">
+                    工作区扩展 · 可编辑
+                  </span>
+                </td>
+                <td>{{ dict.entry_count }} 项条目</td>
+                <td class="col-right" @click.stop>
+                  <button type="button" class="oma-btn" @click="openDictDetail(dict.key)">打开 →</button>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
+      </template>
 
-        <footer class="panel-foot">
-          <ListPagination
-            v-model:offset="entryOffset"
-            v-model:limit="entryLimit"
-            :total="filteredEntryRows.length"
-            count-suffix="条"
-            page-size-label="每页"
-          />
-        </footer>
-      </article>
+      <!-- ── View 3: 贯标追溯 ── -->
+      <template v-else>
+        <div v-if="!filteredBindingRows.length" class="oma-empty" role="status">
+          <OntologyBadge resource="interface" :size="32" />
+          <strong>{{ bindingRows.length ? '没有匹配筛选条件的落标记录' : '当前本体尚未声明 term_ref 术语弱关联' }}</strong>
+        </div>
 
-      <div v-else class="empty-box" role="status">
-        <OntologyBadge resource="terminology" :size="34" />
-        <strong>请从左侧目录选择一张码表</strong>
-        <span>查看源端编码到标准显示值的转义映射明细。</span>
-      </div>
-    </div>
-
-    <!-- ── View 3: 贯标追溯 Compliance（与 JourneyDefinitionCatalogView 对象语义胶囊对齐） ── -->
-    <div v-show="activeTab === GlossaryTabEnum.Compliance" class="catalog-section">
-      <div v-if="!filteredBindingRows.length" class="empty-box" role="status">
-        <OntologyBadge resource="interface" :size="34" />
-        <strong>{{ bindingRows.length ? '没有匹配筛选条件的落标记录' : '当前本体尚未声明 term_ref 术语弱关联' }}</strong>
-        <span>
-          {{
-            bindingRows.length
-              ? '请尝试更换关键词或清除顶部搜索框。'
-              : '可在「对象类型 / 结构体 / 接口类型」字段编辑中填写关联业务术语，实现零版本耦合的数据标准贯标追溯。'
-          }}
-        </span>
-      </div>
-
-      <article v-else class="detail-panel" aria-label="本体字段贯标追溯清单">
-        <header class="section-bar">
-          <div class="stage-head">
-            <span class="stage-num">✓</span>
-            <strong>本体字段 → 业务术语贯标追溯清单</strong>
-            <span class="muted">静态类型与运行时边界断言由内置领域标量及 Validation 承载；术语仅负责语义对齐与国标审计</span>
-          </div>
-          <span class="stage-meta">共 {{ filteredBindingRows.length }} 处落标引用</span>
-        </header>
-
-        <div class="table-scroll">
-          <table class="data-table">
+        <div v-else class="oma-table-wrap">
+          <table class="oma-table" aria-label="本体字段贯标追溯清单">
             <thead>
               <tr>
-                <th style="width: 24%">业务术语 (term_ref)</th>
-                <th style="width: 16%">标准编号</th>
-                <th style="width: 28%">落标模型载体</th>
-                <th style="width: 19%">属性 / 字段</th>
-                <th style="width: 13%">静态类型</th>
+                <th>业务术语 (term_ref)</th>
+                <th>标准编号</th>
+                <th>落标模型载体</th>
+                <th>属性 / 字段</th>
+                <th>静态类型</th>
               </tr>
             </thead>
             <tbody>
@@ -360,12 +219,8 @@
                   <div class="term-cell row-inline">
                     <strong>{{ item.term || item.term_ref }}</strong>
                     <template v-if="!item.term_id">
-                      <span class="status-tag pending">未登记词条</span>
-                      <button
-                        type="button"
-                        class="btn small"
-                        @click="prefillTermRegistration(item.term_ref)"
-                      >
+                      <span class="oma-badge pending">未登记词条</span>
+                      <button type="button" class="oma-btn" @click="prefillTermRegistration(item.term_ref)">
                         ＋ 补录词条
                       </button>
                     </template>
@@ -387,24 +242,89 @@
                       :size="16"
                     />
                     <span>{{ formatOwnerKind(item.owner_kind) }}: {{ item.owner_label || item.owner_key }}</span>
-                    <code>{{ item.owner_key }}</code>
                   </router-link>
                 </td>
                 <td>
                   <div class="field-cell">
                     <span>{{ item.field_label || item.field_key }}</span>
-                    <code class="key-chip">{{ item.field_key }}</code>
+                    <code class="oma-mono">{{ item.field_key }}</code>
                   </div>
                 </td>
-                <td>
-                  <code class="vt-port neutral">{{ item.field_type }}</code>
-                </td>
+                <td><code class="vt-port neutral">{{ item.field_type }}</code></td>
               </tr>
             </tbody>
           </table>
         </div>
-      </article>
-    </div>
+      </template>
+    </template>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-DICTIONARY ENTRIES DETAIL                  -->
+    <!-- ======================================================================= -->
+    <template v-else>
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>码值条目明细</h1>
+          <code class="oma-mono">{{ selectedDictKey }}</code>
+          <span class="oma-badge" :class="selectedDictReadOnly ? '' : 'ok'">
+            {{ selectedDictReadOnly ? '模型包内置 · 只读' : '工作区扩展 · 可编辑' }}
+          </span>
+        </div>
+
+        <div class="oma-tools">
+          <label class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input v-model="entrySearch" type="search" placeholder="搜索源端编码或显示值…" aria-label="搜索码值条目" />
+          </label>
+          <template v-if="!selectedDictReadOnly">
+            <button type="button" class="oma-btn danger" @click="requestDeleteDictionary">删除码表</button>
+            <button type="button" class="oma-btn primary" @click="openEntryModal()">＋ 新增码值</button>
+          </template>
+        </div>
+      </header>
+
+      <p v-if="errorMsg" role="alert" class="flat-banner err">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="flat-banner info">{{ noticeMsg }}</p>
+
+      <div class="oma-table-wrap">
+        <table class="oma-table" aria-label="编码码表明细">
+          <thead>
+            <tr>
+              <th>源端编码 (Code)</th>
+              <th>标准显示值 (Label)</th>
+              <th>业务口径说明 (Meaning)</th>
+              <th v-if="!selectedDictReadOnly" class="col-right">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in pagedEntryRows" :key="row.code">
+              <td><code class="oma-mono">{{ row.code }}</code></td>
+              <td><strong>{{ row.label }}</strong></td>
+              <td><span class="note-cell">{{ row.meaning || '—' }}</span></td>
+              <td v-if="!selectedDictReadOnly" class="col-right">
+                <div class="row-actions">
+                  <button type="button" class="oma-btn" @click="openEntryModal(row)">编辑</button>
+                  <button type="button" class="oma-btn danger" @click="requestDeleteEntry(row)">删除</button>
+                </div>
+              </td>
+            </tr>
+            <tr v-if="!filteredEntryRows.length">
+              <td :colspan="selectedDictReadOnly ? 3 : 4" class="empty-td">
+                {{ entrySearch.trim() ? '没有匹配的编码条目' : '当前码表暂无编码条目' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ListPagination
+        v-model:offset="entryOffset"
+        v-model:limit="entryLimit"
+        :total="filteredEntryRows.length"
+        count-suffix="条"
+        page-size-label="每页"
+      />
+    </template>
 
     <!-- ── Modal 1: 新建 / 编辑业务词条（统一原生 modal-card 视觉语言） ── -->
     <dialog v-if="termModal.open" open class="modal-backdrop" aria-label="维护业务词条" @click.self="termModal.open = false">
@@ -639,6 +559,7 @@ import {
 import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import { objectTone, type OntologyResourceKind } from '../composables/objectTone'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { resourceCountsKey } from '../composables/ontologyNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { GlossaryTabEnum, ServiceStateEnum, type GlossaryTab, type ServiceResult } from '../types'
@@ -669,8 +590,10 @@ const bindingsResult = ref<ServiceResult<{ items: TermBindingItem[] }>>({ state:
 
 const activeTab = ref<GlossaryTab>(GlossaryTabEnum.Term)
 const selectedDictKey = ref('')
+const dictDetailOpen = ref(false)
 const termSearch = ref('')
 const onlyStandardTerms = ref(false)
+const dictSearch = ref('')
 const entrySearch = ref('')
 const bindingSearch = ref('')
 
@@ -686,43 +609,29 @@ const entryLimit = ref(10)
 
 const activeSearch = computed({
   get() {
-    if (activeTab.value === GlossaryTabEnum.Dictionary) return entrySearch.value
+    if (activeTab.value === GlossaryTabEnum.Dictionary) return dictSearch.value
     if (activeTab.value === GlossaryTabEnum.Compliance) return bindingSearch.value
     return termSearch.value
   },
   set(val: string) {
-    if (activeTab.value === GlossaryTabEnum.Dictionary) entrySearch.value = val
+    if (activeTab.value === GlossaryTabEnum.Dictionary) dictSearch.value = val
     else if (activeTab.value === GlossaryTabEnum.Compliance) bindingSearch.value = val
     else termSearch.value = val
   }
 })
 
 const searchPlaceholder = computed(() => {
-  if (activeTab.value === GlossaryTabEnum.Dictionary) return '搜索当前码表的源端编码或显示名称…'
-  if (activeTab.value === GlossaryTabEnum.Compliance) return '搜索业务术语、标准编号、载体或字段标识…'
-  return '搜索标准词、同义词别名、标准编号或释义…'
+  if (activeTab.value === GlossaryTabEnum.Dictionary) return '搜索码表名称或标识…'
+  if (activeTab.value === GlossaryTabEnum.Compliance) return '搜索业务术语、标准编号或字段标识…'
+  return '搜索标准词、同义词、标准编号或释义…'
 })
-
-const hasActiveFilter = computed(() => {
-  if (activeTab.value === GlossaryTabEnum.Dictionary) return Boolean(entrySearch.value.trim())
-  if (activeTab.value === GlossaryTabEnum.Compliance) return Boolean(bindingSearch.value.trim())
-  return Boolean(termSearch.value.trim() || onlyStandardTerms.value)
-})
-
-function clearCurrentFilters(): void {
-  if (activeTab.value === GlossaryTabEnum.Dictionary) {
-    entrySearch.value = ''
-  } else if (activeTab.value === GlossaryTabEnum.Compliance) {
-    bindingSearch.value = ''
-  } else {
-    termSearch.value = ''
-    onlyStandardTerms.value = false
-  }
-}
 
 const dictList = computed<DictionarySummaryItem[]>(() => dictionariesResult.value.data?.items ?? [])
-const modelPackDicts = computed(() => dictList.value.filter(d => d.read_only || d.source === 'model_pack'))
-const workspaceDicts = computed(() => dictList.value.filter(d => !d.read_only && d.source !== 'model_pack'))
+const filteredDictList = computed(() => {
+  const q = dictSearch.value.trim().toLowerCase()
+  if (!q) return dictList.value
+  return dictList.value.filter(d => `${d.alias || ''} ${d.key}`.toLowerCase().includes(q))
+})
 
 const selectedDictMeta = computed(() => dictList.value.find(d => d.key === selectedDictKey.value))
 const selectedDictLabel = computed(() => selectedDictMeta.value?.alias || dictEntriesResult.value.data?.alias || selectedDictKey.value)
@@ -831,8 +740,49 @@ function syncTabFromRoute(): void {
   }
 }
 
+const activeViewCount = computed(() => {
+  if (activeTab.value === GlossaryTabEnum.Dictionary) return filteredDictList.value.length
+  if (activeTab.value === GlossaryTabEnum.Compliance) return filteredBindingRows.value.length
+  return filteredTermRows.value.length
+})
+
+const inDictDetail = computed(() =>
+  activeTab.value === GlossaryTabEnum.Dictionary && dictDetailOpen.value && Boolean(selectedDictKey.value),
+)
+
+async function openDictDetail(key: string): Promise<void> {
+  dictDetailOpen.value = true
+  entrySearch.value = ''
+  await onSelectDict(key)
+}
+
+function backToDictCatalog(): void {
+  dictDetailOpen.value = false
+  entrySearch.value = ''
+}
+
+useOntologyDetailNav(() => {
+  if (!inDictDetail.value) return null
+  return {
+    backLabel: '返回编码码表',
+    title: selectedDictLabel.value,
+    subtitle: selectedDictKey.value,
+    badgeKind: selectedDictKey.value,
+    badgeResource: 'terminology',
+    statusLabel: selectedDictReadOnly.value ? '内置只读' : '可编辑',
+    statusTone: selectedDictReadOnly.value ? 'pending' : 'ok',
+    tabs: [
+      { id: 'entries', label: '码值条目明细', count: entryRows.value.length, icon: 'M3 5h18v14H3zM3 10h18' },
+    ],
+    activeTab: 'entries',
+    onBack: backToDictCatalog,
+    onSelectTab: () => {},
+  }
+})
+
 function selectTab(tab: GlossaryTab): void {
   activeTab.value = tab
+  dictDetailOpen.value = false
   errorMsg.value = ''
   noticeMsg.value = ''
   if (tab === GlossaryTabEnum.Compliance) {
@@ -1044,7 +994,7 @@ async function submitCreateDictionary(): Promise<void> {
     dictModal.open = false
     noticeMsg.value = `工作区码表「${alias} (${key})」已创建。`
     await Promise.all([loadDictionaries(), loadStats()])
-    await onSelectDict(key)
+    await openDictDetail(key)
   } else {
     dictModal.error = res.message || '创建码表失败'
   }
@@ -1060,11 +1010,10 @@ function requestDeleteDictionary(): void {
     const res = await deleteGlossaryDictionary(key)
     if (res.state === ServiceStateEnum.Ready) {
       noticeMsg.value = `工作区码表「${label}」已删除。`
+      dictDetailOpen.value = false
       selectedDictKey.value = ''
       entryRows.value = []
       await Promise.all([loadDictionaries(), loadStats()])
-      const first = dictList.value[0]
-      if (first) await onSelectDict(first.key)
     } else {
       errorMsg.value = res.message || '删除码表失败'
     }
@@ -1295,6 +1244,16 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.flat-banner {
+  margin: 0;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e5e9f0;
+  font-size: 12.5px;
+}
+.flat-banner.err { color: #b91c1c; }
+.flat-banner.info { color: #2563eb; }
+.col-right { text-align: right; white-space: nowrap; }
+.row-actions { display: inline-flex; align-items: center; gap: 6px; }
 /* 1:1 Shared Design Tokens with FunctionsView.vue & JourneyDefinitionCatalogView.vue */
 .glossary-page {
   --soft: #f4f6fb;

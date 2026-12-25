@@ -1,151 +1,157 @@
 <template>
-  <section class="groups-page" aria-label="资产分组">
-    <header class="bar">
-      <div class="title-group">
-        <h1>资产分组 <span v-if="!loading && !error">{{ groups.length }}</span></h1>
-        <small class="sub">Groups · 按业务主题归集对象、关系、逻辑与行动</small>
-      </div>
-      <div class="bar-tools">
-        <button type="button" class="btn" :disabled="loading" @click="load">刷新</button>
-        <button type="button" class="btn primary" @click="edit()">＋ 新建分组</button>
-      </div>
-    </header>
-    <div v-if="error" class="error-banner" role="alert">{{ error }} <button type="button" class="link-btn" @click="load">重试</button></div>
-    <div v-else class="work" :class="{ emptyView: !groups.length }">
-      <aside v-if="groups.length" class="group-rail" aria-label="分组列表">
-        <label class="search">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-          <input v-model="search" type="search" placeholder="搜索分组…" aria-label="搜索分组" />
-        </label>
-        <div class="group-list">
-          <button
-            v-for="group in groupPage.items"
-            :key="group.id"
-            type="button"
-            class="group-item"
-            :class="{ active: selected?.id === group.id }"
-            @click="selectedID = group.id"
-          >
-            <OntologyBadge :kind="group.id" resource="group" :size="24" />
-            <span class="group-name">
-              <b>{{ group.name }}</b>
-              <small v-if="group.description">{{ group.description }}</small>
-            </span>
-            <span class="count">{{ group.members.length }}</span>
-          </button>
+  <section class="groups-page oma-page" aria-label="资产分组">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS GROUPS CATALOG              -->
+    <!-- ======================================================================= -->
+    <template v-if="!inGroupDetail">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>资产分组</h1>
+          <span class="oma-count">({{ filtered.length }})</span>
+          <span v-if="!loading && !error" class="oma-badge ok">跨资产多维主题归集</span>
         </div>
-        <p v-if="!loading && !filtered.length" class="empty">没有匹配的分组。</p>
-        <ListPagination v-bind="groupPage.controls" label="资产分组分页" />
-      </aside>
-      <main v-if="selected" class="group-detail">
-        <div class="detail-head">
-          <div class="detail-id">
-            <OntologyBadge :kind="selected.id" resource="group" :size="36" />
-            <div>
-              <h2>{{ selected.name }}</h2>
-              <p>{{ selected.description || '按业务域归集跨类型本体资产，一个定义可同时归属多个分组。' }}</p>
-            </div>
-          </div>
-          <button type="button" class="btn" @click="edit(selected)">维护分组</button>
+
+        <div class="oma-tools">
+          <label v-if="groups.length" class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input v-model="search" type="search" placeholder="搜索分组名称或用途…" aria-label="搜索分组" />
+          </label>
+          <button type="button" class="oma-btn" :disabled="loading" @click="load">刷新</button>
+          <button type="button" class="oma-btn primary" @click="edit()">＋ 新建分组</button>
         </div>
-        <nav class="kind-filters" aria-label="资产类型筛选">
-          <button v-for="tab in tabs" :key="tab.kind" type="button" :class="{ active: kind === tab.kind }" @click="kind = tab.kind">
-            {{ tab.name }} <small>{{ tab.kind === 'all' ? selected.members.length : selected.counts[tab.kind] || 0 }}</small>
-          </button>
-        </nav>
-        <div v-if="members.length" class="table-wrap">
-          <table>
-            <thead><tr><th>资产标识</th><th>资产种类</th><th>版本</th><th>分组操作</th></tr></thead>
+      </header>
+
+      <div v-if="error" class="error-banner" role="alert">{{ error }} <button type="button" class="link-btn" @click="load">重试</button></div>
+      <div v-else-if="loading && !groups.length" class="oma-empty" role="status">正在读取资产分组…</div>
+
+      <div v-else-if="!groups.length" class="oma-section-body" aria-label="初始化资产分组">
+        <div class="empty-init-head">
+          <strong>当前工作区尚未创建资产分组</strong>
+          <span class="sub">一个本体定义可同时归属多个业务主题分组，移除分组不会删除底层正式契约。可点击右上角「＋ 新建分组」或一键创建预设主题：</span>
+        </div>
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="推荐预设分组表">
+            <thead>
+              <tr>
+                <th>推荐分组主题</th>
+                <th>涵盖业务边界说明</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr v-for="member in memberPage.items" :key="JSON.stringify(member)">
+              <tr v-for="tpl in starterTemplates" :key="tpl.name">
                 <td>
-                  <router-link class="member-link" :to="memberRoute(member)">
-                    <OntologyBadge :kind="member.id" :resource="badgeResource(member.kind)" :size="20" />
-                    <span>{{ member.id }}</span>
-                  </router-link>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="tpl.name" resource="group" :size="22" />
+                    <strong>{{ tpl.name }}</strong>
+                  </div>
                 </td>
-                <td>{{ kindName(member.kind) }}</td>
-                <td><code>{{ member.version || '—' }}</code></td>
-                <td><AssetGroups :asset="member" @changed="load" /></td>
+                <td><span class="sub">{{ tpl.description }}</span></td>
+                <td class="col-right">
+                  <button type="button" class="oma-btn primary" :disabled="saving" @click="quickCreateStarter(tpl)">
+                    一键创建
+                  </button>
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p v-else class="empty">此分类下暂无资产。可在对应定义目录中使用「分组」添加成员。</p>
-        <div class=" pager-pin">
-          <ListPagination v-bind="memberPage.controls" label="分组成员分页" />
-        </div>
-      </main>
-      <div v-else-if="loading" class="empty groups-empty" role="status">正在读取分组…</div>
-      <div v-else-if="groups.length" class="empty groups-empty" role="status">请选择左侧分组查看关联定义。</div>
-      <div v-else class="groups-onboarding">
-        <div class="onboard-panel">
-          <div class="onboard-head">
-            <h2>按业务域初始化资产分组</h2>
-            <span>一个本体定义可同时归属多个业务主题分组，删除分组不会影响底层正式契约</span>
-          </div>
-          <div class="starter-list">
-            <div v-for="tpl in starterTemplates" :key="tpl.name" class="starter-card">
-              <div class="starter-copy">
-                <strong>{{ tpl.name }}</strong>
-                <p>{{ tpl.description }}</p>
-              </div>
-              <button type="button" class="btn primary" :disabled="saving" @click="quickCreateStarter(tpl)">
-                一键创建
-              </button>
-            </div>
-          </div>
-
-          <div class="onboard-rules-box">
-            <h3>分组治理与引用规则</h3>
-            <ul>
-              <li><b>正交多维归集</b>：同一对象类型（如企业主体）可同时加入「授信尽调」「贷后监控」等多个分组，不改变其唯一 Schema 归属。</li>
-              <li><b>筛选联动</b>：创建分组并添加成员后，可在函数、术语与对象目录按分组快速过滤业务子域。</li>
-              <li><b>无损解绑</b>：移除分组仅解除目录标签映射，绝不级联删除任何正式或草稿本体定义。</li>
-            </ul>
-          </div>
-        </div>
-
-        <aside class="onboard-aside" aria-label="当前工作区待归组资产盘点">
-          <h2>当前工作区可归组资产盘点</h2>
-          <p class="sub">创建分组后，可在任意对象、关系、函数或规则详情页点击「分组」标签完成多维归集。</p>
-          <div class="inventory-grid">
-            <router-link
-              v-for="asset in workspaceInventory"
-              :key="asset.label"
-              class="inv-tile"
-              :to="asset.to"
-            >
-              <span>{{ asset.label }}</span>
-              <strong>{{ asset.count }}</strong>
-              <small>{{ asset.hint }} →</small>
-            </router-link>
-          </div>
-
-          <div v-if="draftSummary?.entities.length" class="candidate-entities">
-            <div class="cand-head">
-              <strong>核心待归组对象预览</strong>
-              <span>共 {{ draftSummary.entities.length }} 类</span>
-            </div>
-            <div class="cand-rows">
-              <router-link
-                v-for="ent in draftSummary.entities.slice(0, 6)"
-                :key="ent.key"
-                class="cand-row"
-                :to="{ name: 'CognitiveOntologyDesign', query: { ...scope, category: 'entity', copilotEntity: ent.key } }"
-              >
-                <span class="cand-name">
-                  <OntologyBadge :kind="ent.key" :size="18" />
-                  <b>{{ ent.label }}</b>
-                  <code>{{ ent.key }}</code>
-                </span>
-                <small>{{ ent.properties.length }} 属性</small>
-              </router-link>
-            </div>
-          </div>
-        </aside>
       </div>
-    </div>
+
+      <div v-else-if="!filtered.length" class="oma-empty" role="status">
+        <strong>没有匹配的资产分组</strong>
+      </div>
+
+      <template v-else>
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="资产分组目录表">
+            <thead>
+              <tr>
+                <th>分组名称</th>
+                <th>业务边界与用途说明</th>
+                <th>成员资产数</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="group in groupPage.items" :key="group.id" @click="openGroupDetail(group.id)">
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="group.id" resource="group" :size="24" />
+                    <div class="oma-name-stack">
+                      <strong>{{ group.name }}</strong>
+                      <code>{{ group.id }}</code>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="sub">{{ group.description || '按业务主题归集跨种类本体资产' }}</span>
+                </td>
+                <td>
+                  <span class="oma-badge">{{ group.members.length }} 项资产</span>
+                </td>
+                <td class="col-right" @click.stop>
+                  <div class="row-btns">
+                    <button type="button" class="oma-btn" @click="edit(group)">维护</button>
+                    <button type="button" class="oma-btn" @click="openGroupDetail(group.id)">打开 →</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ListPagination v-bind="groupPage.controls" label="资产分组分页" />
+      </template>
+    </template>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-GROUP MEMBER TABLE (Sectioned via Left)    -->
+    <!-- ======================================================================= -->
+    <template v-else-if="selected">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>{{ activeGroupKindLabel }}</h1>
+          <span class="oma-count">({{ members.length }})</span>
+          <span class="oma-badge">{{ selected.name }}</span>
+        </div>
+
+        <div class="oma-tools">
+          <button type="button" class="oma-btn" @click="edit(selected)">维护分组</button>
+        </div>
+      </header>
+
+      <div v-if="members.length" class="oma-table-wrap">
+        <table class="oma-table" aria-label="分组成员资产表">
+          <thead>
+            <tr>
+              <th>资产标识</th>
+              <th>资产种类</th>
+              <th>锁定版本</th>
+              <th class="col-right">分组归属操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="member in memberPage.items" :key="JSON.stringify(member)">
+              <td>
+                <router-link class="member-link" :to="memberRoute(member)">
+                  <OntologyBadge :kind="member.id" :resource="badgeResource(member.kind)" :size="20" />
+                  <span>{{ member.id }}</span>
+                </router-link>
+              </td>
+              <td>{{ kindName(member.kind) }}</td>
+              <td><code class="oma-mono">{{ member.version || '—' }}</code></td>
+              <td class="col-right"><AssetGroups :asset="member" @changed="load" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div v-else class="oma-empty" role="status">
+        <strong>此分类下暂无归组资产</strong>
+        <span>可在对象、函数或智能体技能详情中使用「分组」标签添加成员。</span>
+      </div>
+      <ListPagination v-bind="memberPage.controls" label="分组成员分页" />
+    </template>
+
     <n-modal v-model:show="editing" preset="card" :title="editingGroup ? '维护分组' : '新建分组'" style="width:min(480px,94vw)">
       <div class="modal-form">
         <label>分组名称<n-input v-model:value="form.name" maxlength="192" placeholder="如 授信尽调核心资产" /></label>
@@ -168,16 +174,16 @@ import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import type { OntologyResourceKind } from '../composables/objectTone'
 import { useLocalList } from '../composables/useLocalList'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { definitionCountsKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
-import { computed, inject, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, inject, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { NButton, NInput, NModal, useDialog } from 'naive-ui'
 import AssetGroups from '../components/AssetGroups.vue'
-import { getOntologyDraft, type OntologyDraft } from '../api/ontologyDesign.api'
+import { getOntologyDraft } from '../api/ontologyDesign.api'
 import { createGroup, deleteGroup, groupsChanged, groupScope, listGroups, updateGroup, type AssetGroup, type AssetKind, type AssetRef } from '../api/groups.api'
-const route = useRoute(), dialog = useDialog(), scope = computed(() => groupScope(route.query))
+const route = useRoute(), router = useRouter(), dialog = useDialog(), scope = computed(() => groupScope(route.query))
 const defCounts = inject(definitionCountsKey)
-const draftSummary = shallowRef<OntologyDraft>()
 const groups = ref<AssetGroup[]>([]), selectedID = ref(''), search = ref(''), loading = ref(false), error = ref(''), saving = ref(false), saveError = ref(''), editing = ref(false), editingGroup = ref<AssetGroup | null>(null), kind = ref<AssetKind | 'all'>('all')
 const form = reactive({ name: '', description: '' })
 const tabs: Array<{ kind: AssetKind | 'all'; name: string }> = [
@@ -187,6 +193,7 @@ const tabs: Array<{ kind: AssetKind | 'all'; name: string }> = [
   { kind: 'logic', name: '规则逻辑' },
   { kind: 'action_type', name: '行动类型' },
   { kind: 'function', name: '函数' },
+  { kind: 'skill', name: '智能体技能' },
 ]
 function badgeResource(k: AssetKind): OntologyResourceKind {
   const map: Record<AssetKind, OntologyResourceKind> = {
@@ -195,23 +202,67 @@ function badgeResource(k: AssetKind): OntologyResourceKind {
     logic: 'logic',
     action_type: 'action',
     function: 'function',
+    skill: 'function',
     terminology: 'property',
   }
   return map[k] || 'group'
 }
 const filtered = computed(() => groups.value.filter(g => (g.name + ' ' + g.description).toLowerCase().includes(search.value.toLowerCase())))
 const groupPage = useLocalList(() => filtered.value, () => [search.value, scope.value])
-const selected = computed(() => groupPage.items.find(g => g.id === selectedID.value) ?? groupPage.items[0])
+const queryGroupId = computed(() => String(route.query.group_id || ''))
+const selected = computed(() => groups.value.find(g => g.id === (queryGroupId.value || selectedID.value)) ?? null)
+const inGroupDetail = computed(() => Boolean(queryGroupId.value) && Boolean(selected.value))
+const activeGroupKindLabel = computed(() => {
+  const found = tabs.find(t => t.kind === kind.value)
+  return found ? (found.kind === 'all' ? '全部分组成员' : found.name) : '分组成员'
+})
+
+function openGroupDetail(id: string) {
+  selectedID.value = id
+  kind.value = 'all'
+  void router.replace({ query: { ...route.query, group_id: id } })
+}
+
+function backToGroupCatalog() {
+  const nextQuery: Record<string, any> = { ...route.query }
+  delete nextQuery.group_id
+  void router.replace({ query: nextQuery })
+}
+
+useOntologyDetailNav(() => {
+  if (!inGroupDetail.value || !selected.value) return null
+  const g = selected.value
+  return {
+    backLabel: '返回资产分组',
+    title: g.name,
+    subtitle: g.id,
+    badgeKind: g.id,
+    badgeResource: 'group',
+    statusLabel: `${g.members.length} 项成员`,
+    statusTone: 'ok',
+    tabs: tabs.map(t => ({
+      id: t.kind,
+      label: t.kind === 'all' ? '全部成员' : t.name,
+      count: t.kind === 'all' ? g.members.length : g.counts[t.kind] || 0,
+    })),
+    activeTab: kind.value,
+    onBack: backToGroupCatalog,
+    onSelectTab: (tabId: string) => {
+      kind.value = tabId as AssetKind | 'all'
+    },
+  }
+})
 const members = computed(() => selected.value?.members.filter(m => kind.value === 'all' || kind.value === m.kind) || [])
 const memberPage = useLocalList(() => members.value, () => [selected.value?.id, kind.value])
 function kindName(k: string) { return tabs.find(t => t.kind === k)?.name || k }
 function memberRoute(m: AssetRef) {
-  const names: Record<AssetKind, string> = { terminology: 'CognitiveGlossary', object_type: 'CognitiveOntologyDesign', logic: 'CognitiveBusinessMap', link_type: 'CognitiveOntologyDesign', action_type: 'CognitiveBusinessMap', function: 'CognitiveFunctions' }
+  const names: Record<AssetKind, string> = { terminology: 'CognitiveGlossary', object_type: 'CognitiveOntologyDesign', logic: 'CognitiveBusinessMap', link_type: 'CognitiveOntologyDesign', action_type: 'CognitiveBusinessMap', function: 'CognitiveFunctions', skill: 'CognitiveOntologySkills' }
   const extra: Record<string, Record<string, string>> = {
     object_type: { category: 'entity', copilotEntity: m.id },
     link_type: { category: 'relation', copilotRelation: m.id },
     logic: { page: 'logic' },
     action_type: { page: 'actions' },
+    skill: { skill_id: m.id, ...(m.version ? { version: m.version } : {}) },
   }
   return { name: names[m.kind], query: { ...scope.value, group: selected.value?.id, ...(extra[m.kind] || {}) } }
 }
@@ -230,15 +281,6 @@ const starterTemplates = [
     description: '归集材料提取提案、上下文只读白名单与多阶段业务旅程定义。',
   },
 ]
-const workspaceInventory = computed(() => {
-  const d = draftSummary.value
-  return [
-    { label: '对象类型', count: d ? String(d.entities.length) : '—', hint: '浏览对象定义', to: { name: 'CognitiveOntologyDesign', query: { ...scope.value, category: 'entity' } } },
-    { label: '关系类型', count: d ? String(d.relations.length) : '—', hint: '浏览关联契约', to: { name: 'CognitiveOntologyDesign', query: { ...scope.value, category: 'relation' } } },
-    { label: '行动类型', count: d ? String(d.actions?.length ?? 0) : '—', hint: '浏览写回动作', to: { name: 'CognitiveBusinessMap', query: { ...scope.value, page: 'actions' } } },
-    { label: '业务方案与旅程', count: d ? String((d.blueprints?.length ?? 0) + (d.journeys?.length ?? 0)) : '—', hint: '打开方案设计', to: { name: 'CognitiveSolutionDesigner', query: scope.value } },
-  ]
-})
 watch([groups, loading, error], () => {
   if (counts) counts.groups = loading.value || error.value ? undefined : groups.value.length
 })
@@ -252,7 +294,6 @@ async function load() {
     const [result, draftRes] = await Promise.allSettled([listGroups(scope.value), getOntologyDraft()])
     if (id !== requestID) return
     if (draftRes.status === 'fulfilled') {
-      draftSummary.value = draftRes.value
       syncOntologyDraftCounts(draftRes.value, defCounts, counts)
     }
     if (result.status === 'fulfilled') {
@@ -278,6 +319,7 @@ async function quickCreateStarter(tpl: { name: string; description: string }) {
     selectedID.value = created.id
     groupsChanged()
     await load()
+    openGroupDetail(created.id)
   } catch (e) {
     error.value = String(e instanceof Error ? e.message : e)
   } finally {
@@ -286,7 +328,7 @@ async function quickCreateStarter(tpl: { name: string; description: string }) {
 }
 function edit(g?: AssetGroup) { editingGroup.value = g || null; form.name = g?.name || ''; form.description = g?.description || ''; saveError.value = ''; editing.value = true }
 async function save() { saving.value = true; saveError.value = ''; try { const g = editingGroup.value ? await updateGroup(scope.value, editingGroup.value.id, { ...form, revision: editingGroup.value.revision }) : await createGroup(scope.value, form); selectedID.value = g.id; editing.value = false; groupsChanged(); await load() } catch (e) { saveError.value = String(e instanceof Error ? e.message : e) } finally { saving.value = false } }
-function remove() { const g = editingGroup.value; if (!g) return; dialog.warning({ title: '移除分组', content: '仅移除分组及成员关联，保留所有资产定义。', positiveText: '移除', negativeText: '取消', onPositiveClick: async () => { saving.value = true; try { await deleteGroup(scope.value, g); editing.value = false; groupsChanged(); await load() } catch (e) { saveError.value = String(e instanceof Error ? e.message : e) } finally { saving.value = false } } }) }
+function remove() { const g = editingGroup.value; if (!g) return; dialog.warning({ title: '移除分组', content: '仅移除分组及成员关联，保留所有资产定义。', positiveText: '移除', negativeText: '取消', onPositiveClick: async () => { saving.value = true; try { await deleteGroup(scope.value, g); editing.value = false; if (queryGroupId.value === g.id) backToGroupCatalog(); groupsChanged(); await load() } catch (e) { saveError.value = String(e instanceof Error ? e.message : e) } finally { saving.value = false } } }) }
 watch(scope, () => {
   selectedID.value = search.value = ''
   kind.value = 'all'
@@ -335,7 +377,9 @@ h1, h2, p { margin: 0; }
   flex-wrap: wrap;
   gap: 8px 12px;
 }
-.bar { margin-bottom: 12px; }
+.col-right { text-align: right; white-space: nowrap; }
+.row-btns { display: inline-flex; align-items: center; gap: 6px; }
+.empty-init-head { display: grid; gap: 4px; }
 h1 { font-size: 18px; font-weight: 680; }
 h1 span {
   display: inline-block;
@@ -489,6 +533,17 @@ h1 span {
 .inv-tile span { font-size: 12px; color: var(--ink-sub); }
 .inv-tile strong { font-size: 22px; font-weight: 730; line-height: 1.2; }
 .inv-tile small { font-size: 11.5px; color: var(--accent); font-weight: 600; }
+.group-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 620;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+}
 .group-rail {
   border-right: 1px solid var(--border);
   display: flex;
@@ -584,6 +639,17 @@ code { font: 11.5px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color
 :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 @container (max-width: 740px) {
   .work { grid-template-columns: minmax(0, 1fr); }
-  .group-rail { border-right: 0; border-bottom: 1px solid var(--border); max-height: 250px; }
+  .group-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 620;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+}
+.group-rail { border-right: 0; border-bottom: 1px solid var(--border); max-height: 250px; }
 }
 </style>

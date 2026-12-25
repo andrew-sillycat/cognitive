@@ -1,625 +1,669 @@
 <template>
-  <section class="rule-logic-page" aria-label="规则逻辑">
-    <!-- Top Hero Governance & Filter Card -->
-    <div class="hero-card">
-      <header class="bar lg-heading">
-        <div class="title-group">
+  <section class="rule-logic-page oma-page" aria-label="规则逻辑">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS CATALOG TABLE               -->
+    <!-- ======================================================================= -->
+    <template v-if="!inDetail">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
           <h1>规则逻辑</h1>
-          <span class="subtitle-chip">Rule logic · 本体确定性判定与风控红线</span>
-          <span class="status-pill" :class="{ ok: activeCount > 0 }">
-            <i class="status-dot" aria-hidden="true" />
-            {{ rules.length }} 条规则 · {{ activeCount }} 条已生效
+          <span class="oma-count">({{ filteredRules.length }})</span>
+          <span class="oma-badge" :class="activeCount > 0 ? 'ok' : 'pending'">
+            {{ activeCount }} 条已生效
           </span>
         </div>
-        <div class="toolbar">
-          <router-link class="ghost-btn aip-link" :to="{ name: 'CognitiveAiOrchestration', query: context }">
-            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5 9.4 5l3.6 1.4-3.6 1.4L8 11.4 6.6 7.8 3 6.4 6.6 5 8 1.5Zm4.2 8.2.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg>
-            AI 逻辑 (AIP) ↗
-          </router-link>
-          <button type="button" class="ghost-btn" :disabled="loading" @click="loadAll">刷新</button>
-          <button type="button" class="primary-btn" @click="showCreateModal = true">＋ 新建规则逻辑</button>
-        </div>
-      </header>
 
-      <div class="filter-bar">
-        <div class="type-pills" role="group" aria-label="按规则类型筛选">
-          <button
-            v-for="tab in categoryTabs"
-            :key="tab.key"
-            type="button"
-            :class="{ active: categoryFilter === tab.key }"
-            @click="categoryFilter = tab.key"
-          >
-            {{ tab.label }} <small>{{ tab.count }}</small>
-          </button>
-        </div>
-        <label class="search-box">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-          <input
-            v-model="keyword"
-            type="search"
-            aria-label="搜索规则名称、ID 或对象"
-            placeholder="搜索规则名称、ID 或宿主对象…"
-          />
-        </label>
-      </div>
-    </div>
+        <div class="oma-tools">
+          <select v-model="categoryFilter" class="oma-select" aria-label="按规则类型筛选">
+            <option v-for="tab in categoryTabs" :key="tab.key" :value="tab.key">
+              {{ tab.key === 'all' ? '全部规则分类' : tab.label }} ({{ tab.count }})
+            </option>
+          </select>
 
-    <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
-    <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
-
-    <!-- Two-Column Master-Detail Workspace -->
-    <div class="workspace-grid">
-      <!-- Left Catalog Rail -->
-      <aside class="catalog-rail" aria-label="规则逻辑目录">
-        <div v-if="loading && !rules.length" class="empty-card">正在读取规则逻辑目录…</div>
-        <div v-else-if="!filteredRules.length" class="empty-card">
-          <strong>{{ rules.length ? '没有匹配筛选条件的规则逻辑' : '当前工作区尚未配置规则逻辑' }}</strong>
-          <p>围绕本体对象属性构建 ALL / ANY / NOT 嵌套条件组与表达式，支持实时对象命中预览与版本快照提案。</p>
-          <button type="button" class="primary-btn" @click="showCreateModal = true">＋ 新建第一条规则逻辑</button>
-        </div>
-        <button
-          v-for="item in filteredRules"
-          :key="item.id"
-          type="button"
-          class="rule-card"
-          :class="{ active: current?.id === item.id }"
-          :data-rule-id="item.id"
-          @click="selectRule(item.id)"
-        >
-          <div class="rc-top">
-            <span class="host-pill" :style="{ '--hue': objectTone(item.hostObject || 'Organization') }">
-              {{ entityLabel(item.hostObject) }}
-              <code v-if="item.hostObject">{{ item.hostObject }}</code>
-            </span>
-            <span class="pub-pill" :class="item.activeVersion ? 'active' : 'draft'">
-              {{ item.activeVersion ? `已生效 v${item.activeVersion}` : `草稿 r${item.revision || 0}` }}
-            </span>
-          </div>
-          <strong class="rc-name">{{ item.name }}</strong>
-          <code class="rc-id">{{ item.id }}</code>
-          <div class="rc-foot">
-            <span class="cat-tag" :class="item.logicType">{{ logicTypeLabel(item.logicType) }}</span>
-            <small class="rc-summary">{{ cardSummary(item) }}</small>
-          </div>
-        </button>
-      </aside>
-
-      <!-- Right Foundry Rules 3-Stage Builder & Live Preview -->
-      <article v-if="current" class="builder-panel" aria-label="规则逻辑编辑器">
-        <!-- Contract Header -->
-        <header class="contract-head">
-          <div class="ch-title-row">
-            <div class="ch-identity">
-              <h2>{{ current.name }}</h2>
-              <code class="id-chip">{{ current.id }}</code>
-              <router-link
-                v-if="current.hostObject"
-                class="host-link"
-                :style="{ '--hue': objectTone(current.hostObject) }"
-                :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: current.hostObject } }"
-              >
-                <OntologyBadge :kind="current.hostObject" :size="16" />
-                <span>{{ entityLabel(current.hostObject) }} <code>{{ current.hostObject }}</code></span>
-              </router-link>
-              <span class="pub-pill" :class="current.activeVersion && !dirty ? 'active' : 'draft'">
-                {{ dirty ? '未保存改动' : current.activeVersion ? `v${current.activeVersion} 已生效` : `草稿 r${current.revision || 0}` }}
-              </span>
-            </div>
-
-            <div class="ch-actions">
-              <button type="button" class="ghost-btn" :disabled="saving" @click="saveDraft">
-                {{ saving ? '保存中…' : '保存草稿' }}
-              </button>
-              <button type="button" class="primary-btn" :disabled="saving || dirty || !current.revision" @click="openProposalModal">
-                提交版本快照 (Proposal)
-              </button>
-              <button type="button" class="ghost-btn" :disabled="!current.revision" @click="toggleVersionDrawer">
-                {{ showVersions ? '收起版本与对比' : '版本对比' }}
-              </button>
-            </div>
-          </div>
-
-          <div class="meta-edit-row">
-            <label class="inline-field">
-              <span>规则名称</span>
-              <input v-model="current.name" type="text" aria-label="规则名称" @input="markDirty" />
-            </label>
-            <label class="inline-field">
-              <span>规则分类</span>
-              <select v-model="current.logicType" aria-label="规则分类" @change="markDirty">
-                <option value="validation">准入校验 (Validation)</option>
-                <option value="risk">风险预警 (Risk)</option>
-                <option value="trigger">触发行动 (Trigger)</option>
-                <option value="constraint">治理约束 (Constraint)</option>
-                <option value="inference">分类判定 (Inference)</option>
-              </select>
-            </label>
-          </div>
-
-          <label class="intent-box">
-            <div class="intent-label">
-              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3.5 2h9A1.5 1.5 0 0 1 14 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5v-9A1.5 1.5 0 0 1 3.5 2Zm1.5 3v1.3h6V5H5Zm0 2.7V9h6V7.7H5Zm0 2.7v1.3h4v-1.3H5Z"/></svg>
-              <strong>业务意图 (Intent)</strong>
-              <small>规则逻辑的自然语言业务真相源，条件组与表达式为其确定性可执行形态</small>
-            </div>
-            <textarea
-              v-model="current.purpose"
-              rows="2"
-              aria-label="业务意图"
-              placeholder="描述该规则要判断的业务条件、适用边界与触发后果…"
-              @input="markDirty"
+          <label class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              v-model="keyword"
+              type="search"
+              aria-label="搜索规则名称、ID 或对象"
+              placeholder="搜索规则名称、ID 或宿主对象…"
             />
           </label>
 
-          <!-- Version Proposal & Diff Drawer -->
-          <section v-if="showVersions" class="version-drawer" aria-label="版本快照与提案对比">
-            <div class="vd-head">
-              <strong>版本快照与提案对比 (Rule Proposals)</strong>
-              <span class="muted">每次变更先保存草稿，再固化为不可变版本快照并对比差异后激活生效</span>
-            </div>
-            <div v-if="versions.length" class="vd-list">
-              <div v-for="v in versions" :key="v.version" class="vd-row">
-                <div class="vd-info">
-                  <code>v{{ v.version }}</code>
-                  <span v-if="current.activeVersion === v.version" class="pub-pill active">当前生效</span>
-                  <small>基于草稿 r{{ v.revision }} · {{ formatTime(v.created_at) }}</small>
-                </div>
-                <div class="vd-btns">
-                  <button type="button" class="ghost-btn small" @click="compareWithDraft(v.version)">与当前草稿对比 Diff</button>
-                  <button
-                    v-if="current.activeVersion !== v.version"
-                    type="button"
-                    class="primary-btn small"
-                    :disabled="activating"
-                    @click="activateVersion(v.version)"
-                  >设为生效版本</button>
-                </div>
-              </div>
-            </div>
-            <p v-else class="muted">当前规则尚无版本快照。保存草稿后可点击「提交版本快照 (Proposal)」生成 v1.0.0。</p>
+          <button type="button" class="oma-btn" :disabled="loading" @click="loadAll">刷新</button>
+          <button type="button" class="oma-btn primary" @click="showCreateModal = true">＋ 新建规则逻辑</button>
+        </div>
+      </header>
 
-            <div v-if="diffReport" class="diff-box" data-proposal-diff>
-              <div class="diff-title">
-                <strong>Proposal Diff · <code>v{{ diffReport.version }}</code> → 当前已保存草稿</strong>
-                <button type="button" class="text-btn" @click="diffReport = null">关闭</button>
-              </div>
-              <p v-if="!diffReport.changes.length" class="muted">当前已保存草稿与 v{{ diffReport.version }} 内容完全一致，无差异。</p>
-              <div v-else class="diff-rows">
-                <div v-for="(ch, idx) in diffReport.changes.slice(0, 12)" :key="idx" class="diff-row">
-                  <span class="op-tag" :class="ch.operation">{{ ch.operation }}</span>
-                  <code>{{ ch.path }}</code>
-                  <span class="diff-val">{{ formatDiffVal(ch.before) }} → <b>{{ formatDiffVal(ch.after) }}</b></span>
-                </div>
-              </div>
-            </div>
-          </section>
-        </header>
+      <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
 
-        <!-- Stage 1: Inputs -->
-        <section class="stage-section" aria-label="Inputs 本体对象与关联输入">
-          <div class="stage-head">
-            <span class="stage-num">1</span>
-            <strong>Inputs · 本体对象与关联输入</strong>
-            <div class="stage-tools">
-              <label class="host-picker">
-                <span>主评估对象</span>
-                <select v-model="current.hostObject" aria-label="主评估对象" @change="onHostObjectChange">
-                  <option v-for="e in entities" :key="e.key" :value="e.key">{{ e.label }} ({{ e.key }})</option>
-                </select>
-              </label>
+      <div v-if="loading && !rules.length" class="oma-empty">正在读取规则逻辑目录…</div>
+      <div v-else-if="!filteredRules.length" class="oma-empty">
+        <strong>{{ rules.length ? '没有匹配筛选条件的规则逻辑' : '当前工作区尚未配置规则逻辑' }}</strong>
+        <span>围绕本体对象属性构建嵌套条件组与表达式，支持实时对象命中预览与版本快照提案。</span>
+        <button type="button" class="oma-btn primary" @click="showCreateModal = true">＋ 新建第一条规则逻辑</button>
+      </div>
+
+      <template v-else>
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="规则逻辑检索表">
+            <thead>
+              <tr>
+                <th>规则名称</th>
+                <th>主评估对象</th>
+                <th>规则分类</th>
+                <th>编译条件摘要</th>
+                <th>样例命中</th>
+                <th>状态与版本</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="item in rulePage.items"
+                :key="item.id"
+                :data-rule-id="item.id"
+                @click="selectRule(item.id)"
+              >
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="item.hostObject || 'Organization'" :size="22" />
+                    <div class="oma-name-stack">
+                      <strong>{{ item.name }}</strong>
+                      <code>{{ item.id }}</code>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="host-pill" :style="{ '--hue': objectTone(item.hostObject || 'Organization') }">
+                    {{ entityLabel(item.hostObject) }}
+                  </span>
+                </td>
+                <td>
+                  <span class="cat-tag" :class="item.logicType">{{ logicTypeLabel(item.logicType) }}</span>
+                </td>
+                <td>
+                  <code class="oma-mono expr-cell">{{ compileGroupExpr(item.rootGroup) }}</code>
+                </td>
+                <td>
+                  <span class="rc-summary">{{ cardSummary(item) }}</span>
+                </td>
+                <td>
+                  <span class="oma-badge" :class="item.activeVersion ? 'ok' : 'pending'">
+                    {{ item.activeVersion ? `已生效 v${item.activeVersion}` : `草稿 r${item.revision || 0}` }}
+                  </span>
+                </td>
+                <td class="col-right" @click.stop>
+                  <button type="button" class="oma-btn" @click="selectRule(item.id)">打开 →</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ListPagination v-bind="rulePage.controls" label="规则逻辑目录分页" count-suffix="条规则" />
+      </template>
+    </template>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-RULE DETAIL (Sectioned via Left Sidebar)   -->
+    <!-- ======================================================================= -->
+    <template v-else-if="current">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>{{ detailTabTitle }}</h1>
+          <code class="oma-mono">{{ current.id }}</code>
+          <router-link
+            v-if="current.hostObject"
+            class="host-link"
+            :style="{ '--hue': objectTone(current.hostObject) }"
+            :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: current.hostObject } }"
+          >
+            <OntologyBadge :kind="current.hostObject" :size="15" />
+            <span>{{ entityLabel(current.hostObject) }}</span>
+          </router-link>
+          <span class="oma-badge" :class="current.activeVersion && !dirty ? 'ok' : 'pending'">
+            {{ dirty ? '未保存改动' : current.activeVersion ? `v${current.activeVersion} 已生效` : `草稿 r${current.revision || 0}` }}
+          </span>
+        </div>
+
+        <div class="oma-tools">
+          <button type="button" class="oma-btn" :disabled="saving" @click="saveDraft">
+            {{ saving ? '保存中…' : '保存草稿' }}
+          </button>
+          <button type="button" class="oma-btn primary" :disabled="saving || dirty || !current.revision" @click="openProposalModal">
+            提交版本快照 (Proposal)
+          </button>
+        </div>
+      </header>
+
+      <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
+
+      <!-- Sub-tab 1: 条件组与求值式 -->
+      <div v-if="activeDetailTab === 'conditions'" class="oma-section-body" aria-label="嵌套条件与表达式求值">
+        <div class="stage-head">
+          <strong>本体对象与关联输入</strong>
+          <div class="stage-tools">
+            <label class="host-picker">
+              <span>主评估对象</span>
+              <select v-model="current.hostObject" aria-label="主评估对象" class="oma-select" @change="onHostObjectChange">
+                <option v-for="e in entities" :key="e.key" :value="e.key">{{ e.label }} ({{ e.key }})</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="inputs-canvas">
+          <div class="input-node primary">
+            <i class="node-dot" :style="{ background: objectTone(current.hostObject) }" aria-hidden="true" />
+            <strong>{{ current.hostObject }}（{{ entityLabel(current.hostObject) }}）</strong>
+            <span class="role-badge">Primary</span>
+          </div>
+
+          <template v-if="availableHostRelations.length">
+            <span class="join-arrow" aria-hidden="true">→</span>
+            <div class="joined-pills" role="group" aria-label="跨关系关联对象">
+              <button
+                v-for="rel in availableHostRelations"
+                :key="rel.key"
+                type="button"
+                class="join-pill"
+                :class="{ selected: current.joinedRelations.includes(rel.key) }"
+                @click="toggleJoinedRelation(rel.key)"
+              >
+                <i class="node-dot" :style="{ background: objectTone(peerEntityKey(rel, current.hostObject)) }" aria-hidden="true" />
+                <code>{{ rel.key }}</code>
+                <span>→ {{ entityLabel(peerEntityKey(rel, current.hostObject)) }}（{{ rel.label }}）</span>
+              </button>
+            </div>
+          </template>
+        </div>
+
+        <div class="stage-head">
+          <strong>嵌套条件与表达式求值</strong>
+          <small class="muted">支持多级全部满足 (AND) / 任一满足 (OR) / 排除 (NOT) 与跨字段算术表达式</small>
+        </div>
+
+        <div class="filter-group" :class="current.rootGroup.combinator">
+          <div class="fg-bar">
+            <div class="fg-mode">
+              <i class="fg-dot" aria-hidden="true" />
+              <select
+                v-model="current.rootGroup.combinator"
+                aria-label="根条件组逻辑"
+                class="fg-select"
+                @change="markDirty"
+              >
+                <option value="all">All of the following is true（全部满足 · AND）</option>
+                <option value="any">Any of the following is true（任一满足 · OR）</option>
+                <option value="not">None of the following is true（全部不满足 · NOT）</option>
+              </select>
+            </div>
+            <div class="fg-actions">
+              <button type="button" class="mini-btn" @click="addCondition(current.rootGroup)">＋ 添加条件</button>
+              <button type="button" class="mini-btn" @click="addSubGroup(current.rootGroup)">＋ 嵌套条件组</button>
             </div>
           </div>
 
-          <div class="inputs-canvas">
-            <div class="input-node primary">
-              <i class="node-dot" :style="{ background: objectTone(current.hostObject) }" aria-hidden="true" />
-              <strong>{{ current.hostObject }}（{{ entityLabel(current.hostObject) }}）</strong>
-              <span class="role-badge">Primary</span>
-            </div>
-
-            <template v-if="availableHostRelations.length">
-              <span class="join-arrow" aria-hidden="true">→</span>
-              <div class="joined-pills" role="group" aria-label="跨关系关联对象">
+          <div class="fg-children">
+            <template v-for="(item, idx) in current.rootGroup.items" :key="item.id">
+              <div v-if="item.kind === 'condition'" class="cond-row">
+                <span class="cond-join" :class="current.rootGroup.combinator">{{ combinatorBadge(current.rootGroup.combinator, idx) }}</span>
                 <button
-                  v-for="rel in availableHostRelations"
-                  :key="rel.key"
                   type="button"
-                  class="join-pill"
-                  :class="{ selected: current.joinedRelations.includes(rel.key) }"
-                  @click="toggleJoinedRelation(rel.key)"
+                  class="mode-chip"
+                  :class="{ expr: item.mode === 'expression' }"
+                  :title="item.mode === 'property' ? '点击切换为公式表达式' : '点击切换为对象属性选择'"
+                  @click="toggleCondMode(item)"
                 >
-                  <i class="node-dot" :style="{ background: objectTone(peerEntityKey(rel, current.hostObject)) }" aria-hidden="true" />
-                  <code>{{ rel.key }}</code>
-                  <span>→ {{ entityLabel(peerEntityKey(rel, current.hostObject)) }}（{{ rel.label }}）</span>
+                  {{ item.mode === 'property' ? 'VALUE OF' : 'EXPRESSION' }}
                 </button>
-              </div>
-            </template>
-          </div>
-        </section>
 
-        <!-- Stage 2: Rule Logic Blocks (Foundry Rules Nested Filter Group) -->
-        <section class="stage-section" aria-label="Rule Logic Blocks 嵌套条件与表达式求值">
-          <div class="stage-head">
-            <span class="stage-num">2</span>
-            <strong>Rule Logic Blocks · 嵌套条件与表达式求值</strong>
-            <small class="muted">支持多级 ALL (AND) / ANY (OR) / NOT 组合与跨字段算术表达式</small>
-          </div>
-
-          <!-- Outer Filter Group -->
-          <div class="filter-group" :class="current.rootGroup.combinator">
-            <div class="fg-bar">
-              <div class="fg-mode">
-                <i class="fg-dot" aria-hidden="true" />
                 <select
-                  v-model="current.rootGroup.combinator"
-                  aria-label="根条件组逻辑"
-                  class="fg-select"
+                  v-if="item.mode === 'property'"
+                  v-model="item.field"
+                  class="prop-select"
+                  :aria-label="`条件 ${idx + 1} 属性`"
                   @change="markDirty"
                 >
-                  <option value="all">All of the following is true（全部满足 · AND）</option>
-                  <option value="any">Any of the following is true（任一满足 · OR）</option>
-                  <option value="not">None of the following is true（全部不满足 · NOT）</option>
+                  <option v-for="opt in availableProperties" :key="opt.field" :value="opt.field">
+                    {{ opt.display }}
+                  </option>
                 </select>
-              </div>
-              <div class="fg-actions">
-                <button type="button" class="mini-btn" @click="addCondition(current.rootGroup)">＋ 添加条件</button>
-                <button type="button" class="mini-btn" @click="addSubGroup(current.rootGroup)">＋ 嵌套条件组</button>
-              </div>
-            </div>
+                <input
+                  v-else
+                  v-model="item.lhsExpr"
+                  type="text"
+                  class="expr-input"
+                  :aria-label="`条件 ${idx + 1} 表达式`"
+                  placeholder="如 exposure_amount_fen / max(1, appraised_value_fen)"
+                  @input="markDirty"
+                />
 
-            <div class="fg-children">
-              <template v-for="(item, idx) in current.rootGroup.items" :key="item.id">
-                <!-- Leaf Condition Row -->
-                <div v-if="item.kind === 'condition'" class="cond-row">
-                  <span class="cond-join" :class="current.rootGroup.combinator">{{ combinatorBadge(current.rootGroup.combinator, idx) }}</span>
-                  <button
-                    type="button"
-                    class="mode-chip"
-                    :class="{ expr: item.mode === 'expression' }"
-                    :title="item.mode === 'property' ? '点击切换为公式表达式' : '点击切换为对象属性选择'"
-                    @click="toggleCondMode(item)"
-                  >
-                    {{ item.mode === 'property' ? 'VALUE OF' : 'EXPRESSION' }}
-                  </button>
+                <select
+                  v-model="item.operator"
+                  class="op-select"
+                  :aria-label="`条件 ${idx + 1} 运算符`"
+                  @change="markDirty"
+                >
+                  <option v-for="op in operatorOptions" :key="op.value" :value="op.value">{{ op.label }}</option>
+                </select>
 
+                <template v-if="item.operator !== 'non_empty'">
                   <select
-                    v-if="item.mode === 'property'"
-                    v-model="item.field"
-                    class="prop-select"
-                    :aria-label="`条件 ${idx + 1} 属性`"
+                    v-if="item.mode === 'property' && isBooleanField(item.field)"
+                    v-model="item.value"
+                    class="val-input bool"
+                    :aria-label="`条件 ${idx + 1} 比较值`"
                     @change="markDirty"
                   >
-                    <option v-for="opt in availableProperties" :key="opt.field" :value="opt.field">
-                      {{ opt.display }}
-                    </option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
                   </select>
                   <input
                     v-else
-                    v-model="item.lhsExpr"
+                    v-model="item.value"
                     type="text"
-                    class="expr-input"
-                    :aria-label="`条件 ${idx + 1} 表达式`"
-                    placeholder="如 exposure_amount_fen / max(1, appraised_value_fen)"
+                    class="val-input"
+                    :aria-label="`条件 ${idx + 1} 比较值`"
+                    placeholder="阈值或字面量"
                     @input="markDirty"
                   />
+                </template>
 
-                  <select
-                    v-model="item.operator"
-                    class="op-select"
-                    :aria-label="`条件 ${idx + 1} 运算符`"
-                    @change="markDirty"
-                  >
-                    <option v-for="op in operatorOptions" :key="op.value" :value="op.value">{{ op.label }}</option>
-                  </select>
+                <button
+                  v-if="current.rootGroup.items.length > 1"
+                  type="button"
+                  class="del-btn"
+                  :aria-label="`删除条件 ${idx + 1}`"
+                  @click="removeGroupItem(current.rootGroup, idx)"
+                >×</button>
+              </div>
 
-                  <template v-if="item.operator !== 'non_empty'">
+              <div v-else class="filter-group nested" :class="item.combinator">
+                <div class="fg-bar">
+                  <div class="fg-mode">
+                    <span class="cond-join" :class="current.rootGroup.combinator">{{ combinatorBadge(current.rootGroup.combinator, idx) }}</span>
+                    <i class="fg-dot" aria-hidden="true" />
                     <select
-                      v-if="item.mode === 'property' && isBooleanField(item.field)"
-                      v-model="item.value"
-                      class="val-input bool"
-                      :aria-label="`条件 ${idx + 1} 比较值`"
+                      v-model="item.combinator"
+                      aria-label="嵌套条件组逻辑"
+                      class="fg-select"
                       @change="markDirty"
                     >
-                      <option value="true">true</option>
-                      <option value="false">false</option>
+                      <option value="any">Any of the following is true（任一满足 · OR）</option>
+                      <option value="all">All of the following is true（全部满足 · AND）</option>
+                      <option value="not">None of the following is true（全部不满足 · NOT）</option>
                     </select>
-                    <input
-                      v-else
-                      v-model="item.value"
-                      type="text"
-                      class="val-input"
-                      :aria-label="`条件 ${idx + 1} 比较值`"
-                      placeholder="阈值或字面量"
-                      @input="markDirty"
-                    />
-                  </template>
-
-                  <button
-                    v-if="current.rootGroup.items.length > 1"
-                    type="button"
-                    class="del-btn"
-                    :aria-label="`删除条件 ${idx + 1}`"
-                    @click="removeGroupItem(current.rootGroup, idx)"
-                  >×</button>
+                  </div>
+                  <div class="fg-actions">
+                    <button type="button" class="mini-btn" @click="addCondition(item)">＋ 添加子条件</button>
+                    <button type="button" class="del-btn" aria-label="删除嵌套条件组" @click="removeGroupItem(current.rootGroup, idx)">×</button>
+                  </div>
                 </div>
 
-                <!-- Nested Filter Group -->
-                <div v-else class="filter-group nested" :class="item.combinator">
-                  <div class="fg-bar">
-                    <div class="fg-mode">
-                      <span class="cond-join" :class="current.rootGroup.combinator">{{ combinatorBadge(current.rootGroup.combinator, idx) }}</span>
-                      <i class="fg-dot" aria-hidden="true" />
+                <div class="fg-children">
+                  <div v-for="(sub, sIdx) in item.items" :key="sub.id" class="cond-row">
+                    <template v-if="sub.kind === 'condition'">
+                      <span class="cond-join" :class="item.combinator">{{ combinatorBadge(item.combinator, sIdx) }}</span>
+                      <button
+                        type="button"
+                        class="mode-chip"
+                        :class="{ expr: sub.mode === 'expression' }"
+                        @click="toggleCondMode(sub)"
+                      >
+                        {{ sub.mode === 'property' ? 'VALUE OF' : 'EXPRESSION' }}
+                      </button>
                       <select
-                        v-model="item.combinator"
-                        aria-label="嵌套条件组逻辑"
-                        class="fg-select"
+                        v-if="sub.mode === 'property'"
+                        v-model="sub.field"
+                        class="prop-select"
+                        :aria-label="`子条件 ${sIdx + 1} 属性`"
                         @change="markDirty"
                       >
-                        <option value="any">Any of the following is true（任一满足 · OR）</option>
-                        <option value="all">All of the following is true（全部满足 · AND）</option>
-                        <option value="not">None of the following is true（全部不满足 · NOT）</option>
+                        <option v-for="opt in availableProperties" :key="opt.field" :value="opt.field">
+                          {{ opt.display }}
+                        </option>
                       </select>
-                    </div>
-                    <div class="fg-actions">
-                      <button type="button" class="mini-btn" @click="addCondition(item)">＋ 添加子条件</button>
-                      <button type="button" class="del-btn" aria-label="删除嵌套条件组" @click="removeGroupItem(current.rootGroup, idx)">×</button>
-                    </div>
-                  </div>
-
-                  <div class="fg-children">
-                    <div v-for="(sub, sIdx) in item.items" :key="sub.id" class="cond-row">
-                      <template v-if="sub.kind === 'condition'">
-                        <span class="cond-join" :class="item.combinator">{{ combinatorBadge(item.combinator, sIdx) }}</span>
-                        <button
-                          type="button"
-                          class="mode-chip"
-                          :class="{ expr: sub.mode === 'expression' }"
-                          @click="toggleCondMode(sub)"
-                        >
-                          {{ sub.mode === 'property' ? 'VALUE OF' : 'EXPRESSION' }}
-                        </button>
+                      <input
+                        v-else
+                        v-model="sub.lhsExpr"
+                        type="text"
+                        class="expr-input"
+                        :aria-label="`子条件 ${sIdx + 1} 表达式`"
+                        placeholder="算术或比值表达式"
+                        @input="markDirty"
+                      />
+                      <select v-model="sub.operator" class="op-select" :aria-label="`子条件 ${sIdx + 1} 运算符`" @change="markDirty">
+                        <option v-for="op in operatorOptions" :key="op.value" :value="op.value">{{ op.label }}</option>
+                      </select>
+                      <template v-if="sub.operator !== 'non_empty'">
                         <select
-                          v-if="sub.mode === 'property'"
-                          v-model="sub.field"
-                          class="prop-select"
-                          :aria-label="`子条件 ${sIdx + 1} 属性`"
+                          v-if="sub.mode === 'property' && isBooleanField(sub.field)"
+                          v-model="sub.value"
+                          class="val-input bool"
+                          :aria-label="`子条件 ${sIdx + 1} 比较值`"
                           @change="markDirty"
                         >
-                          <option v-for="opt in availableProperties" :key="opt.field" :value="opt.field">
-                            {{ opt.display }}
-                          </option>
+                          <option value="true">true</option>
+                          <option value="false">false</option>
                         </select>
                         <input
                           v-else
-                          v-model="sub.lhsExpr"
+                          v-model="sub.value"
                           type="text"
-                          class="expr-input"
-                          :aria-label="`子条件 ${sIdx + 1} 表达式`"
-                          placeholder="算术或比值表达式"
+                          class="val-input"
+                          :aria-label="`子条件 ${sIdx + 1} 比较值`"
+                          placeholder="阈值或字面量"
                           @input="markDirty"
                         />
-                        <select v-model="sub.operator" class="op-select" :aria-label="`子条件 ${sIdx + 1} 运算符`" @change="markDirty">
-                          <option v-for="op in operatorOptions" :key="op.value" :value="op.value">{{ op.label }}</option>
-                        </select>
-                        <template v-if="sub.operator !== 'non_empty'">
-                          <select
-                            v-if="sub.mode === 'property' && isBooleanField(sub.field)"
-                            v-model="sub.value"
-                            class="val-input bool"
-                            :aria-label="`子条件 ${sIdx + 1} 比较值`"
-                            @change="markDirty"
-                          >
-                            <option value="true">true</option>
-                            <option value="false">false</option>
-                          </select>
-                          <input
-                            v-else
-                            v-model="sub.value"
-                            type="text"
-                            class="val-input"
-                            :aria-label="`子条件 ${sIdx + 1} 比较值`"
-                            placeholder="阈值或字面量"
-                            @input="markDirty"
-                          />
-                        </template>
-                        <button
-                          v-if="item.items.length > 1"
-                          type="button"
-                          class="del-btn"
-                          :aria-label="`删除子条件 ${sIdx + 1}`"
-                          @click="removeGroupItem(item, sIdx)"
-                        >×</button>
                       </template>
-                    </div>
+                      <button
+                        v-if="item.items.length > 1"
+                        type="button"
+                        class="del-btn"
+                        :aria-label="`删除子条件 ${sIdx + 1}`"
+                        @click="removeGroupItem(item, sIdx)"
+                      >×</button>
+                    </template>
                   </div>
                 </div>
-              </template>
-            </div>
-
-            <div class="compiled-strip">
-              <span>编译求值式</span>
-              <code>{{ compiledExpression }}</code>
-            </div>
+              </div>
+            </template>
           </div>
 
-          <!-- Redline & Human Review Guardrail Box -->
-          <div class="guardrail-box">
-            <label class="guard-line">
-              <span class="guard-tag">⊗ 禁止推理红线 (P1)</span>
-              <input
-                v-model="current.prohibition"
-                type="text"
-                aria-label="禁止推理红线"
-                placeholder="声明严禁跨越的业务逻辑红线（如：不得仅凭单一持股比例替代实控权穿透核查）"
-                @input="markDirty"
-              />
-            </label>
-            <label class="guard-line">
-              <span class="guard-tag">⚐ 转人工条件 (R1)</span>
-              <input
-                v-model="current.reviewWhen"
-                type="text"
-                aria-label="转人工条件"
-                placeholder="声明缺证或边界异常时转人工复核的触发条件"
-                @input="markDirty"
-              />
-            </label>
+          <div class="compiled-strip">
+            <span>编译求值式</span>
+            <code>{{ compiledExpression }}</code>
           </div>
-        </section>
+        </div>
+      </div>
 
-        <!-- Stage 3: Rule Output & Live Preview Results -->
-        <section class="stage-section" aria-label="Rule Output 与实时命中预览">
-          <div class="stage-head">
-            <span class="stage-num">3</span>
-            <strong>Rule Output &amp; Live Preview Results</strong>
-            <span class="preview-summary-pill">
-              Preview results · 实时样例对象求值 · 命中 <b>{{ matchedPreviewCount }}</b> / {{ previewRows.length }} 个实例
-            </span>
-            <button type="button" class="ghost-btn small push-right" @click="showDryRun = !showDryRun">
-              {{ showDryRun ? '收起 JSON 试算' : '▷ Dry-run JSON 测试' }}
-            </button>
-          </div>
-
-          <div class="output-schema-bar">
-            <span class="muted">Output Schema:</span>
-            <label class="schema-select">
-              <span>severity=</span>
-              <select v-model="current.severity" aria-label="输出严重级别" @change="markDirty">
-                <option v-for="sev in severityOptions" :key="sev" :value="sev">'{{ sev }}'</option>
-                <option v-if="current.severity && !severityOptions.includes(current.severity)" :value="current.severity">'{{ current.severity }}'</option>
-              </select>
-            </label>
-            <label class="schema-select">
-              <span>action_ref=</span>
-              <select v-model="current.actionRef" aria-label="触发下游行动" @change="markDirty">
-                <option v-if="current.actionRef && !presetActionRefs.includes(current.actionRef) && !actions.some(a => a.key === current?.actionRef)" :value="current.actionRef">'{{ current.actionRef }}'</option>
-                <option v-for="preset in presetActionRefs" :key="preset" :value="preset">'{{ preset }}'</option>
-                <option v-for="act in actions" :key="act.key" :value="act.key">'{{ act.label }} ({{ act.key }})'</option>
-              </select>
-            </label>
-          </div>
-
-          <!-- Optional Interactive Server/Local JSON Dry-Run Box -->
-          <div v-if="showDryRun" class="dryrun-box" aria-label="JSON 试算台">
-            <div class="dr-head">
-              <strong>单次参数试算 {{ current.activeVersion && !dirty ? `（调用服务端生效版本 v${current.activeVersion}）` : '（当前草稿实时求值）' }}</strong>
-              <button type="button" class="primary-btn small" :disabled="runningDryRun" @click="executeDryRun">
-                {{ runningDryRun ? '求值中…' : '执行求值' }}
-              </button>
-            </div>
-            <textarea v-model="dryRunInput" rows="3" class="code-area" aria-label="试算输入 JSON" />
-            <div v-if="dryRunResult" class="dr-result" data-dryrun-result>
-              <span class="eval-pill" :class="dryRunResult.tone">{{ dryRunResult.badge }}</span>
-              <code>{{ dryRunResult.detail }}</code>
-            </div>
-          </div>
-
-          <!-- Live Object Instance Preview Table -->
-          <div class="preview-table-wrap">
-            <table aria-label="实时样例对象命中预览">
-              <thead>
-                <tr>
-                  <th>样例对象 (Instance)</th>
-                  <th>关键输入值</th>
-                  <th>求值结果</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in previewRows" :key="row.id">
-                  <td>
-                    <div class="inst-cell">
-                      <OntologyBadge :kind="row.entityType" :size="20" />
-                      <strong>{{ row.label }}</strong>
-                      <code>({{ row.id }})</code>
-                    </div>
-                  </td>
-                  <td><code class="fact-summary">{{ row.factSummary }}</code></td>
-                  <td>
-                    <span class="eval-pill" :class="row.status">
-                      {{ row.verdictText }}
-                    </span>
-                  </td>
-                  <td>
-                    <router-link
-                      class="inspect-link"
-                      :to="{ name: 'CognitiveObjectExplorer', query: { ...context, type: row.entityType, instance: row.id } }"
-                    >查看对象 ↗</router-link>
-                  </td>
-                </tr>
-                <tr v-if="!previewRows.length">
-                  <td colspan="4" class="empty-td">当前样例库暂无 {{ entityLabel(current.hostObject) }} 实例记录，可通过上方「Dry-run JSON 测试」输入任意参数验证。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </article>
-    </div>
-
-    <!-- Create Rule Logic Modal -->
-    <dialog v-if="showCreateModal" open class="modal-backdrop" aria-label="新建规则逻辑" @click.self="showCreateModal = false">
-      <form class="modal-card" @submit.prevent="confirmCreate">
-        <h3>新建规则逻辑 (Rule logic)</h3>
-        <p class="muted">围绕本体对象定义确定性筛选条件组与阈值表达式，保存至共享规则资产库。</p>
-        <label class="modal-field">
-          <span>规则名称</span>
-          <input v-model="newForm.name" type="text" required aria-label="新规则名称" placeholder="如：授信敞口资产负债率预警" />
-        </label>
-        <div class="modal-two">
-          <label class="modal-field">
-            <span>主评估对象</span>
-            <select v-model="newForm.hostObject" aria-label="新规则主评估对象">
-              <option v-for="e in entities" :key="e.key" :value="e.key">{{ e.label }} ({{ e.key }})</option>
+      <!-- Sub-tab 2: 样例命中与试算 -->
+      <div v-else-if="activeDetailTab === 'preview'" class="oma-section-body" aria-label="规则输出与实时命中预览">
+        <div class="output-schema-bar">
+          <label class="schema-select">
+            <span>严重级别</span>
+            <select v-model="current.severity" aria-label="输出严重级别" class="oma-select" @change="markDirty">
+              <option v-for="sev in severityOptions" :key="sev" :value="sev">{{ sev }}</option>
+              <option v-if="current.severity && !severityOptions.includes(current.severity)" :value="current.severity">{{ current.severity }}</option>
             </select>
           </label>
-          <label class="modal-field">
+          <label class="schema-select">
+            <span>触发动作</span>
+            <select v-model="current.actionRef" aria-label="触发下游行动" class="oma-select" @change="markDirty">
+              <option v-if="current.actionRef && !presetActionRefs.includes(current.actionRef) && !actions.some(a => a.key === current?.actionRef)" :value="current.actionRef">{{ current.actionRef }}</option>
+              <option v-for="preset in presetActionRefs" :key="preset" :value="preset">{{ preset }}</option>
+              <option v-for="act in actions" :key="act.key" :value="act.key">{{ act.label }} ({{ act.key }})</option>
+            </select>
+          </label>
+          <span class="oma-badge ok push-right">
+            命中 {{ matchedPreviewCount }} / {{ previewRows.length }} 个样例
+          </span>
+          <button type="button" class="oma-btn" @click="showDryRun = !showDryRun">
+            {{ showDryRun ? '收起 JSON 试算' : '▷ Dry-run JSON 测试' }}
+          </button>
+        </div>
+
+        <div v-if="showDryRun" class="dryrun-box" aria-label="JSON 试算台">
+          <div class="dr-head">
+            <strong>单次参数试算 {{ current.activeVersion && !dirty ? `（服务端生效版 v${current.activeVersion}）` : '（当前草稿实时求值）' }}</strong>
+            <button type="button" class="oma-btn primary" :disabled="runningDryRun" @click="executeDryRun">
+              {{ runningDryRun ? '求值中…' : '执行求值' }}
+            </button>
+          </div>
+          <textarea v-model="dryRunInput" rows="3" class="code-area" aria-label="试算输入 JSON" />
+          <div v-if="dryRunResult" class="dr-result" data-dryrun-result>
+            <span class="eval-pill" :class="dryRunResult.tone">{{ dryRunResult.badge }}</span>
+            <code>{{ dryRunResult.detail }}</code>
+          </div>
+        </div>
+
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="实时样例对象命中预览">
+            <thead>
+              <tr>
+                <th>样例对象</th>
+                <th>关键输入值</th>
+                <th>求值结果</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in previewRows" :key="row.id">
+                <td>
+                  <div class="inst-cell">
+                    <OntologyBadge :kind="row.entityType" :size="18" />
+                    <strong>{{ row.label }}</strong>
+                    <code>({{ row.id }})</code>
+                  </div>
+                </td>
+                <td><code class="fact-summary">{{ row.factSummary }}</code></td>
+                <td>
+                  <span class="eval-pill" :class="row.status">
+                    {{ row.verdictText }}
+                  </span>
+                </td>
+                <td class="col-right">
+                  <router-link
+                    class="inspect-link"
+                    :to="{ name: 'CognitiveObjectExplorer', query: { ...context, type: row.entityType, instance: row.id } }"
+                  >查看对象 ↗</router-link>
+                </td>
+              </tr>
+              <tr v-if="!previewRows.length">
+                <td colspan="4" class="empty-td">当前样例库暂无 {{ entityLabel(current.hostObject) }} 实例，可通过右上角「▷ Dry-run JSON 测试」输入任意参数验证。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: 概览与业务红线 -->
+      <div v-else-if="activeDetailTab === 'overview'" class="oma-section-body" aria-label="概览与业务红线">
+        <div class="oma-kv-table">
+          <div class="oma-kv-cell">
+            <span>规则标识</span>
+            <code>{{ current.id }}</code>
+          </div>
+          <div class="oma-kv-cell">
+            <span>主评估对象</span>
+            <b>{{ entityLabel(current.hostObject) }} ({{ current.hostObject }})</b>
+          </div>
+          <div class="oma-kv-cell">
+            <span>输出严重级别</span>
+            <code>{{ current.severity }}</code>
+          </div>
+          <div class="oma-kv-cell">
+            <span>当前状态</span>
+            <b>{{ current.activeVersion ? `生效 v${current.activeVersion}` : `草稿 r${current.revision || 0}` }}</b>
+          </div>
+        </div>
+
+        <div class="meta-edit-row">
+          <label class="inline-field">
+            <span>规则名称</span>
+            <input v-model="current.name" type="text" aria-label="规则名称" @input="markDirty" />
+          </label>
+          <label class="inline-field">
             <span>规则分类</span>
-            <select v-model="newForm.logicType" aria-label="新规则分类">
+            <select v-model="current.logicType" aria-label="规则分类" class="oma-select" @change="markDirty">
               <option value="validation">准入校验 (Validation)</option>
               <option value="risk">风险预警 (Risk)</option>
               <option value="trigger">触发行动 (Trigger)</option>
               <option value="constraint">治理约束 (Constraint)</option>
+              <option value="inference">分类判定 (Inference)</option>
             </select>
           </label>
         </div>
-        <label class="modal-field">
-          <span>业务意图 (Intent)</span>
-          <textarea v-model="newForm.purpose" rows="2" aria-label="新规则业务意图" placeholder="简述该规则的业务判断目的与触发动作…" />
-        </label>
-        <div class="auto-id-bar" aria-label="系统自动分配规则标识">
-          <span>系统自动分配标识</span>
-          <code data-generated-rule-id>{{ previewGeneratedId }}</code>
-        </div>
-        <footer class="modal-foot">
-          <button type="button" class="ghost-btn" @click="showCreateModal = false">取消</button>
-          <button type="submit" class="primary-btn">创建并配置条件组</button>
-        </footer>
-      </form>
-    </dialog>
 
-    <!-- Submit Version Snapshot (Proposal) Modal -->
-    <dialog v-if="showProposalModal" open class="modal-backdrop" aria-label="提交版本快照" @click.self="showProposalModal = false">
-      <form class="modal-card" @submit.prevent="submitProposalVersion">
-        <h3>提交版本快照 (Rule Proposal)</h3>
-        <p class="muted">基于当前已保存草稿（修订 r{{ current?.revision }}）固化不可变版本快照，并可立即激活为线上生效规则。</p>
-        <label class="modal-field">
-          <span>语义化版本号</span>
-          <input v-model="proposalVersionInput" type="text" required pattern="^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$" aria-label="快照版本号" placeholder="如 1.0.0" />
+        <label class="intent-box">
+          <div class="intent-label">
+            <strong>业务意图 (Intent)</strong>
+            <small>规则逻辑的自然语言业务真相源，条件组与表达式为其确定性可执行形态</small>
+          </div>
+          <textarea
+            v-model="current.purpose"
+            rows="2"
+            aria-label="业务意图"
+            placeholder="描述该规则要判断的业务条件、适用边界与触发后果…"
+            @input="markDirty"
+          />
         </label>
-        <label class="check-row">
-          <input v-model="activateImmediately" type="checkbox" />
-          <span>保存快照后立即设为当前生效版本</span>
-        </label>
-        <footer class="modal-foot">
-          <button type="button" class="ghost-btn" @click="showProposalModal = false">取消</button>
-          <button type="submit" class="primary-btn" :disabled="submittingVersion">
-            {{ submittingVersion ? '提交中…' : '确认提交快照' }}
-          </button>
-        </footer>
-      </form>
-    </dialog>
+
+        <div class="guardrail-box">
+          <label class="guard-line">
+            <span class="guard-tag">⊗ 禁止推理红线 (P1)</span>
+            <input
+              v-model="current.prohibition"
+              type="text"
+              aria-label="禁止推理红线"
+              placeholder="声明严禁跨越的业务逻辑红线（如：不得仅凭单一持股比例替代实控权穿透核查）"
+              @input="markDirty"
+            />
+          </label>
+          <label class="guard-line">
+            <span class="guard-tag">⚐ 转人工条件 (R1)</span>
+            <input
+              v-model="current.reviewWhen"
+              type="text"
+              aria-label="转人工条件"
+              placeholder="声明缺证或边界异常时转人工复核的触发条件"
+              @input="markDirty"
+            />
+          </label>
+        </div>
+      </div>
+
+      <!-- Sub-tab 4: 版本快照与对比 -->
+      <div v-else-if="activeDetailTab === 'versions'" class="oma-section-body" aria-label="版本快照与提案对比">
+        <div class="vd-head">
+          <strong>版本快照与提案对比 (Rule Proposals)</strong>
+          <span class="muted">每次变更先保存草稿，再固化为不可变版本快照并对比差异后激活生效</span>
+        </div>
+
+        <div v-if="versions.length" class="oma-table-wrap">
+          <table class="oma-table" aria-label="规则版本列表">
+            <thead>
+              <tr>
+                <th>版本号</th>
+                <th>基线修订</th>
+                <th>创建时间</th>
+                <th>状态</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="v in versions" :key="v.version">
+                <td><code>v{{ v.version }}</code></td>
+                <td>r{{ v.revision }}</td>
+                <td>{{ formatTime(v.created_at) }}</td>
+                <td>
+                  <span v-if="current.activeVersion === v.version" class="oma-badge ok">当前生效</span>
+                  <span v-else class="oma-badge">历史快照</span>
+                </td>
+                <td class="col-right">
+                  <div class="vd-btns">
+                    <button type="button" class="oma-btn" @click="compareWithDraft(v.version)">与当前草稿对比 Diff</button>
+                    <button
+                      v-if="current.activeVersion !== v.version"
+                      type="button"
+                      class="oma-btn primary"
+                      :disabled="activating"
+                      @click="activateVersion(v.version)"
+                    >设为生效版本</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p v-else class="muted">当前规则尚无版本快照。保存草稿后可点击右上角「提交版本快照 (Proposal)」生成 v1.0.0。</p>
+
+        <div v-if="diffReport" class="diff-box" data-proposal-diff>
+          <div class="diff-title">
+            <strong>Proposal Diff · <code>v{{ diffReport.version }}</code> → 当前已保存草稿</strong>
+            <button type="button" class="text-btn" @click="diffReport = null">关闭</button>
+          </div>
+          <p v-if="!diffReport.changes.length" class="muted">当前已保存草稿与 v{{ diffReport.version }} 内容完全一致，无差异。</p>
+          <div v-else class="diff-rows">
+            <div v-for="(ch, idx) in diffReport.changes.slice(0, 12)" :key="idx" class="diff-row">
+              <span class="op-tag" :class="ch.operation">{{ ch.operation }}</span>
+              <code>{{ ch.path }}</code>
+              <span class="diff-val">{{ formatDiffVal(ch.before) }} → <b>{{ formatDiffVal(ch.after) }}</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Create Rule Logic Modal (Teleported to body) -->
+    <Teleport to="body">
+      <div v-if="showCreateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="新建规则逻辑" @click.self="showCreateModal = false">
+        <form class="modal-card" @submit.prevent="confirmCreate">
+          <h3>新建规则逻辑 (Rule logic)</h3>
+          <p class="muted">围绕本体对象定义确定性筛选条件组与阈值表达式，保存至共享规则资产库。</p>
+          <label class="modal-field">
+            <span>规则名称</span>
+            <input v-model="newForm.name" type="text" required aria-label="新规则名称" placeholder="如：授信敞口资产负债率预警" />
+          </label>
+          <div class="modal-two">
+            <label class="modal-field">
+              <span>主评估对象</span>
+              <select v-model="newForm.hostObject" aria-label="新规则主评估对象">
+                <option v-for="e in entities" :key="e.key" :value="e.key">{{ e.label }} ({{ e.key }})</option>
+              </select>
+            </label>
+            <label class="modal-field">
+              <span>规则分类</span>
+              <select v-model="newForm.logicType" aria-label="新规则分类">
+                <option value="validation">准入校验 (Validation)</option>
+                <option value="risk">风险预警 (Risk)</option>
+                <option value="trigger">触发行动 (Trigger)</option>
+                <option value="constraint">治理约束 (Constraint)</option>
+              </select>
+            </label>
+          </div>
+          <label class="modal-field">
+            <span>业务意图 (Intent)</span>
+            <textarea v-model="newForm.purpose" rows="2" aria-label="新规则业务意图" placeholder="简述该规则的业务判断目的与触发动作…" />
+          </label>
+          <div class="auto-id-bar" aria-label="系统自动分配规则标识">
+            <span>系统自动分配标识</span>
+            <code data-generated-rule-id>{{ previewGeneratedId }}</code>
+          </div>
+          <footer class="modal-foot">
+            <button type="button" class="ghost-btn" @click="showCreateModal = false">取消</button>
+            <button type="submit" class="primary-btn">创建并配置条件组</button>
+          </footer>
+        </form>
+      </div>
+    </Teleport>
+
+    <!-- Submit Version Snapshot (Proposal) Modal (Teleported to body) -->
+    <Teleport to="body">
+      <div v-if="showProposalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="提交版本快照" @click.self="showProposalModal = false">
+        <form class="modal-card" @submit.prevent="submitProposalVersion">
+          <h3>提交版本快照 (Rule Proposal)</h3>
+          <p class="muted">基于当前已保存草稿（修订 r{{ current?.revision }}）固化不可变版本快照，并可立即激活为线上生效规则。</p>
+          <label class="modal-field">
+            <span>语义化版本号</span>
+            <input v-model="proposalVersionInput" type="text" required pattern="^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$" aria-label="快照版本号" placeholder="如 1.0.0" />
+          </label>
+          <label class="check-row">
+            <input v-model="activateImmediately" type="checkbox" />
+            <span>保存快照后立即设为当前生效版本</span>
+          </label>
+          <footer class="modal-foot">
+            <button type="button" class="ghost-btn" @click="showProposalModal = false">取消</button>
+            <button type="submit" class="primary-btn" :disabled="submittingVersion">
+              {{ submittingVersion ? '提交中…' : '确认提交快照' }}
+            </button>
+          </footer>
+        </form>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -629,8 +673,11 @@ import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import { cognitiveFetch } from '../api/cognitiveFetch'
 import { getOntologyDraft, type DesignAction, type DesignEntity, type DesignRelation } from '../api/ontologyDesign.api'
 import { objectTone } from '../composables/objectTone'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { resourceCountsKey } from '../composables/ontologyNavigation'
+import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
+import ListPagination from './ListPagination.vue'
 import OntologyBadge from './OntologyBadge.vue'
 
 type Combinator = 'all' | 'any' | 'not'
@@ -719,6 +766,56 @@ const noticeMsg = ref('')
 
 const categoryFilter = ref<'all' | RuleCategory>('all')
 const keyword = ref('')
+
+type RuleDetailTab = 'conditions' | 'preview' | 'overview' | 'versions'
+const activeDetailTab = ref<RuleDetailTab>('conditions')
+const inDetail = computed(() => Boolean(route.query.logic_id) && Boolean(current.value))
+
+const detailTabTitle = computed(() => {
+  switch (activeDetailTab.value) {
+    case 'conditions': return '条件组与求值式'
+    case 'preview': return '样例命中与试算'
+    case 'overview': return '概览与业务红线'
+    case 'versions': return '版本快照与对比'
+  }
+})
+
+function backToRuleCatalog() {
+  if (dirty.value && !window.confirm('当前规则有未保存修改，确定放弃修改并返回目录？')) return
+  dirty.value = false
+  const nextQuery: Record<string, any> = { ...route.query }
+  delete nextQuery.logic_id
+  void router.replace({ query: nextQuery })
+}
+
+useOntologyDetailNav(() => {
+  if (!inDetail.value || !current.value) return null
+  return {
+    backLabel: '返回规则逻辑',
+    title: current.value.name,
+    subtitle: current.value.id,
+    badgeKind: current.value.hostObject || current.value.id,
+    badgeResource: 'object',
+    statusLabel: dirty.value
+      ? '未保存'
+      : current.value.activeVersion
+        ? `v${current.value.activeVersion}`
+        : `草稿 r${current.value.revision || 0}`,
+    statusTone: current.value.activeVersion && !dirty.value ? 'ok' : 'pending',
+    tabs: [
+      { id: 'conditions', label: '条件组与求值式', count: current.value.rootGroup.items.length, icon: 'M4 7h16M7 12h10M10 17h4' },
+      { id: 'preview', label: '样例命中与试算', count: `${matchedPreviewCount.value}/${previewRows.value.length}`, icon: 'M5 3l14 9-14 9V3z' },
+      { id: 'overview', label: '概览与业务红线', icon: 'M4 5h16v14H4zM8 9h8M8 13h5' },
+      { id: 'versions', label: '版本快照与对比', count: versions.value.length || undefined, icon: 'M12 8v4l3 3M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0' },
+    ],
+    activeTab: activeDetailTab.value,
+    onBack: backToRuleCatalog,
+    onSelectTab: (tabId: string) => {
+      activeDetailTab.value = tabId as RuleDetailTab
+      if (tabId === 'versions') void loadVersions()
+    },
+  }
+})
 
 const showVersions = ref(false)
 const versions = ref<VersionEntry[]>([])
@@ -850,10 +947,10 @@ const categoryTabs = computed(() => {
   const countOf = (k: RuleCategory) => rules.value.filter(r => r.logicType === k).length
   return [
     { key: 'all' as const, label: '全部', count: rules.value.length },
-    { key: 'validation' as const, label: '准入校验 Validation', count: countOf('validation') },
-    { key: 'risk' as const, label: '风险预警 Risk', count: countOf('risk') },
-    { key: 'trigger' as const, label: '触发行动 Trigger', count: countOf('trigger') },
-    { key: 'constraint' as const, label: '治理约束 Constraint', count: countOf('constraint') },
+    { key: 'validation' as const, label: '准入校验', count: countOf('validation') },
+    { key: 'risk' as const, label: '风险预警', count: countOf('risk') },
+    { key: 'trigger' as const, label: '触发行动', count: countOf('trigger') },
+    { key: 'constraint' as const, label: '治理约束', count: countOf('constraint') },
   ]
 })
 
@@ -865,6 +962,11 @@ const filteredRules = computed(() => {
     return [r.name, r.id, r.purpose, r.hostObject, entityLabel(r.hostObject)].some(v => v?.toLowerCase().includes(q))
   })
 })
+
+const rulePage = useLocalList(
+  () => filteredRules.value,
+  () => [categoryFilter.value, keyword.value]
+)
 
 function sourceEndpoints(rel: DesignRelation): string[] {
   return Array.from(new Set([
@@ -1378,17 +1480,19 @@ function syncDryRunSample() {
 }
 
 function selectRule(id: string) {
-  if (current.value?.id === id) return
-  if (dirty.value && !window.confirm('当前规则有未保存修改，确定放弃修改并切换？')) return
-  const found = rules.value.find(r => r.id === id)
-  if (!found) return
-  current.value = JSON.parse(JSON.stringify(found))
-  dirty.value = false
-  showVersions.value = false
-  diffReport.value = null
-  errorMsg.value = ''
-  noticeMsg.value = ''
-  syncDryRunSample()
+  if (current.value?.id !== id) {
+    if (dirty.value && !window.confirm('当前规则有未保存修改，确定放弃修改并切换？')) return
+    const found = rules.value.find(r => r.id === id)
+    if (!found) return
+    current.value = JSON.parse(JSON.stringify(found))
+    dirty.value = false
+    showVersions.value = false
+    diffReport.value = null
+    errorMsg.value = ''
+    noticeMsg.value = ''
+    syncDryRunSample()
+  }
+  activeDetailTab.value = 'conditions'
   void router.replace({ query: { ...route.query, logic_id: id } })
 }
 
@@ -1598,7 +1702,9 @@ function confirmCreate() {
   newForm.purpose = ''
   current.value = created
   dirty.value = true
+  activeDetailTab.value = 'conditions'
   syncDryRunSample()
+  void router.replace({ query: { ...route.query, logic_id: created.id } })
   void saveDraft()
 }
 
@@ -1613,12 +1719,6 @@ async function loadVersions() {
   } catch {
     versions.value = []
   }
-}
-
-async function toggleVersionDrawer() {
-  showVersions.value = !showVersions.value
-  diffReport.value = null
-  if (showVersions.value) await loadVersions()
 }
 
 async function openProposalModal() {
@@ -1650,6 +1750,7 @@ async function submitProposalVersion() {
     }
     showProposalModal.value = false
     showVersions.value = true
+    activeDetailTab.value = 'versions'
     await loadVersions()
   } catch (e) {
     errorMsg.value = e instanceof Error ? `提交快照失败：${e.message}` : '提交快照失败'
@@ -1754,6 +1855,18 @@ function formatDiffVal(val: unknown): string {
 }
 
 onBeforeRouteLeave(() => !dirty.value || window.confirm('当前规则逻辑有未保存的修改，确定放弃修改并离开？'))
+
+watch(() => route.query.logic_id, (nextId) => {
+  if (!nextId) return
+  const id = String(nextId)
+  if (current.value?.id === id) return
+  const found = rules.value.find(r => r.id === id)
+  if (found) {
+    current.value = JSON.parse(JSON.stringify(found))
+    dirty.value = false
+    syncDryRunSample()
+  }
+})
 
 watch(() => [route.query.workspace_id, route.query.scope], () => {
   void loadAll()
@@ -1937,32 +2050,103 @@ html[data-theme='dark'] .aip-link { color: #c4b5fd; }
 .search-box input:focus { border-color: var(--blue); outline: 0; background: var(--surface); }
 
 .banner {
-  margin-top: 10px;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-size: 12.5px;
-  border: 1px solid var(--line);
+  margin: 0;
+  padding: 9px 20px;
+  border-bottom: 1px solid var(--line);
   background: var(--surface);
+  font-size: 12.5px;
 }
+.expr-cell {
+  display: inline-block;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.col-right { text-align: right; white-space: nowrap; }
 .banner.err { color: #b91c1c; border-color: rgba(239, 68, 68, 0.35); background: rgba(254, 242, 242, 0.85); }
 html[data-theme='dark'] .banner.err { color: #fca5a5; background: rgba(127, 29, 29, 0.3); }
 .banner.info { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 30%, var(--line)); }
 
-/* Master-Detail Workspace */
+/* One-Screen Balanced Workspace (No vertical overflow, no artificial filler voids) */
 .workspace-grid {
-  flex: 1;
   display: grid;
-  grid-template-columns: 312px minmax(0, 1fr);
-  align-items: stretch;
-  gap: 16px;
-  margin-top: 14px;
+  grid-template-columns: minmax(0, 1.04fr) minmax(440px, 1.06fr);
+  align-items: start;
+  gap: 12px;
+  margin-top: 12px;
 }
-.catalog-rail {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+@media (max-width: 1160px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.rule-left-col {
+  display: grid;
+  gap: 12px;
   min-width: 0;
 }
+.rule-table-panel,
+.rule-preview-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.rule-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
+  font-size: 12px;
+}
+.rule-table-scroll {
+  width: 100%;
+  max-height: 256px;
+  overflow: auto;
+}
+.rule-catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12.5px;
+}
+.rule-catalog-table th {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.rule-catalog-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.rule-table-row {
+  display: table-row !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.rule-table-row:hover { background: var(--surface-subtle); box-shadow: none !important; }
+.rule-table-row.active {
+  background: color-mix(in srgb, var(--blue) 7%, var(--surface));
+  box-shadow: none !important;
+}
+.rule-cell-id { display: grid; gap: 1px; }
+.rule-pager-pin { border-top: 1px solid var(--line); background: var(--surface-subtle); }
 .empty-card {
   display: grid;
   gap: 10px;
@@ -2007,20 +2191,23 @@ html[data-theme='dark'] .banner.err { color: #fca5a5; background: rgba(127, 29, 
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 6px;
   background: color-mix(in srgb, var(--hue, var(--blue)) 12%, var(--surface));
   color: var(--hue, var(--blue));
   font-size: 11px;
   font-weight: 630;
+  white-space: nowrap;
 }
 .host-pill code { font-size: 10.5px; color: inherit; opacity: 0.9; }
 html[data-theme='dark'] .host-pill { color: color-mix(in srgb, var(--hue, var(--blue)) 65%, #fff); }
 .pub-pill {
-  padding: 2px 8px;
+  display: inline-flex;
+  padding: 2px 7px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 620;
+  white-space: nowrap;
 }
 .pub-pill.active {
   color: #059669;
@@ -2033,16 +2220,18 @@ html[data-theme='dark'] .pub-pill.active { color: #34d399; }
 }
 html[data-theme='dark'] .pub-pill.draft { color: #c4b5fd; }
 
-.rc-name { font-size: 14px; font-weight: 680; line-height: 1.35; margin-top: 2px; }
-.rc-id { color: var(--muted); font-size: 11px; }
+.rc-name { font-size: 13px; font-weight: 660; line-height: 1.3; }
+.rc-id { color: var(--muted); font-size: 10.5px; }
 .rc-foot { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 .cat-tag {
+  display: inline-flex;
   padding: 1px 7px;
   border-radius: 5px;
   font-size: 11px;
   font-weight: 620;
   background: var(--surface-subtle);
   color: var(--muted);
+  white-space: nowrap;
 }
 .cat-tag.risk { color: #be123c; background: rgba(244, 63, 94, 0.11); }
 .cat-tag.validation { color: #1d4ed8; background: rgba(37, 99, 235, 0.11); }
@@ -2052,7 +2241,7 @@ html[data-theme='dark'] .cat-tag.risk { color: #fda4af; }
 html[data-theme='dark'] .cat-tag.validation { color: #93c5fd; }
 html[data-theme='dark'] .cat-tag.trigger { color: #c4b5fd; }
 html[data-theme='dark'] .cat-tag.constraint { color: #5eead4; }
-.rc-summary { font-size: 11.5px; color: var(--muted); }
+.rc-summary { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 
 /* Right Builder Panel */
 .builder-panel {
@@ -2064,10 +2253,10 @@ html[data-theme='dark'] .cat-tag.constraint { color: #5eead4; }
   overflow: hidden;
 }
 .contract-head {
-  padding: 18px 22px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .ch-title-row {
   display: flex;
@@ -2203,10 +2392,10 @@ h2 { font-size: 19px; font-weight: 720; }
 
 /* Three Stages */
 .stage-section {
-  padding: 16px 22px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--line);
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .stage-section:last-child { border-bottom: 0; }
 .stage-head {
@@ -2244,10 +2433,10 @@ h2 { font-size: 19px; font-weight: 720; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 10px;
-  padding: 12px 14px;
+  gap: 6px 8px;
+  padding: 8px 11px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: 9px;
   background: var(--surface-subtle);
 }
 .input-node {
@@ -2295,10 +2484,10 @@ h2 { font-size: 19px; font-weight: 720; }
 .filter-group {
   border: 1.5px solid rgba(16, 185, 129, 0.35);
   background: color-mix(in srgb, #10b981 5%, var(--surface));
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  padding: 9px 11px;
   display: grid;
-  gap: 10px;
+  gap: 7px;
 }
 .filter-group.any {
   border-color: rgba(124, 58, 237, 0.32);
@@ -2573,11 +2762,17 @@ html[data-theme='dark'] .eval-pill.review { color: #fcd34d; }
 .empty-td { text-align: center; color: var(--muted); padding: 20px; }
 .muted { color: var(--muted); font-size: 12px; }
 
-/* Modals */
+/* Modals (Teleported to body with self-contained theme tokens) */
 .modal-backdrop {
+  --surface: #ffffff;
+  --surface-subtle: #f8f9fd;
+  --ink: #182234;
+  --muted: #5a697e;
+  --line: #dfe5ef;
+  --blue: #225bda;
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: 2400;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -2586,6 +2781,16 @@ html[data-theme='dark'] .eval-pill.review { color: #fcd34d; }
   background: rgba(15, 23, 42, 0.45);
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+:global(html[data-theme='dark']) .modal-backdrop {
+  --surface: #1b2433;
+  --surface-subtle: #151d2a;
+  --ink: #e6edf6;
+  --muted: #9fb0c6;
+  --line: #313e52;
+  --blue: #7daeff;
 }
 .modal-card {
   width: min(500px, 100%);

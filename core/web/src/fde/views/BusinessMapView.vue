@@ -1,6 +1,6 @@
 <template>
   <section class="business-map-page">
-    <main class="business-map-main">
+    <main class="business-map-main" :class="{ 'no-outer-pad': activePage === 'logic' || activePage === 'actions' }">
       <!-- 总览 -->
       <section v-if="activePage === 'overview'" class="subpage overview-subpage">
         <h1 class="ov-page-title">企业本体</h1>
@@ -855,6 +855,9 @@ void loadBizGraph()
   padding: var(--spacing-12) var(--spacing-24) var(--spacing-48);
   overflow-y: auto;
 }
+.business-map-main.no-outer-pad {
+  padding: 0;
+}
 
 // ── 总览 ──
 .overview-subpage {
@@ -1072,7 +1075,7 @@ void loadBizGraph()
 :deep(.fg-glink.dim) { opacity: 0.04; }
 :deep(.fg-glabel-edge.dim) { opacity: 0.04; }
 :deep(.fg-glink.lit) { stroke: var(--graph) !important; stroke-width: 2.7 !important; }
-:deep(.fg-core) { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
+:deep(.fg-core) { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); transform-box: fill-box; transform-origin: center; }
 :deep(.fg-gnode.pop .fg-core) { transform: scale(1.32); }
 :deep(.fg-gnode .fg-label) { fill: var(--ink); paint-order: stroke; stroke: #F3F4F6; stroke-width: 4px; stroke-linejoin: round; }
 

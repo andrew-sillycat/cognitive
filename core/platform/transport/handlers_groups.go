@@ -232,6 +232,12 @@ func (s *server) validateGroupMember(r *http.Request, ns string, ref groups.Asse
 				return nil
 			}
 		}
+	case "skill":
+		if s.deps.Skills != nil {
+			if _, err := s.deps.Skills.Get(r.Context(), ns, ref.ID, ref.Version); err == nil {
+				return nil
+			}
+		}
 	case "terminology":
 		if s.deps.SourceGlossary != nil && ref.Version == "" {
 			if _, err := s.deps.SourceGlossary.GetTerm(r.Context(), ref.ID); err == nil {

@@ -1,555 +1,585 @@
 <template>
   <CompositeReview v-if="reviewing && CompositeReview" :draft="draft" :error="error" />
-  <section v-else class="studio" aria-label="本体管理">
-    <header class="bar">
-      <div>
-        <div class="crumb">{{ draft?.domain || '模型定义' }} <span v-if="draft">{{ draft.version }} · 生效模型 <code :title="draft.base">{{ draft.base.slice(0, 8) }}</code></span></div>
-        <div class="title">
-          <h1 v-if="!selected">{{ kind === 'struct' ? '结构体' : nouns[kind] + '类型' }}</h1>
-          <button v-else type="button" class="text back" @click="setSelection(kind)">← 返回{{ nouns[kind] }}列表</button>
-          <span v-if="draft" class="badge" :class="{ changed: draft.dirty }">
-            {{ draft.can_write ? (draft.dirty ? '未发布' : '与生效模型一致') : '只读' }}
+  <section v-else class="studio oma-page" aria-label="本体管理">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS CATALOG TABLE               -->
+    <!-- ======================================================================= -->
+    <template v-if="!selected">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>{{ kind === 'struct' ? '结构体' : nouns[kind] + '类型' }}</h1>
+          <span v-if="draft" class="oma-count">({{ visible.length }})</span>
+          <span v-if="draft" class="oma-badge" :class="draft.dirty ? 'pending' : 'ok'">
+            {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
+          </span>
+          <button v-if="draft?.dirty" type="button" class="oma-btn" :aria-expanded="showChanges" @click="showChanges = !showChanges">
+            {{ showChanges ? '收起改动' : `查看改动 (${changes.length})` }}
+          </button>
+        </div>
+
+        <div class="oma-tools">
+          <template v-if="kind === 'relation' && draft">
+            <select v-model="filters.links.cardinality" class="oma-select" aria-label="按数量关系筛选">
+              <option value="">全部数量关系 ({{ matchingLinks.length }})</option>
+              <option v-for="choice in quantityFilters.filter(c => c.value)" :key="choice.value" :value="choice.value">
+                {{ choice.label }} ({{ choice.count }})
+              </option>
+            </select>
+            <select v-model="filters.links.method" class="oma-select" aria-label="按关联方式筛选">
+              <option value="">全部关联方式</option>
+              <option v-for="(name, key) in methods" :key="key" :value="key">{{ name }}</option>
+              <option value="other">其他或未指定</option>
+            </select>
+            <select v-model="filters.links.status" class="oma-select" aria-label="按关系状态筛选">
+              <option value="">全部状态</option>
+              <option v-for="state in ['生效版本', '草稿', '待补定义', '待补数量关系']" :key="state" :value="state">{{ state }}</option>
+            </select>
+          </template>
+
+          <label v-if="draft" class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              ref="searchBox"
+              v-model="filters[kind]"
+              type="search"
+              :placeholder="kind === 'relation' ? '搜索关系、两端对象或标识…' : '搜索名称或标识…'"
+              aria-label="搜索名称或标识"
+            />
+          </label>
+
+          <button
+            v-if="kind === 'relation' && draft?.relations.some(r => r.source_check)"
+            type="button"
+            class="oma-btn"
+            :aria-expanded="showChecks"
+            @click="showChecks = !showChecks"
+          >
+            变更检查
+          </button>
+          <router-link
+            v-if="reviewLinks && draft?.domain === reviewLinks.domain"
+            class="oma-btn"
+            :to="{ query: { ...route.query, review: reviewLinks.start } }"
+          >
+            {{ reviewLinks.label }}
+          </router-link>
+          <button v-if="draft?.can_write" type="button" class="oma-btn" :disabled="loading || downloading" @click="download">
+            {{ downloading ? '导出中…' : '导出 YAML' }}
+          </button>
+          <button v-if="draft?.can_write && draft.dirty" type="button" class="oma-btn" :disabled="loading" @click="publishingDraft = true">
+            预检并发布
+          </button>
+          <button type="button" class="oma-btn" :disabled="loading" @click="load()">刷新</button>
+          <button
+            v-if="draft?.can_write && (kind !== 'struct' || draft.structs.length)"
+            type="button"
+            class="oma-btn primary"
+            :disabled="loading || (kind === 'relation' && !canCreateRelation)"
+            @click="create(kind)"
+          >
+            ＋ 新建{{ nouns[kind] }}
+          </button>
+        </div>
+      </header>
+
+      <div v-if="error" role="alert" class="flat-banner warn">{{ error }}</div>
+      <div v-if="loading && !draft" class="oma-empty" role="status">正在读取服务端草稿…</div>
+
+      <template v-if="draft">
+        <div v-if="showChanges && draft.dirty" class="flat-banner changes-strip">
+          <div class="changes-chips">
+            <span v-for="c in changePage.items" :key="c" class="oma-badge pending">{{ c }}</span>
+          </div>
+          <button v-if="draft.can_write" type="button" class="oma-btn danger" @click="editor = { action: 'reset' }">重置共享草稿</button>
+        </div>
+        <ListPagination v-if="showChanges && draft.dirty" v-bind="changePage.controls" label="草稿改动分页" />
+
+        <section v-if="kind === 'relation' && showChecks" class="flat-banner review-strip" aria-label="关系变更检查">
+          <div class="review-head">
+            <strong>关联资源检查</strong>
+            <button type="button" class="text" @click="showChecks = false">收起</button>
+          </div>
+          <p v-if="!checkPage.items.length" class="muted">当前检查没有返回待处理项。</p>
+          <div v-else class="review-rows">
+            <button v-for="(r, i) in checkPage.items" :key="r.key + i" type="button" class="review-item" @click="openDefinition('relation', r.key, r)">
+              <span class="oma-badge pending">{{ r.source_check?.status === 'blocked' ? '需修正' : '提示' }}</span>
+              <strong>{{ r.label }}</strong>
+              <span class="muted">{{ r.source_check?.detail }}</span>
+            </button>
+          </div>
+          <ListPagination v-bind="checkPage.controls" label="关系变更检查分页" />
+        </section>
+
+        <p v-if="kind === 'relation' && draft.can_write && !canCreateRelation" class="flat-banner">{{ upgradeNotice }}</p>
+        <p v-if="selectionNotice" class="flat-banner" role="status">{{ selectionNotice }}</p>
+
+        <div v-if="!visible.length" class="oma-empty" role="status">
+          <strong v-if="hasFilters">没有匹配的{{ nouns[kind] }}定义</strong>
+          <strong v-else>当前草稿暂无{{ nouns[kind] }}定义</strong>
+          <button v-if="hasFilters && kind === 'relation'" type="button" class="oma-btn" @click="clearLinkFilters">清除筛选条件</button>
+        </div>
+
+        <template v-else>
+          <div class="oma-table-wrap">
+            <table class="oma-table" :aria-label="nouns[kind] + '定义检索表'">
+              <thead>
+                <tr>
+                  <th>{{ nouns[kind] }}名称</th>
+                  <template v-if="kind === 'entity'">
+                    <th>主键标识</th>
+                    <th>逻辑数据源</th>
+                    <th>属性规模</th>
+                    <th>关联关系与引用</th>
+                    <th>状态</th>
+                  </template>
+                  <template v-else-if="kind === 'relation'">
+                    <th>起点对象</th>
+                    <th>数量关系</th>
+                    <th>终点对象</th>
+                    <th>关联方式与承载</th>
+                    <th>状态</th>
+                  </template>
+                  <template v-else>
+                    <th>来源性质</th>
+                    <th>复合子字段</th>
+                    <th>对象引用数</th>
+                    <th>状态</th>
+                  </template>
+                  <th class="col-right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(item, i) in catalogPage.items"
+                  :key="item.key + ':' + i"
+                  :data-index="catalogPage.offset + i"
+                  @click="openFromList(item, catalogPage.offset + i)"
+                >
+                  <td>
+                    <div class="oma-name-cell">
+                      <OntologyBadge :kind="item.key" :resource="kind === 'entity' ? 'object' : kind" :size="24" />
+                      <div class="oma-name-stack">
+                        <strong>{{ item.label }}</strong>
+                        <code v-if="item.key !== item.label">{{ item.key }}</code>
+                      </div>
+                    </div>
+                  </td>
+
+                  <template v-if="'properties' in item">
+                    <td>
+                      <code class="pk-pill">
+                        <svg v-if="item.primary_keys.length" aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6" /><path d="M8 7.5h6v2h-2v2h-2v-2H8" /></svg>
+                        {{ item.primary_keys.join(' + ') || '未指定' }}
+                      </code>
+                    </td>
+                    <td>
+                      <code v-if="item.data_source" class="oma-mono">{{ item.data_source }}</code>
+                      <span v-else class="muted">待绑数据源</span>
+                    </td>
+                    <td>{{ item.properties.length }} 个属性</td>
+                    <td>{{ relationCounts.get(item.key) || 0 }} 条关系{{ item.usages?.length ? ` · ${item.usages.length} 处引用` : '' }}</td>
+                    <td>
+                      <span class="oma-badge" :class="item.changed ? 'pending' : 'ok'">
+                        {{ item.changed ? '草稿已改动' : '生效一致' }}
+                      </span>
+                    </td>
+                  </template>
+
+                  <template v-else-if="'cardinality' in item">
+                    <td>
+                      <span class="inline-endpoint">
+                        <OntologyBadge v-if="endpointKeys(item, 'source')[0]" :kind="endpointKeys(item, 'source')[0]" :size="18" />
+                        <span>{{ endpoint(item, 'source') }}</span>
+                      </span>
+                    </td>
+                    <td>
+                      <span class="oma-badge" :title="directionLabel(item.direction)">{{ cardinalityLabel(item.cardinality) }}</span>
+                    </td>
+                    <td>
+                      <span class="inline-endpoint">
+                        <OntologyBadge v-if="endpointKeys(item, 'target')[0]" :kind="endpointKeys(item, 'target')[0]" :size="18" />
+                        <span>{{ endpoint(item, 'target') }}</span>
+                      </span>
+                    </td>
+                    <td>
+                      <span>{{ methodLabel(item) }}</span>
+                      <code v-if="methodCarrier(item)" class="oma-mono carrier-sub"> · {{ methodCarrier(item) }}</code>
+                    </td>
+                    <td>
+                      <span class="oma-badge" :class="item.changed ? 'pending' : 'ok'">{{ relationStatus(item) }}</span>
+                    </td>
+                  </template>
+
+                  <template v-else>
+                    <td>{{ item.builtin ? '平台内置 · 只读' : '领域自定义' }}</td>
+                    <td>{{ item.fields.length }} 个字段</td>
+                    <td>{{ item.references.length }} 处引用</td>
+                    <td>
+                      <span class="oma-badge" :class="item.changed ? 'pending' : 'ok'">
+                        {{ item.changed ? '草稿已改动' : '已就绪' }}
+                      </span>
+                    </td>
+                  </template>
+
+                  <td class="col-right" @click.stop>
+                    <div class="row-actions">
+                      <router-link
+                        v-if="'properties' in item"
+                        class="oma-btn"
+                        :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: item.key } }"
+                      >
+                        浏览实例 ↗
+                      </router-link>
+                      <button type="button" class="oma-btn" @click="openFromList(item, catalogPage.offset + i)">
+                        打开 →
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ListPagination v-bind="catalogPage.controls" :label="nouns[kind] + '目录分页'" />
+        </template>
+      </template>
+    </template>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-DEFINITION DETAIL (Sectioned via Left)     -->
+    <!-- ======================================================================= -->
+    <template v-else-if="draft && selected">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1 ref="detailHeading" tabindex="-1">{{ activeDetailHeading }}</h1>
+          <code class="oma-mono">{{ selected.key }}</code>
+          <span class="oma-badge" :class="selected.changed ? 'pending' : 'ok'">
+            {{ selected.changed ? '草稿已改动' : '与生效模型一致' }}
           </span>
         </div>
-      </div>
-      <div class="toolbar">
-        <button v-if="kind === 'relation' && !selected && draft?.relations.some(r => r.source_check)"
-          :aria-expanded="showChecks" @click="showChecks = !showChecks">变更检查</button>
-        <router-link v-if="reviewLinks && draft?.domain === reviewLinks.domain" class="overview"
-          :to="{ query: { ...route.query, review: reviewLinks.start } }">{{ reviewLinks.label }}</router-link>
-        <button :disabled="loading" @click="load()">刷新</button>
-        <button v-if="draft?.can_write" type="button" @click="openInterfaceModal('catalog')">
-          接口契约 ({{ draft.interfaces?.length ?? 0 }})
-        </button>
-        <button v-if="draft?.can_write" :disabled="loading || downloading" @click="download">
-          {{ downloading ? '导出中…' : '导出草稿 YAML' }}
-        </button>
-        <button v-if="draft?.can_write && draft.dirty" type="button" :class="{ primary: !!selected }" :disabled="loading" @click="publishingDraft = true">
-          预检并发布
-        </button>
-        <button v-if="!selected && draft?.can_write && (kind !== 'struct' || draft.structs.length)" class="primary" :disabled="loading || (kind === 'relation' && !canCreateRelation)" @click="create(kind)">
-          ＋ 新建{{ nouns[kind] }}
-        </button>
-      </div>
-    </header>
-    <div v-if="error" role="alert" class="notice warn">{{ error }}</div>
-    <div v-if="loading" class="notice" role="status">正在读取服务端草稿…</div>
-    <template v-if="draft">
-      <div class="status">
-        <span>共享草稿 · 修订 <b>{{ draft.revision }}</b>　同一租户内共享，保存和导出不影响生效本体。</span>
-        <button v-if="draft.dirty" class="text" @click="showChanges = !showChanges" :aria-expanded="showChanges">
-          {{ showChanges ? '收起改动' : '查看改动' }} · {{ changes.length }}
-        </button>
-      </div>
-      <div v-if="showChanges && draft.dirty" class="changes">
-        <span v-for="c in changePage.items" :key="c">{{ c }}</span>
-        <button v-if="draft.can_write" class="text red" @click="editor = { action: 'reset' }">重置共享草稿</button>
-      </div>
-      <ListPagination v-if="showChanges && draft.dirty" v-bind="changePage.controls" label="草稿改动分页" />
-      <div class="workspace">
-        <div v-if="!selected" class="catalog-split">
-          <section class="catalog" :class="{ relations: kind === 'relation' }" aria-label="本体定义目录">
-            <section v-if="kind === 'relation' && showChecks" class="review" aria-label="关系变更检查">
-              <header><strong>关联资源检查</strong><button class="text" @click="showChecks = false">收起</button></header>
-              <p>检查当前草稿中的所有关系。切换模型包时，系统将重新校验关联资源。有效的空表允许用于定义关系。</p>
-              <p v-if="!checkPage.items.length">当前检查没有返回待处理项。</p>
-              <button v-for="(r,i) in checkPage.items" :key="r.key+i" class="review-item" @click="openDefinition('relation', r.key, r)">
-                <span>{{ r.source_check?.status === 'blocked' ? '需修正' : '提示' }}</span>
-                <strong>{{ r.label }}</strong><span>{{ r.source_check?.detail }}</span>
-              </button>
-              <ListPagination v-bind="checkPage.controls" label="关系变更检查分页" />
-            </section>
-            <div class="catalog-bar">
-              <label class="catalog-search">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                <input ref="searchBox" v-model="filters[kind]" type="search" :placeholder="kind === 'relation' ? '搜索关系、两端对象或 API 名称' : '搜索名称或标识'" aria-label="搜索名称或标识" />
-              </label>
-              <template v-if="kind === 'relation'">
-                <select v-model="filters.links.method" aria-label="按关联方式筛选">
-                  <option value="">全部关联方式</option>
-                  <option v-for="(name,key) in methods" :key="key" :value="key">{{ name }}</option>
-                  <option value="other">其他或未指定</option>
-                </select>
-                <select v-model="filters.links.status" aria-label="按关系状态筛选">
-                  <option value="">全部状态</option>
-                  <option v-for="state in ['生效版本','草稿','待补定义','待补数量关系']" :key="state">{{ state }}</option>
-                </select>
-                <button v-if="hasFilters" class="text" @click="clearLinkFilters">清除筛选</button>
-              </template>
-              <span class="muted" role="status">{{ hasFilters ? '匹配' : '共' }} {{ visible.length }} 项</span>
-            </div>
-            <div class="catalog-metrics" aria-label="当前目录统计">
-              <span v-for="stat in catalogStats" :key="stat.label" class="metric-pill">
-                {{ stat.label }} <b>{{ stat.value }}</b>
-              </span>
-            </div>
-            <div v-if="kind === 'relation'" class="quantities" role="group" aria-label="按数量关系筛选">
-              <span>数量关系</span>
-              <button v-for="choice in quantityFilters" :key="choice.value" type="button"
-                :aria-pressed="filters.links.cardinality === choice.value" @click="filters.links.cardinality = choice.value">
-                {{ choice.label }} <small>{{ choice.count }}</small>
-              </button>
-            </div>
-            <p v-if="kind === 'relation' && draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
-            <p v-if="selectionNotice" class="notice" role="status">{{ selectionNotice }}</p>
-            <div v-if="visible.length" class="items">
-              <div class="columns" aria-hidden="true">
-                <span>{{ nouns[kind] }}名称</span>
-                <template v-if="kind === 'relation'">
-                  <span>起点</span><span>数量关系</span><span>终点</span><span>关联方式</span><span>状态</span>
-                </template>
-                <template v-else>
-                  <span>{{ kind === 'entity' ? '主键' : '来源' }}</span>
-                  <span>{{ kind === 'entity' ? '属性' : '字段' }}</span>
-                  <span>{{ kind === 'entity' ? '关联关系' : '引用位置' }}</span>
-                </template>
-              </div>
-              <button v-for="(item, i) in catalogPage.items" :key="item.key + ':' + i" type="button" class="item"
-                :class="{ previewed: previewEntry?.key === item.key }"
-                :data-index="catalogPage.offset + i"
-                @mouseenter="previewKey = item.key"
-                @focus="previewKey = item.key"
-                @click="openFromList(item, catalogPage.offset + i)">
-                <span class="name">
-                  <OntologyBadge :kind="item.key" :resource="kind === 'entity' ? 'object' : kind" :size="28" />
-                  <span class="name-text">
-                    <span><strong>{{ item.label }}</strong><span v-if="item.changed && kind !== 'relation'" class="badge changed">已修改</span></span>
-                    <code v-if="item.key !== item.label">{{ item.key }}</code>
-                  </span>
-                </span>
-                <template v-if="'properties' in item">
-                  <span>
-                    <code class="pk-pill">
-                      <svg v-if="item.primary_keys.length" aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>
-                      {{ item.primary_keys.join(' + ') || '未指定' }}
-                    </code>
-                  </span>
-                  <span class="cat-metric">{{ item.properties.length }} 个属性</span>
-                  <span class="cat-metric">{{ relationCounts.get(item.key) || 0 }} 条关系{{ item.usages?.length ? ` · ${item.usages.length} 引用` : '' }}</span>
-                </template>
-                <template v-else-if="'cardinality' in item">
-                  <span class="from"><OntologyBadge v-if="endpointKeys(item, 'source')[0]" :kind="endpointKeys(item, 'source')[0]" :size="18" /><span>{{ endpoint(item, 'source') }}</span></span>
-                  <span class="multiplicity" :title="directionLabel(item.direction)">{{ cardinalityLabel(item.cardinality) }}</span>
-                  <span class="to"><OntologyBadge v-if="endpointKeys(item, 'target')[0]" :kind="endpointKeys(item, 'target')[0]" :size="18" /><span>{{ endpoint(item, 'target') }}</span></span>
-                  <span class="method" :title="item.mapping?.dataset || item.mapping?.bridge_entity || ''">
-                    <span>{{ methodLabel(item) }}</span>
-                    <small v-if="methodCarrier(item)" class="method-sub">{{ methodCarrier(item) }}</small>
-                  </span>
-                  <span class="link-state" :class="{ edited: item.changed }">{{ relationStatus(item) }}</span>
-                </template>
-                <template v-else>
-                  <span>{{ item.builtin ? '内置 · 只读' : '自定义' }}</span>
-                  <span>{{ item.fields.length }} 个字段</span>
-                  <span>{{ item.references.length }} 处引用</span>
-                </template>
-                <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></svg>
-              </button>
-              <div class="catalog-pager-pin">
-                <ListPagination v-bind="catalogPage.controls" :label="nouns[kind] + '目录分页'" />
-              </div>
-            </div>
-            <div v-else class="empty" role="status">
-              <template v-if="hasFilters">
-                <p>没有匹配的定义。</p>
-              </template>
-              <p v-else-if="kind === 'entity'">暂无对象类型。{{ draft.can_write ? '可从「新建对象」开始，先定义一条记录代表什么，再指定主键和属性。' : '' }}</p>
-              <p v-else>暂无{{ nouns[kind] }}。</p>
-            </div>
-          </section>
 
-          <aside class="catalog-aside" aria-label="定义契约速览与治理巡检">
-            <div v-if="previewEntry" class="aside-card inspector-card">
-              <div class="aside-head">
-                <OntologyBadge :kind="previewEntry.key" :resource="kind === 'entity' ? 'object' : kind" :size="34" />
-                <div class="aside-head-text">
-                  <h3>{{ previewEntry.label }}</h3>
-                  <code>{{ previewEntry.key }}</code>
-                </div>
-              </div>
-              <p class="aside-desc">{{ previewEntry.description || '尚未补充业务语义说明，点击下方进入详情可完善契约描述。' }}</p>
-
-              <template v-if="'properties' in previewEntry">
-                <div class="aside-kv-grid">
-                  <div class="kv-cell">
-                    <span>主键标识</span>
-                    <code>{{ previewEntry.primary_keys.join(' + ') || '未指定' }}</code>
-                  </div>
-                  <div class="kv-cell">
-                    <span>逻辑底表</span>
-                    <code>{{ previewEntry.data_source || '待绑数据源' }}</code>
-                  </div>
-                  <div class="kv-cell">
-                    <span>标题字段</span>
-                    <code>{{ previewEntry.primary_display || '默认主键' }}</code>
-                  </div>
-                  <div class="kv-cell">
-                    <span>多态接口</span>
-                    <b>{{ previewEntry.implements?.length || 0 }} 项契约</b>
-                  </div>
-                </div>
-                <div class="aside-sublist">
-                  <div class="sublist-bar">
-                    <strong>核心属性契约</strong>
-                    <span>共 {{ previewEntry.properties.length }} 项</span>
-                  </div>
-                  <div v-if="previewEntry.properties.length" class="prop-preview-list">
-                    <div v-for="prop in previewEntry.properties.slice(0, 7)" :key="prop.key" class="prop-preview-row">
-                      <span class="p-name">
-                        <b>{{ prop.label }}</b>
-                        <code>{{ prop.key }}</code>
-                      </span>
-                      <span class="p-meta">
-                        <code>{{ prop.struct_ref || prop.type }}</code>
-                        <i v-if="previewEntry.primary_keys.includes(prop.key)" class="mini-tag pk">主键</i>
-                        <i v-else-if="prop.required" class="mini-tag req">必填</i>
-                      </span>
-                    </div>
-                    <small v-if="previewEntry.properties.length > 7" class="more-hint">
-                      其余 {{ previewEntry.properties.length - 7 }} 项属性可在详情页筛选查看
-                    </small>
-                  </div>
-                  <p v-else class="muted">当前对象尚未声明业务属性。</p>
-                </div>
-                <div v-if="previewEntry.usages?.length" class="aside-usages">
-                  <div class="sublist-bar">
-                    <strong>下游消费血缘</strong>
-                    <span>{{ previewEntry.usages.length }} 处引用</span>
-                  </div>
-                  <div class="usage-chips">
-                    <span v-for="u in previewEntry.usages.slice(0, 6)" :key="u.kind + ':' + u.key" class="usage-pill">
-                      {{ usageKindLabel(u.kind) }} · {{ u.label }}
-                    </span>
-                  </div>
-                </div>
-              </template>
-
-              <template v-else-if="'cardinality' in previewEntry">
-                <div class="aside-kv-grid">
-                  <div class="kv-cell">
-                    <span>起点对象</span>
-                    <b>{{ endpoint(previewEntry, 'source') }}</b>
-                  </div>
-                  <div class="kv-cell">
-                    <span>终点对象</span>
-                    <b>{{ endpoint(previewEntry, 'target') }}</b>
-                  </div>
-                  <div class="kv-cell">
-                    <span>数量基数</span>
-                    <b>{{ cardinalityLabel(previewEntry.cardinality) }}</b>
-                  </div>
-                  <div class="kv-cell">
-                    <span>关联承载</span>
-                    <code>{{ methodCarrier(previewEntry) || methodLabel(previewEntry) }}</code>
-                  </div>
-                </div>
-                <div class="aside-sublist">
-                  <div class="sublist-bar">
-                    <strong>关系边属性与核实策略</strong>
-                    <span>{{ previewEntry.relation_properties?.length || 0 }} 项</span>
-                  </div>
-                  <div v-if="previewEntry.relation_properties?.length" class="prop-preview-list">
-                    <div v-for="rp in previewEntry.relation_properties.slice(0, 6)" :key="rp.name" class="prop-preview-row">
-                      <span class="p-name"><b>{{ rp.name }}</b></span>
-                      <span class="p-meta"><code>{{ rp.struct_ref || rp.type }}</code></span>
-                    </div>
-                  </div>
-                  <p v-else class="muted">轻量直接关联边，业务载荷由两端或承载对象管理。</p>
-                </div>
-              </template>
-
-              <template v-else>
-                <div class="aside-kv-grid">
-                  <div class="kv-cell">
-                    <span>结构体性质</span>
-                    <b>{{ previewEntry.builtin ? '平台内置 · 只读' : '领域自定义' }}</b>
-                  </div>
-                  <div class="kv-cell">
-                    <span>对象引用</span>
-                    <b>{{ previewEntry.references.length }} 处属性</b>
-                  </div>
-                </div>
-                <div class="aside-sublist">
-                  <div class="sublist-bar">
-                    <strong>复合子字段清单</strong>
-                    <span>{{ previewEntry.fields.length }} 项</span>
-                  </div>
-                  <div v-if="previewEntry.fields.length" class="prop-preview-list">
-                    <div v-for="f in previewEntry.fields.slice(0, 7)" :key="f.key" class="prop-preview-row">
-                      <span class="p-name"><b>{{ f.key }}</b></span>
-                      <span class="p-meta">
-                        <code>{{ f.struct_ref || f.type }}</code>
-                        <i v-if="f.required" class="mini-tag req">必填</i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </template>
-
-              <div class="aside-actions">
-                <button type="button" class="aside-btn primary" @click="openDefinition(kind, previewEntry.key, previewEntry)">
-                  查看完整定义与编辑 →
-                </button>
-                <router-link
-                  v-if="'properties' in previewEntry"
-                  class="aside-btn"
-                  :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: previewEntry.key } }"
-                >
-                  浏览实例数据 ↗
-                </router-link>
-              </div>
-            </div>
-
-            <div class="aside-card health-card">
-              <div class="sublist-bar">
-                <h3>模型治理巡检</h3>
-                <span class="badge" :class="{ changed: governanceHints.length > 0 }">
-                  {{ governanceHints.length ? `${governanceHints.length} 项建议` : '契约齐备' }}
-                </span>
-              </div>
-              <div v-if="governanceHints.length" class="hint-list">
-                <button
-                  v-for="hint in governanceHints"
-                  :key="hint.id"
-                  type="button"
-                  class="hint-row"
-                  @click="openDefinition(hint.kind, hint.targetKey)"
-                >
-                  <span class="hint-title">{{ hint.title }}</span>
-                  <small>{{ hint.detail }}</small>
-                </button>
-              </div>
-              <p v-else class="muted">当前分类下的主键、关联基数与引用链路均已完整闭合。</p>
-            </div>
-          </aside>
+        <div class="oma-tools">
+          <router-link
+            v-if="entity"
+            class="oma-btn"
+            :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: entity.key } }"
+          >
+            浏览实例 ↗
+          </router-link>
+          <button
+            v-if="entity && entityTab === 'properties' && draft.can_write"
+            type="button"
+            class="oma-btn primary"
+            @click="create('property')"
+          >
+            ＋ 新增属性
+          </button>
+          <button
+            v-if="draft.can_write && draft.dirty"
+            type="button"
+            class="oma-btn"
+            :disabled="loading"
+            @click="publishingDraft = true"
+          >
+            预检并发布
+          </button>
+          <template v-if="draft.can_write && !relation?.readonly && !struct?.builtin">
+            <button type="button" class="oma-btn" @click="editSelected()">编辑{{ nouns[kind] }}</button>
+            <button
+              v-if="!struct?.references.length && !relation?.structure_lock"
+              type="button"
+              class="oma-btn danger"
+              @click="remove(kind, selected)"
+            >
+              删除
+            </button>
+          </template>
         </div>
-        <article v-else class="details" :class="{ 'entity-details-shell': !!entity }">
-          <div class="summary" :class="{ 'entity-summary': !!entity }">
-            <div class="row">
-              <div class="detail-identity">
-                <OntologyBadge :kind="selected.key" :resource="kind === 'entity' ? 'object' : kind" :size="46" />
-                <div>
-                  <div class="crumb">{{ kind === 'struct' ? (struct?.builtin ? '内置结构体 · 只读' : '自定义结构体') : nouns[kind] + '类型' }} <span v-if="selected.changed" class="badge changed">草稿已改动</span></div>
-                  <div class="detail-title-row">
-                    <h2 ref="detailHeading" tabindex="-1">{{ selected.label }}</h2>
-                    <code class="type-tag" :style="{ '--hue': objectTone(selected.key, kind === 'entity' ? 'object' : kind) }">{{ selected.key }}</code>
-                  </div>
-                </div>
-              </div>
-              <div class="toolbar">
-                <router-link v-if="entity" class="overview" :to="{ name: 'CognitiveObjectExplorer', query: { ...workspaceQuery(route.query), type: entity.key } }">浏览实例 ↗</router-link>
-                <template v-if="draft.can_write && !relation?.readonly && !struct?.builtin">
-                  <button @click="editSelected()">编辑{{ nouns[kind] }}</button>
-                  <button v-if="!struct?.references.length && !relation?.structure_lock" class="red" @click="remove(kind, selected)">删除</button>
-                </template>
-              </div>
+      </header>
+
+      <div v-if="error" role="alert" class="flat-banner warn">{{ error }}</div>
+
+      <!-- ── ENTITY DETAIL TABS ── -->
+      <template v-if="entity">
+        <!-- Entity Tab 1: 属性定义 -->
+        <div v-if="entityTab === 'properties'" class="entity-props-tab">
+          <div class="sub-filter-bar">
+            <div class="sub-filter-left">
+              <select v-model="propFilter" class="oma-select" aria-label="按属性约束筛选">
+                <option value="all">全部属性 ({{ entity.properties.length }})</option>
+                <option value="required">主键与必填 ({{ entityKeyOrRequiredCount }})</option>
+                <option value="optional">可选属性 ({{ entity.properties.length - entityKeyOrRequiredCount }})</option>
+              </select>
+              <span class="muted">
+                主键 <code>{{ entity.primary_keys.join(' + ') || '未指定' }}</code>
+                <template v-if="entity.data_source"> · 数据源 <code>{{ entity.data_source }}</code></template>
+              </span>
             </div>
-            <p v-if="!relation" class="description">{{ selected.description || '尚未填写业务说明' }}</p>
-            <div v-if="entity" class="identity">
-              <span class="id-item">
-                主键
-                <code class="pk-pill">
-                  <svg v-if="entity.primary_keys.length" aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>
-                  {{ entity.primary_keys.join(' + ') || '未指定' }}
-                </code>
-              </span>
-              <span v-if="entity.primary_display" class="id-item">标题属性 <code>{{ entity.primary_display }}</code></span>
-              <span v-if="entity.data_source" class="id-item">逻辑来源 <code>{{ entity.data_source }}</code></span>
-              <span class="id-stats">
-                · 共 <b>{{ entity.properties.length }}</b> 个属性 · <b>{{ entityRequiredPropCount }}</b> 项必填 · 关联 <b>{{ connected.length }}</b> 类关系
-              </span>
+            <label v-if="entity.properties.length" class="oma-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+              <input v-model="propSearch" type="search" aria-label="筛选属性名称或标识" placeholder="筛选属性名称或标识…" />
+            </label>
+          </div>
+
+          <div class="oma-table-wrap">
+            <table class="oma-table" aria-label="对象属性">
+              <thead>
+                <tr>
+                  <th>名称与标识</th>
+                  <th v-if="entity.data_source">来源列</th>
+                  <th>类型</th>
+                  <th>约束</th>
+                  <th v-if="entityHasMaterials">来源材料</th>
+                  <th v-if="draft.can_write" class="col-right">操作</th>
+                </tr>
+              </thead>
+              <tbody v-for="p in detailProps.items" :key="p.key">
+                <tr>
+                  <td>
+                    <div class="oma-name-stack">
+                      <strong>{{ p.label }}</strong>
+                      <code v-if="p.key !== p.label" :class="{ 'pk-code': entity.primary_keys.includes(p.key) }">{{ p.key }}</code>
+                    </div>
+                    <p v-if="cleanPropDescription(p.description)" class="prop-desc-line">{{ cleanPropDescription(p.description) }}</p>
+                  </td>
+                  <td v-if="entity.data_source"><code class="oma-mono">{{ p.source_column || '未映射' }}</code></td>
+                  <td>
+                    <button v-if="p.type === 'struct'" class="text struct-toggle" type="button"
+                      :aria-expanded="expandedProperty === p.key" :aria-controls="'struct-fields-' + p.key"
+                      :aria-label="(p.struct_ref || '结构体') + ' 子字段 · ' + p.key"
+                      @click="expandedProperty = expandedProperty === p.key ? undefined : p.key">
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5" /></svg>
+                      {{ p.struct_ref || '未解析' }}
+                    </button>
+                    <button v-else-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
+                    <div v-else class="type-cell">
+                      <code class="type-pill">{{ p.type }}</code>
+                      <router-link
+                        v-if="p.term_ref"
+                        class="vt-chip"
+                        :title="`关联业务术语 · ${p.term_ref}`"
+                        :to="{ name: 'CognitiveGlossary', query: { ...workspaceQuery(route.query), tab: 'compliance' } }"
+                      >
+                        <OntologyBadge :kind="p.term_ref" resource="property" :size="15" />
+                        <span>{{ p.term_ref }}</span>
+                      </router-link>
+                    </div>
+                  </td>
+                  <td>
+                    <span v-if="entity.primary_keys.includes(p.key)" class="oma-badge ok">主键</span>
+                    <span v-else-if="p.required" class="oma-badge pending">必填</span>
+                    <span v-else class="muted">可选</span>
+                    <span v-if="p.key === entity.primary_display" class="oma-badge">标题</span>
+                    <span v-if="propertyUsageSummary(p.key)" class="oma-badge" :title="propertyUsageSummary(p.key)!.title">{{ propertyUsageSummary(p.key)!.label }}</span>
+                  </td>
+                  <td v-if="entityHasMaterials">
+                    <div v-if="propMaterials(p.description).length" class="mat-chips">
+                      <code v-for="m in propMaterials(p.description)" :key="m" class="mat-chip">{{ m }}</code>
+                    </div>
+                    <span v-else class="muted">—</span>
+                  </td>
+                  <td v-if="draft.can_write" class="col-right">
+                    <div class="row-actions">
+                      <router-link v-if="reviewLinks && draft.domain === reviewLinks.domain && reviewTarget(entity.key, p)" class="oma-btn"
+                        :to="{ query: { ...route.query, review: reviewTarget(entity.key, p) } }">{{ reviewLinks.mapping }}</router-link>
+                      <button type="button" class="oma-btn" :aria-label="'编辑属性 ' + p.key" @click="editProperty(p)">编辑</button>
+                      <button v-if="!entity.primary_keys.includes(p.key) && !p.source_column && p.key !== entity.primary_display" type="button" class="oma-btn danger"
+                        :aria-label="'删除属性 ' + p.key" @click="remove('property', p)">删除</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr v-if="p.type === 'struct'" v-show="expandedProperty === p.key" :id="'struct-fields-' + p.key" class="struct-row">
+                  <td :colspan="propertyColumnCount">
+                    <StructFieldSummary v-if="expandedProperty === p.key" :definition="draft.structs.find(s => s.key === p.struct_ref)"
+                      :reference="p.struct_ref" :required="p.required">
+                      <button type="button" class="text" @click="openDefinition('struct', p.struct_ref)">查看定义</button>
+                    </StructFieldSummary>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody v-if="!entity.properties.length"><tr><td :colspan="propertyColumnCount" class="empty">暂无属性</td></tr></tbody>
+              <tbody v-else-if="!filteredEntityProps.length"><tr><td :colspan="propertyColumnCount" class="empty">没有匹配当前筛选条件的属性</td></tr></tbody>
+            </table>
+          </div>
+          <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
+        </div>
+
+        <!-- Entity Tab 2: 概览与数据源 -->
+        <div v-else-if="entityTab === 'overview'" class="oma-section-body" aria-label="对象概览与数据源">
+          <div class="oma-kv-table">
+            <div class="oma-kv-cell">
+              <span>对象显示名称</span>
+              <b>{{ entity.label }}</b>
+            </div>
+            <div class="oma-kv-cell">
+              <span>API 标识</span>
+              <code>{{ entity.key }}</code>
+            </div>
+            <div class="oma-kv-cell">
+              <span>主键标识 (Primary Key)</span>
+              <code>{{ entity.primary_keys.join(' + ') || '未指定' }}</code>
+            </div>
+            <div class="oma-kv-cell">
+              <span>标题显示字段 (Title)</span>
+              <code>{{ entity.primary_display || '默认主键' }}</code>
+            </div>
+            <div class="oma-kv-cell">
+              <span>绑定逻辑底表</span>
+              <code>{{ entity.data_source || '未绑定物理数据源' }}</code>
+            </div>
+            <div class="oma-kv-cell">
+              <span>属性与关联规模</span>
+              <b>{{ entity.properties.length }} 属性（{{ entityRequiredPropCount }} 必填） · {{ connected.length }} 关系</b>
             </div>
           </div>
 
-          <template v-if="entity">
-            <div class="section-head prop-head">
-              <div class="prop-head-left">
-                <h3>属性 <span class="count-pill">{{ entity.properties.length }}</span></h3>
-                <div v-if="entity.properties.length" class="prop-filters" role="group" aria-label="按属性约束筛选">
-                  <button type="button" :class="{ active: propFilter === 'all' }" @click="propFilter = 'all'">
-                    全部 {{ entity.properties.length }}
-                  </button>
-                  <button type="button" :class="{ active: propFilter === 'required' }" @click="propFilter = 'required'">
-                    主键 / 必填 {{ entityKeyOrRequiredCount }}
-                  </button>
-                  <button type="button" :class="{ active: propFilter === 'optional' }" @click="propFilter = 'optional'">
-                    可选 {{ entity.properties.length - entityKeyOrRequiredCount }}
-                  </button>
-                </div>
-              </div>
-              <div class="prop-head-right">
-                <label v-if="entity.properties.length" class="prop-search">
-                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                  <input v-model="propSearch" type="search" aria-label="筛选属性名称或标识" placeholder="筛选属性名称或标识…" />
-                </label>
-                <button v-if="draft.can_write" type="button" class="primary add-prop-btn" @click="create('property')">＋ 新增属性</button>
-              </div>
+          <div class="flat-desc-block">
+            <span class="muted">业务语义说明</span>
+            <p>{{ entity.description || '尚未填写对象业务说明，可点击右上角「编辑对象」补充定义。' }}</p>
+          </div>
+        </div>
+
+        <!-- Entity Tab 3: 关系与实现接口 -->
+        <div v-else-if="entityTab === 'relations'" class="oma-section-body" aria-label="关联关系与实现接口">
+          <div class="section-head">
+            <h3>实现接口契约 <span class="oma-count">({{ entity.implements?.length || 0 }})</span></h3>
+            <div v-if="draft.can_write" class="row-actions">
+              <button type="button" class="oma-btn" @click="openInterfaceModal('catalog')">接口契约库 ({{ draft.interfaces?.length ?? 0 }})</button>
+              <button type="button" class="oma-btn primary" @click="openInterfaceModal('bind')">＋ 绑定实现接口</button>
             </div>
-            <div class="table-wrap entity-table-wrap">
-              <table aria-label="对象属性">
-                <thead>
-                  <tr>
-                    <th>名称与标识</th>
-                    <th v-if="entity.data_source">来源列</th>
-                    <th>类型</th>
-                    <th>约束</th>
-                    <th v-if="entityHasMaterials">来源材料</th>
-                    <th v-if="draft.can_write">操作</th>
-                  </tr>
-                </thead>
-                <tbody v-for="p in detailProps.items" :key="p.key">
-                  <tr>
-                    <td>
-                      <strong>{{ p.label }}</strong>
-                      <code v-if="p.key !== p.label" :class="{ 'pk-code': entity.primary_keys.includes(p.key) }">{{ p.key }}</code>
-                      <p v-if="cleanPropDescription(p.description)">{{ cleanPropDescription(p.description) }}</p>
-                    </td>
-                    <td v-if="entity.data_source"><code class="type-pill">{{ p.source_column || '未映射' }}</code></td>
-                    <td>
-                      <button v-if="p.type === 'struct'" class="text struct-toggle" type="button"
-                        :aria-expanded="expandedProperty === p.key" :aria-controls="'struct-fields-' + p.key"
-                        :aria-label="(p.struct_ref || '结构体') + ' 子字段 · ' + p.key"
-                        @click="expandedProperty = expandedProperty === p.key ? undefined : p.key">
-                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5" /></svg>
-                        {{ p.struct_ref || '未解析' }}
-                      </button>
-                      <button v-else-if="p.struct_ref" class="text" @click="openDefinition('struct', p.struct_ref)">{{ p.struct_ref }}{{ p.type === 'struct[]' ? '[]' : '' }}</button>
-                      <div v-else class="type-cell">
-                        <code class="type-pill">{{ p.type }}</code>
-                        <router-link
-                          v-if="p.term_ref"
-                          class="vt-chip"
-                          :title="`关联业务术语 · ${p.term_ref}`"
-                          :to="{ name: 'CognitiveGlossary', query: { ...workspaceQuery(route.query), tab: 'compliance' } }"
-                        >
-                          <OntologyBadge :kind="p.term_ref" resource="property" :size="15" />
-                          <span>{{ p.term_ref }}</span>
-                        </router-link>
-                      </div>
-                    </td>
-                    <td>
-                      <span v-if="entity.primary_keys.includes(p.key)" class="badge pk-constraint">
-                        <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="5.5" cy="8.5" r="2.6"/><path d="M8 7.5h6v2h-2v2h-2v-2H8"/></svg>主键
-                      </span>
-                      <span v-else-if="p.required" class="badge req-constraint">必填</span>
-                      <span v-else class="badge opt-constraint">可选</span>
-                      <span v-if="p.key === entity.primary_display" class="badge changed">标题</span>
-                      <span v-if="propertyUsageSummary(p.key)" class="badge ref-badge" :title="propertyUsageSummary(p.key)!.title">{{ propertyUsageSummary(p.key)!.label }}</span>
-                    </td>
-                    <td v-if="entityHasMaterials">
-                      <div v-if="propMaterials(p.description).length" class="mat-chips">
-                        <code v-for="m in propMaterials(p.description)" :key="m" class="mat-chip">{{ m }}</code>
-                      </div>
-                      <span v-else class="muted">—</span>
-                    </td>
-                    <td v-if="draft.can_write">
-                      <router-link v-if="reviewLinks && draft.domain === reviewLinks.domain && reviewTarget(entity.key, p)" class="overview"
-                        :to="{ query: { ...route.query, review: reviewTarget(entity.key, p) } }">{{ reviewLinks.mapping }}</router-link>
-                      <button class="text" :aria-label="'编辑属性 ' + p.key" @click="editProperty(p)">编辑</button>
-                      <button v-if="!entity.primary_keys.includes(p.key) && !p.source_column && p.key !== entity.primary_display" class="text red"
-                        :aria-label="'删除属性 ' + p.key" @click="remove('property', p)">删除</button>
-                    </td>
-                  </tr>
-                  <tr v-if="p.type === 'struct'" v-show="expandedProperty === p.key" :id="'struct-fields-' + p.key" class="struct-row">
-                    <td :colspan="propertyColumnCount">
-                      <StructFieldSummary v-if="expandedProperty === p.key" :definition="draft.structs.find(s => s.key === p.struct_ref)"
-                        :reference="p.struct_ref" :required="p.required">
-                        <button type="button" class="text" @click="openDefinition('struct', p.struct_ref)">查看定义</button>
-                      </StructFieldSummary>
-                    </td>
-                  </tr>
-                </tbody>
-                <tbody v-if="!entity.properties.length"><tr><td :colspan="propertyColumnCount" class="empty">暂无属性</td></tr></tbody>
-                <tbody v-else-if="!filteredEntityProps.length"><tr><td :colspan="propertyColumnCount" class="empty">没有匹配当前筛选条件的属性</td></tr></tbody>
-              </table>
-            </div>
-            <ListPagination v-bind="detailProps.controls" label="对象属性分页" />
-            <div class="section-head">
-              <h3>实现接口 <span class="count-pill">{{ entity.implements?.length || 0 }}</span></h3>
-              <div v-if="draft.can_write" class="toolbar">
-                <button type="button" class="text" @click="openInterfaceModal('catalog')">接口契约库 ({{ draft.interfaces?.length ?? 0 }})</button>
-                <button type="button" class="text" @click="openInterfaceModal('bind')">＋ 绑定实现接口</button>
-              </div>
-            </div>
-            <div class="iface-bindings">
-              <div v-for="impl in entity.implements || []" :key="impl.key" class="iface-card">
-                <div class="iface-card-main">
-                  <OntologyBadge :kind="impl.key" resource="interface" :size="24" />
-                  <div class="iface-card-body">
-                    <div class="iface-card-title">
-                      <strong>{{ impl.label }}</strong>
-                      <code v-if="impl.key !== impl.label">{{ impl.key }}</code>
-                    </div>
-                    <div v-if="Object.keys(impl.property_bindings || {}).length" class="binding-pills">
-                      <span v-for="(targetProp, sharedProp) in impl.property_bindings" :key="sharedProp" class="binding-pill">
-                        <code>{{ sharedProp }}</code> → <strong>{{ targetProp }}</strong>
-                      </span>
-                    </div>
+          </div>
+          <div class="iface-bindings">
+            <div v-for="impl in entity.implements || []" :key="impl.key" class="iface-card">
+              <div class="iface-card-main">
+                <OntologyBadge :kind="impl.key" resource="interface" :size="24" />
+                <div class="iface-card-body">
+                  <div class="iface-card-title">
+                    <strong>{{ impl.label }}</strong>
+                    <code v-if="impl.key !== impl.label">{{ impl.key }}</code>
+                  </div>
+                  <div v-if="Object.keys(impl.property_bindings || {}).length" class="binding-pills">
+                    <span v-for="(targetProp, sharedProp) in impl.property_bindings" :key="sharedProp" class="binding-pill">
+                      <code>{{ sharedProp }}</code> → <strong>{{ targetProp }}</strong>
+                    </span>
                   </div>
                 </div>
-                <div v-if="draft.can_write" class="iface-card-actions">
-                  <button type="button" class="text" :aria-label="'配置接口绑定 ' + impl.key" @click="openInterfaceModal('bind', impl.key)">配置映射</button>
-                  <button type="button" class="text red" :aria-label="'解除接口实现 ' + impl.key" @click="unbindInterface(impl)">解除实现</button>
-                </div>
               </div>
-              <p v-if="!entity.implements?.length" class="muted">当前对象尚未实现接口契约。{{ draft.can_write ? '可点击「绑定实现接口」将共享属性映射到当前对象属性。' : '' }}</p>
+              <div v-if="draft.can_write" class="iface-card-actions">
+                <button type="button" class="oma-btn" :aria-label="'配置接口绑定 ' + impl.key" @click="openInterfaceModal('bind', impl.key)">配置映射</button>
+                <button type="button" class="oma-btn danger" :aria-label="'解除接口实现 ' + impl.key" @click="unbindInterface(impl)">解除实现</button>
+              </div>
             </div>
-            <div class="section-head">
-              <h3>关联关系 <span class="count-pill">{{ connected.length }}</span></h3>
-              <button v-if="draft.can_write" class="text" :disabled="!canCreateRelation" @click="create('relation')">＋ 新建关系</button>
-            </div>
-            <p v-if="draft.can_write && !canCreateRelation" class="notice">{{ upgradeNotice }}</p>
-            <div class="linked">
-              <button v-for="(r, index) in detailLinks.items" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
-                <span class="rel-title">
-                  <OntologyBadge :kind="r.key" resource="relation" :size="22" />
-                  <strong>{{ r.label }}</strong>
-                  <code>{{ r.key }}</code>
-                </span>
-                <span class="rel-ends">
-                  <OntologyBadge v-if="endpointKeys(r, 'source')[0]" :kind="endpointKeys(r, 'source')[0]" :size="16" />
-                  {{ endpoint(r, 'source') }} {{ directionSymbol(r.direction) }}
-                  <OntologyBadge v-if="endpointKeys(r, 'target')[0]" :kind="endpointKeys(r, 'target')[0]" :size="16" />
-                  {{ endpoint(r, 'target') }}
-                  <span class="rel-card-pill">{{ cardinalityLabel(r.cardinality) }}</span>
-                  <code v-if="methodCarrier(r)" class="rel-carrier-pill">{{ methodCarrier(r) }}</code>
-                </span>
-              </button>
-              <p v-if="!connected.length" class="muted">还没有与此对象关联的关系。</p>
-            </div>
-            <ListPagination v-bind="detailLinks.controls" label="关联关系分页" />
-            <EntityUsagesPanel :entity="entity" />
-          </template>
-          <template v-if="struct">
-            <div class="section-head"><h3>字段 <span>{{ struct.fields.length }}</span></h3></div>
-            <div class="table-wrap">
-              <table aria-label="结构体字段">
-                <thead><tr><th>标识与说明</th><th>类型</th><th>约束</th></tr></thead>
-                <tbody>
-                  <tr v-for="f in detailFields.items" :key="f.key">
-                    <td><strong>{{ f.key }}</strong><p v-if="f.description">{{ f.description }}</p></td>
-                    <td>
-                      <button v-if="f.struct_ref" class="text" @click="openDefinition('struct', f.struct_ref)">{{ f.struct_ref }}{{ f.type === 'struct[]' ? '[]' : '' }}</button>
-                      <code v-else>{{ f.type }}</code>
-                    </td>
-                    <td>{{ f.required ? '必填' : '可选' }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <ListPagination v-bind="detailFields.controls" label="结构体字段分页" />
-            <div class="section-head"><h3>引用位置 <span>{{ struct.references.length }}</span></h3></div>
-            <div class="linked">
-              <code v-for="(ref, i) in detailRefs.items" :key="i">{{ ref }}</code>
-              <p v-if="!struct.references.length" class="muted">暂无引用。可在对象的「新增属性」中选择此结构体。</p>
-              <p v-else-if="!struct.builtin" class="muted">引用期间可补充可选字段和修改说明。删除前请先解除引用。</p>
-            </div>
-            <ListPagination v-bind="detailRefs.controls" label="结构体引用分页" />
-          </template>
-          <RelationDetails v-if="relation" :key="relation.key" :relation="relation" @choose-method="editSelected(true)" :draft="draft"
-            @saved="onSaved($event, { kind: 'relation', action: 'update', key: relation.key })"
-            @entity="openDefinition('entity', $event)" @relation="openDefinition('relation', $event.key, $event)" />
-        </article>
+            <p v-if="!entity.implements?.length" class="muted">当前对象尚未实现接口契约。{{ draft.can_write ? '可点击「＋ 绑定实现接口」将共享属性映射到当前对象属性。' : '' }}</p>
+          </div>
+
+          <div class="section-head">
+            <h3>关联关系边 <span class="oma-count">({{ connected.length }})</span></h3>
+            <button v-if="draft.can_write" type="button" class="oma-btn" :disabled="!canCreateRelation" @click="create('relation')">＋ 新建关系</button>
+          </div>
+          <div v-if="connected.length" class="oma-table-wrap">
+            <table class="oma-table" aria-label="对象关联关系表">
+              <thead>
+                <tr>
+                  <th>关系名称</th>
+                  <th>起点 → 终点</th>
+                  <th>数量基数</th>
+                  <th>承载方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(r, index) in detailLinks.items" :key="r.key + index" @click="openDefinition('relation', r.key, r)">
+                  <td>
+                    <div class="oma-name-cell">
+                      <OntologyBadge :kind="r.key" resource="relation" :size="20" />
+                      <div class="oma-name-stack">
+                        <strong>{{ r.label }}</strong>
+                        <code>{{ r.key }}</code>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="inline-endpoint">
+                      <OntologyBadge v-if="endpointKeys(r, 'source')[0]" :kind="endpointKeys(r, 'source')[0]" :size="16" />
+                      <span>{{ endpoint(r, 'source') }}</span>
+                      <span>{{ directionSymbol(r.direction) }}</span>
+                      <OntologyBadge v-if="endpointKeys(r, 'target')[0]" :kind="endpointKeys(r, 'target')[0]" :size="16" />
+                      <span>{{ endpoint(r, 'target') }}</span>
+                    </span>
+                  </td>
+                  <td><span class="oma-badge">{{ cardinalityLabel(r.cardinality) }}</span></td>
+                  <td><code class="oma-mono">{{ methodCarrier(r) || methodLabel(r) }}</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p v-else class="muted">还没有与此对象关联的关系。</p>
+          <ListPagination v-bind="detailLinks.controls" label="关联关系分页" />
+        </div>
+
+        <!-- Entity Tab 4: 下游消费血缘 -->
+        <div v-else-if="entityTab === 'usages'" class="oma-section-body" aria-label="下游消费血缘">
+          <EntityUsagesPanel :entity="entity" />
+        </div>
+      </template>
+
+      <!-- ── STRUCT DETAIL TABS ── -->
+      <template v-else-if="struct">
+        <div v-if="structTab === 'fields'">
+          <div class="oma-table-wrap">
+            <table class="oma-table" aria-label="结构体字段">
+              <thead>
+                <tr>
+                  <th>字段标识与说明</th>
+                  <th>数据类型</th>
+                  <th>必填约束</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="f in detailFields.items" :key="f.key">
+                  <td>
+                    <div class="oma-name-stack">
+                      <strong>{{ f.key }}</strong>
+                      <span v-if="f.description" class="muted">{{ f.description }}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <button v-if="f.struct_ref" type="button" class="text" @click="openDefinition('struct', f.struct_ref)">
+                      {{ f.struct_ref }}{{ f.type === 'struct[]' ? '[]' : '' }}
+                    </button>
+                    <code v-else class="oma-mono">{{ f.type }}</code>
+                  </td>
+                  <td>{{ f.required ? '必填' : '可选' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ListPagination v-bind="detailFields.controls" label="结构体字段分页" />
+        </div>
+
+        <div v-else class="oma-section-body" aria-label="结构体引用位置">
+          <div class="linked">
+            <code v-for="(refItem, i) in detailRefs.items" :key="i">{{ refItem }}</code>
+            <p v-if="!struct.references.length" class="muted">暂无引用。可在对象的「新增属性」中选择此结构体。</p>
+            <p v-else-if="!struct.builtin" class="muted">引用期间可补充可选字段和修改说明。删除前请先解除引用。</p>
+          </div>
+          <ListPagination v-bind="detailRefs.controls" label="结构体引用分页" />
+        </div>
+      </template>
+
+      <!-- ── RELATION DETAIL ── -->
+      <div v-else-if="relation" class="oma-section-body">
+        <RelationDetails
+          :key="relation.key"
+          :relation="relation"
+          :draft="draft"
+          @choose-method="editSelected(true)"
+          @saved="onSaved($event, { kind: 'relation', action: 'update', key: relation.key })"
+          @entity="openDefinition('entity', $event)"
+          @relation="openDefinition('relation', $event.key, $event)"
+        />
       </div>
+    </template>
+
+    <template v-if="draft">
       <ObjectTypeWizard v-if="draft.object_wizard && editor?.action === 'create' && editor.kind === 'entity'"
         :draft="draft" @close="editor = null" @saved="onSaved" @reviewed="onReviewed" />
       <RelationWizard v-else-if="draft.relation_design && editor && editor.action !== 'reset' && editor.kind === 'relation' && editor.action !== 'delete'"
@@ -577,7 +607,7 @@ import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
-import { objectTone } from '../composables/objectTone'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { cardinalities, cardinalityFilterKey, cardinalityLabel, directionLabel, directionSymbol, endpointKeys, methods, methodLabel, linkMethod, relationStatus } from '../composables/relationDesign'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import ListPagination from '../components/ListPagination.vue'
@@ -620,8 +650,11 @@ watch(draft, doc => {
   syncOntologyDraftCounts(doc, counts, resourceCounts)
 })
 const selected = shallowRef<Entry>()
-const previewKey = ref('')
 const expandedProperty = ref<string>()
+type EntityDetailTab = 'properties' | 'overview' | 'relations' | 'usages'
+type StructDetailTab = 'fields' | 'refs'
+const entityTab = ref<EntityDetailTab>('properties')
+const structTab = ref<StructDetailTab>('fields')
 const kind = ref<CatalogKind>(definitionCategory(route.query))
 const filters = inject(catalogFiltersKey, () => reactive(emptyCatalogFilters()), true)
 const searchBox = ref<HTMLInputElement>()
@@ -787,16 +820,22 @@ function pageFor(category: CatalogKind) {
 const catalogs = { entity: pageFor('entity'), relation: pageFor('relation'), struct: pageFor('struct') }
 const catalogPage = computed(() => catalogs[kind.value])
 const changePage = useLocalList(() => changes.value, () => draft.value?.revision)
-const detailProps = useLocalList(() => filteredEntityProps.value, () => [entity.value?.key, propFilter.value, propSearch.value])
+const detailPropPageState = reactive({ offset: 0, limit: 10 })
+const detailProps = useLocalList(() => filteredEntityProps.value, () => [entity.value?.key, propFilter.value, propSearch.value], () => detailPropPageState)
 const detailLinks = useLocalList(() => connected.value, () => entity.value?.key)
 const detailFields = useLocalList(() => struct.value?.fields ?? [], () => struct.value?.key)
 const detailRefs = useLocalList(() => struct.value?.references ?? [], () => struct.value?.key)
 watch(() => entity.value?.key, () => {
   propFilter.value = 'all'
   propSearch.value = ''
+  entityTab.value = 'properties'
+})
+watch(() => struct.value?.key, () => {
+  structTab.value = 'fields'
 })
 watch([() => entity.value?.key, () => route.query.focusProperty], async ([owner, field]) => {
   if (field && owner === route.query.copilotEntity) {
+    entityTab.value = 'properties'
     if (propFilter.value !== 'all' || propSearch.value !== '') {
       propFilter.value = 'all'
       propSearch.value = ''
@@ -806,6 +845,87 @@ watch([() => entity.value?.key, () => route.query.focusProperty], async ([owner,
   }
 }, { flush: 'post' })
 
+const activeDetailHeading = computed(() => {
+  if (entity.value) {
+    switch (entityTab.value) {
+      case 'properties': return '属性定义'
+      case 'overview': return '概览与数据源'
+      case 'relations': return '关系与实现接口'
+      case 'usages': return '下游消费血缘'
+    }
+  }
+  if (struct.value) {
+    return structTab.value === 'fields' ? '结构体子字段' : '对象引用位置'
+  }
+  return relation.value?.label || '关系契约详情'
+})
+
+useOntologyDetailNav(() => {
+  if (reviewing.value || !selected.value) return null
+  if (entity.value) {
+    const e = entity.value
+    return {
+      backLabel: '返回对象类型',
+      title: e.label,
+      subtitle: e.key,
+      badgeKind: e.key,
+      badgeResource: 'object',
+      statusLabel: e.changed ? '草稿已改动' : '生效一致',
+      statusTone: e.changed ? 'pending' : 'ok',
+      tabs: [
+        { id: 'properties', label: '属性定义', count: e.properties.length, icon: 'M3 5h18v14H3zM3 10h18M9 10v9' },
+        { id: 'overview', label: '概览与数据源', icon: 'M4 6h16M4 12h16M4 18h10' },
+        { id: 'relations', label: '关系与实现接口', count: connected.value.length + (e.implements?.length || 0), icon: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' },
+        { id: 'usages', label: '下游消费血缘', count: e.usages?.length || 0, icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+      ],
+      activeTab: entityTab.value,
+      onBack: () => setSelection('entity'),
+      onSelectTab: (tabId: string) => {
+        entityTab.value = tabId as EntityDetailTab
+      },
+    }
+  }
+  if (relation.value) {
+    const r = relation.value
+    return {
+      backLabel: '返回关系类型',
+      title: r.label,
+      subtitle: r.key,
+      badgeKind: r.key,
+      badgeResource: 'relation',
+      statusLabel: relationStatus(r),
+      statusTone: r.changed ? 'pending' : 'ok',
+      tabs: [
+        { id: 'contract', label: '关联映射与边属性', icon: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71' },
+      ],
+      activeTab: 'contract',
+      onBack: () => setSelection('relation'),
+      onSelectTab: () => {},
+    }
+  }
+  if (struct.value) {
+    const s = struct.value
+    return {
+      backLabel: '返回结构体',
+      title: s.label,
+      subtitle: s.key,
+      badgeKind: s.key,
+      badgeResource: 'struct',
+      statusLabel: s.builtin ? '内置只读' : '自定义',
+      statusTone: s.changed ? 'pending' : 'ok',
+      tabs: [
+        { id: 'fields', label: '结构体子字段', count: s.fields.length, icon: 'M3 5h18v14H3zM3 10h18' },
+        { id: 'refs', label: '对象引用位置', count: s.references.length, icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
+      ],
+      activeTab: structTab.value,
+      onBack: () => setSelection('struct'),
+      onSelectTab: (tabId: string) => {
+        structTab.value = tabId as StructDetailTab
+      },
+    }
+  }
+  return null
+})
 
 const relationCounts = computed(() => {
   const counts = new Map<string, number>()
@@ -815,125 +935,6 @@ const relationCounts = computed(() => {
     }
   }
   return counts
-})
-
-const previewEntry = computed<Entry | undefined>(() => {
-  const items = catalogPage.value.items
-  if (!items.length) return undefined
-  return items.find(i => i.key === previewKey.value) ?? items[0]
-})
-
-function usageKindLabel(uKind: string): string {
-  const labels: Record<string, string> = {
-    view: '视图',
-    interface: '接口',
-    logic: '规则',
-    action: '行动',
-    function: '函数',
-    journey: '旅程',
-    event: '事件',
-  }
-  return labels[uKind] || uKind
-}
-
-const catalogStats = computed(() => {
-  const d = draft.value
-  if (!d) return []
-  if (kind.value === 'entity') {
-    const ents = d.entities
-    const withPk = ents.filter(e => e.primary_keys.length > 0).length
-    const totalProps = ents.reduce((s, e) => s + e.properties.length, 0)
-    const withSource = ents.filter(e => Boolean(e.data_source)).length
-    const withIface = ents.filter(e => (e.implements?.length ?? 0) > 0).length
-    return [
-      { label: '主键齐备', value: `${withPk}/${ents.length}` },
-      { label: '属性总数', value: String(totalProps) },
-      { label: '已绑逻辑源', value: `${withSource}/${ents.length}` },
-      { label: '多态实现对象', value: String(withIface) },
-    ]
-  }
-  if (kind.value === 'relation') {
-    const rels = d.relations
-    const backed = rels.filter(r => r.mapping?.mode === 'backing_object' || r.mapping?.mode === 'join_table').length
-    const withCard = rels.filter(r => Boolean(r.cardinality)).length
-    const pendingCheck = rels.filter(r => r.source_check?.status === 'warning' || r.source_check?.status === 'blocked').length
-    return [
-      { label: '关系类型', value: String(rels.length) },
-      { label: '基数已定', value: `${withCard}/${rels.length}` },
-      { label: '承载对象 / 中间表', value: String(backed) },
-      { label: '待核查', value: String(pendingCheck) },
-    ]
-  }
-  const structs = d.structs
-  const builtinCount = structs.filter(s => s.builtin).length
-  const totalFields = structs.reduce((s, st) => s + st.fields.length, 0)
-  const referenced = structs.filter(s => s.references.length > 0).length
-  return [
-    { label: '内置结构体', value: String(builtinCount) },
-    { label: '自定义结构体', value: String(structs.length - builtinCount) },
-    { label: '子字段总数', value: String(totalFields) },
-    { label: '已被对象引用', value: `${referenced}/${structs.length}` },
-  ]
-})
-
-const governanceHints = computed(() => {
-  const d = draft.value
-  if (!d) return []
-  const items: Array<{ id: string; kind: CatalogKind; targetKey: string; title: string; detail: string }> = []
-  if (kind.value === 'entity') {
-    for (const e of d.entities) {
-      if (!e.data_source) {
-        items.push({
-          id: 'ds:' + e.key,
-          kind: 'entity',
-          targetKey: e.key,
-          title: `${e.label} · 尚未绑定逻辑底表`,
-          detail: '建议关联物理数据集或通过方案设计器完成供数对账',
-        })
-      } else if ((relationCounts.value.get(e.key) ?? 0) === 0) {
-        items.push({
-          id: 'iso:' + e.key,
-          kind: 'entity',
-          targetKey: e.key,
-          title: `${e.label} · 暂无关联关系边`,
-          detail: '孤立对象无法参与图谱穿透与多跳推理',
-        })
-      }
-    }
-  } else if (kind.value === 'relation') {
-    for (const r of d.relations) {
-      if (r.source_check?.status === 'blocked' || r.source_check?.status === 'warning') {
-        items.push({
-          id: 'chk:' + r.key,
-          kind: 'relation',
-          targetKey: r.key,
-          title: `${r.label} · ${r.source_check.status === 'blocked' ? '映射需修正' : '关联资源提示'}`,
-          detail: r.source_check.detail,
-        })
-      } else if (!r.cardinality) {
-        items.push({
-          id: 'card:' + r.key,
-          kind: 'relation',
-          targetKey: r.key,
-          title: `${r.label} · 待补充数量基数`,
-          detail: '明确 1:N 或 M:N 基数后方可生成确定性 OSDK 引用',
-        })
-      }
-    }
-  } else {
-    for (const s of d.structs) {
-      if (!s.builtin && s.references.length === 0) {
-        items.push({
-          id: 'ref:' + s.key,
-          kind: 'struct',
-          targetKey: s.key,
-          title: `${s.label} · 尚未被任何对象属性引用`,
-          detail: '可在对象属性中选用该复合类型承载结构化值',
-        })
-      }
-    }
-  }
-  return items.slice(0, 4)
 })
 
 function openFromList(item: Entry, index: number) {
@@ -950,7 +951,7 @@ watch(selected, async (next, previous) => {
     window.scrollTo(0, 0)
   } else if (previous) {
     const row = lastRow?.kind === kind.value && visible.value[lastRow.index]?.key === lastRow.key ? lastRow : undefined
-    const target = row && searchBox.value?.closest('.catalog')?.querySelector<HTMLButtonElement>('[data-index="' + row.index + '"]')
+    const target = row && document.querySelector<HTMLElement>('[data-index="' + row.index + '"]')
     window.scrollTo(0, row?.scroll ?? 0)
     const focusTarget = target ?? searchBox.value
     focusTarget?.focus({ preventScroll: true })
@@ -1192,6 +1193,33 @@ onMounted(() => load(true))
 </script>
 
 <style scoped>
+.flat-banner {
+  margin: 0;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e5e9f0;
+  font-size: 12.5px;
+}
+.flat-banner.warn { color: #b91c1c; background: rgba(254, 242, 242, 0.7); }
+.changes-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.changes-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.review-strip { display: grid; gap: 8px; }
+.review-head { display: flex; align-items: center; justify-content: space-between; }
+.review-rows { display: grid; gap: 6px; }
+.inline-endpoint { display: inline-flex; align-items: center; gap: 6px; }
+.col-right { text-align: right; white-space: nowrap; }
+.row-actions { display: inline-flex; align-items: center; gap: 6px; }
+.sub-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e5e9f0;
+}
+.sub-filter-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.prop-desc-line { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+.flat-desc-block { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid #e5e9f0; border-radius: 6px; }
 .studio {
   --paper: #f3f5f8;
   --panel: #ffffff;

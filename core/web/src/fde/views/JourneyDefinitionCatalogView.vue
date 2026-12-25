@@ -1,247 +1,306 @@
 <template>
-  <section class="journey-catalog-page" aria-label="智能体旅程">
-    <!-- Top Hero Governance & Filter Card -->
-    <div class="hero-card">
-      <header class="bar">
-        <div class="title-group">
+  <section class="journey-catalog-page oma-page" aria-label="智能体旅程">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS CATALOG TABLE               -->
+    <!-- ======================================================================= -->
+    <template v-if="!selectedDetailJourney">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
           <h1>智能体旅程</h1>
-          <span class="subtitle-chip">Agent Journeys · 智能体运行态生命周期与行动护栏契约（面向人的流程建模请使用「业务蓝图」）</span>
-          <span v-if="draft" class="status-pill" :class="draft.dirty ? 'dirty' : 'ok'">
-            <i class="status-dot" aria-hidden="true" />
-            <span>{{ filteredItems.length }} 项运行态旅程契约 ·</span>
-            <span>{{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}</span>
+          <span class="oma-count">({{ filteredItems.length }})</span>
+          <span v-if="draft" class="oma-badge" :class="draft.dirty ? 'pending' : 'ok'">
+            {{ draft.can_write ? (draft.dirty ? `草稿修订 ${draft.revision}` : '与生效模型一致') : '只读' }}
           </span>
         </div>
-        <div class="bar-tools">
-          <router-link class="ghost-link" :to="{ name: 'CognitiveSolutionDesigner', query: context }">
-            方案设计器 ↗
-          </router-link>
-          <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions' } }">
-            行动类型 ↗
-          </router-link>
-          <router-link class="ghost-link" :to="{ name: 'CognitiveOntologyDefinitionLibrary', query: context }">
-            本体总览 ↗
-          </router-link>
-          <button v-if="draft?.can_write && draft.dirty" type="button" class="btn publish-btn" @click="publishingDraft = true">
+
+        <div class="oma-tools">
+          <select v-model="activeTab" class="oma-select" aria-label="旅程状态筛选">
+            <option v-for="tab in tabs" :key="tab.key" :value="tab.key">
+              {{ tab.label }} ({{ tabCount(tab.key) }})
+            </option>
+          </select>
+
+          <select v-if="orderedEntities.length" v-model="objectFilter" class="oma-select" aria-label="按跟踪对象筛选">
+            <option value="">全部跟踪对象</option>
+            <option v-for="e in orderedEntities" :key="e.key" :value="e.key">{{ e.label }}</option>
+          </select>
+
+          <label class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input v-model="search" type="search" placeholder="搜索旅程名称、标识或行动…" aria-label="搜索 Journey" />
+            <button v-if="search || activeTab !== 'all' || objectFilter" type="button" class="clear-btn" @click="clearFilters">
+              ×
+            </button>
+          </label>
+
+          <button v-if="draft?.can_write && draft.dirty" type="button" class="oma-btn" @click="publishingDraft = true">
             预检并发布
           </button>
-          <button class="btn" type="button" :disabled="loading" @click="load">{{ loading ? '读取中…' : '刷新' }}</button>
-          <button v-if="draft?.can_write" type="button" class="btn primary" :disabled="!draft.entities.length" @click="openCreate">
+          <button class="oma-btn" type="button" :disabled="loading" @click="load">{{ loading ? '读取中…' : '刷新' }}</button>
+          <button v-if="draft?.can_write" type="button" class="oma-btn primary" :disabled="!draft.entities.length" @click="openCreate">
             ＋ 新建业务旅程
           </button>
         </div>
       </header>
 
-      <div class="filter-bar">
-        <div class="filters" role="group" aria-label="旅程状态筛选">
-          <button v-for="tab in tabs" :key="tab.key" type="button" :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">
-            {{ tab.label }} <span class="count">{{ tabCount(tab.key) }}</span>
-          </button>
-          <template v-if="orderedEntities.length">
-            <span class="sep" aria-hidden="true">|</span>
-            <button
-              v-for="e in orderedEntities"
-              :key="e.key"
-              type="button"
-              :class="{ active: objectFilter === e.key }"
-              @click="objectFilter = objectFilter === e.key ? '' : e.key"
-            >
-              <i class="obj-dot" :style="{ background: objectTone(e.key) }" aria-hidden="true" />
-              <span>{{ e.label }}</span>
-            </button>
-          </template>
-        </div>
+      <div v-if="error" class="notice-banner" role="alert">{{ error }}</div>
 
-        <label class="search">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-          <input v-model="search" type="search" placeholder="搜索业务旅程名称、目标、跟踪对象或挂载行动…" aria-label="搜索 Journey" />
-          <button v-if="search || activeTab !== 'all' || objectFilter" type="button" class="clear-btn" @click="clearFilters">
-            清除
-          </button>
-        </label>
-      </div>
-    </div>
-
-    <div v-if="error" class="notice-banner" role="alert">{{ error }}</div>
-
-    <div class="catalog">
-      <div v-if="loading && !draft" class="empty-box" role="status">正在读取本体生命周期契约与项目空间定义…</div>
-      <div v-else-if="!filteredItems.length" class="empty-box" role="status">
-        <OntologyBadge resource="journey" :size="34" />
+      <div v-if="loading && !draft" class="oma-empty" role="status">正在读取本体生命周期契约与项目空间定义…</div>
+      <div v-else-if="!filteredItems.length" class="oma-empty" role="status">
+        <OntologyBadge resource="journey" :size="32" />
         <strong>{{ allItems.length ? '没有匹配的业务旅程定义' : '当前本体尚未定义业务旅程契约' }}</strong>
         <span>{{ allItems.length ? '请尝试更换关键词或清除筛选条件。' : '点击右上角「＋ 新建业务旅程」，绑定核心跟踪对象并编排各阶段的授权行动。' }}</span>
       </div>
 
-      <div v-else class="journey-split">
-        <div class="journey-main-col">
-          <div class="journey-list">
-            <article
-              v-for="item in journeyPage.items"
-              :key="item.uid"
-              class="journey-card"
-              :class="{ focused: focusedJourney === item.key || activePreviewJourney?.uid === item.uid }"
-              @mouseenter="previewJourneyUid = item.uid"
-            >
-          <div class="card-head">
-            <div class="card-id">
-              <div class="title-line">
-                <strong>{{ item.label }}</strong>
-                <code v-if="item.kind === 'ontology'" class="key-chip">{{ item.key }}</code>
-                <span v-if="item.changed" class="pill dirty">草稿已改动</span>
-                <span v-else-if="item.kind === 'ontology'" class="pill pub">本体契约</span>
-                <span v-else class="pill">{{ item.published ? '项目已发布' : '项目候选' }}</span>
-              </div>
-
-              <div class="meta-line">
-                <router-link
-                  v-if="item.trackedObject && item.trackedObject !== '待补充'"
-                  class="obj-chip"
-                  :style="{ '--hue': objectTone(item.trackedObject) }"
-                  :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: item.trackedObject } }"
-                >
-                  <OntologyBadge :kind="item.trackedObject" :size="16" />
-                  <span>追踪对象: {{ entityLabel(item.trackedObject) }}</span>
-                  <code>{{ item.trackedObject }}</code>
-                </router-link>
-                <span v-else class="muted">未声明跟踪对象</span>
-
-                <router-link
-                  v-if="item.subjectType"
-                  class="obj-chip"
-                  :style="{ '--hue': objectTone(item.subjectType) }"
-                  :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: item.subjectType } }"
-                >
-                  <OntologyBadge :kind="item.subjectType" :size="15" />
-                  <span>主体: {{ entityLabel(item.subjectType) }}</span>
-                  <code>{{ item.subjectType }}</code>
-                </router-link>
-
-                <span v-if="item.successField" class="goal-tag">
-                  完成目标: <code>{{ item.successField }}{{ item.successValue ? ` = ${item.successValue}` : ' 非空' }}</code>
-                </span>
-                <span v-if="item.approvalRequired" class="gov-tag">✓ 全阶段人工审批门禁</span>
-                <small v-if="item.projectMeta" class="muted">{{ item.projectMeta }}</small>
-              </div>
-            </div>
-
-            <div v-if="item.kind === 'ontology' && draft?.can_write && item.raw" class="card-actions">
-              <button type="button" class="btn small" :aria-label="'编辑旅程 ' + item.key" @click="openEdit(item.raw)">编辑契约</button>
-              <button type="button" class="btn small danger-text" :aria-label="'删除旅程 ' + item.key" @click="confirmDelete(item.raw)">删除</button>
-            </div>
-          </div>
-
-          <p class="objective">{{ item.objective }}</p>
-
-          <div v-if="item.reads.length" class="reads-row">
-            <small>上下文只读属性 (Context Read Properties)：</small>
-            <code v-for="r in item.reads" :key="r" class="read-chip">{{ r }}</code>
-          </div>
-
-          <!-- Horizontal Connected Multi-Stage State Machine -->
-          <div v-if="item.stages.length" class="stage-track" aria-label="旅程推进阶段">
-            <template v-for="(st, idx) in item.stages" :key="st.id">
-              <div class="stage-node" :class="{ terminal: !st.next_stages?.length && idx === item.stages.length - 1 }">
-                <div class="stage-top">
-                  <span class="stage-badge" :class="stageTone(idx, item.stages.length)">
-                    STAGE {{ String(idx + 1).padStart(2, '0') }}
+      <template v-else>
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="智能体旅程目录表">
+            <thead>
+              <tr>
+                <th>旅程名称</th>
+                <th>跟踪核心对象</th>
+                <th>关联主体</th>
+                <th>阶段与挂载行动</th>
+                <th>完成判据</th>
+                <th>门禁策略</th>
+                <th>状态</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="item in journeyPage.items"
+                :key="item.uid"
+                @click="openJourneyDetail(item.key)"
+              >
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="item.key" resource="journey" :size="24" />
+                    <div class="oma-name-stack">
+                      <strong>{{ item.label }}</strong>
+                      <code>{{ item.key }}</code>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span v-if="item.trackedObject && item.trackedObject !== '待补充'" class="inline-obj">
+                    <OntologyBadge :kind="item.trackedObject" :size="16" />
+                    <span>{{ entityLabel(item.trackedObject) }}</span>
                   </span>
-                  <code class="stage-id">{{ st.id }}</code>
-                </div>
-                <strong class="stage-title">{{ st.name }}</strong>
-                <p v-if="st.description" class="stage-desc">{{ st.description }}</p>
-
-                <div class="mounted-block">
-                  <small class="mounted-label">{{ st.action_refs.length ? '挂载行动 (Mounted Actions)' : '终态 / 观测契约' }}</small>
-                  <div v-if="st.action_refs.length" class="stage-actions">
-                    <router-link
-                      v-for="actKey in st.action_refs"
+                  <span v-else class="muted">未声明</span>
+                </td>
+                <td>
+                  <span v-if="item.subjectType" class="inline-obj">
+                    <OntologyBadge :kind="item.subjectType" :size="16" />
+                    <span>{{ entityLabel(item.subjectType) }}</span>
+                  </span>
+                  <span v-else class="muted">—</span>
+                </td>
+                <td>
+                  <div class="stage-summary-cell">
+                    <span>{{ item.stages.length }} 个阶段</span>
+                    <span
+                      v-for="actKey in item.stages.flatMap(s => s.action_refs).slice(0, 2)"
                       :key="actKey"
-                      class="act-chip"
-                      :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions', action: actKey } }"
+                      class="act-chip mini-act"
                     >
-                      <OntologyBadge :kind="actKey" resource="action" :size="15" />
-                      <span>{{ actionLabel(actKey) }}</span>
-                    </router-link>
+                      {{ actionLabel(actKey) }}
+                    </span>
                   </div>
-                  <div v-else class="terminal-box">
-                    <span>✓ 自动核验完成判据并锁定阶段状态</span>
+                </td>
+                <td>
+                  <code v-if="item.successField" class="oma-mono">
+                    {{ item.successField }}{{ item.successValue ? ` = ${item.successValue}` : ' 非空' }}
+                  </code>
+                  <span v-else class="muted">—</span>
+                </td>
+                <td>
+                  <span>{{ item.approvalRequired ? '全阶段人工审批' : '条件自动流转' }}</span>
+                </td>
+                <td>
+                  <span v-if="item.changed" class="oma-badge pending">草稿已改动</span>
+                  <span v-else-if="item.kind === 'ontology'" class="oma-badge ok">本体契约</span>
+                  <span v-else class="oma-badge">{{ item.published ? '已发布' : '候选' }}</span>
+                </td>
+                <td class="col-right" @click.stop>
+                  <div class="row-btns">
+                    <button
+                      v-if="item.kind === 'ontology' && draft?.can_write && item.raw"
+                      type="button"
+                      class="oma-btn"
+                      :aria-label="'编辑旅程 ' + item.key"
+                      @click="openEdit(item.raw)"
+                    >
+                      编辑
+                    </button>
+                    <button
+                      v-if="item.kind === 'ontology' && draft?.can_write && item.raw"
+                      type="button"
+                      class="oma-btn danger"
+                      :aria-label="'删除旅程 ' + item.key"
+                      @click="confirmDelete(item.raw)"
+                    >
+                      删除
+                    </button>
                   </div>
-                </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
+      </template>
+    </template>
 
-                <footer class="stage-foot">
-                  <span>Gate: {{ item.approvalRequired ? '人工审批门禁' : '条件自动流转' }}</span>
-                  <code v-if="st.next_stages?.length">→ {{ st.next_stages.join(' / ') }}</code>
-                  <code v-else>Terminal</code>
-                </footer>
-              </div>
-
-              <div v-if="idx < item.stages.length - 1" class="stage-arrow" aria-hidden="true">→</div>
-            </template>
-          </div>
-        </article>
-          </div>
-          <div class="pager-pin">
-            <ListPagination v-bind="journeyPage.controls" label="业务旅程分页" />
-          </div>
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-JOURNEY DETAIL (Sectioned via Left Rail)   -->
+    <!-- ======================================================================= -->
+    <template v-else>
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>{{ journeyTabTitle }}</h1>
+          <code class="oma-mono">{{ selectedDetailJourney.key }}</code>
+          <span class="oma-badge" :class="selectedDetailJourney.changed ? 'pending' : 'ok'">
+            {{ selectedDetailJourney.changed ? '草稿已改动' : '本体契约' }}
+          </span>
         </div>
 
-        <aside v-if="activePreviewJourney" class="journey-guard-rail" aria-label="智能体运行态护栏与状态机巡检">
-          <div class="guard-panel grow">
-            <div class="guard-head">
-              <h2>运行态护栏契约速览</h2>
-              <code>{{ activePreviewJourney.key }}</code>
-            </div>
-            <p class="guard-note">{{ activePreviewJourney.objective }}</p>
+        <div class="oma-tools">
+          <button
+            v-if="selectedDetailJourney.kind === 'ontology' && draft?.can_write && selectedDetailJourney.raw"
+            type="button"
+            class="oma-btn"
+            :aria-label="'编辑旅程 ' + selectedDetailJourney.key"
+            @click="openEdit(selectedDetailJourney.raw)"
+          >
+            编辑契约
+          </button>
+          <button
+            v-if="selectedDetailJourney.kind === 'ontology' && draft?.can_write && selectedDetailJourney.raw"
+            type="button"
+            class="oma-btn danger"
+            :aria-label="'删除旅程 ' + selectedDetailJourney.key"
+            @click="confirmDelete(selectedDetailJourney.raw)"
+          >
+            删除
+          </button>
+          <button v-if="draft?.can_write && draft.dirty" type="button" class="oma-btn primary" @click="publishingDraft = true">
+            预检并发布
+          </button>
+        </div>
+      </header>
 
-            <div class="guard-kv-grid">
-              <div class="g-kv">
-                <span>追踪锚点对象</span>
-                <b>{{ entityLabel(activePreviewJourney.trackedObject) }}</b>
-              </div>
-              <div class="g-kv">
-                <span>生命周期阶段</span>
-                <b>{{ activePreviewJourney.stages.length }} 个阶段</b>
-              </div>
-              <div class="g-kv">
-                <span>只读上下文白名单</span>
-                <b>{{ activePreviewJourney.reads.length }} 项属性</b>
-              </div>
-              <div class="g-kv">
-                <span>执行门禁等级</span>
-                <b>{{ activePreviewJourney.approvalRequired ? '全阶段人工审批' : '条件自动流转' }}</b>
-              </div>
-            </div>
+      <div v-if="error" class="notice-banner" role="alert">{{ error }}</div>
 
-            <div class="guard-sub">
-              <strong>阶段状态转移矩阵</strong>
-              <div v-if="activePreviewJourney.stages.length" class="transition-rows">
-                <div v-for="(st, sIdx) in activePreviewJourney.stages" :key="st.id" class="tr-row">
-                  <div class="tr-left">
-                    <code>S{{ sIdx + 1 }}</code>
-                    <b>{{ st.name }}</b>
-                  </div>
-                  <span class="tr-right">
-                    {{ st.action_refs.length ? `${st.action_refs.length} 行动` : '终态校验' }}
-                    → <code>{{ st.next_stages?.length ? st.next_stages.join('/') : 'END' }}</code>
-                  </span>
+      <!-- Sub-tab 1: 概览与完成判据 -->
+      <div v-if="detailTab === 'overview'" class="oma-section-body">
+        <p class="detail-objective">{{ selectedDetailJourney.objective }}</p>
+
+        <div class="oma-kv-table">
+          <div class="oma-kv-cell">
+            <span>旅程名称</span>
+            <b>{{ selectedDetailJourney.label }}</b>
+          </div>
+          <div class="oma-kv-cell">
+            <span>唯一标识</span>
+            <code>{{ selectedDetailJourney.key }}</code>
+          </div>
+          <div class="oma-kv-cell">
+            <span>跟踪核心对象</span>
+            <router-link
+              v-if="selectedDetailJourney.trackedObject && selectedDetailJourney.trackedObject !== '待补充'"
+              class="inline-obj link"
+              :to="{ name: 'CognitiveOntologyDesign', query: { ...context, category: 'entity', copilotEntity: selectedDetailJourney.trackedObject } }"
+            >
+              <OntologyBadge :kind="selectedDetailJourney.trackedObject" :size="16" />
+              <span>{{ entityLabel(selectedDetailJourney.trackedObject) }} ({{ selectedDetailJourney.trackedObject }})</span>
+            </router-link>
+            <b v-else>未声明</b>
+          </div>
+          <div class="oma-kv-cell">
+            <span>关联主体对象</span>
+            <b v-if="selectedDetailJourney.subjectType">{{ entityLabel(selectedDetailJourney.subjectType) }} ({{ selectedDetailJourney.subjectType }})</b>
+            <b v-else>—</b>
+          </div>
+          <div class="oma-kv-cell">
+            <span>完成判据</span>
+            <code>{{ selectedDetailJourney.successField ? `${selectedDetailJourney.successField}${selectedDetailJourney.successValue ? ' = ' + selectedDetailJourney.successValue : ' 非空'}` : '人工结案' }}</code>
+          </div>
+          <div class="oma-kv-cell">
+            <span>执行门禁等级</span>
+            <b>{{ selectedDetailJourney.approvalRequired ? '全阶段人工审批门禁' : '条件自动流转' }}</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 2: 生命周期阶段与挂载行动 -->
+      <div v-else-if="detailTab === 'stages'" class="oma-section-body">
+        <div v-if="selectedDetailJourney.stages.length" class="stage-track" aria-label="旅程推进阶段">
+          <template v-for="(st, idx) in selectedDetailJourney.stages" :key="st.id">
+            <div class="stage-node" :class="{ terminal: !st.next_stages?.length && idx === selectedDetailJourney.stages.length - 1 }">
+              <div class="stage-top">
+                <span class="stage-badge" :class="stageTone(idx, selectedDetailJourney.stages.length)">
+                  阶段 {{ String(idx + 1).padStart(2, '0') }}
+                </span>
+                <code class="stage-id">{{ st.id }}</code>
+              </div>
+              <strong class="stage-title">{{ st.name }}</strong>
+              <p v-if="st.description" class="stage-desc">{{ st.description }}</p>
+
+              <div class="mounted-block">
+                <small class="mounted-label">{{ st.action_refs.length ? '挂载行动' : '终态 / 观测契约' }}</small>
+                <div v-if="st.action_refs.length" class="stage-actions">
+                  <router-link
+                    v-for="actKey in st.action_refs"
+                    :key="actKey"
+                    class="act-chip"
+                    :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'actions', action: actKey } }"
+                  >
+                    <OntologyBadge :kind="actKey" resource="action" :size="15" />
+                    <span>{{ actionLabel(actKey) }}</span>
+                  </router-link>
+                </div>
+                <div v-else class="terminal-box">
+                  <span>✓ 自动核验完成判据并锁定阶段状态</span>
                 </div>
               </div>
-              <p v-else class="muted">候选工作区旅程，尚未细化阶段行动挂载。</p>
-            </div>
-          </div>
 
-          <div class="guard-panel">
-            <h3>方案泳道与旅程护栏协同</h3>
-            <p class="guard-note">
-              面向业务专家的跨角色流程请在「方案设计 · Solution Designer」编排；本页维护智能体在各阶段允许读取的属性范围与受控行动清单。
-            </p>
-            <router-link class="btn" :to="{ name: 'CognitiveSolutionDesigner', query: context }">
-              前往方案设计器核对流程 →
-            </router-link>
-          </div>
-        </aside>
+              <footer class="stage-foot">
+                <span>门禁：{{ selectedDetailJourney.approvalRequired ? '人工审批' : '条件流转' }}</span>
+                <code v-if="st.next_stages?.length">→ {{ st.next_stages.join(' / ') }}</code>
+                <code v-else>终态</code>
+              </footer>
+            </div>
+
+            <div v-if="idx < selectedDetailJourney.stages.length - 1" class="stage-arrow" aria-hidden="true">→</div>
+          </template>
+        </div>
+        <p v-else class="muted">当前旅程尚未配置推进阶段。</p>
       </div>
-    </div>
+
+      <!-- Sub-tab 3: 只读上下文与状态护栏 -->
+      <div v-else class="oma-section-body">
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="上下文只读属性白名单">
+            <thead>
+              <tr>
+                <th>只读上下文属性白名单</th>
+                <th>权限边界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in selectedDetailJourney.reads" :key="r">
+                <td><code class="oma-mono">{{ r }}</code></td>
+                <td>仅限智能体在当前旅程上下文只读引用，禁止越权直写</td>
+              </tr>
+              <tr v-if="!selectedDetailJourney.reads.length">
+                <td colspan="2" class="muted">未声明额外只读属性白名单</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
 
     <!-- Visual Journey Contract Editor Modal -->
     <dialog v-if="editorOpen && draft" ref="modal" class="journey-dialog" aria-labelledby="journey-modal-title" @cancel.prevent="closeModal">
@@ -438,7 +497,7 @@
 
 <script setup lang="ts">
 import { computed, inject, nextTick, onMounted, reactive, ref, shallowRef } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import {
   getFactoryWorkspaceCognition,
@@ -460,7 +519,8 @@ import {
 import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
-import { knownObjectKinds, objectTone } from '../composables/objectTone'
+import { knownObjectKinds } from '../composables/objectTone'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { definitionCountsKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
 import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
@@ -488,12 +548,13 @@ interface UnifiedJourneyItem {
 }
 
 const route = useRoute()
+const router = useRouter()
 const message = useMessage()
 const context = computed(() => workspaceQuery(route.query))
 const focusedJourney = computed(() => String(route.query.journey || ''))
+const detailTab = ref<'overview' | 'stages' | 'guardrails'>('stages')
 const defCounts = inject(definitionCountsKey)
 const resourceCounts = inject(resourceCountsKey, {})
-const previewJourneyUid = ref('')
 
 const draft = shallowRef<OntologyDraft>()
 const workspaceItems = ref<UnifiedJourneyItem[]>([])
@@ -609,10 +670,49 @@ const filteredItems = computed(() => {
 })
 
 const journeyPage = useLocalList(() => filteredItems.value, () => [search.value, activeTab.value, objectFilter.value])
-const activePreviewJourney = computed(() => {
-  const items = journeyPage.items
-  if (!items.length) return undefined
-  return items.find(i => i.uid === previewJourneyUid.value) ?? items.find(i => i.key === focusedJourney.value) ?? items[0]
+
+const selectedDetailJourney = computed(() => {
+  if (!focusedJourney.value) return undefined
+  return allItems.value.find(i => i.key === focusedJourney.value)
+})
+
+const journeyTabTitle = computed(() => {
+  if (detailTab.value === 'overview') return '概览与完成判据'
+  if (detailTab.value === 'stages') return '生命周期阶段与行动'
+  return '只读上下文与护栏'
+})
+
+function openJourneyDetail(key: string) {
+  detailTab.value = 'stages'
+  void router.replace({ query: { ...route.query, journey: key } })
+}
+
+function closeJourneyDetail() {
+  const nextQuery = { ...route.query }
+  delete nextQuery.journey
+  void router.replace({ query: nextQuery })
+}
+
+useOntologyDetailNav(() => {
+  const item = selectedDetailJourney.value
+  if (!item) return null
+  return {
+    backLabel: '返回智能体旅程',
+    title: item.label,
+    subtitle: item.key,
+    badgeKind: item.key,
+    badgeResource: 'journey',
+    statusLabel: item.changed ? '草稿' : '已生效',
+    statusTone: item.changed ? 'pending' : 'ok',
+    tabs: [
+      { id: 'overview', label: '概览与完成判据', icon: 'M4 5h16v14H4zM8 9h8M8 13h5' },
+      { id: 'stages', label: '生命周期阶段与行动', count: item.stages.length, icon: 'M4 12h16m-5-5 5 5-5 5' },
+      { id: 'guardrails', label: '只读上下文与护栏', count: item.reads.length, icon: 'M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4Z' }
+    ],
+    activeTab: detailTab.value,
+    onBack: closeJourneyDetail,
+    onSelectTab: (id) => { detailTab.value = id as 'overview' | 'stages' | 'guardrails' }
+  }
 })
 
 function clearFilters() {
@@ -1076,8 +1176,52 @@ html[data-theme='dark'] .btn.primary { color: #0f172a; }
   .journey-split { grid-template-columns: minmax(0, 1fr) 336px; }
 }
 .journey-main-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.journey-list { display: grid; gap: 14px; }
-.pager-pin { margin-top: auto; padding: 4px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.journey-list { display: grid; gap: 12px; }
+.journey-coverage-dock {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+.j-dock-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.j-dock-head strong { font-size: 12.5px; font-weight: 660; color: var(--ink-main); }
+.j-dock-head span { font-size: 11.5px; color: var(--ink-sub); }
+.j-cov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .j-cov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.j-cov-tile {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.j-cov-tile:hover { border-color: var(--accent); }
+.j-cov-tile.active { border-color: var(--accent); background: var(--wash); }
+.j-cov-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.j-cov-obj { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.j-cov-obj strong { font-size: 12px; font-weight: 650; color: var(--ink-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.j-cov-cnt { font-size: 11px; font-weight: 620; color: var(--accent); background: var(--wash); padding: 1px 7px; border-radius: 999px; flex: none; }
+.j-cov-tile small { font-size: 11px; color: var(--ink-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pager-pin { padding: 4px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
 .journey-guard-rail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .guard-panel {
   display: flex;
@@ -1121,13 +1265,12 @@ html[data-theme='dark'] .btn.primary { color: #0f172a; }
 .tr-right { color: var(--ink-sub); font-size: 11.5px; flex: none; }
 .modal-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .journey-card {
-  padding: 18px 22px;
+  padding: 13px 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--surface);
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
   display: grid;
-  gap: 13px;
+  gap: 9px;
 }
 .journey-card.focused { border-color: var(--accent); box-shadow: 0 0 0 2px var(--wash); }
 
@@ -1156,6 +1299,45 @@ html[data-theme='dark'] .btn.primary { color: #0f172a; }
 .pill.pub { color: #059669; background: rgba(16, 185, 129, 0.11); border-color: rgba(16, 185, 129, 0.28); }
 html[data-theme='dark'] .pill.pub { color: #34d399; }
 
+.inline-obj {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.inline-obj.link {
+  color: var(--accent);
+  text-decoration: none;
+}
+.inline-obj.link:hover {
+  text-decoration: underline;
+}
+.stage-summary-cell {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mini-act {
+  padding: 1px 7px !important;
+  font-size: 11.5px !important;
+}
+.col-right {
+  text-align: right;
+  white-space: nowrap;
+}
+.row-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.detail-objective {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-main);
+  line-height: 1.55;
+}
 .obj-chip {
   display: inline-flex;
   align-items: center;
@@ -1340,7 +1522,7 @@ html[data-theme='dark'] .terminal-box { color: #34d399; }
   gap: 12px;
 }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 560; min-width: 0; }
+.modal-body label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 560; min-width: 0; }
 .modal-body input:not([type='checkbox']), .modal-body select, .modal-body textarea {
   width: 100%;
   min-width: 0;

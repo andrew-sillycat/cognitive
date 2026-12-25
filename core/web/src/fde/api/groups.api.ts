@@ -1,6 +1,6 @@
 import { cognitiveFetch } from './cognitiveFetch'
 
-export type AssetKind = 'terminology' | 'object_type' | 'logic' | 'link_type' | 'action_type' | 'function'
+export type AssetKind = 'terminology' | 'object_type' | 'logic' | 'link_type' | 'action_type' | 'function' | 'skill'
 export interface AssetRef { kind: AssetKind; id: string; version?: string }
 export interface AssetGroup { id: string; name: string; description: string; owner: string; revision: number; members: AssetRef[]; counts: Partial<Record<AssetKind, number>> }
 export interface GroupChange { name?: string; description?: string; members?: AssetRef[]; revision?: number }

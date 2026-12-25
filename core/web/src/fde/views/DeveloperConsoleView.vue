@@ -1,104 +1,225 @@
 <template>
-  <section class="dev-console-page" aria-label="开发者控制台">
-    <!-- Left Functional Rail -->
-    <aside class="console-rail" aria-label="开发者控制台导航">
-      <div class="rail-brand">
-        <h1>开发者控制台</h1>
-      </div>
-
-      <div class="app-selector-card">
-        <div class="selector-head">
-          <span>CURRENT SDK APP</span>
-          <i v-if="activeApp" class="dot" :class="activeApp.status === 'active' ? 'ok' : 'off'" aria-hidden="true" />
+  <section class="dev-console-page" :class="{ 'in-catalog': !activeApp }" aria-label="开发者控制台">
+    <!-- =================================================================== -->
+    <!-- STATE 1: FULL-WIDTH OSDK & MCP APPLICATIONS CATALOG                 -->
+    <!-- =================================================================== -->
+    <div v-if="!activeApp" class="osdk-catalog-stage oma-page">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>开发者控制台</h1>
+          <code class="oma-mono">
+            {{ catalog?.ontologyDomain || 'njcb_corporate_credit_dd' }}@{{ catalog?.modelVersion || '2.1.0' }}
+          </code>
+          <span class="oma-count-text">共 {{ apps.length }} 个应用</span>
         </div>
-        <template v-if="apps.length">
-          <label class="sr-only" for="osdk-app-select">选择 OSDK 应用</label>
-          <select
-            id="osdk-app-select"
-            class="app-select"
-            :value="activeAppId"
-            aria-label="选择 OSDK 应用"
-            @change="onSelectApp(($event.target as HTMLSelectElement).value)"
-          >
-            <option v-for="app in apps" :key="app.appId" :value="app.appId">
-              {{ app.name }} ({{ app.packageName }})
-            </option>
-          </select>
-          <div v-if="activeApp" class="selected-meta">
-            <code>{{ activeApp.packageName }}</code>
-            <small>{{ activeApp.appId }}</small>
+
+        <div class="oma-tools">
+          <div class="oma-pills" role="tablist" aria-label="应用状态筛选">
+            <button
+              v-for="ft in appFilterTabs"
+              :key="ft.key"
+              type="button"
+              class="oma-pill"
+              :class="{ active: appCatalogFilter === ft.key }"
+              @click="appCatalogFilter = ft.key; appCatalogOffset = 0"
+            >
+              {{ ft.label }} <b>{{ ft.count }}</b>
+            </button>
+          </div>
+
+          <label class="oma-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              v-model.trim="appCatalogQuery"
+              type="search"
+              aria-label="搜索 OSDK 应用"
+              placeholder="搜索应用名称、NPM 包名或 App ID…"
+              @input="appCatalogOffset = 0"
+            />
+          </label>
+
+          <button type="button" class="oma-btn" :disabled="loading" @click="loadWorkspace">刷新</button>
+          <button type="button" class="oma-btn primary" data-testid="create-osdk-app-btn" @click="openCreateModal">
+            ＋ 新建应用
+          </button>
+        </div>
+      </header>
+
+      <p v-if="errorMsg" role="alert" class="banner err catalog-banner">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="banner ok catalog-banner">{{ noticeMsg }}</p>
+
+      <div class="oma-catalog-body">
+        <div v-if="loading && !apps.length" class="oma-empty" role="status">
+          正在读取工作区 OSDK 与 Ontology MCP 应用目录…
+        </div>
+
+        <div v-else-if="!apps.length" class="oma-empty">
+          <strong>当前工作区暂无 OSDK 与 Ontology MCP 应用</strong>
+          <span>按应用最小权限裁剪对象、关系、接口、函数、规则与行动子集，确定性生成强类型 TypeScript SDK、OpenAPI 3.1 契约及零越权 MCP 服务端点。</span>
+          <button type="button" class="oma-btn primary" @click="openCreateModal">＋ 创建第一个 OSDK 应用</button>
+        </div>
+
+        <div v-else-if="!filteredCatalogApps.length" class="oma-empty">
+          <strong>没有匹配筛选条件的 OSDK 应用</strong>
+          <span>可清空搜索词或切换状态筛选查看全部应用。</span>
+        </div>
+
+        <template v-else>
+          <table class="oma-table" aria-label="OSDK 应用目录">
+            <thead>
+              <tr>
+                <th>应用名称 / 业务说明</th>
+                <th>NPM 包名 / App ID</th>
+                <th>授权本体范围</th>
+                <th>Ontology MCP 端点</th>
+                <th>状态与版本</th>
+                <th class="num">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="app in pagedCatalogApps"
+                :key="app.appId"
+                tabindex="0"
+                @click="onSelectApp(app.appId)"
+                @keydown.enter.prevent="onSelectApp(app.appId)"
+              >
+                <td>
+                  <div class="oma-cell-stack">
+                    <strong>{{ app.name }}</strong>
+                    <span class="osdk-desc-line">{{ app.description || '最小权限裁剪本体子集与 MCP 服务契约' }}</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="oma-cell-stack">
+                    <code>{{ app.packageName }}</code>
+                    <small>{{ app.appId }}</small>
+                  </div>
+                </td>
+                <td>
+                  <div class="oma-cell-stack">
+                    <strong>{{ countAppTotalResources(app) }} 项受控契约</strong>
+                    <small>
+                      {{ app.scopedObjectTypes?.length || 0 }} 对象 · {{ app.scopedLinkTypes?.length || 0 }} 关系 ·
+                      {{ (app.scopedFunctions?.length || 0) + (app.scopedActionTypes?.length || 0) }} 函数/行动
+                    </small>
+                  </div>
+                </td>
+                <td>
+                  <span class="oma-badge" :class="app.mcpEnabled ? 'ok' : ''">
+                    {{ app.mcpEnabled ? `已启用 (${app.mcpToolNames?.length || 0} 工具)` : '未启用' }}
+                  </span>
+                </td>
+                <td>
+                  <span class="oma-badge" :class="app.status === 'active' ? 'ok' : 'pending'">
+                    {{ app.status === 'active' ? '已生效' : '已停用' }} · r{{ app.revision }}
+                  </span>
+                </td>
+                <td class="num" @click.stop>
+                  <button type="button" class="oma-link-btn" @click="onSelectApp(app.appId)">
+                    配置应用 →
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="oma-pager-bar">
+            <ListPagination
+              :total="filteredCatalogApps.length"
+              :offset="appCatalogOffset"
+              :limit="appCatalogLimit"
+              label="OSDK 应用目录分页"
+              @update:offset="appCatalogOffset = $event"
+              @update:limit="appCatalogLimit = $event; appCatalogOffset = 0"
+            />
           </div>
         </template>
-        <p v-else class="no-app-hint">当前工作区暂无 OSDK 应用</p>
-        <button type="button" class="btn full-btn" @click="openCreateModal">＋ 新建应用</button>
       </div>
+    </div>
 
-      <nav class="rail-nav" aria-label="控制台功能视图">
-        <button
-          v-for="tab in navTabs"
-          :key="tab.id"
-          type="button"
-          class="rail-item"
-          :class="{ active: activeView === tab.id }"
-          :disabled="!activeApp"
-          @click="switchView(tab.id)"
-        >
-          <span class="rail-label">{{ tab.label }}</span>
-          <span v-if="tab.badge" class="rail-badge" :class="tab.badgeTone">{{ tab.badge }}</span>
-        </button>
-      </nav>
-
-      <footer class="rail-footer">
-        <span>Bound Model:</span>
-        <code>{{ catalog?.ontologyDomain || activeApp?.ontologyDomain || '—' }}@{{ catalog?.modelVersion || '2.1.0' }}</code>
-      </footer>
-    </aside>
-
-    <!-- Right Main Workspace -->
-    <div class="console-workspace">
-      <p v-if="errorMsg" role="alert" class="banner err">
-        <span>{{ errorMsg }}</span>
-        <button v-if="conflictReload" type="button" class="btn sm" @click="reloadActiveApp">重新加载最新修订</button>
-      </p>
-      <div v-if="missingDeps.length" role="alert" class="banner warn">
-        <div class="warn-body">
-          <strong>范围闭包校验未通过（缺少关联依赖）：</strong>
-          <div class="dep-chips">
-            <code v-for="dep in missingDeps" :key="dep">{{ dep }}</code>
-          </div>
+    <!-- =================================================================== -->
+    <!-- STATE 2: SINGLE APP BUILDER & CONFIGURATION WORKBENCH               -->
+    <!-- =================================================================== -->
+    <template v-else>
+      <!-- Left Functional Rail -->
+      <aside class="console-rail" aria-label="开发者控制台导航">
+        <div class="rail-brand">
+          <button
+            type="button"
+            class="oma-btn full-btn back-catalog-btn"
+            data-testid="back-to-osdk-catalog"
+            @click="backToAppCatalog"
+          >
+            ← 应用目录 ({{ apps.length }})
+          </button>
         </div>
-        <button type="button" class="btn sm primary" @click="applyMissingDependencies">一键补齐勾选</button>
-      </div>
-      <p v-if="noticeMsg" role="status" class="banner ok">{{ noticeMsg }}</p>
 
-      <!-- Empty State when 0 Apps -->
-      <div v-if="!loading && !apps.length" class="empty-hero">
-        <div class="empty-box">
-          <div class="empty-head">
-            <div>
-              <h2>创建你的第一个 OSDK 与 Ontology MCP 应用</h2>
-              <p>按应用最小权限裁剪对象、关系、接口、函数、规则与行动子集，确定性生成强类型 TypeScript SDK、OpenAPI 3.1 契约及零越权 Ontology MCP 服务端点。</p>
-            </div>
-            <button type="button" class="btn primary" @click="openCreateModal">＋ 创建第一个 OSDK 应用</button>
+        <div class="app-selector-card">
+          <div class="selector-head">
+            <span>CURRENT SDK APP</span>
+            <i v-if="activeApp" class="dot" :class="activeApp.status === 'active' ? 'ok' : 'off'" aria-hidden="true" />
           </div>
-          <div class="empty-pillars">
-            <div class="pillar-card">
-              <strong>1. 最小权限范围闭包裁剪</strong>
-              <span>勾选应用允许访问的对象、关联与行动子集，自动校验跨对象引用闭包，未授权资源一律拦截返回 403。</span>
+          <template v-if="apps.length">
+            <label class="sr-only" for="osdk-app-select">选择 OSDK 应用</label>
+            <select
+              id="osdk-app-select"
+              class="app-select"
+              :value="activeAppId"
+              aria-label="选择 OSDK 应用"
+              @change="onSelectApp(($event.target as HTMLSelectElement).value)"
+            >
+              <option v-for="app in apps" :key="app.appId" :value="app.appId">
+                {{ app.name }} ({{ app.packageName }})
+              </option>
+            </select>
+            <div v-if="activeApp" class="selected-meta">
+              <code>{{ activeApp.packageName }}</code>
+              <small>{{ activeApp.appId }}</small>
             </div>
-            <div class="pillar-card">
-              <strong>2. 强类型 SDK 与 OpenAPI 3.1</strong>
-              <span>基于生效本体版本纯函数生成字节级确定性 TypeScript 类型声明、REST v2 客户端与标准接口文档。</span>
-            </div>
-            <div class="pillar-card">
-              <strong>3. 应用级 Ontology MCP 服务</strong>
-              <span>一键向 Claude Code、DinTal Claw 或第三方 Agent 暴露受控只读查询与沙箱预演工具集。</span>
-            </div>
-          </div>
+          </template>
+          <button type="button" class="btn full-btn" @click="openCreateModal">＋ 新建应用</button>
         </div>
-      </div>
 
-      <template v-else-if="activeApp">
+        <nav class="rail-nav" aria-label="控制台功能视图">
+          <button
+            v-for="tab in navTabs"
+            :key="tab.id"
+            type="button"
+            class="rail-item"
+            :class="{ active: activeView === tab.id }"
+            :disabled="!activeApp"
+            @click="switchView(tab.id)"
+          >
+            <span class="rail-label">{{ tab.label }}</span>
+            <span v-if="tab.badge" class="rail-badge" :class="tab.badgeTone">{{ tab.badge }}</span>
+          </button>
+        </nav>
+
+        <footer class="rail-footer">
+          <span>Bound Model:</span>
+          <code>{{ catalog?.ontologyDomain || activeApp?.ontologyDomain || '—' }}@{{ catalog?.modelVersion || '2.1.0' }}</code>
+        </footer>
+      </aside>
+
+      <!-- Right Main Workspace -->
+      <div class="console-workspace">
+        <p v-if="errorMsg" role="alert" class="banner err">
+          <span>{{ errorMsg }}</span>
+          <button v-if="conflictReload" type="button" class="btn sm" @click="reloadActiveApp">重新加载最新修订</button>
+        </p>
+        <div v-if="missingDeps.length" role="alert" class="banner warn">
+          <div class="warn-body">
+            <strong>范围闭包校验未通过（缺少关联依赖）：</strong>
+            <div class="dep-chips">
+              <code v-for="dep in missingDeps" :key="dep">{{ dep }}</code>
+            </div>
+          </div>
+          <button type="button" class="btn sm primary" @click="applyMissingDependencies">一键补齐勾选</button>
+        </div>
+        <p v-if="noticeMsg" role="status" class="banner ok">{{ noticeMsg }}</p>
+
+        <template v-if="activeApp">
         <!-- Application Hero Header Card -->
         <header class="hero-card">
           <div class="hero-top">
@@ -766,6 +887,7 @@
         </div>
       </template>
     </div>
+    </template>
 
     <!-- Create OSDK Application Modal -->
     <div v-if="showCreateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="新建 OSDK 应用">
@@ -844,6 +966,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
+import ListPagination from '../components/ListPagination.vue'
 import {
   createOSDKApp,
   fetchOSDKCatalog,
@@ -889,6 +1012,44 @@ const catalog = ref<OSDKCatalog | null>(null)
 const apps = ref<OSDKApplication[]>([])
 const activeAppId = ref('')
 const activeView = ref<ConsoleViewId>('scope')
+
+const appCatalogQuery = ref('')
+const appCatalogFilter = ref<'all' | 'active' | 'mcp' | 'disabled'>('all')
+const appCatalogOffset = ref(0)
+const appCatalogLimit = ref(20)
+
+const appFilterTabs = computed(() => [
+  { key: 'all' as const, label: '全部', count: apps.value.length },
+  { key: 'active' as const, label: '已生效', count: apps.value.filter(a => a.status === 'active').length },
+  { key: 'mcp' as const, label: 'MCP 已启用', count: apps.value.filter(a => a.mcpEnabled).length },
+  { key: 'disabled' as const, label: '已停用', count: apps.value.filter(a => a.status !== 'active').length },
+])
+
+const filteredCatalogApps = computed(() => {
+  const q = appCatalogQuery.value.toLowerCase()
+  return apps.value.filter(a => {
+    if (appCatalogFilter.value === 'active' && a.status !== 'active') return false
+    if (appCatalogFilter.value === 'mcp' && !a.mcpEnabled) return false
+    if (appCatalogFilter.value === 'disabled' && a.status === 'active') return false
+    if (!q) return true
+    return `${a.name} ${a.packageName} ${a.appId} ${a.description || ''}`.toLowerCase().includes(q)
+  })
+})
+
+const pagedCatalogApps = computed(() =>
+  filteredCatalogApps.value.slice(appCatalogOffset.value, appCatalogOffset.value + appCatalogLimit.value),
+)
+
+function countAppTotalResources(app: OSDKApplication): number {
+  return (
+    (app.scopedObjectTypes?.length || 0) +
+    (app.scopedLinkTypes?.length || 0) +
+    (app.scopedInterfaces?.length || 0) +
+    (app.scopedActionTypes?.length || 0) +
+    (app.scopedFunctions?.length || 0) +
+    (app.scopedRules?.length || 0)
+  )
+}
 
 const docsArtifact = ref<OSDKDocsArtifact | null>(null)
 const tsArtifact = ref<OSDKTypeScriptArtifact | null>(null)
@@ -1445,7 +1606,7 @@ async function loadWorkspace(): Promise<void> {
     apps.value = appsRes.apps || []
 
     const queryApp = String(route.query.app || '')
-    const target = apps.value.find(a => a.appId === queryApp) || apps.value[0] || null
+    const target = queryApp ? apps.value.find(a => a.appId === queryApp) || null : null
     activeAppId.value = target?.appId || ''
     resetDraftFromApp()
 
@@ -1496,7 +1657,25 @@ async function loadArtifacts(signal?: AbortSignal, seq = detailSeq): Promise<voi
   }
 }
 
+async function backToAppCatalog(): Promise<void> {
+  if (isDirty.value && !window.confirm('当前应用有未保存的范围修改，确认放弃修改并返回应用目录？')) {
+    return
+  }
+  detailAbort?.abort()
+  activeAppId.value = ''
+  clearAppScopedState()
+  errorMsg.value = ''
+  noticeMsg.value = ''
+  const q = { ...route.query }
+  delete q.app
+  await router.push({ query: q })
+}
+
 async function onSelectApp(nextAppId: string): Promise<void> {
+  if (!nextAppId) {
+    await backToAppCatalog()
+    return
+  }
   if (nextAppId === activeAppId.value) return
   if (isDirty.value && !window.confirm('当前应用有未保存的范围修改，确认放弃修改并切换应用？')) {
     return
@@ -1512,7 +1691,7 @@ async function onSelectApp(nextAppId: string): Promise<void> {
   noticeMsg.value = ''
   resetDraftFromApp()
 
-  await router.replace({ query: { ...route.query, app: nextAppId } })
+  await router.push({ query: { ...route.query, app: nextAppId } })
   await loadActiveAppResources(nextAppId, controller.signal, seq)
 }
 
@@ -1876,6 +2055,19 @@ onBeforeRouteUpdate((to, from) => {
 })
 
 watch(
+  () => route.query.app,
+  nextApp => {
+    const queryApp = typeof nextApp === 'string' ? nextApp : ''
+    if (!queryApp && activeAppId.value) {
+      activeAppId.value = ''
+      clearAppScopedState()
+    } else if (queryApp && queryApp !== activeAppId.value && apps.value.some(a => a.appId === queryApp)) {
+      void onSelectApp(queryApp)
+    }
+  }
+)
+
+watch(
   () => [route.query.scope, route.query.workspace_id],
   () => {
     void loadWorkspace()
@@ -1899,6 +2091,30 @@ onBeforeUnmount(() => {
   background: var(--paper, #f4f6fb);
   color: var(--ink, #111827);
   box-sizing: border-box;
+}
+
+.dev-console-page.in-catalog {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--om-surface, #ffffff);
+}
+
+.osdk-catalog-stage {
+  min-height: var(--app-content-height, calc(100dvh - 54px));
+}
+
+.catalog-banner {
+  margin: 12px 20px 0;
+}
+
+.osdk-desc-line {
+  font-size: 12px;
+  color: var(--om-sub, #64748b);
+  max-width: 360px;
+}
+
+.back-catalog-btn {
+  justify-content: flex-start !important;
+  font-weight: 620 !important;
 }
 
 .sr-only {

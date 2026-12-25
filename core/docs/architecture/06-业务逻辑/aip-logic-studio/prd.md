@@ -14,7 +14,7 @@ parent: ../README.md
 1. **入口与左栏彻底统一（零前端模拟、零 `localStorage` 影子目录）**：函数列表与编辑器完全读写后端真实数据库（`GET/POST/PATCH/DELETE /api/cognitive/functions`），新建 `AIP Logic` 函数即时落库草稿，任何未发布草稿及服务端运行记录（`GET/DELETE /api/cognitive/functions/{id}/runs`）均支持真实删除，同时严格保护已发布不可变版本（删除返回 `409 Conflict`）。
 2. **数据驱动通用动态块画布 + 全量可删可改 + 服务端逐块 Debugger**：包括 `guarantee_review` 在内的全部 `AIP Logic` 函数共用唯一服务端多块引擎，支持自由新增、编辑、排序与删除任意 `Inputs`（支持 0 入参无参函数）、计算块（`object_query`、`ontology_query`、`call_function`、`expression`、`conditional`、`loop`、`use_llm`、`decision_rule`）、`Output` 返回字段、过滤条件及持久化单元测试；`/api/cognitive/functions/test` 返回服务端真实逐块 `BlockStepTrace` 并支持 `max_steps` 断点暂停。
 3. **持久化单元测试门禁 + 一键 `Publish` 即 Function API**：单元测试随函数版本持久化落库，服务端 `POST /api/cognitive/functions/{id}/publish` 在冻结版本前强制全量跑通 `RunUnitTestSuite`（任一未过即 `422` 阻断），通过后自动授权接入 **`Ontology Function API`**（`/api/osdk/v2/ontologies/{domain}/queries/{id}/execute`）与 **`Ontology MCP 工具`**（`query_{id}`）。
-4. **极简质量兜底与职责边界**：通过最右 `42px` 图标窄条按需切换三行式 `Unit tests` 与画布 `[L]/[R]` 只读历史版本对比（支持一键回退）；`Skill` 仅负责消歧补问、调用绑定版本 Function API 及缺口人话解读，**零公式副本、零账本直写**。本文补充 [AIP Logic 技术架构 v0.4](../../technical/aip-logic.md)。
+4. **智能体技能（Ontology Skill）高密度多维检索目录与在线调用 Function API**：新增服务端持久化技能注册表与执行器（`GET/POST/PATCH/DELETE /api/cognitive/skills`、`POST /api/cognitive/skills/{id}/invoke`、`POST /api/cognitive/skills/{id}/publish`、`GET/DELETE /api/cognitive/skills/{id}/runs`），工作台拆分为「高密度多维分类检索目录（按业务分类、关联本体对象、投放工作台树状分面 + 统一资产分组 `Groups` + 多字段即时检索 + 高密度分页表格）」与「双栏单技能编辑与在线实测台（`?skill_id=...`）」两级视图。`Skill` 仅负责意图触发、基于数据库真实实体的同名/缺参消歧补问、越权改判拒止、按锁定版本号在线调用已发布的 `Function API` 及输出 `propose_only` 候选行动草稿（`actions_executed = 0`），**零公式副本、零账本直写**；技能发布前服务端强制校验所绑定函数必须处于 `published` 冻结态。本文补充 [AIP Logic 技术架构 v0.4](../../technical/aip-logic.md)。
 
 ## 01 · 要解决的事
 

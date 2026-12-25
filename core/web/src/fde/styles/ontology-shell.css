@@ -1,0 +1,526 @@
+/* Palantir Ontology Manager (OMA) & Cognitive Unified Borderless Hairline Shell */
+:is(.in-ontology-shell, .oma-page, .dev-console-page) {
+  --om-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --om-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --om-canvas: #ffffff;
+  --om-surface: #ffffff;
+  --om-surface-2: #f8fafc;
+  --om-hover: #f4f7fb;
+  --om-border: #e5e9f0;
+  --om-border-strong: #d0d7e2;
+  --om-ink: #0f172a;
+  --om-ink-2: #334155;
+  --om-sub: #64748b;
+  --om-faint: #94a3b8;
+  --om-accent: #2563eb;
+  --om-accent-soft: rgba(37, 99, 235, 0.08);
+  --om-wash: #eff6ff;
+  color: var(--om-ink);
+  font-family: var(--om-font);
+}
+
+.in-ontology-shell,
+.oma-page {
+  background: var(--om-canvas) !important;
+}
+
+html[data-theme='dark'] :is(.in-ontology-shell, .oma-page, .dev-console-page) {
+  --om-canvas: #0f172a;
+  --om-surface: #0f172a;
+  --om-surface-2: #162032;
+  --om-hover: #1b273d;
+  --om-border: #253246;
+  --om-border-strong: #334155;
+  --om-ink: #f1f5f9;
+  --om-ink-2: #cbd5e1;
+  --om-sub: #94a3b8;
+  --om-faint: #64748b;
+  --om-accent: #60a5fa;
+  --om-accent-soft: rgba(96, 165, 250, 0.16);
+  --om-wash: rgba(59, 130, 246, 0.16);
+}
+
+/* Full-bleed flat surface on all OMA & Catalog-First views */
+.oma-page,
+.in-ontology-shell :is(
+  .oma-page,
+  .definition-library-page,
+  .studio,
+  .properties,
+  .contracts,
+  .actions-workbench,
+  .rule-logic-page,
+  .functions-page:not(.studio-host),
+  .skills-view-host,
+  .skills-page,
+  .journey-catalog-page,
+  .glossary-page,
+  .groups-page
+) {
+  min-height: var(--app-content-height);
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  background: var(--om-canvas) !important;
+  padding: 0 !important;
+}
+
+/* Standard Palantir OMA Top Bar (Single 52px full-bleed hairline bar) */
+:is(.in-ontology-shell, .oma-page) .oma-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-height: 52px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface);
+  box-sizing: border-box;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
+}
+
+.cognitive-main.in-ontology-shell h1,
+.cognitive-main.in-ontology-shell .oma-title-wrap h2,
+.cognitive-main .oma-page .oma-topbar h1,
+.cognitive-main .oma-page .oma-title-wrap h2 {
+  font-size: 16px !important;
+  font-weight: 660 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--om-ink) !important;
+  margin: 0 !important;
+}
+
+:is(.in-ontology-shell, .oma-page) :is(.oma-count, .oma-count-text) {
+  color: var(--om-sub);
+  font-size: 12.5px;
+  font-weight: 520;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 580;
+  background: var(--om-surface-2);
+  color: var(--om-sub);
+  border: 1px solid var(--om-border);
+  white-space: nowrap;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-badge.ok {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.24);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-badge.pending {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.26);
+}
+
+html[data-theme='dark'] :is(.in-ontology-shell, .oma-page) .oma-badge.ok {
+  color: #34d399;
+}
+
+html[data-theme='dark'] :is(.in-ontology-shell, .oma-page) .oma-badge.pending {
+  color: #fcd34d;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Segmented Filter Pills */
+:is(.in-ontology-shell, .oma-page) .oma-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--om-border);
+  border-radius: 5px;
+  background: var(--om-surface);
+  color: var(--om-sub);
+  font: 550 12px/1 var(--om-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-pill:hover {
+  border-color: var(--om-accent);
+  color: var(--om-ink);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-pill.active {
+  border-color: var(--om-accent);
+  background: var(--om-wash);
+  color: var(--om-accent);
+  font-weight: 640;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-pill b {
+  font-weight: 660;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-select {
+  height: 32px;
+  width: auto;
+  min-width: max-content;
+  padding: 0 10px;
+  border: 1px solid var(--om-border);
+  border-radius: 5px;
+  background-color: var(--om-surface);
+  color: var(--om-ink);
+  font: 500 12.5px/1.3 var(--om-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table-wrap + .pager,
+:is(.in-ontology-shell, .oma-page) .oma-pager-bar {
+  border-top: 0;
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 230px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--om-border);
+  border-radius: 5px;
+  background: var(--om-surface);
+  color: var(--om-sub);
+  box-sizing: border-box;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-search:focus-within {
+  border-color: var(--om-accent);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-search svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  flex: none;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 0 !important;
+  height: 100%;
+  border: 0 !important;
+  outline: 0;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--om-ink);
+  font: 12.5px var(--om-font);
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--om-border);
+  border-radius: 5px;
+  background: var(--om-surface);
+  color: var(--om-ink);
+  font: 560 12.5px/1 var(--om-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn.sm {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn:hover:not(:disabled) {
+  border-color: var(--om-accent);
+  color: var(--om-accent);
+  background: var(--om-wash);
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn.primary {
+  background: var(--om-accent);
+  border-color: var(--om-accent);
+  color: #ffffff;
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn.primary:hover:not(:disabled) {
+  filter: brightness(0.94);
+  color: #ffffff;
+  background: var(--om-accent);
+}
+
+html[data-theme='dark'] :is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn.primary {
+  color: #0f172a;
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn.danger {
+  color: #dc2626;
+}
+
+:is(.in-ontology-shell, .oma-page, .dev-console-page) .oma-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--om-accent);
+  font: 600 12.5px/1 var(--om-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-link-btn:hover {
+  background: var(--om-wash);
+  text-decoration: none;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* Standard Palantir Full-Width Borderless Catalog Table */
+:is(.in-ontology-shell, .oma-page) :is(.oma-table-wrap, .oma-catalog-body) {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--om-surface);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  text-align: left;
+  font-size: 13px;
+  background: var(--om-surface);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table th {
+  height: 36px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface-2);
+  color: var(--om-sub);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table th.num,
+:is(.in-ontology-shell, .oma-page) .oma-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table th:first-child,
+:is(.in-ontology-shell, .oma-page) .oma-table td:first-child {
+  padding-left: 20px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table th:last-child,
+:is(.in-ontology-shell, .oma-page) .oma-table td:last-child {
+  padding-right: 20px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table td {
+  height: 48px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--om-border);
+  vertical-align: middle;
+  color: var(--om-ink);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table tbody tr:hover {
+  background: var(--om-hover);
+}
+
+:is(.in-ontology-shell, .oma-page) :is(.oma-name-cell, .oma-cell-title) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+:is(.in-ontology-shell, .oma-page) :is(.oma-name-stack, .oma-cell-stack) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+:is(.in-ontology-shell, .oma-page) :is(.oma-name-stack, .oma-cell-stack) strong {
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--om-ink);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-table tbody tr:hover :is(.oma-name-stack, .oma-cell-stack) strong {
+  color: var(--om-accent);
+}
+
+:is(.in-ontology-shell, .oma-page) :is(.oma-name-stack, .oma-cell-stack) small {
+  font-size: 11.5px;
+  color: var(--om-sub);
+}
+
+:is(.in-ontology-shell, .oma-page) :is(.oma-name-stack code, .oma-cell-stack code, .oma-mono) {
+  font: 11.5px/1.35 var(--om-mono);
+  color: var(--om-sub);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-chip-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--om-sub);
+  border-bottom: 1px solid var(--om-border);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-empty strong {
+  color: var(--om-ink);
+  font-size: 14px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-empty span {
+  max-width: 560px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* Flat Section Cards for State 2 Builders */
+:is(.in-ontology-shell, .oma-page) .oma-card {
+  border: 1px solid var(--om-border);
+  border-radius: 8px;
+  background: var(--om-surface);
+  overflow: hidden;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-card-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-card-head strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--om-ink);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-card-head span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--om-sub);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-card-body {
+  padding: 16px;
+}
+
+/* Single-Resource Sectioned Detail Body (Clean flat layout, zero heavy card wrappers) */
+:is(.in-ontology-shell, .oma-page) .oma-section-body {
+  padding: 20px 24px;
+  max-width: 1120px;
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  gap: 18px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-kv-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  border-top: 1px solid var(--om-border);
+  border-left: 1px solid var(--om-border);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-kv-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--om-border);
+  border-bottom: 1px solid var(--om-border);
+  display: grid;
+  gap: 4px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-kv-cell > span {
+  font-size: 11.5px;
+  color: var(--om-sub);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-kv-cell > b,
+:is(.in-ontology-shell, .oma-page) .oma-kv-cell > code {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--om-ink);
+}

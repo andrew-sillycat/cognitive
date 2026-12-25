@@ -1,23 +1,86 @@
 <template>
-  <section class="scenes" aria-label="场景视图">
-    <header class="bar">
-      <h1>场景视图</h1>
-      <span v-if="catalog" class="model">
-        {{ catalog.domain }} <code :title="catalog.base">{{ catalog.version }} · {{ catalog.base.slice(0, 8) }}</code>
-      </span>
-      <div class="grow"></div>
-      <button
-        v-if="!recordTarget && catalog?.solution_views?.length"
-        type="button"
-        :aria-expanded="showSolutions"
-        @click="showSolutions = !showSolutions"
-      >
-        方案视图诊断 ({{ catalog.solution_views.length }})
-      </button>
-      <button type="button" :disabled="busy" @click="reload">刷新</button>
-      <button v-if="!recordTarget && catalog?.can_write && !draft" type="button" class="primary" :disabled="busy || !catalog.entities.length" @click="create">
-        ＋ 新建视图
-      </button>
+  <section class="scenes oma-page" aria-label="场景视图">
+    <!-- =================================================================== -->
+    <!-- TOP BAR: ADAPTS TO CATALOG STATE vs BUILDER / PREVIEW STATE         -->
+    <!-- =================================================================== -->
+    <header class="oma-topbar">
+      <div class="oma-title-wrap">
+        <button
+          v-if="!recordTarget && (draft || current)"
+          type="button"
+          class="oma-btn"
+          data-testid="back-to-scene-catalog"
+          @click="backToCatalog"
+        >
+          ← 视图目录 ({{ catalog?.views.length ?? 0 }})
+        </button>
+        <h1>
+          {{
+            draft
+              ? draft.id
+                ? `编辑视图 · ${draft.name || draft.id}`
+                : '新建场景视图'
+              : current
+                ? current.published_name || current.name
+                : '场景视图'
+          }}
+        </h1>
+        <code v-if="catalog" class="oma-mono" :title="catalog.base">
+          {{ catalog.domain }} v{{ catalog.version }}
+        </code>
+        <span v-if="!draft && !current && catalog" class="oma-count-text">
+          共 {{ catalog.views.length }} 项视图
+        </span>
+      </div>
+
+      <div class="oma-tools">
+        <template v-if="!recordTarget && !draft && !current && catalog">
+          <div class="oma-pills" role="tablist" aria-label="视图状态筛选">
+            <button
+              v-for="tab in statusTabs"
+              :key="tab.key"
+              type="button"
+              class="oma-pill"
+              :class="{ active: catalogStatusFilter === tab.key }"
+              @click="catalogStatusFilter = tab.key; catalogOffset = 0"
+            >
+              {{ tab.label }} <b>{{ tab.count }}</b>
+            </button>
+          </div>
+
+          <label class="oma-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              v-model.trim="catalogQuery"
+              type="search"
+              aria-label="搜索场景视图"
+              placeholder="搜索视图名称、主对象或标识…"
+              @input="catalogOffset = 0"
+            />
+          </label>
+        </template>
+
+        <button
+          v-if="!recordTarget && !draft && !current && catalog?.solution_views?.length"
+          type="button"
+          class="oma-btn"
+          :aria-expanded="showSolutions"
+          @click="showSolutions = !showSolutions"
+        >
+          方案视图诊断 ({{ catalog.solution_views.length }})
+        </button>
+        <button type="button" class="oma-btn" :disabled="busy" @click="reload">刷新</button>
+        <button
+          v-if="!recordTarget && catalog?.can_write && !draft && !current"
+          type="button"
+          class="oma-btn primary"
+          data-testid="create-scene-view-btn"
+          :disabled="busy || !catalog.entities.length"
+          @click="create"
+        >
+          ＋ 新建视图
+        </button>
+      </div>
     </header>
 
     <div v-if="error" role="alert" class="notice error">{{ error }}</div>
@@ -57,31 +120,136 @@
       </router-link>
     </section>
 
-    <div v-else-if="catalog" class="split">
-      <aside aria-label="视图目录">
-        <div class="row"><h3>视图目录</h3><small>{{ catalog.views.length }}</small></div>
-        <div class="entries">
-          <button
-            v-for="view in catalog.views"
-            :key="view.id"
-            type="button"
-            class="entry"
-            :aria-pressed="current === view"
-            :disabled="busy"
-            @click="selectView(view)"
-          >
-            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M8 8v9"/>
-            </svg>
-            <span>
-              {{ view.name }}
-              <small>{{ entityName(view.entity) }} · {{ viewStatus(view) }}{{ (view.published_source || view.source) === 'instances' ? ' · 实例' : '' }}</small>
-            </span>
-          </button>
-          <p v-if="!catalog.views.length" class="muted">暂无视图</p>
-        </div>
-      </aside>
+    <!-- =================================================================== -->
+    <!-- STATE 1: FULL-WIDTH SCENE VIEWS CATALOG DIRECTORY                   -->
+    <!-- =================================================================== -->
+    <div v-else-if="catalog && !draft && !current" class="oma-catalog-body">
+      <div v-if="selectionNotice" class="notice" role="status">{{ selectionNotice }}</div>
 
+      <div v-if="!catalog.entities.length" class="oma-empty">
+        <strong>当前本体还没有对象类型</strong>
+        <span>对象类型生效后，可选择其字段与关联创建场景视图。</span>
+      </div>
+
+      <div v-else-if="!filteredCatalogViews.length" class="oma-empty">
+        <strong>{{ catalog.views.length ? '没有匹配筛选条件的场景视图' : '当前工作区暂无场景视图' }}</strong>
+        <span>
+          {{
+            catalog.views.length
+              ? '可清空搜索词或切换状态筛选查看全部视图。'
+              : catalog.can_write
+                ? '点击右上角「＋ 新建视图」选择业务对象、视角字段、体检规则与受控行动。'
+                : '当前没有可查看的场景视图。'
+          }}
+        </span>
+        <button v-if="catalog.can_write && !catalog.views.length" type="button" class="oma-btn primary" @click="create">
+          ＋ 新建第一个场景视图
+        </button>
+      </div>
+
+      <template v-else>
+        <table class="oma-table sv-catalog-table" aria-label="场景视图目录">
+          <thead>
+            <tr>
+              <th>视图名称 / 标识</th>
+              <th>主对象类型</th>
+              <th>视角与字段</th>
+              <th>体检与受控行动</th>
+              <th>记录来源</th>
+              <th>发布状态</th>
+              <th class="num">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="view in pagedCatalogViews"
+              :key="view.id"
+              tabindex="0"
+              @click="openViewFromCatalog(view)"
+              @keydown.enter.prevent="openViewFromCatalog(view)"
+            >
+              <td>
+                <div class="oma-cell-stack">
+                  <strong>{{ view.name }}</strong>
+                  <code>{{ view.id }}</code>
+                </div>
+              </td>
+              <td>
+                <div class="oma-cell-title">
+                  <OntologyBadge :kind="view.entity" resource="object" :size="20" />
+                  <div class="oma-cell-stack">
+                    <strong>{{ entityName(view.entity) }}</strong>
+                    <code>{{ view.entity }}</code>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span>{{ view.perspectives?.length || 1 }} 个视角 · {{ (view.published_fields || view.fields).length }} 项字段</span>
+              </td>
+              <td>
+                <span>{{ view.checks?.length || 0 }} 项体检 · {{ view.actions?.length || 0 }} 项行动</span>
+              </td>
+              <td>
+                <span class="oma-mono">
+                  {{ (view.published_source || view.source) === 'instances' ? '业务实例库' : '合成样例' }}
+                </span>
+              </td>
+              <td>
+                <span class="oma-badge" :class="viewStatus(view) === '已发布' ? 'ok' : 'pending'">
+                  {{ viewStatus(view) }}{{ view.published_revision ? ` · v${view.published_revision}` : ` · r${view.revision}` }}
+                </span>
+              </td>
+              <td class="num" @click.stop>
+                <div class="oma-row-actions">
+                  <router-link
+                    v-if="view.published_revision"
+                    class="oma-link-btn"
+                    :to="{
+                      name: 'CognitiveSceneViewPublished',
+                      params: { viewId: view.id },
+                      query: {
+                        ...workspaceQuery(route.query),
+                        base: catalog.base,
+                        revision: String(view.published_revision),
+                      },
+                    }"
+                  >
+                    独立办案台 ↗
+                  </router-link>
+                  <button
+                    v-if="catalog.can_write"
+                    type="button"
+                    class="oma-btn sm"
+                    @click="openBuilderFromCatalog(view)"
+                  >
+                    编辑
+                  </button>
+                  <button type="button" class="oma-link-btn" @click="openViewFromCatalog(view)">
+                    预览 →
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="oma-pager-bar">
+          <ListPagination
+            :total="filteredCatalogViews.length"
+            :offset="catalogOffset"
+            :limit="catalogLimit"
+            label="场景视图目录分页"
+            @update:offset="catalogOffset = $event"
+            @update:limit="catalogLimit = $event; catalogOffset = 0"
+          />
+        </div>
+      </template>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- STATE 2: FULL-WIDTH BUILDER OR PUBLISHED PREVIEW WORKBENCH          -->
+    <!-- =================================================================== -->
+    <div v-else-if="catalog" class="sv-detail-stage">
       <!-- Builder Mode -->
       <article v-if="draft">
         <form @submit.prevent="change('save')">
@@ -439,9 +607,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
+import ListPagination from '../components/ListPagination.vue'
+import OntologyBadge from '../components/OntologyBadge.vue'
 import ScenePublicationSummary from '../components/ScenePublicationSummary.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
 import { publishedInstanceViews, sceneForRecord } from '../composables/sceneNavigation'
@@ -497,6 +667,35 @@ const activePerspectiveId = ref('')
 const editPerspectiveIdx = ref(0)
 const selectedRelationIdx = ref(0)
 const linkedDrawer = shallowRef<{ title: string; view: SceneView; record: SceneRecord }>()
+
+const catalogQuery = ref('')
+const catalogStatusFilter = ref<'all' | 'published' | 'draft'>('all')
+const catalogOffset = ref(0)
+const catalogLimit = ref(20)
+
+const statusTabs = computed(() => {
+  const all = catalog.value?.views ?? []
+  return [
+    { key: 'all' as const, label: '全部', count: all.length },
+    { key: 'published' as const, label: '已发布', count: all.filter(v => Boolean(v.published_revision)).length },
+    { key: 'draft' as const, label: '草稿 / 待发布', count: all.filter(v => !v.published_revision || v.revision > v.published_revision).length },
+  ]
+})
+
+const filteredCatalogViews = computed(() => {
+  const all = catalog.value?.views ?? []
+  const q = catalogQuery.value.toLowerCase()
+  return all.filter(v => {
+    if (catalogStatusFilter.value === 'published' && !v.published_revision) return false
+    if (catalogStatusFilter.value === 'draft' && v.published_revision && v.revision <= v.published_revision) return false
+    if (!q) return true
+    return `${v.name} ${v.id} ${v.entity} ${entityName(v.entity)}`.toLowerCase().includes(q)
+  })
+})
+
+const pagedCatalogViews = computed(() =>
+  filteredCatalogViews.value.slice(catalogOffset.value, catalogOffset.value + catalogLimit.value),
+)
 
 // Keep the same object selected when comparing published views. Only reuse
 // the identifier when the server still returns it for the new view.
@@ -877,12 +1076,33 @@ function edit(view: SceneView | ViewDraft) {
   original = JSON.stringify(draft.value)
 }
 
+function openViewFromCatalog(view: SceneView) {
+  selectView(view)
+  void router.push({ query: { ...route.query, view: view.id } })
+}
+
+function openBuilderFromCatalog(view: SceneView) {
+  current.value = view
+  edit(view)
+  void router.push({ query: { ...route.query, view: view.id } })
+}
+
+function backToCatalog() {
+  if (!canDiscard()) return
+  draft.value = undefined
+  selectView(undefined)
+  const q = { ...route.query }
+  delete q.view
+  void router.push({ query: q })
+}
+
 function create() {
   if (catalog.value?.can_write) {
+    current.value = undefined
     edit({
       id: '',
       name: '',
-      entity: current.value?.entity ?? catalog.value.entities[0]?.key ?? '',
+      entity: catalog.value.entities[0]?.key ?? '',
       fields: [],
       revision: 0
     })
@@ -890,7 +1110,11 @@ function create() {
 }
 
 function cancel() {
-  selectView(current.value)
+  if (current.value) {
+    selectView(current.value)
+  } else {
+    draft.value = undefined
+  }
 }
 
 function move(index: number, delta: number) {
@@ -966,13 +1190,22 @@ async function sync(command?: Parameters<typeof sceneCatalog>[1]) {
       lastRecord = undefined
       current.value = undefined
       selectionNotice.value = '生效本体已切换，原视图引用已解除'
+    } else if (command?.action === 'delete') {
+      current.value = undefined
+      selectionNotice.value = '视图已删除'
+      const q = { ...route.query }
+      delete q.view
+      void router.replace({ query: q })
     } else if (id && !next) {
       current.value = undefined
-      selectionNotice.value = command?.action === 'delete' ? '视图已删除' : '原视图已不可用'
-    } else if (next) {
+      selectionNotice.value = '原视图已不可用'
+    } else if (next && (command || requestedViewId || current.value)) {
       selectView(next)
-    } else if (!previous && !selectionNotice.value) {
-      selectView(data.views[0])
+      if (command && data.changed_id && route.query.view !== data.changed_id) {
+        void router.replace({ query: { ...route.query, view: data.changed_id } })
+      }
+    } else {
+      current.value = undefined
     }
     if (command) message.success({ save: '已保存草稿', publish: '已发布视图', delete: '已删除视图' }[command.action])
   } catch (e) {
@@ -985,6 +1218,22 @@ async function sync(command?: Parameters<typeof sceneCatalog>[1]) {
     busy.value = false
   }
 }
+
+watch(
+  () => route.query.view,
+  viewParam => {
+    if (!catalog.value || recordTarget.value) return
+    const targetId = typeof viewParam === 'string' ? viewParam : ''
+    if (!targetId) {
+      if (current.value && !draft.value) selectView(undefined)
+      return
+    }
+    if (current.value?.id !== targetId) {
+      const found = catalog.value.views.find(v => v.id === targetId)
+      if (found) selectView(found)
+    }
+  },
+)
 
 onMounted(() => {
   window.addEventListener('cognitive:view-invalidated', invalidateView)
@@ -1079,7 +1328,10 @@ button.danger { border-color:transparent; color:var(--sv-danger) }
   font-size: 12.5px;
   color: var(--sv-body);
 }
-.split { display:grid; grid-template-columns:clamp(210px,24%,262px) minmax(0,1fr); min-height:calc(100vh - 72px) }
+.sv-detail-stage { display: block; min-height: calc(100vh - 54px); }
+.sv-catalog-table { table-layout: auto !important; }
+.sv-catalog-table th:first-child { width: auto; }
+.sv-catalog-table td { height: auto; }
 aside { padding:22px 12px; border-right:1px solid var(--sv-line) }
 aside .row { margin:0 10px 16px }
 .entries { display:flex; flex-direction:column; gap:4px }

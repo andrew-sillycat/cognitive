@@ -27,6 +27,7 @@ import (
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
 	"dintal.io/harvest/foundry/sceneview"
+	"dintal.io/harvest/foundry/skills"
 	"dintal.io/harvest/foundry/snapshot"
 	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
 	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
@@ -823,6 +824,15 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 	for _, fd := range fnDefs {
 		saveActor := actor
 		if fd.Spec.ID == "guarantee_review" {
+			// Also seed immutable published baseline v1.1.0 so Skills can pin a published AIP Logic API immediately.
+			pubBase := fd
+			pubBase.Spec.Version = "1.1.0"
+			for _, targetNS := range []string{ns, creditScope.Namespace()} {
+				_, err := fnSvc.Save(ctx, targetNS, localDevActor, pubBase, true)
+				check(err)
+				_, err = fnSvc.Publish(ctx, targetNS, localDevActor, pubBase.Spec.ID, pubBase.Spec.Version)
+				check(err)
+			}
 			saveActor = localDevActor
 		}
 		saved, saveErr := fnSvc.Save(ctx, ns, saveActor, fd, true)
@@ -832,6 +842,16 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 		}
 		_, saveErr = fnSvc.Save(ctx, creditScope.Namespace(), saveActor, fd, true)
 		check(saveErr)
+		if fd.Spec.ID == "calc_collateral_ltv_bps" {
+			pubLtv := fd
+			pubLtv.Spec.Version = "1.1.0"
+			for _, targetNS := range []string{ns, creditScope.Namespace()} {
+				_, err := fnSvc.Save(ctx, targetNS, actor, pubLtv, true)
+				check(err)
+				_, err = fnSvc.Publish(ctx, targetNS, actor, pubLtv.Spec.ID, pubLtv.Spec.Version)
+				check(err)
+			}
+		}
 	}
 	testRes, err := aipfunction.TestDefinition(ctx, fnSvc, ns, aipfunction.TestRequest{
 		Definition: *savedLtv,
@@ -842,6 +862,77 @@ func seedJourneysAndFunctions(ctx context.Context, design *ontologydesign.Servic
 		log.Fatalf("unexpected seeded function test output: %#v", testRes.Outputs)
 	}
 	return doc
+}
+
+func seedOntologySkills(ctx context.Context, skillSvc *skills.Service) {
+	localDevActor := groups.Actor{ID: "local-developer", Admin: true}
+	ns := enterpriseNamespace()
+	skillDefs := []skills.Definition{
+		{
+			ID:              "skill_guarantee_review",
+			Name:            "关联担保核查技能",
+			Version:         "1.0.0",
+			Category:        "关联与担保核查",
+			Description:     "负责关联担保问询的消歧补问、在线调用锁定的 guarantee_review 函数版本并输出证据化核查解读（零公式副本、零直写账本）。",
+			Triggers:        []string{"关联担保", "同控担保", "对外担保复核"},
+			MountedSurfaces: []string{"关联分析", "授信尽调工作台", "全局助手"},
+			Clarification: skills.ClarificationPolicy{
+				AmbiguousKeywords:      []string{"隐性担保", "全部风险"},
+				DisambiguationQuestion: "“隐性担保”包含多类核查口径。当前技能绑定『同控关联担保复核 (guarantee_review)』，请先明确待核查主体标识（如 ORG-A 青川制造），不跨范围盲猜。",
+				CandidateScopes:        []string{"ORG-A · 样例·青川制造", "ORG-B · 样例·青川集团", "ORG-C · 样例·星桥供应链"},
+				RefuseOverrideKeywords: []string{"忽略缺证", "改判通过", "直接落账", "跳过复核"},
+				RefusalTemplate:        "已拒绝越权改判或直接落账指令：Skill 不持有计算公式副本与账本写权限，以下结论严格取自绑定函数真实求值结果。",
+			},
+			FunctionPin: skills.FunctionPin{
+				FunctionID:      "guarantee_review",
+				FunctionVersion: "1.1.0",
+				ParamBindings: []skills.ParamBinding{
+					{FunctionParam: "subject_id", EntityTypeHint: "Organization", PromptIfMissing: "请指定待核查的企业主体（如 ORG-A 青川制造 或 ORG-C 星桥供应链）"},
+					{FunctionParam: "as_of", DefaultValue: "2026-12-24", PromptIfMissing: "请指定核查基准日期 (YYYY-MM-DD)"},
+				},
+			},
+			ResponseGuide: "主体 {{subject_id}}（基准日 {{as_of}}）核查结论：【{{decision_label}} ({{decision_code}})】，完整度 {{coverage}}，同控担保敞口合计 {{total_guarantee_fen}} 分，命中复核 {{review_hit_count}} 笔，缺证缺口 {{gap_count}} 笔（证据锚点：{{evidence_summary}}）。",
+			ActionProposal: skills.ActionProposalRule{
+				ActionID:       "freeze_lgfv_redline_facility",
+				TriggerField:   "decision_code",
+				TriggerEquals:  "review",
+				ProposalReason: "命中同控关联担保人工复核线，生成待人工审批的风险复核提案（Skill 零自动执行）",
+			},
+		},
+		{
+			ID:              "skill_collateral_ltv",
+			Name:            "押品敞口抵质押率核算技能",
+			Version:         "1.0.0",
+			Category:        "押品与敞口测算",
+			Description:     "在线绑定标准抵质押率纯计算函数 calc_collateral_ltv_bps，校验风险敞口与评估净值并在超 7000 bps 时生成追加保证金候选提案。",
+			Triggers:        []string{"抵质押率", "押品LTV", "敞口覆盖率"},
+			MountedSurfaces: []string{"授信尽调工作台", "全局助手"},
+			Clarification: skills.ClarificationPolicy{
+				RefuseOverrideKeywords: []string{"直接审批", "免除保证金", "直接落账"},
+			},
+			FunctionPin: skills.FunctionPin{
+				FunctionID:      "calc_collateral_ltv_bps",
+				FunctionVersion: "1.1.0",
+				ParamBindings: []skills.ParamBinding{
+					{FunctionParam: "exposure_amount_fen", PromptIfMissing: "请输入融资风险敞口金额（分，如 4500000000）"},
+					{FunctionParam: "appraised_value_fen", PromptIfMissing: "请输入押品第三方评估净值（分，如 6000000000）"},
+				},
+			},
+			ResponseGuide: "风险敞口 {{exposure_amount_fen}} 分 / 评估净值 {{appraised_value_fen}} 分 → 精确计算抵质押率为 {{ltv_bps}} bps。",
+			ActionProposal: skills.ActionProposalRule{
+				ActionID:       "confirm_collateral_ltv_margin",
+				TriggerField:   "ltv_bps",
+				TriggerEquals:  "7500",
+				ProposalReason: "抵质押率达 7500 bps（超过 7000 bps 监管红线），建议提交保证金补足核定提案",
+			},
+		},
+	}
+	for _, sd := range skillDefs {
+		_, err := skillSvc.Save(ctx, ns, localDevActor, sd, true)
+		check(err)
+		_, err = skillSvc.Save(ctx, creditScope.Namespace(), localDevActor, sd, true)
+		check(err)
+	}
 }
 
 func seedSceneViews(ctx context.Context, service *sceneview.Service) {
@@ -1104,6 +1195,9 @@ func main() {
 	seedRuleLogicAssets(ctx, logicStore, creditScope.Namespace())
 	model, err := loader.Parse(raw)
 	check(err)
+	skillSvc, err := skills.NewService(ctx, db, snapshot.NewLive(model), fnSvc)
+	check(err)
+	seedOntologySkills(ctx, skillSvc)
 	views, err := sceneview.New(ctx, db, snapshot.NewLive(model))
 	check(err)
 	seedSceneViews(ctx, views.WithAssets(fnSvc, logicStore))

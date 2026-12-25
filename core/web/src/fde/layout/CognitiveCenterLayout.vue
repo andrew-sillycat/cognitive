@@ -70,7 +70,7 @@
       </div>
     </header>
 
-    <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling }" :inert="copilotModal">
+    <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling, 'in-ontology-shell': inOntology }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
         <router-view :key="viewKey" />
       </n-config-provider>
@@ -91,6 +91,7 @@ import CognitiveNav from '../components/CognitiveNav.vue'
 import OntologyNav from '../components/OntologyNav.vue'
 import SolutionNav from '../components/SolutionNav.vue'
 import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, resourceCountsKey, type DefinitionCounts, type ResourceCounts } from '../composables/ontologyNavigation'
+import { provideOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { emptySolutionDirectory, solutionDirectoryKey, solutionRoutes } from '../composables/solutionNavigation'
 import { provideExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
@@ -98,6 +99,7 @@ import { provideGraphCopilot } from '../composables/graphCopilot'
 import { provideBlueprintCopilot } from '../composables/blueprintCopilot'
 import GlobalCopilot from '../components/GlobalCopilot.vue'
 import { draftSelectionKey } from '../composables/draftSelection'
+import '../styles/ontology-shell.css'
 
 const route = useRoute()
 provide(draftSelectionKey, shallowRef())
@@ -105,6 +107,7 @@ provideGraphCopilot()
 provideBlueprintCopilot()
 const definitionCounts = shallowRef<DefinitionCounts>()
 provide(definitionCountsKey, definitionCounts)
+provideOntologyDetailNav()
 const solutionDirectory = reactive(emptySolutionDirectory())
 provide(solutionDirectoryKey, solutionDirectory)
 const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
@@ -139,7 +142,7 @@ watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query)
 watch([identityKey, () => JSON.stringify(workspaceQuery(route.query))], () => {
   Object.assign(solutionDirectory, emptySolutionDirectory())
 })
-const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveAiOrchestration', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
+const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
 onMounted(() => {
   if (document.querySelector('link[data-modeling-styles]')) return
   const style = document.createElement('link')
@@ -379,7 +382,7 @@ function syncThemeAttribute(dark: boolean): void {
 .compact-ontology { --ontology-width: 58px; }
 .with-ontology-rail .cognitive-main { margin-left: var(--ontology-width); }
 .has-ontology .cognitive-main :deep(.business-map-page) { height: var(--app-content-height); }
-.has-ontology .cognitive-provider > :deep(:is(.functions-page, .glossary-page, .journey-catalog-page)) {
+.has-ontology .cognitive-provider > :deep(:is(.functions-page, .skills-view-host, .glossary-page, .journey-catalog-page)) {
   min-height: var(--app-content-height);
   box-sizing: border-box;
 }

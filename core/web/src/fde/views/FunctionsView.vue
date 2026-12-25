@@ -9,327 +9,378 @@
       @open-skills-route="openSkillsBoundary"
     />
   </section>
-  <section v-else class="functions-page" aria-label="函数">
-    <!-- Top Hero Governance & Filter Card -->
-    <div class="hero-card">
-      <header class="bar">
-        <div class="title-group">
+
+  <section v-else class="functions-page oma-page" aria-label="函数">
+    <!-- ======================================================================= -->
+    <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS CATALOG TABLE               -->
+    <!-- ======================================================================= -->
+    <template v-if="!inFunctionDetail">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
           <h1>函数</h1>
-          <span class="subtitle-chip">Functions · 业务计算能力与 Function API</span>
-          <span class="status-pill" :class="{ ok: readyCount > 0 }">
-            <i class="status-dot" aria-hidden="true" />
-            {{ allCatalogCount }} 项函数 · {{ readyCount }} 项可在线调用
+          <span class="oma-count">({{ combinedFilteredFunctions.length }})</span>
+          <span class="oma-badge" :class="readyCount > 0 ? 'ok' : 'pending'">
+            {{ readyCount }} 项可求值
           </span>
         </div>
-        <div class="bar-tools">
+
+        <div class="oma-tools">
           <GroupFilter kind="function" />
-          <router-link class="ghost-link" :to="{ name: 'CognitiveOntologySkills', query: context }">智能体技能 ↗</router-link>
-          <router-link class="ghost-link" :to="{ name: 'CognitiveGlossary', query: { ...context, tab: 'compliance' } }">术语贯标 ↗</router-link>
-          <router-link class="ghost-link" :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic' } }">规则逻辑 ↗</router-link>
-          <button type="button" class="btn" :disabled="loading" @click="loadAll">刷新</button>
-          <button type="button" class="btn primary" @click="openCreateModal">＋ 新建函数</button>
-        </div>
-      </header>
 
-      <div class="filter-bar">
-        <div class="mode-pills" role="group" aria-label="按实现方式筛选">
-          <button type="button" :class="{ active: modeFilter === 'all' }" @click="modeFilter = 'all'">
-            全部 <small>{{ allCatalogCount }}</small>
-          </button>
-          <button type="button" :class="{ active: modeFilter === 'aip_logic' }" @click="modeFilter = 'aip_logic'">
-            AIP Logic 复合逻辑 <small>{{ logicItems.length }}</small>
-          </button>
-          <button type="button" :class="{ active: modeFilter === 'calculation' }" @click="modeFilter = 'calculation'">
-            确定性纯计算 Calculation <small>{{ countByMode('calculation') }}</small>
-          </button>
-          <button type="button" :class="{ active: modeFilter === 'ontology_query' }" @click="modeFilter = 'ontology_query'">
-            本体受限查询 Ontology Query <small>{{ countByMode('ontology_query') }}</small>
-          </button>
-        </div>
+          <select v-model="modeFilter" class="oma-select" aria-label="按实现方式筛选">
+            <option value="all">全部实现方式 ({{ allCatalogCount }})</option>
+            <option value="aip_logic">AIP Logic 复合逻辑 ({{ logicItems.length }})</option>
+            <option value="calculation">确定性纯计算 ({{ countByMode('calculation') }})</option>
+            <option value="ontology_query">本体受限查询 ({{ countByMode('ontology_query') }})</option>
+          </select>
 
-        <label class="search">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
-          <input
-            v-model="keyword"
-            type="search"
-            aria-label="搜索函数"
-            placeholder="搜索函数名称、API 标识、标量类型或对象引用…"
-          />
-        </label>
-      </div>
-    </div>
-
-    <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
-    <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
-
-    <div class="workspace-grid">
-      <!-- Left Catalog Rail -->
-      <aside class="catalog-rail" aria-label="函数契约目录">
-        <div v-if="loading && !items.length" class="empty-card">正在读取函数定义目录…</div>
-        <div v-else-if="!filteredItems.length && !filteredLogicItems.length" class="empty-card">
-          <OntologyBadge resource="function" :size="32" />
-          <strong>{{ allCatalogCount ? '没有匹配筛选条件的函数' : '当前工作区尚未定义函数契约' }}</strong>
-          <p>支持通过 AIP Logic 可视化构建复合业务逻辑并发布为 API，或编写无副作用确定性标量表达式。</p>
-          <button type="button" class="btn primary" @click="openCreateModal">＋ 新建第一个函数</button>
-        </div>
-
-        <article
-          v-for="lf in filteredLogicItems"
-          :key="fnKey(lf)"
-          class="fn-card logic-card"
-          :data-fn-id="lf.spec.id"
-        >
-          <div class="fc-top">
-            <span class="mode-tag aip_logic">AIP Logic</span>
-            <span class="status-tag" :class="lf.spec.status === 'published' ? 'ready' : 'pending'">
-              {{ lf.spec.status === 'published' ? '已发布 API' : '草稿' }} · v{{ lf.spec.version }}
-            </span>
-          </div>
-          <button
-            type="button"
-            class="fn-card-open"
-            @click="openLogicFunction(lf.spec.id, lf.spec.version)"
-          >
-            <strong class="fc-name">{{ lf.spec.name }}</strong>
-            <code class="fc-id">{{ lf.spec.id }}</code>
-          </button>
-          <div class="fc-foot">
-            <code class="sig-preview">{{ formatSignatureShort(lf) }}</code>
-            <div class="fc-foot-actions">
-              <button
-                v-if="lf.spec.status !== 'published' && !isSeededBaseline(lf)"
-                type="button"
-                class="card-del-btn"
-                :disabled="saving"
-                :aria-label="`删除草稿 ${lf.spec.id}@${lf.spec.version}`"
-                @click.stop="deleteDraftFunction(lf)"
-              >
-                删除
-              </button>
-              <button
-                type="button"
-                class="open-hint-btn"
-                @click="openLogicFunction(lf.spec.id, lf.spec.version)"
-              >
-                进入编辑器 →
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <button
-          v-for="fn in filteredItems"
-          :key="fnKey(fn)"
-          type="button"
-          class="fn-card"
-          :class="{ active: current && fnKey(current) === fnKey(fn) }"
-          :data-fn-id="fn.spec.id"
-          @click="selectFunction(fn)"
-        >
-          <div class="fc-top">
-            <span class="mode-tag" :class="fn.spec.mode || 'calculation'">
-              {{ fn.spec.mode === 'ontology_query' ? '本体查询 Query' : '纯计算 Calc' }}
-            </span>
-            <span class="status-tag" :class="fn.binding_status === 'ready' ? 'ready' : 'pending'">
-              {{ fn.spec.status === 'published' ? '已发布' : fn.binding_status === 'ready' ? '可执行草稿' : '待绑定执行器' }} · v{{ fn.spec.version }}
-            </span>
-          </div>
-          <strong class="fc-name">{{ fn.spec.name }}</strong>
-          <code class="fc-id">{{ fn.spec.id }}</code>
-          <div class="fc-foot">
-            <code class="sig-preview">{{ formatSignatureShort(fn) }}</code>
-          </div>
-        </button>
-      </aside>
-
-      <!-- Right 3-Stage Function Contract & Live Test Console -->
-      <article v-if="current" class="detail-panel" aria-label="函数契约编辑器">
-        <header class="detail-head">
-          <div class="dh-top">
-            <div class="dh-identity">
-              <h2>{{ current.spec.name }}</h2>
-              <code class="id-chip">{{ current.spec.id }}@{{ current.spec.version }}</code>
-              <span class="mode-tag" :class="current.spec.mode || 'calculation'">
-                {{ current.spec.mode === 'ontology_query' ? 'Ontology Query · 本体受限查询' : 'Calculation · 确定性纯计算' }}
-              </span>
-              <span class="status-tag" :class="current.binding_status === 'ready' && !dirty ? 'ready' : 'pending'">
-                {{ dirty ? '未保存改动' : current.binding_status === 'ready' ? `可执行 · r${current.revision}` : `待绑定 · r${current.revision}` }}
-              </span>
-            </div>
-
-            <div class="dh-actions">
-              <span v-if="isSeededBaseline(current)" class="status-tag pending">
-                预置基线 · {{ current.spec.owner }}
-              </span>
-              <AssetGroups
-                v-if="current.revision > 0"
-                :asset="{ kind: 'function', id: current.spec.id, version: current.spec.version }"
-                @changed="loadAll"
-              />
-              <button
-                v-if="!isSeededBaseline(current) && current.revision > 0 && current.spec.status !== 'published'"
-                type="button"
-                class="btn danger"
-                :disabled="saving"
-                @click="deleteDraftFunction(current)"
-              >
-                删除草稿
-              </button>
-              <button
-                v-if="isSeededBaseline(current)"
-                type="button"
-                class="btn primary"
-                :disabled="saving"
-                @click="forkAsEditableDraft"
-              >
-                {{ saving ? '派生中…' : '派生为我的草稿' }}
-              </button>
-              <button v-else type="button" class="btn primary" :disabled="saving" @click="saveCurrent">
-                {{ saving ? '保存中…' : '保存草稿' }}
-              </button>
-            </div>
-          </div>
-
-          <div class="meta-edit">
-            <label class="inline-field">
-              <span>函数名称</span>
-              <input v-model="current.spec.name" type="text" aria-label="函数名称" @input="markDirty" />
-            </label>
-            <label class="inline-field">
-              <span>业务说明</span>
-              <input v-model="current.spec.description" type="text" aria-label="函数业务说明" placeholder="说明计算口径、量纲约束与消费场景…" @input="markDirty" />
-            </label>
-          </div>
-        </header>
-
-        <!-- Stage 1: I/O Signature & Ontology Read Ceiling -->
-        <section class="stage-section" aria-label="Signature 入参返回值契约">
-          <div class="stage-head">
-            <span class="stage-num">1</span>
-            <strong>Signature &amp; Read Scope · 入参返回值契约与读取上限</strong>
-            <span class="stage-meta">
-              {{ current.spec.deterministic ? 'Deterministic · 无副作用纯函数' : `固定本体版本 v${current.spec.ontology_version || catalogVersion}` }}
-            </span>
-          </div>
-
-          <div class="ports-grid">
-            <div class="port-col">
-              <div class="port-head">
-                <strong>输入参数 Inputs ({{ current.spec.inputs.length }})</strong>
-              </div>
-              <div v-for="(inp, idx) in current.spec.inputs" :key="'in:' + idx" class="port-card">
-                <code>{{ inp.name }}</code>
-                <span v-if="inp.kind === 'object_ref'" class="obj-port" :style="{ '--hue': objectTone(inp.object_type_ref || 'Organization') }">
-                  ObjectRef&lt;{{ inp.object_type_ref }}&gt;
-                </span>
-                <span v-else class="vt-port">
-                  {{ inp.type || 'scalar' }}
-                  <small v-if="inp.term_ref">· {{ inp.term_ref }}</small>
-                </span>
-              </div>
-            </div>
-
-            <div class="port-col">
-              <div class="port-head">
-                <strong>返回值 Output ({{ current.spec.outputs.length }})</strong>
-              </div>
-              <div v-for="(out, idx) in current.spec.outputs" :key="'out:' + idx" class="port-card output">
-                <code>{{ out.name }}</code>
-                <span class="vt-port">
-                  {{ out.type || 'scalar' }}
-                  <small v-if="out.term_ref">· {{ out.term_ref }}</small>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div v-if="current.spec.mode === 'ontology_query' && current.spec.allowed_reads?.length" class="reads-ceiling">
-            <small>显式本体读取白名单 (Allowed Reads Ceiling)：</small>
-            <div v-for="scope in current.spec.allowed_reads" :key="scope.object_type" class="ceiling-row">
-              <span class="host-pill" :style="{ '--hue': objectTone(scope.object_type) }">
-                {{ entityName(scope.object_type) }} <code>{{ scope.object_type }}</code>
-              </span>
-              <code v-for="p in scope.properties || []" :key="p" class="read-prop">.{{ p }}</code>
-              <code v-for="lk in scope.links || []" :key="lk" class="read-link">↔ {{ lk }}</code>
-            </div>
-          </div>
-        </section>
-
-        <!-- Stage 2: Implementation -->
-        <section class="stage-section" aria-label="Implementation 函数实现">
-          <div class="stage-head">
-            <span class="stage-num">2</span>
-            <strong>Implementation · {{ current.implementation.kind === 'expression' ? '受限确定性表达式 (Expression)' : 'Python 类型化签名契约' }}</strong>
-            <code class="stage-meta">{{ current.spec.implementation_ref || current.implementation.kind }}</code>
-          </div>
-
-          <label v-if="current.implementation.kind === 'expression'" class="code-field">
-            <span>求值表达式（支持 + - * / % 比较逻辑及 min / max / abs / round / len / date_diff 白名单函数）</span>
-            <textarea
-              v-model="current.implementation.source"
-              rows="2"
-              class="code-editor"
-              aria-label="函数求值表达式"
-              placeholder="如 round(exposure_amount_fen * 10000 / max(1, appraised_value_fen), 0)"
-              @input="markDirty"
+          <label class="oma-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
+            <input
+              v-model="keyword"
+              type="search"
+              aria-label="搜索函数"
+              placeholder="搜索函数名称、标识或标量类型…"
             />
           </label>
 
-          <div v-else class="python-stub">
-            <pre aria-label="生成的 Python 签名">{{ pythonSignatureStub(current) }}</pre>
-            <textarea
-              v-model="current.implementation.body"
-              rows="4"
-              class="code-editor attached"
-              aria-label="Python 函数体"
-              placeholder="    # 仅允许访问 Allowed Reads 白名单声明的对象属性与关联边"
-              @input="markDirty"
-            />
-          </div>
-        </section>
+          <button type="button" class="oma-btn" :disabled="loading" @click="loadAll">刷新</button>
+          <button type="button" class="oma-btn primary" @click="openCreateModal">＋ 新建函数</button>
+        </div>
+      </header>
 
-        <!-- Stage 3: Live Server Execution Test Console -->
-        <section class="stage-section" aria-label="Live Test Console 服务端求值测试">
-          <div class="stage-head">
-            <span class="stage-num">3</span>
-            <strong>Live Test Console · 服务端确定性求值与标量契约校验</strong>
-            <button
-              type="button"
-              class="btn small primary push-right"
-              :disabled="testing || current.implementation.kind !== 'expression'"
-              @click="runServerTest"
-            >
-              {{ testing ? '求值中…' : '▷ 运行服务端测试' }}
-            </button>
-          </div>
+      <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
 
-          <p v-if="current.implementation.kind !== 'expression'" class="muted">
-            当前函数为 `ontology_query / python` 受限查询契约，查询执行器（Query Runner）尚未绑定运行时容器，平台拒绝伪造模拟输出。
-          </p>
+      <div v-if="loading && !items.length" class="oma-empty">正在读取函数定义目录…</div>
+      <div v-else-if="!combinedFilteredFunctions.length" class="oma-empty">
+        <OntologyBadge resource="function" :size="32" />
+        <strong>{{ allCatalogCount ? '没有匹配筛选条件的函数' : '当前工作区尚未定义函数契约' }}</strong>
+        <span>支持通过 AIP Logic 可视化构建复合业务逻辑并发布为 API，或编写无副作用确定性标量表达式。</span>
+        <button type="button" class="oma-btn primary" @click="openCreateModal">＋ 新建第一个函数</button>
+      </div>
 
-          <template v-else>
-            <div class="test-inputs-grid">
-              <label v-for="inp in current.spec.inputs" :key="inp.name" class="sim-field">
-                <span>输入 <code>{{ inp.name }}</code> ({{ inp.type }})</span>
-                <input v-model="testInputs[inp.name]" type="text" :aria-label="'测试输入 ' + inp.name" />
-              </label>
+      <template v-else>
+        <div class="oma-table-wrap">
+          <table class="oma-table" aria-label="函数定义检索表">
+            <thead>
+              <tr>
+                <th>函数名称</th>
+                <th>实现方式</th>
+                <th>输入 → 输出签名</th>
+                <th>本体读取范围</th>
+                <th>状态与版本</th>
+                <th class="col-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="fn in fnPage.items"
+                :key="fnKey(fn)"
+                :data-fn-id="fn.spec.id"
+                @click="openFunctionRow(fn)"
+              >
+                <td>
+                  <div class="oma-name-cell">
+                    <OntologyBadge :kind="fn.spec.id" resource="function" :size="22" />
+                    <div class="oma-name-stack">
+                      <strong>{{ fn.spec.name }}</strong>
+                      <code>{{ fn.spec.id }}</code>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span
+                    class="mode-tag"
+                    :class="fn.implementation.kind === 'aip_logic' ? 'aip_logic' : (fn.spec.mode || 'calculation')"
+                  >
+                    {{
+                      fn.implementation.kind === 'aip_logic'
+                        ? 'AIP Logic'
+                        : fn.spec.mode === 'ontology_query'
+                          ? '本体查询'
+                          : '纯计算'
+                    }}
+                  </span>
+                </td>
+                <td>
+                  <code class="oma-mono">{{ formatSignatureShort(fn) }}</code>
+                </td>
+                <td>
+                  <div v-if="fn.spec.allowed_reads?.length" class="fn-obj-chips">
+                    <span v-for="scopeItem in fn.spec.allowed_reads.slice(0, 2)" :key="scopeItem.object_type" class="fn-obj-mini">
+                      <OntologyBadge :kind="scopeItem.object_type" :size="14" />
+                      <span>{{ entityName(scopeItem.object_type) }}</span>
+                    </span>
+                  </div>
+                  <span v-else class="muted">纯标量计算</span>
+                </td>
+                <td>
+                  <span
+                    class="oma-badge"
+                    :class="fn.spec.status === 'published' || fn.binding_status === 'ready' ? 'ok' : 'pending'"
+                  >
+                    {{
+                      fn.spec.status === 'published'
+                        ? '已发布 API'
+                        : fn.binding_status === 'ready'
+                          ? '可执行草稿'
+                          : '待绑定执行器'
+                    }} · v{{ fn.spec.version }}
+                  </span>
+                </td>
+                <td class="col-right" @click.stop>
+                  <div class="fc-foot-actions">
+                    <button
+                      v-if="fn.spec.status !== 'published' && !isSeededBaseline(fn)"
+                      type="button"
+                      class="oma-btn danger"
+                      :disabled="saving"
+                      :aria-label="`删除草稿 ${fn.spec.id}@${lfVersion(fn)}`"
+                      @click="deleteDraftFunction(fn)"
+                    >
+                      删除
+                    </button>
+                    <button
+                      type="button"
+                      class="oma-btn"
+                      @click="openFunctionRow(fn)"
+                    >
+                      {{ fn.implementation.kind === 'aip_logic' ? '块编排 →' : '打开 →' }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ListPagination
+          v-bind="fnPage.controls"
+          label="函数目录分页"
+          :page-sizes="[10, 20, 50]"
+          count-suffix="项函数"
+        />
+      </template>
+    </template>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 2: PALANTIR OMA SINGLE-FUNCTION DETAIL (Sectioned via Left Rail)  -->
+    <!-- ======================================================================= -->
+    <template v-else-if="current">
+      <header class="oma-topbar">
+        <div class="oma-title-wrap">
+          <h1>{{ fnDetailTabTitle }}</h1>
+          <code class="oma-mono">{{ current.spec.id }}@{{ current.spec.version }}</code>
+          <span
+            class="mode-tag"
+            :class="current.implementation.kind === 'aip_logic' ? 'aip_logic' : (current.spec.mode || 'calculation')"
+          >
+            {{
+              current.implementation.kind === 'aip_logic'
+                ? 'AIP Logic'
+                : current.spec.mode === 'ontology_query'
+                  ? '本体受限查询'
+                  : '确定性纯计算'
+            }}
+          </span>
+          <span class="oma-badge" :class="current.binding_status === 'ready' && !dirty ? 'ok' : 'pending'">
+            {{
+              current.spec.status === 'published'
+                ? '已发布冻结'
+                : dirty
+                  ? '未保存改动'
+                  : current.binding_status === 'ready'
+                    ? `可执行 · r${current.revision}`
+                    : `待绑定 · r${current.revision}`
+            }}
+          </span>
+        </div>
+
+        <div class="oma-tools">
+          <span v-if="isSeededBaseline(current)" class="oma-badge">
+            预置基线 · {{ current.spec.owner }}
+          </span>
+          <AssetGroups
+            v-if="current.revision > 0"
+            :asset="{ kind: 'function', id: current.spec.id, version: current.spec.version }"
+            @changed="loadAll"
+          />
+          <button
+            v-if="!isSeededBaseline(current) && current.revision > 0 && current.spec.status !== 'published'"
+            type="button"
+            class="oma-btn danger"
+            :disabled="saving"
+            @click="deleteDraftFunction(current)"
+          >
+            删除草稿
+          </button>
+          <button
+            v-if="current.implementation.kind === 'aip_logic'"
+            type="button"
+            class="oma-btn primary"
+            @click="openLogicFunction(current.spec.id, current.spec.version)"
+          >
+            进入 AIP Logic 块编排 →
+          </button>
+          <button
+            v-else-if="isSeededBaseline(current)"
+            type="button"
+            class="oma-btn primary"
+            :disabled="saving"
+            @click="forkAsEditableDraft"
+          >
+            {{ saving ? '派生中…' : '派生为我的草稿' }}
+          </button>
+          <button v-else type="button" class="oma-btn primary" :disabled="saving" @click="saveCurrent">
+            {{ saving ? '保存中…' : '保存草稿' }}
+          </button>
+        </div>
+      </header>
+
+      <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
+      <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
+
+      <!-- Sub-tab 1: 契约签名与读取范围 -->
+      <div v-if="activeDetailTab === 'signature'" class="oma-section-body" aria-label="入参返回值契约">
+        <div v-if="current.implementation.kind !== 'aip_logic'" class="meta-edit">
+          <label class="inline-field">
+            <span>函数名称</span>
+            <input v-model="current.spec.name" type="text" aria-label="函数名称" @input="markDirty" />
+          </label>
+          <label class="inline-field">
+            <span>业务说明</span>
+            <input v-model="current.spec.description" type="text" aria-label="函数业务说明" placeholder="说明计算口径、量纲约束与消费场景…" @input="markDirty" />
+          </label>
+        </div>
+
+        <div class="ports-grid">
+          <div class="port-col">
+            <div class="port-head">
+              <strong>输入参数 ({{ current.spec.inputs.length }})</strong>
             </div>
-
-            <div v-if="testOutput" class="test-result-card" :class="testOutput.ok ? 'ok' : 'err'" data-fn-test-result>
-              <div class="tr-head">
-                <span class="status-tag" :class="testOutput.ok ? 'ready' : 'err'">{{ testOutput.badge }}</span>
-                <code v-if="testOutput.meta">{{ testOutput.meta }}</code>
-              </div>
-              <pre>{{ testOutput.detail }}</pre>
+            <div v-for="(inp, idx) in current.spec.inputs" :key="'in:' + idx" class="port-card">
+              <code>{{ inp.name }}</code>
+              <span v-if="inp.kind === 'object_ref'" class="obj-port" :style="{ '--hue': objectTone(inp.object_type_ref || 'Organization') }">
+                ObjectRef&lt;{{ inp.object_type_ref }}&gt;
+              </span>
+              <span v-else class="vt-port">
+                {{ inp.type || 'scalar' }}
+                <small v-if="inp.term_ref">· {{ inp.term_ref }}</small>
+              </span>
             </div>
-          </template>
-        </section>
-      </article>
-    </div>
+          </div>
 
-    <!-- Create Function Modal -->
-    <dialog v-if="showCreateModal" open class="modal-backdrop" aria-label="新建函数" @click.self="showCreateModal = false">
-      <form class="modal-card" @submit.prevent="confirmCreateFunction">
+          <div class="port-col">
+            <div class="port-head">
+              <strong>返回值 ({{ current.spec.outputs.length }})</strong>
+            </div>
+            <div v-for="(out, idx) in current.spec.outputs" :key="'out:' + idx" class="port-card output">
+              <code>{{ out.name }}</code>
+              <span class="vt-port">
+                {{ out.type || 'scalar' }}
+                <small v-if="out.term_ref">· {{ out.term_ref }}</small>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="current.spec.allowed_reads?.length" class="reads-ceiling">
+          <small>显式本体读取白名单 (Allowed Reads Ceiling)：</small>
+          <div v-for="scopeItem in current.spec.allowed_reads" :key="scopeItem.object_type" class="ceiling-row">
+            <span class="host-pill" :style="{ '--hue': objectTone(scopeItem.object_type) }">
+              {{ entityName(scopeItem.object_type) }} <code>{{ scopeItem.object_type }}</code>
+            </span>
+            <code v-for="p in scopeItem.properties || []" :key="p" class="read-prop">.{{ p }}</code>
+            <code v-for="lk in scopeItem.links || []" :key="lk" class="read-link">↔ {{ lk }}</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab 2: 求值表达式与实现 -->
+      <div v-else-if="activeDetailTab === 'implementation'" class="oma-section-body" aria-label="函数实现逻辑">
+        <div class="stage-head">
+          <strong>{{
+            current.implementation.kind === 'expression'
+              ? '受限确定性表达式'
+              : 'Python 类型化签名契约'
+          }}</strong>
+          <code class="oma-mono">{{ current.spec.implementation_ref || current.implementation.kind }}</code>
+        </div>
+
+        <label v-if="current.implementation.kind === 'expression'" class="code-field">
+          <span>求值表达式（支持 + - * / % 比较逻辑及 min / max / abs / round / len / date_diff 白名单函数）</span>
+          <textarea
+            v-model="current.implementation.source"
+            rows="4"
+            class="code-editor"
+            aria-label="函数求值表达式"
+            placeholder="如 round(exposure_amount_fen * 10000 / max(1, appraised_value_fen), 0)"
+            @input="markDirty"
+          />
+        </label>
+
+        <div v-else class="python-stub">
+          <pre aria-label="生成的 Python 签名">{{ pythonSignatureStub(current) }}</pre>
+          <textarea
+            v-model="current.implementation.body"
+            rows="6"
+            class="code-editor attached"
+            aria-label="Python 函数体"
+            placeholder="    # 仅允许访问 Allowed Reads 白名单声明的对象属性与关联边"
+            @input="markDirty"
+          />
+        </div>
+      </div>
+
+      <!-- Sub-tab 3: 服务端求值测试 -->
+      <div v-else-if="activeDetailTab === 'test'" class="oma-section-body" aria-label="服务端求值测试">
+        <div class="stage-head">
+          <strong>服务端确定性求值校验</strong>
+          <button
+            type="button"
+            class="oma-btn primary push-right"
+            :disabled="testing || current.implementation.kind !== 'expression'"
+            @click="runServerTest"
+          >
+            {{ testing ? '求值中…' : '▷ 运行服务端测试' }}
+          </button>
+        </div>
+
+        <p v-if="current.implementation.kind !== 'expression'" class="muted">
+          当前函数为 `ontology_query / python` 受限查询契约，查询执行器尚未绑定运行时容器，平台拒绝伪造模拟输出。
+        </p>
+
+        <template v-else>
+          <div class="test-inputs-grid">
+            <label v-for="inp in current.spec.inputs" :key="inp.name" class="sim-field">
+              <span>输入 <code>{{ inp.name }}</code> ({{ inp.type }})</span>
+              <input v-model="testInputs[inp.name]" type="text" :aria-label="'测试输入 ' + inp.name" />
+            </label>
+          </div>
+
+          <div v-if="testOutput" class="test-result-card" :class="testOutput.ok ? 'ok' : 'err'" data-fn-test-result>
+            <div class="tr-head">
+              <span class="oma-badge" :class="testOutput.ok ? 'ok' : 'pending'">{{ testOutput.badge }}</span>
+              <code v-if="testOutput.meta">{{ testOutput.meta }}</code>
+            </div>
+            <pre>{{ testOutput.detail }}</pre>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <!-- Create Function Modal (Teleported to body so left sidebar never covers or clips it) -->
+    <Teleport to="body">
+      <div
+        v-if="showCreateModal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-label="新建函数"
+        @click.self="showCreateModal = false"
+      >
+        <form class="modal-card" @submit.prevent="confirmCreateFunction">
         <h3>新建函数 (Function)</h3>
         <p class="muted">先定义业务计算能力，再选择实现方式；发布后统一暴露为可版本化调用的 Function API。</p>
 
@@ -395,14 +446,15 @@
           <code data-generated-fn-id>{{ previewGeneratedFnId }}@1.0.0</code>
         </div>
 
-        <footer class="modal-foot">
-          <button type="button" class="btn" @click="showCreateModal = false">取消</button>
-          <button type="submit" class="btn primary">
-            {{ createForm.implKind === 'aip_logic' ? '创建并进入 AIP Logic 编辑器' : '创建并打开测试台' }}
-          </button>
-        </footer>
-      </form>
-    </dialog>
+          <footer class="modal-foot">
+            <button type="button" class="btn" @click="showCreateModal = false">取消</button>
+            <button type="submit" class="btn primary">
+              {{ createForm.implKind === 'aip_logic' ? '创建并进入 AIP Logic 编辑器' : '创建并打开测试台' }}
+            </button>
+          </footer>
+        </form>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -411,13 +463,16 @@ import { computed, inject, onMounted, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import AssetGroups from '../components/AssetGroups.vue'
 import GroupFilter from '../components/GroupFilter.vue'
-import LogicStudio from '../components/logic-review/LogicStudio.vue'
+import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
+import LogicStudio from '../components/logic-review/LogicStudio.vue'
 import { cognitiveFetch } from '../api/cognitiveFetch'
 import { groupScope } from '../api/groups.api'
 import { objectTone } from '../composables/objectTone'
+import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
 import { resourceCountsKey } from '../composables/ontologyNavigation'
 import { builtinFunctionScalarTypes } from '../composables/typeCompatibility'
+import { useLocalList } from '../composables/useLocalList'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
 interface FunctionPort {
@@ -496,6 +551,7 @@ function setStudioMode(open: boolean, fnId?: string, fnVersion?: string) {
     else delete nextQuery.version
   } else {
     delete nextQuery.studio
+    delete nextQuery.function_id
     delete nextQuery.version
   }
   void router.replace({ query: nextQuery })
@@ -533,6 +589,89 @@ const noticeMsg = ref('')
 
 const modeFilter = ref<'all' | 'aip_logic' | 'calculation' | 'ontology_query'>('all')
 const keyword = ref('')
+
+type FnDetailTab = 'signature' | 'implementation' | 'test'
+const activeDetailTab = ref<FnDetailTab>('signature')
+const inFunctionDetail = computed(() => !inAipLogicStudio.value && Boolean(route.query.function_id) && Boolean(current.value))
+
+const fnDetailTabTitle = computed(() => {
+  switch (activeDetailTab.value) {
+    case 'signature': return '契约签名与读取范围'
+    case 'implementation': return '求值表达式与实现'
+    case 'test': return '服务端求值测试'
+  }
+})
+
+function backToFunctionCatalog() {
+  if (dirty.value && !window.confirm('当前函数有未保存修改，确定放弃修改并返回目录？')) return
+  dirty.value = false
+  const nextQuery: Record<string, any> = { ...route.query }
+  delete nextQuery.studio
+  delete nextQuery.function_id
+  delete nextQuery.version
+  void router.replace({ query: nextQuery })
+}
+
+function openFunctionRow(fn: FunctionDefinition) {
+  if (fn.implementation.kind === 'aip_logic') {
+    openLogicFunction(fn.spec.id, fn.spec.version)
+    return
+  }
+  selectFunction(fn)
+  activeDetailTab.value = 'signature'
+  void router.replace({
+    query: {
+      ...route.query,
+      function_id: fn.spec.id,
+      version: fn.spec.version,
+    },
+  })
+}
+
+useOntologyDetailNav(() => {
+  if (inAipLogicStudio.value) {
+    return {
+      backLabel: '返回函数',
+      title: activeStudioFn.value.name,
+      subtitle: activeStudioFn.value.id,
+      badgeKind: activeStudioFn.value.id,
+      badgeResource: 'function',
+      statusLabel: 'AIP Logic',
+      statusTone: 'ok',
+      tabs: [
+        { id: 'studio', label: '块编排与测试发布', icon: 'M4 7h16M7 12h10M10 17h4' },
+      ],
+      activeTab: 'studio',
+      onBack: exitStudioAndReload,
+      onSelectTab: () => {},
+    }
+  }
+  if (!inFunctionDetail.value || !current.value) return null
+  const fn = current.value
+  return {
+    backLabel: '返回函数',
+    title: fn.spec.name,
+    subtitle: `${fn.spec.id}@${fn.spec.version}`,
+    badgeKind: fn.spec.id,
+    badgeResource: 'function',
+    statusLabel: fn.spec.status === 'published'
+      ? '已发布 API'
+      : dirty.value
+        ? '未保存'
+        : `草稿 r${fn.revision}`,
+    statusTone: fn.binding_status === 'ready' && !dirty.value ? 'ok' : 'pending',
+    tabs: [
+      { id: 'signature', label: '契约签名与读取范围', count: fn.spec.inputs.length + fn.spec.outputs.length, icon: 'M4 6h16M4 12h16M4 18h10' },
+      { id: 'implementation', label: '求值表达式与实现', icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6' },
+      { id: 'test', label: '服务端求值测试', icon: 'M5 3l14 9-14 9V3z' },
+    ],
+    activeTab: activeDetailTab.value,
+    onBack: backToFunctionCatalog,
+    onSelectTab: (tabId: string) => {
+      activeDetailTab.value = tabId as FnDetailTab
+    },
+  }
+})
 
 const testInputs = reactive<Record<string, string>>({})
 const testOutput = ref<{ ok: boolean; badge: string; meta: string; detail: string } | null>(null)
@@ -619,6 +758,20 @@ const filteredItems = computed(() => {
     return hay.includes(q)
   })
 })
+
+const combinedFilteredFunctions = computed(() => [
+  ...filteredItems.value,
+  ...filteredLogicItems.value
+])
+
+const fnPage = useLocalList(
+  () => combinedFilteredFunctions.value,
+  () => [modeFilter.value, keyword.value, String(route.query.object_type || '')]
+)
+
+function lfVersion(fn: FunctionDefinition): string {
+  return fn.spec.version
+}
 
 const previewGeneratedFnId = computed(() => {
   const prefix = createForm.implKind === 'aip_logic' ? 'logic' : 'calc'
@@ -726,7 +879,13 @@ async function loadAll() {
       resourceCounts.functions = list.length
 
       const requestedId = String(route.query.function_id || current.value?.spec.id || '')
-      const target = scalarList.find(f => f.spec.id === requestedId) || scalarList[0] || null
+      const requestedVer = String(route.query.version || '')
+      const target =
+        (requestedVer ? list.find(f => f.spec.id === requestedId && f.spec.version === requestedVer) : null) ||
+        scalarList.find(f => f.spec.id === requestedId) ||
+        list.find(f => f.spec.id === requestedId) ||
+        scalarList[0] ||
+        null
       current.value = target ? JSON.parse(JSON.stringify(target)) : null
       dirty.value = false
       if (current.value) hydrateTestDefaults(current.value)
@@ -804,6 +963,12 @@ async function deleteDraftFunction(fn: FunctionDefinition) {
       current.value = nextScalar ? JSON.parse(JSON.stringify(nextScalar)) : null
       dirty.value = false
       if (current.value) hydrateTestDefaults(current.value)
+    }
+    if (String(route.query.function_id || '') === fn.spec.id) {
+      const nextQuery: Record<string, any> = { ...route.query }
+      delete nextQuery.function_id
+      delete nextQuery.version
+      void router.replace({ query: nextQuery })
     }
     noticeMsg.value = `已从数据库删除函数草稿 ${fn.spec.id}@${fn.spec.version}`
   } catch (e) {
@@ -975,8 +1140,18 @@ async function confirmCreateFunction() {
   showCreateModal.value = false
   current.value = created
   dirty.value = true
+  activeDetailTab.value = 'test'
   hydrateTestDefaults(created)
-  void saveCurrent()
+  await saveCurrent()
+  if (current.value) {
+    void router.replace({
+      query: {
+        ...route.query,
+        function_id: current.value.spec.id,
+        version: current.value.spec.version,
+      },
+    })
+  }
 }
 
 onBeforeRouteLeave(() => !dirty.value || window.confirm('当前函数契约有未保存的修改，确定放弃修改并离开？'))
@@ -1137,26 +1312,250 @@ html[data-theme='dark'] .status-pill.ok { color: #34d399; }
 }
 
 .banner {
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  margin: 0;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
   background: var(--surface);
   font-size: 12.5px;
 }
 .banner.err { color: #b91c1c; border-color: rgba(239, 68, 68, 0.35); }
 .banner.info { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); }
 
-/* Master-Detail Workspace */
+/* One-Screen Balanced Workspace (No vertical overflow, no artificial filler voids) */
 .workspace-grid {
-  margin-top: 14px;
-  flex: 1;
+  margin-top: 12px;
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  align-items: stretch;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.16fr) minmax(390px, 0.96fr);
+  align-items: start;
+  gap: 12px;
 }
-.catalog-rail { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+@media (max-width: 1120px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fn-left-col {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.catalog-table-panel,
+.fn-eval-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.fn-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.fn-table-scroll {
+  width: 100%;
+  max-height: 290px;
+  overflow: auto;
+}
+
+.fn-catalog-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12.5px;
+}
+
+.fn-catalog-table th {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-size: 11.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.fn-catalog-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.fn-table-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.fn-table-row:hover {
+  background: var(--surface-2);
+}
+
+.fn-table-row.active {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.fn-cell-id {
+  display: grid;
+  gap: 2px;
+}
+
+.fn-obj-chips {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.fn-obj-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.col-right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fn-coverage-dock {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+  display: grid;
+  gap: 10px;
+}
+
+.fn-dock-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.fn-dock-head strong {
+  font-size: 12.5px;
+  font-weight: 660;
+  color: var(--ink-main);
+}
+
+.fn-dock-head span {
+  font-size: 11.5px;
+  color: var(--ink-sub);
+}
+
+.fn-cov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .fn-cov-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fn-cov-tile {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.fct-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fct-obj {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fct-obj strong {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fct-cnt {
+  font-size: 11px;
+  font-weight: 620;
+  color: var(--accent);
+  background: var(--wash);
+  padding: 1px 7px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.fn-cov-tile small {
+  font-size: 11px;
+  color: var(--ink-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fn-pager-pin {
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.aip-desc-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.aip-inspector-box {
+  display: grid;
+  gap: 7px;
+}
+
+.aip-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.aip-kv-row span {
+  color: var(--ink-sub);
+}
+
 .detail-panel { display: flex; flex-direction: column; }
 .stage-section:last-child { flex: 1; align-content: start; }
 .empty-card {
@@ -1313,10 +1712,10 @@ html[data-theme='dark'] .status-tag.pending { color: #fcd34d; }
   overflow: hidden;
 }
 .detail-head {
-  padding: 18px 22px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--border);
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .dh-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; }
 .dh-identity, .dh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
@@ -1344,10 +1743,10 @@ html[data-theme='dark'] .status-tag.pending { color: #fcd34d; }
 }
 
 .stage-section {
-  padding: 16px 22px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--border);
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .stage-section:last-child { border-bottom: 0; }
 .stage-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
@@ -1480,19 +1879,32 @@ html[data-theme='dark'] .python-stub pre { color: #c4b5fd; }
 .test-result-card pre { color: var(--ink-main); white-space: pre-wrap; overflow-wrap: anywhere; }
 .muted { color: var(--ink-sub); font-size: 12px; }
 
-/* Create Modal */
+/* Create Modal (Teleported to body with self-contained theme tokens) */
 .modal-backdrop {
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --ink-main: #182234;
+  --ink-sub: #5a697e;
+  --border: #dfe5ef;
+  --accent: #225bda;
+  --wash: color-mix(in srgb, var(--accent) 10%, var(--surface));
   position: fixed;
   inset: 0;
-  z-index: 60;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 16px;
-  border: 0;
-  background: rgba(15, 23, 42, 0.45);
+  z-index: 2400;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.48);
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+}
+:global(html[data-theme='dark']) .modal-backdrop {
+  --surface: #1b2433;
+  --surface-2: #151d2a;
+  --ink-main: #e6edf6;
+  --ink-sub: #9fb0c6;
+  --border: #313e52;
+  --accent: #7daeff;
 }
 .modal-card {
   width: min(560px, 100%);
