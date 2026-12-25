@@ -4,10 +4,11 @@ import (
 	"context"
 	"errors"
 	"path/filepath"
+	"slices"
 	"testing"
 
+	"dintal.io/harvest/aip/dshcompiler"
 	aipfunction "dintal.io/harvest/aip/function"
-	"dintal.io/harvest/aip/harness"
 	"dintal.io/harvest/aip/skillplaybook"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/groups"
@@ -17,10 +18,10 @@ import (
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlite"
 )
 
-func setupHarnessPlaybookFixture(t *testing.T) (*skills.Service, string, skills.Definition) {
+func setupDSHPlaybookFixture(t *testing.T) (*skills.Service, string, skills.Definition) {
 	t.Helper()
 	ctx := t.Context()
-	db, err := sqlite.Open(ctx, filepath.Join(t.TempDir(), "playbook_harness.db"))
+	db, err := sqlite.Open(ctx, filepath.Join(t.TempDir(), "playbook_dsh.db"))
 	if err != nil {
 		t.Fatalf("sqlite.Open failed: %v", err)
 	}
@@ -41,7 +42,7 @@ func setupHarnessPlaybookFixture(t *testing.T) (*skills.Service, string, skills.
 		t.Fatalf("skills.NewService failed: %v", err)
 	}
 
-	ns := "project:ws-harness"
+	ns := "project:ws-dsh"
 	actor := groups.Actor{ID: "tester", Admin: true}
 	fnDef := functions.Definition{
 		Spec: schema.FunctionSpec{
@@ -95,27 +96,24 @@ func setupHarnessPlaybookFixture(t *testing.T) (*skills.Service, string, skills.
 	return skillSvc, ns, *savedSkill
 }
 
-func TestInvokePlaybookEnforcesHarnessSurfaceAcrossClarificationAndExecution(t *testing.T) {
+func TestInvokePlaybookEmitsCompiledDSHBundleAndZeroWriteReceipt(t *testing.T) {
 	ctx := t.Context()
-	skillSvc, ns, skillDef := setupHarnessPlaybookFixture(t)
+	skillSvc, ns, skillDef := setupDSHPlaybookFixture(t)
 
-	// 1. Missing inputs -> PhaseClarificationRequired narrows visible tools strictly to ["ask_user"]
 	clarifyRes, err := skillplaybook.InvokePlaybook(ctx, skillSvc, ns, skillDef, skillplaybook.PlaybookInvokeRequest{
 		Message: "帮我核查这笔授信的抵质押率",
 	}, aipfunction.EvalScope{})
 	if err != nil {
 		t.Fatalf("InvokePlaybook clarification failed: %v", err)
 	}
-	if clarifyRes.Status != "clarification_required" || clarifyRes.HarnessSurface == nil {
-		t.Fatalf("expected clarification_required with HarnessSurface, got %+v", clarifyRes)
+	if clarifyRes.Status != "clarification_required" || clarifyRes.DSHBundle == nil {
+		t.Fatalf("expected clarification_required with DSHBundle receipt, got %+v", clarifyRes)
 	}
-	if clarifyRes.HarnessSurface.Phase != harness.PhaseClarificationRequired ||
-		len(clarifyRes.HarnessSurface.VisibleTools) != 1 ||
-		clarifyRes.HarnessSurface.VisibleTools[0] != "ask_user" {
-		t.Fatalf("expected visible tools locked to [ask_user], got %+v", clarifyRes.HarnessSurface)
+	if clarifyRes.DSHBundle.TargetRuntime != "@deepseek-ai/dsh" ||
+		!slices.Equal(clarifyRes.DSHBundle.AllowedMCPTools, []string{"query_calc_ltv_bps"}) {
+		t.Fatalf("unexpected DSHBundle receipt: %+v", clarifyRes.DSHBundle)
 	}
 
-	// 2. Complete inputs -> PhaseFirstToolRequired locks to ["function://calc_ltv_bps@1.0.0"] and TerminalSurface has 0 tools
 	execRes, err := skillplaybook.InvokePlaybook(ctx, skillSvc, ns, skillDef, skillplaybook.PlaybookInvokeRequest{
 		Message: "核查抵质押率",
 		Inputs: map[string]any{
@@ -126,16 +124,8 @@ func TestInvokePlaybookEnforcesHarnessSurfaceAcrossClarificationAndExecution(t *
 	if err != nil {
 		t.Fatalf("InvokePlaybook execution failed: %v", err)
 	}
-	if execRes.Status != "executed" || execRes.HarnessSurface == nil || execRes.TerminalSurface == nil {
-		t.Fatalf("expected executed status with both HarnessSurface and TerminalSurface, got %+v", execRes)
-	}
-	if execRes.HarnessSurface.Phase != harness.PhaseFirstToolRequired ||
-		len(execRes.HarnessSurface.VisibleTools) != 1 ||
-		execRes.HarnessSurface.VisibleTools[0] != "function://calc_ltv_bps@1.0.0" {
-		t.Fatalf("unexpected first-tool surface: %+v", execRes.HarnessSurface)
-	}
-	if execRes.TerminalSurface.Phase != harness.PhaseFinalExplanation || len(execRes.TerminalSurface.VisibleTools) != 0 {
-		t.Fatalf("expected terminal surface to expose 0 tools, got %+v", execRes.TerminalSurface)
+	if execRes.Status != "executed" || execRes.DSHBundle == nil {
+		t.Fatalf("expected executed status with DSHBundle receipt, got %+v", execRes)
 	}
 	if execRes.FunctionOutputs["ltv_bps"] != int64(7500) || execRes.ActionsExecuted != 0 {
 		t.Fatalf("unexpected function output: %+v", execRes.FunctionOutputs)
@@ -144,18 +134,17 @@ func TestInvokePlaybookEnforcesHarnessSurfaceAcrossClarificationAndExecution(t *
 
 func TestInvokePlaybookAbortsOnRevokedScopedContext(t *testing.T) {
 	ctx := t.Context()
-	skillSvc, ns, skillDef := setupHarnessPlaybookFixture(t)
+	skillSvc, ns, skillDef := setupDSHPlaybookFixture(t)
 
-	// Revoke authorization specifically when the pinned Function tool URI is checked
-	scoped, err := harness.NewScopedContextBinding(
-		"tenant-njcb:case-revoked",
+	scoped, err := dshcompiler.NewScopedContextBinding(
+		"case:QC-1",
 		1024,
 		func(_ context.Context, _, _ string) (string, []string, error) {
-			return "rev-1", nil, nil
+			return "rev-1", []string{"ok"}, nil
 		},
 		func(_ context.Context, _, _, _, toolURI string) error {
 			if toolURI == "function://calc_ltv_bps@1.0.0" {
-				return errors.New("case grant revoked before function execution")
+				return errors.New("revoked mid-turn")
 			}
 			return nil
 		},
@@ -164,16 +153,16 @@ func TestInvokePlaybookAbortsOnRevokedScopedContext(t *testing.T) {
 		t.Fatalf("NewScopedContextBinding failed: %v", err)
 	}
 
-	res, invokeErr := skillplaybook.InvokePlaybook(ctx, skillSvc, ns, skillDef, skillplaybook.PlaybookInvokeRequest{
-		SessionID: "sess-revoked",
-		Message:   "核查抵质押率",
+	_, err = skillplaybook.InvokePlaybook(ctx, skillSvc, ns, skillDef, skillplaybook.PlaybookInvokeRequest{
+		SessionID:     "sess-1",
+		Message:       "核查抵质押率",
+		ScopedContext: scoped,
 		Inputs: map[string]any{
 			"exposure_fen":  int64(4500000000),
 			"appraised_fen": int64(6000000000),
 		},
-		ScopedContext: scoped,
 	}, aipfunction.EvalScope{})
-	if !errors.Is(invokeErr, harness.ErrScopedContextRevoked) || res != nil {
-		t.Fatalf("expected ErrScopedContextRevoked and nil result, got res=%+v err=%v", res, invokeErr)
+	if !errors.Is(err, dshcompiler.ErrScopedContextRevoked) {
+		t.Fatalf("expected ErrScopedContextRevoked, got %v", err)
 	}
 }

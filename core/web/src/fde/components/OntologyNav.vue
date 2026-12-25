@@ -42,7 +42,7 @@
           </div>
         </div>
 
-        <nav class="ctx-tabs" aria-label="当前资产子导航">
+        <nav v-if="detailCtx.tabs.length" class="ctx-tabs" aria-label="当前资产子导航">
           <button
             v-for="tab in detailCtx.tabs"
             :key="tab.id"
@@ -60,6 +60,13 @@
             <small v-if="!collapsed && tab.count !== undefined">{{ tab.count }}</small>
           </button>
         </nav>
+
+        <dl v-else-if="!collapsed && detailCtx.summary?.length" class="ctx-summary" aria-label="当前资产契约摘要">
+          <div v-for="row in detailCtx.summary" :key="row.label" class="ctx-summary-row">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        </dl>
       </div>
 
       <!-- Palantir OMA State 1: Global Ontology Resource Categories -->
@@ -308,6 +315,28 @@ dialog.ontology-rail::backdrop { background: rgb(15 23 42 / 36%); }
 .ctx-asset-head.compact {
   justify-content: center;
   padding: 12px 6px;
+}
+.ctx-summary {
+  margin: 0;
+  padding: 10px 14px;
+  display: grid;
+  gap: 10px;
+}
+.ctx-summary-row {
+  display: grid;
+  gap: 2px;
+}
+.ctx-summary-row dt {
+  font-size: 11px;
+  color: var(--nav-sub);
+}
+.ctx-summary-row dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--nav-ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .ctx-asset-meta {
   flex: 1;

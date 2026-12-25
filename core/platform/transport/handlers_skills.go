@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"strings"
 
+	"dintal.io/harvest/aip/dshcompiler"
 	aipfunction "dintal.io/harvest/aip/function"
 	aipskill "dintal.io/harvest/aip/skillplaybook"
 	"dintal.io/harvest/foundry/functions"
@@ -42,7 +43,7 @@ func (s *server) handleSkills(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := strings.TrimPrefix(strings.TrimPrefix(r.URL.Path, "/api/cognitive/skills"), "/")
-	isReadInvoke := r.Method == "POST" && (id == "invoke" || strings.HasSuffix(id, "/invoke"))
+	isReadInvoke := r.Method == "POST" && (id == "invoke" || strings.HasSuffix(id, "/invoke") || strings.HasSuffix(id, "/dsh-bundle"))
 	permission := "factory:read"
 	if r.Method != "GET" && !isReadInvoke {
 		permission = "factory:write"
@@ -157,6 +158,96 @@ func (s *server) handleSkills(w http.ResponseWriter, r *http.Request) {
 				def = loaded
 			}
 			runInvoke(*def, req)
+			return
+		}
+		if subAction == "dsh-bundle" && (r.Method == "GET" || r.Method == "POST") {
+			var def *skills.Definition
+			mcpURL := strings.TrimSpace(r.URL.Query().Get("mcp_url"))
+			appID := strings.TrimSpace(r.URL.Query().Get("app_id"))
+			if r.Method == "POST" && r.ContentLength != 0 {
+				var req struct {
+					Definition     *skills.Definition `json:"definition"`
+					Version        string             `json:"version"`
+					MCPEndpointURL string             `json:"mcp_endpoint_url"`
+					AppID          string             `json:"app_id"`
+				}
+				if err := groupJSON(r, &req); err != nil {
+					http.Error(w, "invalid dsh-bundle JSON", 400)
+					return
+				}
+				if req.MCPEndpointURL != "" {
+					mcpURL = strings.TrimSpace(req.MCPEndpointURL)
+				}
+				if req.AppID != "" {
+					appID = strings.TrimSpace(req.AppID)
+				}
+				if req.Definition != nil {
+					if req.Definition.ID != baseID {
+						http.Error(w, "skill identity mismatch", 400)
+						return
+					}
+					def = req.Definition
+				} else if strings.TrimSpace(req.Version) != "" {
+					loaded, getErr := s.deps.Skills.Get(r.Context(), ns, baseID, strings.TrimSpace(req.Version))
+					if getErr != nil {
+						skillError(w, getErr)
+						return
+					}
+					def = loaded
+				}
+			}
+			if def == nil {
+				ver := strings.TrimSpace(r.URL.Query().Get("version"))
+				var loaded *skills.Definition
+				var getErr error
+				if ver != "" {
+					loaded, getErr = s.deps.Skills.Get(r.Context(), ns, baseID, ver)
+				} else {
+					loaded, getErr = s.deps.Skills.GetLatest(r.Context(), ns, baseID)
+				}
+				if getErr != nil {
+					skillError(w, getErr)
+					return
+				}
+				def = loaded
+			}
+			var boundFn *functions.Definition
+			var valErr error
+			if def.Status == "published" && s.deps.Skills.Functions() != nil {
+				boundFn, valErr = s.deps.Skills.Functions().Get(r.Context(), ns, def.FunctionPin.FunctionID, def.FunctionPin.FunctionVersion)
+			} else {
+				probe := *def
+				probe.Status = "draft"
+				boundFn, valErr = s.deps.Skills.Validate(r.Context(), ns, &probe)
+			}
+			if valErr != nil {
+				skillError(w, valErr)
+				return
+			}
+			domain := s.deps.ModelDomain
+			ontoVer := s.deps.ModelVersion
+			if s.deps.Snapshot != nil && s.deps.Snapshot.CurrentModel() != nil {
+				m := s.deps.Snapshot.CurrentModel()
+				if m.Domain != "" {
+					domain = m.Domain
+				}
+				if m.Version != "" {
+					ontoVer = m.Version
+				}
+			}
+			bundle, compErr := dshcompiler.CompileSkillBundle(dshcompiler.SkillCompileInput{
+				OntologyDomain:  domain,
+				OntologyVersion: ontoVer,
+				MCPEndpointURL:  mcpURL,
+				AppID:           appID,
+				Skill:           *def,
+				BoundFunction:   *boundFn,
+			})
+			if compErr != nil {
+				writeJSONStatus(w, 422, map[string]string{"message": compErr.Error()})
+				return
+			}
+			writeJSON(w, bundle)
 			return
 		}
 		if subAction == "publish" && r.Method == "POST" {

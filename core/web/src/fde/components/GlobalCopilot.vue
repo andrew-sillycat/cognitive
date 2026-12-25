@@ -22,12 +22,12 @@
         <option value="">{{ history.length ? '查看历史对话' : '暂无历史对话' }}</option>
         <option v-for="item in history" :key="item.id" :value="item.id">{{ item.title }}</option>
       </select>
-      <button type="button" :disabled="busy || !currentId" @click="newChat">＋ 新对话</button>
+      <button type="button" :disabled="busy || (!currentId && !blueprintTurns.length && !pageTurns.length)" @click="newChat">＋ 新对话</button>
     </div>
 
     <div ref="timeline" class="timeline" role="log" aria-label="对话记录" aria-live="polite">
       <p v-if="loading" class="note">正在读取我的会话…</p>
-      <div v-else-if="ready && !conversation && !pending && !blueprintTurns.length" class="welcome">
+      <div v-else-if="ready && !conversation && !pending && !blueprintTurns.length && !pageTurns.length" class="welcome">
         <template v-if="blueprint">
           <h3>业务蓝图受控起草与对账诊断</h3>
           <p class="note">助手仅提供制度分拆预览与只读缺口诊断，不自动绑定生产物理表，也不自动发布生效本体。</p>
@@ -43,10 +43,18 @@
           </button>
         </template>
         <template v-else>
-        <h3>想了解哪些本体定义？</h3>
-        <p class="note">可以查询本体概况，也可以引用选中的定义。切换页面后，对话会保留。</p>
-        <button type="button" @click="ask('生效本体有哪些实体和关系？')">生效本体有哪些实体和关系？</button>
-        <button type="button" @click="ask('如何管理本体？')">如何管理本体？</button>
+          <h3>{{ pageProfile.welcomeTitle }}</h3>
+          <p class="note">{{ pageProfile.welcomeNote }}</p>
+          <button
+            v-for="psk in pageProfile.skills"
+            :key="psk.id"
+            type="button"
+            class="page-welcome-skill"
+            @click="triggerPageSkill(psk)"
+          >
+            <strong>{{ psk.label }}</strong>
+            <small>{{ psk.hint }}</small>
+          </button>
         </template>
       </div>
       <article v-for="turn in conversation?.turns" :key="turn.id">
@@ -155,6 +163,29 @@
           </div>
         </section>
       </article>
+      <article v-for="pTurn in pageTurns" :key="pTurn.id" data-copilot-page-turn>
+        <p class="question">{{ pTurn.question }}</p>
+        <section class="report graph-report">
+          <small>{{ pTurn.pageContext }} · {{ pTurn.badge }}</small>
+          <div v-if="pTurn.metrics?.length" class="page-turn-metrics">
+            <div v-for="m in pTurn.metrics" :key="m.label" class="pt-metric">
+              <span>{{ m.label }}</span>
+              <strong>{{ m.value }}</strong>
+            </div>
+          </div>
+          <p class="answer">{{ pTurn.answer }}</p>
+          <div v-if="pTurn.jumps?.length" class="graph-actions">
+            <router-link
+              v-for="(jmp, jIdx) in pTurn.jumps"
+              :key="jIdx"
+              class="page-jump-btn"
+              :to="jmp.to"
+            >
+              {{ jmp.label }}
+            </router-link>
+          </div>
+        </section>
+      </article>
       <article v-if="pending">
         <p class="question">{{ pending.length > 2000 ? pending.slice(0, 120) + '…' : pending }}</p>
         <div class="waiting">
@@ -201,6 +232,21 @@
         <button v-if="selectedSkill" type="button" :disabled="busy" @click="clearSkill">取消选择</button>
         <span v-else>{{ skills.length }} 项技能可用</span>
       </div>
+      <div v-else class="skill-context page-skill-strip" data-copilot-page-context>
+        <span class="page-ctx-name">{{ pageProfile.contextLabel }}</span>
+        <div class="page-skill-pills">
+          <button
+            v-for="psk in pageProfile.skills"
+            :key="psk.id"
+            type="button"
+            :title="psk.hint"
+            :disabled="busy"
+            @click="triggerPageSkill(psk)"
+          >
+            {{ psk.shortLabel }}
+          </button>
+        </div>
+      </div>
       <div class="compose">
         <div v-if="selectedSkill" :key="selectedKey" class="skill-params" :inert="busy">
           <template v-if="selectedSkill.mode === 'paths'">
@@ -218,7 +264,7 @@
           ref="composer"
           v-model="draft"
           aria-label="向全局助手提问"
-          :placeholder="scene ? '核对当前记录的字段和证据…' : selectedSkill?.hint || (skills.length ? '直接问关系，或在下方选择技能…' : '输入问题…')"
+          :placeholder="scene ? '核对当前记录的字段和证据…' : selectedSkill?.hint || (skills.length ? '直接问关系，或在下方选择技能…' : pageProfile.placeholder)"
           :maxlength="longInput || draftTooLong ? undefined : 2000"
           rows="3"
           :readonly="busy"
@@ -261,6 +307,7 @@ import GraphSkillObject from './GraphSkillObject.vue'
 import type { GraphSkill } from '../api/graphReasoning.api'
 import type { GraphPreview } from '../api/copilot.api'
 import { draftSelectionKey } from '../composables/draftSelection'
+import { usePageCopilotProfile, type PageCopilotSkill, type PageSkillJump, type PageSkillMetric } from '../composables/usePageCopilotProfile'
 import { workspaceQuery } from '../composables/workspaceQuery'
 
 const props = defineProps<{ open: boolean; modal: boolean }>()
@@ -322,6 +369,48 @@ const context = computed<CopilotContext | undefined>(() => {
 const draftOnly = computed(() => attached.value && !!context.value?.kind.startsWith('draft_'))
 const graph = useGraphCopilot()
 const blueprint = useBlueprintCopilot()
+const pageProfile = usePageCopilotProfile(route)
+const pageTurns = ref<Array<{
+  id: string
+  pageContext: string
+  question: string
+  badge: string
+  answer: string
+  metrics?: PageSkillMetric[]
+  jumps?: PageSkillJump[]
+}>>([])
+
+async function triggerPageSkill(sk: PageCopilotSkill) {
+  if (busy.value) return
+  if (sk.prompt && !sk.run) {
+    await ask(sk.prompt, attached.value ? context.value : undefined)
+    return
+  }
+  if (!sk.run) return
+  const q = sk.label
+  const ctxLabel = pageProfile.value.contextLabel
+  pending.value = q
+  error.value = ''
+  void scrollToLatest()
+  try {
+    const res = await sk.run()
+    pageTurns.value.push({
+      id: 'pg-' + Date.now(),
+      pageContext: ctxLabel,
+      question: q,
+      badge: res.badge,
+      answer: res.answer,
+      metrics: res.metrics,
+      jumps: res.jumps,
+    })
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : '当前页面技能执行失败，请稍后重试。'
+  } finally {
+    pending.value = ''
+    void scrollToLatest()
+  }
+}
+
 const blueprintTurns = ref<Array<{
   id: string
   question: string
@@ -514,6 +603,7 @@ function newChat() {
   clearSkill()
   live.value = undefined
   blueprintTurns.value = []
+  pageTurns.value = []
   clearScene()
   modelName.value = defaultModel.value
   conversation.value = undefined
@@ -545,6 +635,8 @@ function cancelAnswer() {
 function reset() {
   clearSkill()
   live.value = undefined
+  blueprintTurns.value = []
+  pageTurns.value = []
   clearScene()
   controller.abort()
   controller = new AbortController()
@@ -855,6 +947,76 @@ onBeforeUnmount(() => {
   .welcome { display: grid; gap: 10px; }
   .welcome h3 { margin: 0; font-size: 15px; }
   .welcome button { text-align: left; color: var(--source); }
+  .welcome .page-welcome-skill {
+    display: grid;
+    gap: 3px;
+    padding: 9px 11px;
+  }
+  .welcome .page-welcome-skill strong {
+    font-size: 12.5px;
+    font-weight: 620;
+    color: var(--source);
+  }
+  .welcome .page-welcome-skill small {
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+  .page-skill-strip {
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--line-soft);
+    margin-bottom: 8px;
+  }
+  .page-ctx-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .page-skill-pills {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .page-turn-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 6px;
+    margin: 7px 0 8px;
+  }
+  .pt-metric {
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--line-soft);
+    display: grid;
+    gap: 2px;
+  }
+  .pt-metric span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .pt-metric strong {
+    font-size: 12px;
+    font-weight: 640;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .page-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--source);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .page-jump-btn:hover {
+    border-color: var(--source);
+  }
   article + article { margin-top: 22px; }
   p { margin: 0; white-space: pre-wrap; }
   .question {

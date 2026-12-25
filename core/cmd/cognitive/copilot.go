@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/aip/copilot"
+	"dintal.io/harvest/aip/dshbridge"
 	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/internal/demo/provider"
 )
@@ -82,4 +83,64 @@ func copilotEndpoint(settings provider.CopilotEndpoint, demo bool) (copilot.Mode
 	router := client
 	router.SystemPrompt = copilot.GraphRouterPrompt
 	return copilot.ModelPair{Chat: &client, Scene: &scene, Router: &router, Timeout: time.Duration(settings.TimeoutSeconds) * time.Second, ContextWindow: settings.ContextWindow}, nil
+}
+
+// dshApprovedModels builds validated, non-floating LLM gateway routes for the
+// DeepSeek Harness (@deepseek-ai/dsh) Ontology Agent runtime using the same
+// loopback / explicit private-network security policy as copilotModels.
+func dshApprovedModels(cfg provider.Config, addr, authMode string) []dshbridge.ApprovedModel {
+	demo := authDisabled(authMode)
+	if demo && (!allowLocalBrowserDemo(addr, authMode) || cfg.Copilot == nil || !cfg.Copilot.AllowLocalDemo) {
+		return nil
+	}
+	var endpoints []provider.CopilotEndpoint
+	if cfg.Copilot != nil {
+		endpoints = append([]provider.CopilotEndpoint{cfg.Copilot.CopilotEndpoint}, cfg.Copilot.Alternatives...)
+	} else if cfg.LLM.BaseURL != "" && cfg.LLM.APIKey != "" && cfg.LLM.Model != "" {
+		endpoints = []provider.CopilotEndpoint{{LLMConfig: cfg.LLM}}
+	}
+	var out []dshbridge.ApprovedModel
+	seen := map[string]bool{}
+	for _, ep := range endpoints {
+		modelID := strings.TrimSpace(ep.Model)
+		if dshbridge.IsFloatingModelID(modelID) {
+			continue
+		}
+		if _, err := copilotEndpoint(ep, demo); err != nil {
+			continue
+		}
+		baseURL := strings.TrimRight(strings.TrimSpace(ep.BaseURL), "/")
+		providerID := "cognitive-gateway"
+		switch {
+		case strings.Contains(strings.ToLower(modelID), "pangu") || strings.Contains(baseURL, ":8787"):
+			providerID = "pangu"
+		case strings.Contains(strings.ToLower(modelID), "deepseek"):
+			providerID = "deepseek"
+		case strings.Contains(strings.ToLower(modelID), "qwen"):
+			providerID = "qwen"
+		case strings.Contains(strings.ToLower(modelID), "glm"):
+			providerID = "glm"
+		}
+		key := providerID + "/" + modelID
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		timeoutMS := ep.TimeoutSeconds * 1000
+		if timeoutMS <= 0 {
+			timeoutMS = 120000
+		}
+		out = append(out, dshbridge.ApprovedModel{
+			Provider:       providerID,
+			ID:             modelID,
+			Name:           modelID,
+			BaseURL:        baseURL,
+			APIKey:         strings.TrimSpace(ep.APIKey),
+			ContextWindow:  ep.ContextWindow,
+			MaxTokens:      ep.MaxTokens,
+			TimeoutMS:      timeoutMS,
+			EnableThinking: ep.EnableThinking != nil && *ep.EnableThinking,
+		})
+	}
+	return out
 }

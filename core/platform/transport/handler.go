@@ -11,10 +11,12 @@ package transport
 import (
 	"context"
 	"net/http"
+	"sync"
 
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/copilot"
+	"dintal.io/harvest/aip/dshbridge"
 	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
@@ -69,6 +71,7 @@ type Deps struct {
 	Analysis           businessmap.AnalysisEngine
 	Ask                *aipask.AskService
 	Copilot            *copilot.Service
+	DSH                *dshbridge.Supervisor
 	LocalBrowserDemo   bool // Only for explicitly unauthenticated, loopback-only demos.
 	LocalCopilot       bool // Explicit opt-in for a separately configured loopback model.
 	Mapping            *foundrydatasupply.MappingService
@@ -144,7 +147,9 @@ type FactoryReleaseControl interface {
 }
 
 type server struct {
-	deps Deps
+	deps    Deps
+	dshOnce sync.Once
+	dshHub  *dshRuntimeHub
 }
 
 // GraphService wires the same calculation and pinned rule runtimes for
@@ -184,6 +189,11 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/functions", s.handleFunctions)
 	mux.HandleFunc("/api/cognitive/skills", s.handleSkills)
 	mux.HandleFunc("/api/cognitive/skills/", s.handleSkills)
+	mux.HandleFunc("/api/cognitive/dsh/compile-task", s.handleDSHCompileTask)
+	mux.HandleFunc("POST /api/cognitive/dsh/mcp", s.handleDSHMCP)
+	mux.HandleFunc("GET /api/cognitive/dsh/agent/status", s.handleDSHAgentStatus)
+	mux.HandleFunc("GET /api/cognitive/dsh/agent/sessions/{id}", s.handleDSHAgentSessionDetail)
+	mux.HandleFunc("POST /api/cognitive/dsh/agent/turns", s.handleDSHAgentTurns)
 	mux.HandleFunc("/api/cognitive/logic-assets/drafts/", s.handleLogicAssetDraft)
 	mux.HandleFunc("/api/cognitive/logic-assets/drafts", s.handleLogicAssetDraft)
 	mux.HandleFunc("/api/cognitive/logic-assets/versions/", s.handleLogicAssetVersion)

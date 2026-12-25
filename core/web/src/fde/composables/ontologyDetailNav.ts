@@ -7,6 +7,11 @@ export interface OntologyDetailTab {
   icon?: string
 }
 
+export interface OntologyDetailSummaryItem {
+  label: string
+  value: string
+}
+
 export interface OntologyDetailContext {
   backLabel: string
   title: string
@@ -15,6 +20,7 @@ export interface OntologyDetailContext {
   badgeResource?: 'object' | 'relation' | 'struct' | 'action' | 'function' | 'journey' | 'interface' | 'shared' | 'property' | 'terminology' | 'group' | 'cube'
   statusLabel?: string
   statusTone?: 'ok' | 'pending' | 'err'
+  summary?: OntologyDetailSummaryItem[]
   tabs: OntologyDetailTab[]
   activeTab: string
   onBack: () => void

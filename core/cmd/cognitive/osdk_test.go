@@ -222,11 +222,27 @@ func TestOSDKCredit(t *testing.T) {
 	send("POST", mcp, token, initRPC, "", 200, appID)
 	send("POST", strings.Replace(mcp, appID, "different", 1), token, initRPC, "", 403, "OSDK_SCOPE_DENIED")
 	tools := send("POST", mcp, token, `{"jsonrpc":"2.0","method":"tools/list","id":1}`, "", 200, "validate_confirm_collateral_ltv_margin")
+	for _, wantOAG := range []string{"oag_schema_query", "oag_object_query", "oag_graph_traverse", "oag_evidence_explain"} {
+		if !strings.Contains(tools, wantOAG) {
+			t.Fatalf("missing OAG MCP tool %s in tools/list: %s", wantOAG, tools)
+		}
+	}
 	for _, bad := range []string{"submit_", "tenant_id", "actor_kind", "BusinessContract"} {
 		if strings.Contains(tools, bad) {
 			t.Fatal(bad)
 		}
 	}
+	// Restricted credential lacks evidence:read -> oag_evidence_explain must be omitted from tools/list and denied if called with include_evidence
+	restrictedTools := send("POST", mcp, restricted, `{"jsonrpc":"2.0","method":"tools/list","id":1}`, "", 200, "oag_graph_traverse")
+	if strings.Contains(restrictedTools, "oag_evidence_explain") {
+		t.Fatalf("restricted token without evidence:read must not list oag_evidence_explain: %s", restrictedTools)
+	}
+	send("POST", mcp, restricted, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"oag_graph_traverse","arguments":{"object_ids":["ORG-A"],"direction":"both","include_evidence":true}},"id":1}`, "", 200, "OSDK_SCOPE_DENIED")
+	send("POST", mcp, restricted, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"oag_object_query","arguments":{"entity_type":"Organization","text":"青川制造"}},"id":1}`, "", 200, "ORG-A")
+	send("POST", mcp, restricted, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"oag_object_query","arguments":{"entity_type":"BusinessContract"}},"id":1}`, "", 200, "OSDK_SCOPE_DENIED")
+	send("POST", mcp, token, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"oag_graph_traverse","arguments":{"query_type":"graph_traverse","object_ids":["ORG-A"],"steps":[{"step_id":"guar_out","direction":"out","relation_type":"guarantee","target_type":"Organization"}]}},"id":1}`, "", 200, "ORG-C")
+	send("POST", mcp, token, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"oag_evidence_explain","arguments":{"object_ids":["ORG-A"],"relation_types":["actual_control","guarantee"],"direction":"both"}},"id":1}`, "", 200, "M24-CTRL-PER-A-ORG-A")
+	send("POST", mcp, token, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"oag_evidence_explain","arguments":{"object_ids":["ORG-C"],"relation_types":["guarantee"],"direction":"out"}},"id":1}`, "", 200, "relation_evidence_missing")
 	send("POST", mcp, restricted, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"get_Organization","arguments":{"primaryKey":"ORG-A"}},"id":1}`, "", 200, "ORG-A")
 	send("POST", mcp, token, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"query_calc_collateral_ltv_bps","arguments":{"exposure_amount_fen":4500000000,"appraised_value_fen":6000000000}},"id":1}`, "", 200, "7500")
 	send("POST", mcp, restricted, `{"jsonrpc":"2.0","method":"tools/call","params":{"name":"get_Organization","arguments":{"tenant_id":"other","primaryKey":"ORG-A"}},"id":1}`, "", 200, "OSDK_INVALID_ARGUMENT")
@@ -915,6 +931,29 @@ func TestOntologySkillPinAndInvokeAIPLogic(t *testing.T) {
 		`{"message":"核查青川制造的关联担保"}`,
 		200,
 		`"decision_code":"clear_in_scope"`,
+	)
+
+	// 5b. Compile Skill Pack & Task Delegation Contract into DeepSeek Harness (@deepseek-ai/dsh) bundles
+	send(
+		"GET",
+		"/api/cognitive/skills/skill_guarantee_review/dsh-bundle?version=1.0.0",
+		"",
+		200,
+		`"query_guarantee_review"`,
+	)
+	send(
+		"POST",
+		"/api/cognitive/dsh/compile-task",
+		`{"id":"credit_dd_dsh_task","name":"授信担保核查委托契约","goal":"核查关联担保敞口","model_ref":"deepseek/deepseek-v4-pro","tool_uris":["skill://skill_guarantee_review@1.0.0"],"max_rounds":12,"timeout_sec":180}`,
+		200,
+		`@deepseek-ai/dsh-goal`,
+	)
+	send(
+		"POST",
+		"/api/cognitive/dsh/compile-task",
+		`{"id":"bad_floating_model","name":"非法浮动模型委托","goal":"核查敞口","model_ref":"auto","tool_uris":["skill://skill_guarantee_review@1.0.0"]}`,
+		422,
+		"forbids floating model aliases",
 	)
 
 	// 6. Verify persisted Skill run history deletion & draft Skill deletion

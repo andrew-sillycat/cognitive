@@ -738,6 +738,7 @@
           </div>
 
           <div class="mini-tabs">
+            <button type="button" :class="{ active: mcpClientPreset === 'dsh' }" @click="mcpClientPreset = 'dsh'">DeepSeek Harness (dsh)</button>
             <button type="button" :class="{ active: mcpClientPreset === 'claude' }" @click="mcpClientPreset = 'claude'">T3 / Claude Code</button>
             <button type="button" :class="{ active: mcpClientPreset === 'claw' }" @click="mcpClientPreset = 'claw'">DinTal Claw</button>
             <button type="button" :class="{ active: mcpClientPreset === 'fde' }" @click="mcpClientPreset = 'fde'">FDE Workbench</button>
@@ -1060,7 +1061,7 @@ const snippetLang = ref<'ts' | 'py' | 'curl'>('ts')
 const sdkFileTab = ref<'dts' | 'ts' | 'pkg' | 'openapi'>('dts')
 const docCategory = ref('all')
 const docKeyword = ref('')
-const mcpClientPreset = ref<'claude' | 'claw' | 'fde'>('claude')
+const mcpClientPreset = ref<'dsh' | 'claude' | 'claw' | 'fde'>('dsh')
 
 // Editable draft state for activeApp
 const draft = reactive({
@@ -1268,7 +1269,29 @@ const mcpToolsDisplay = computed<OSDKMCPToolDoc[]>(() => {
 
 const mcpClientConfigSnippet = computed(() => {
   const tokenPlaceholder = justIssuedToken.value || '<YOUR_OSDK_MCP_BEARER_TOKEN>'
-  const serverKey = `cognitive-${(activeApp.value?.appId || 'osdk').toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`
+  const rawSlug = (activeApp.value?.appId || 'osdk')
+    .toLowerCase()
+    .replace(/^app_/, '')
+    .replace(/_osdk$/, '')
+    .replace(/[^a-z0-9_]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+  const serverKey = `cognitive_${rawSlug || 'osdk'}`.slice(0, 32).replace(/_+$/g, '')
+  if (mcpClientPreset.value === 'dsh') {
+    return [
+      '# 追加至 ~/.dsh/profiles/desktop/cordis.patch.yml（支持 HMR 热加载）',
+      '- id: mcp-manager',
+      '  name: "@deepseek-ai/dsh-mcp-manager"',
+      '  config:',
+      '    servers:',
+      `      ${serverKey}:`,
+      '        transport: streamable-http',
+      `        url: ${mcpFullUrl.value}`,
+      '        headers:',
+      `          Authorization: "Bearer ${tokenPlaceholder}"`,
+      '        enabled: true',
+      '        toolLoading: eager',
+    ].join('\n')
+  }
   if (mcpClientPreset.value === 'claw') {
     return JSON.stringify(
       {

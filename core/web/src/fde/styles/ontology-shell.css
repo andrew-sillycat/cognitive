@@ -524,3 +524,73 @@ html[data-theme='dark'] :is(.in-ontology-shell, .oma-page, .dev-console-page) .o
   font-weight: 600;
   color: var(--om-ink);
 }
+
+/* Unified Closed-Loop Detail Workbench (Left: Contract + Implementation | Right: Live Test Bench) */
+:is(.in-ontology-shell, .oma-page) .oma-closed-loop {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(360px, 1fr);
+  align-items: stretch;
+  box-sizing: border-box;
+  background: var(--om-surface);
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-main {
+  min-width: 0;
+  border-right: 1px solid var(--om-border);
+  background: var(--om-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-block {
+  min-width: 0;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--om-border);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-block:last-child {
+  border-bottom: 0;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-bench {
+  min-width: 0;
+  padding: 16px 20px;
+  background: var(--om-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-bench > *,
+:is(.in-ontology-shell, .oma-page) .oma-loop-block > * {
+  min-width: 0;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+:is(.in-ontology-shell, .oma-page) .oma-loop-head strong {
+  font-size: 13.5px;
+  font-weight: 660;
+  color: var(--om-ink);
+}
+
+@media (max-width: 1120px) {
+  :is(.in-ontology-shell, .oma-page) .oma-closed-loop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.in-ontology-shell, .oma-page) .oma-loop-main {
+    border-right: 0;
+    border-bottom: 1px solid var(--om-border);
+  }
+}

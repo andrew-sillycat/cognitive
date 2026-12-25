@@ -14,6 +14,7 @@ type ServerInfo struct {
 	Version      string `json:"version"`
 	ModelDomain  string `json:"modelDomain,omitempty"`
 	ModelVersion string `json:"modelVersion,omitempty"`
+	Instructions string `json:"-"`
 }
 
 // Server 是 Harvest MCP Server。它把 JSON-RPC 2.0 over HTTP 分发到 MCP 方法，
@@ -58,12 +59,19 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resp := s.dispatch(r.Context(), r, req)
 	if req.IsNotification() {
-		// 通知无响应。
-		w.WriteHeader(http.StatusNoContent)
+		if _, rpcErr := authenticate(r.Context(), r, s.verifier); rpcErr != nil {
+			w.Header().Set("Content-Type", "application/json; charset=utf-8")
+			w.WriteHeader(http.StatusUnauthorized)
+			_ = json.NewEncoder(w).Encode(Response{JSONRPC: JSONRPCVersion, Error: rpcErr})
+			return
+		}
+		// MCP Streamable HTTP 规范：通知返回 202 Accepted 无响应体。
+		w.WriteHeader(http.StatusAccepted)
 		return
 	}
+
+	resp := s.dispatch(r.Context(), r, req)
 	writeRPC(w, resp)
 }
 
@@ -89,6 +97,8 @@ func (s *Server) dispatch(ctx context.Context, r *http.Request, req Request) Res
 		return s.handleToolsCall(authedCtx, req)
 	case "resources/list":
 		return s.handleResourcesList(req)
+	case "resources/templates/list":
+		return newResult(req.ID, map[string]any{"resourceTemplates": []any{}})
 	case "resources/read":
 		return s.handleResourcesRead(authedCtx, req)
 	default:
@@ -97,13 +107,28 @@ func (s *Server) dispatch(ctx context.Context, r *http.Request, req Request) Res
 }
 
 func (s *Server) handleInitialize(req Request) Response {
+	protoVer := "2024-11-05"
+	if len(req.Params) > 0 {
+		var initParams struct {
+			ProtocolVersion string `json:"protocolVersion"`
+		}
+		if json.Unmarshal(req.Params, &initParams) == nil {
+			switch initParams.ProtocolVersion {
+			case "2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25":
+				protoVer = initParams.ProtocolVersion
+			}
+		}
+	}
 	result := map[string]any{
-		"protocolVersion": "2024-11-05",
+		"protocolVersion": protoVer,
 		"serverInfo":      s.info,
 		"capabilities": map[string]any{
 			"tools":     map[string]any{"listChanged": true},
 			"resources": map[string]any{},
 		},
+	}
+	if s.info.Instructions != "" {
+		result["instructions"] = s.info.Instructions
 	}
 	return newResult(req.ID, result)
 }

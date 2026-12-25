@@ -165,12 +165,12 @@
     </template>
 
     <!-- ======================================================================= -->
-    <!-- STATE 2: PALANTIR OMA SINGLE-FUNCTION DETAIL (Sectioned via Left Rail)  -->
+    <!-- STATE 2: PALANTIR OMA CLOSED-LOOP FUNCTION WORKBENCH (Contract+Impl|Test) -->
     <!-- ======================================================================= -->
     <template v-else-if="current">
       <header class="oma-topbar">
         <div class="oma-title-wrap">
-          <h1>{{ fnDetailTabTitle }}</h1>
+          <h1>{{ current.spec.name }}</h1>
           <code class="oma-mono">{{ current.spec.id }}@{{ current.spec.version }}</code>
           <span
             class="mode-tag"
@@ -241,132 +241,146 @@
       <p v-if="errorMsg" role="alert" class="banner err">{{ errorMsg }}</p>
       <p v-if="noticeMsg" role="status" class="banner info">{{ noticeMsg }}</p>
 
-      <!-- Sub-tab 1: 契约签名与读取范围 -->
-      <div v-if="activeDetailTab === 'signature'" class="oma-section-body" aria-label="入参返回值契约">
-        <div v-if="current.implementation.kind !== 'aip_logic'" class="meta-edit">
-          <label class="inline-field">
-            <span>函数名称</span>
-            <input v-model="current.spec.name" type="text" aria-label="函数名称" @input="markDirty" />
-          </label>
-          <label class="inline-field">
-            <span>业务说明</span>
-            <input v-model="current.spec.description" type="text" aria-label="函数业务说明" placeholder="说明计算口径、量纲约束与消费场景…" @input="markDirty" />
-          </label>
-        </div>
-
-        <div class="ports-grid">
-          <div class="port-col">
-            <div class="port-head">
-              <strong>输入参数 ({{ current.spec.inputs.length }})</strong>
+      <div class="oma-closed-loop">
+        <!-- Left Pane: Contract Signature + Expression / Query Implementation -->
+        <div class="oma-loop-main">
+          <section class="oma-loop-block" aria-label="入参返回值契约">
+            <div class="oma-loop-head">
+              <strong>契约签名与读取范围</strong>
+              <code class="oma-mono">{{ formatSignatureShort(current) }}</code>
             </div>
-            <div v-for="(inp, idx) in current.spec.inputs" :key="'in:' + idx" class="port-card">
-              <code>{{ inp.name }}</code>
-              <span v-if="inp.kind === 'object_ref'" class="obj-port" :style="{ '--hue': objectTone(inp.object_type_ref || 'Organization') }">
-                ObjectRef&lt;{{ inp.object_type_ref }}&gt;
-              </span>
-              <span v-else class="vt-port">
-                {{ inp.type || 'scalar' }}
-                <small v-if="inp.term_ref">· {{ inp.term_ref }}</small>
-              </span>
+
+            <div v-if="current.implementation.kind !== 'aip_logic'" class="meta-edit">
+              <label class="inline-field">
+                <span>函数名称</span>
+                <input v-model="current.spec.name" type="text" aria-label="函数名称" @input="markDirty" />
+              </label>
+              <label class="inline-field">
+                <span>业务说明</span>
+                <input v-model="current.spec.description" type="text" aria-label="函数业务说明" placeholder="说明计算口径、量纲约束与消费场景…" @input="markDirty" />
+              </label>
             </div>
-          </div>
 
-          <div class="port-col">
-            <div class="port-head">
-              <strong>返回值 ({{ current.spec.outputs.length }})</strong>
+            <div class="ports-grid">
+              <div class="port-col">
+                <div class="port-head">
+                  <strong>输入参数 ({{ current.spec.inputs.length }})</strong>
+                </div>
+                <div v-for="(inp, idx) in current.spec.inputs" :key="'in:' + idx" class="port-card">
+                  <code>{{ inp.name }}</code>
+                  <span v-if="inp.kind === 'object_ref'" class="obj-port" :style="{ '--hue': objectTone(inp.object_type_ref || 'Organization') }">
+                    ObjectRef&lt;{{ inp.object_type_ref }}&gt;
+                  </span>
+                  <span v-else class="vt-port">
+                    {{ inp.type || 'scalar' }}
+                    <small v-if="inp.term_ref">· {{ inp.term_ref }}</small>
+                  </span>
+                </div>
+              </div>
+
+              <div class="port-col">
+                <div class="port-head">
+                  <strong>返回值 ({{ current.spec.outputs.length }})</strong>
+                </div>
+                <div v-for="(out, idx) in current.spec.outputs" :key="'out:' + idx" class="port-card output">
+                  <code>{{ out.name }}</code>
+                  <span class="vt-port">
+                    {{ out.type || 'scalar' }}
+                    <small v-if="out.term_ref">· {{ out.term_ref }}</small>
+                  </span>
+                </div>
+              </div>
             </div>
-            <div v-for="(out, idx) in current.spec.outputs" :key="'out:' + idx" class="port-card output">
-              <code>{{ out.name }}</code>
-              <span class="vt-port">
-                {{ out.type || 'scalar' }}
-                <small v-if="out.term_ref">· {{ out.term_ref }}</small>
-              </span>
+
+            <div v-if="current.spec.allowed_reads?.length" class="reads-ceiling">
+              <small>显式本体读取白名单 (Allowed Reads Ceiling)：</small>
+              <div v-for="scopeItem in current.spec.allowed_reads" :key="scopeItem.object_type" class="ceiling-row">
+                <span class="host-pill" :style="{ '--hue': objectTone(scopeItem.object_type) }">
+                  {{ entityName(scopeItem.object_type) }} <code>{{ scopeItem.object_type }}</code>
+                </span>
+                <code v-for="p in scopeItem.properties || []" :key="p" class="read-prop">.{{ p }}</code>
+                <code v-for="lk in scopeItem.links || []" :key="lk" class="read-link">↔ {{ lk }}</code>
+              </div>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div v-if="current.spec.allowed_reads?.length" class="reads-ceiling">
-          <small>显式本体读取白名单 (Allowed Reads Ceiling)：</small>
-          <div v-for="scopeItem in current.spec.allowed_reads" :key="scopeItem.object_type" class="ceiling-row">
-            <span class="host-pill" :style="{ '--hue': objectTone(scopeItem.object_type) }">
-              {{ entityName(scopeItem.object_type) }} <code>{{ scopeItem.object_type }}</code>
-            </span>
-            <code v-for="p in scopeItem.properties || []" :key="p" class="read-prop">.{{ p }}</code>
-            <code v-for="lk in scopeItem.links || []" :key="lk" class="read-link">↔ {{ lk }}</code>
-          </div>
-        </div>
-      </div>
+          <section class="oma-loop-block" aria-label="函数实现逻辑">
+            <div class="oma-loop-head">
+              <strong>{{
+                current.implementation.kind === 'expression'
+                  ? '求值表达式与实现'
+                  : 'Python 类型化签名契约'
+              }}</strong>
+              <code class="oma-mono">{{ current.spec.implementation_ref || current.implementation.kind }}</code>
+            </div>
 
-      <!-- Sub-tab 2: 求值表达式与实现 -->
-      <div v-else-if="activeDetailTab === 'implementation'" class="oma-section-body" aria-label="函数实现逻辑">
-        <div class="stage-head">
-          <strong>{{
-            current.implementation.kind === 'expression'
-              ? '受限确定性表达式'
-              : 'Python 类型化签名契约'
-          }}</strong>
-          <code class="oma-mono">{{ current.spec.implementation_ref || current.implementation.kind }}</code>
-        </div>
-
-        <label v-if="current.implementation.kind === 'expression'" class="code-field">
-          <span>求值表达式（支持 + - * / % 比较逻辑及 min / max / abs / round / len / date_diff 白名单函数）</span>
-          <textarea
-            v-model="current.implementation.source"
-            rows="4"
-            class="code-editor"
-            aria-label="函数求值表达式"
-            placeholder="如 round(exposure_amount_fen * 10000 / max(1, appraised_value_fen), 0)"
-            @input="markDirty"
-          />
-        </label>
-
-        <div v-else class="python-stub">
-          <pre aria-label="生成的 Python 签名">{{ pythonSignatureStub(current) }}</pre>
-          <textarea
-            v-model="current.implementation.body"
-            rows="6"
-            class="code-editor attached"
-            aria-label="Python 函数体"
-            placeholder="    # 仅允许访问 Allowed Reads 白名单声明的对象属性与关联边"
-            @input="markDirty"
-          />
-        </div>
-      </div>
-
-      <!-- Sub-tab 3: 服务端求值测试 -->
-      <div v-else-if="activeDetailTab === 'test'" class="oma-section-body" aria-label="服务端求值测试">
-        <div class="stage-head">
-          <strong>服务端确定性求值校验</strong>
-          <button
-            type="button"
-            class="oma-btn primary push-right"
-            :disabled="testing || current.implementation.kind !== 'expression'"
-            @click="runServerTest"
-          >
-            {{ testing ? '求值中…' : '▷ 运行服务端测试' }}
-          </button>
-        </div>
-
-        <p v-if="current.implementation.kind !== 'expression'" class="muted">
-          当前函数为 `ontology_query / python` 受限查询契约，查询执行器尚未绑定运行时容器，平台拒绝伪造模拟输出。
-        </p>
-
-        <template v-else>
-          <div class="test-inputs-grid">
-            <label v-for="inp in current.spec.inputs" :key="inp.name" class="sim-field">
-              <span>输入 <code>{{ inp.name }}</code> ({{ inp.type }})</span>
-              <input v-model="testInputs[inp.name]" type="text" :aria-label="'测试输入 ' + inp.name" />
+            <label v-if="current.implementation.kind === 'expression'" class="code-field">
+              <span>可直接引用上方输入参数标识（支持 + - * / % 比较逻辑及 min / max / abs / round / len / date_diff 白名单函数）</span>
+              <textarea
+                v-model="current.implementation.source"
+                rows="4"
+                class="code-editor"
+                aria-label="函数求值表达式"
+                placeholder="如 round(exposure_amount_fen * 10000 / max(1, appraised_value_fen), 0)"
+                @input="markDirty"
+              />
             </label>
+
+            <div v-else class="python-stub">
+              <pre aria-label="生成的 Python 签名">{{ pythonSignatureStub(current) }}</pre>
+              <textarea
+                v-model="current.implementation.body"
+                rows="6"
+                class="code-editor attached"
+                aria-label="Python 函数体"
+                placeholder="    # 仅允许访问 Allowed Reads 白名单声明的对象属性与关联边"
+                @input="markDirty"
+              />
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Pane: Persistent Live Server Evaluation Bench -->
+        <aside class="oma-loop-bench" aria-label="服务端求值测试">
+          <div class="oma-loop-head">
+            <strong>服务端确定性求值测试</strong>
+            <button
+              type="button"
+              class="oma-btn primary"
+              :disabled="testing || current.implementation.kind !== 'expression'"
+              @click="runServerTest"
+            >
+              {{ testing ? '求值中…' : '▷ 运行服务端测试' }}
+            </button>
           </div>
 
-          <div v-if="testOutput" class="test-result-card" :class="testOutput.ok ? 'ok' : 'err'" data-fn-test-result>
-            <div class="tr-head">
-              <span class="oma-badge" :class="testOutput.ok ? 'ok' : 'pending'">{{ testOutput.badge }}</span>
-              <code v-if="testOutput.meta">{{ testOutput.meta }}</code>
+          <p v-if="current.implementation.kind !== 'expression'" class="muted">
+            当前函数为 ontology_query / python 受限查询契约，查询执行器尚未绑定运行时容器，平台拒绝伪造模拟输出。
+          </p>
+
+          <template v-else>
+            <div class="test-inputs-stack">
+              <label v-for="inp in current.spec.inputs" :key="inp.name" class="sim-field">
+                <span>输入 <code>{{ inp.name }}</code> ({{ inp.type }})</span>
+                <input
+                  v-model="testInputs[inp.name]"
+                  type="text"
+                  :aria-label="'测试输入 ' + inp.name"
+                  @keydown.enter.prevent="runServerTest"
+                />
+              </label>
             </div>
-            <pre>{{ testOutput.detail }}</pre>
-          </div>
-        </template>
+
+            <div v-if="testOutput" class="test-result-card" :class="testOutput.ok ? 'ok' : 'err'" data-fn-test-result>
+              <div class="tr-head">
+                <span class="oma-badge" :class="testOutput.ok ? 'ok' : 'pending'">{{ testOutput.badge }}</span>
+                <code v-if="testOutput.meta">{{ testOutput.meta }}</code>
+              </div>
+              <pre>{{ testOutput.detail }}</pre>
+            </div>
+            <p v-else class="muted">修改左侧表达式或上方入参后，点击「▷ 运行服务端测试」即时校核返回值与标量契约。</p>
+          </template>
+        </aside>
       </div>
     </template>
 
@@ -590,17 +604,7 @@ const noticeMsg = ref('')
 const modeFilter = ref<'all' | 'aip_logic' | 'calculation' | 'ontology_query'>('all')
 const keyword = ref('')
 
-type FnDetailTab = 'signature' | 'implementation' | 'test'
-const activeDetailTab = ref<FnDetailTab>('signature')
 const inFunctionDetail = computed(() => !inAipLogicStudio.value && Boolean(route.query.function_id) && Boolean(current.value))
-
-const fnDetailTabTitle = computed(() => {
-  switch (activeDetailTab.value) {
-    case 'signature': return '契约签名与读取范围'
-    case 'implementation': return '求值表达式与实现'
-    case 'test': return '服务端求值测试'
-  }
-})
 
 function backToFunctionCatalog() {
   if (dirty.value && !window.confirm('当前函数有未保存修改，确定放弃修改并返回目录？')) return
@@ -618,7 +622,6 @@ function openFunctionRow(fn: FunctionDefinition) {
     return
   }
   selectFunction(fn)
-  activeDetailTab.value = 'signature'
   void router.replace({
     query: {
       ...route.query,
@@ -626,6 +629,9 @@ function openFunctionRow(fn: FunctionDefinition) {
       version: fn.spec.version,
     },
   })
+  if (current.value?.implementation.kind === 'expression') {
+    void runServerTest()
+  }
 }
 
 useOntologyDetailNav(() => {
@@ -638,9 +644,7 @@ useOntologyDetailNav(() => {
       badgeResource: 'function',
       statusLabel: 'AIP Logic',
       statusTone: 'ok',
-      tabs: [
-        { id: 'studio', label: '块编排与测试发布', icon: 'M4 7h16M7 12h10M10 17h4' },
-      ],
+      tabs: [],
       activeTab: 'studio',
       onBack: exitStudioAndReload,
       onSelectTab: () => {},
@@ -660,16 +664,15 @@ useOntologyDetailNav(() => {
         ? '未保存'
         : `草稿 r${fn.revision}`,
     statusTone: fn.binding_status === 'ready' && !dirty.value ? 'ok' : 'pending',
-    tabs: [
-      { id: 'signature', label: '契约签名与读取范围', count: fn.spec.inputs.length + fn.spec.outputs.length, icon: 'M4 6h16M4 12h16M4 18h10' },
-      { id: 'implementation', label: '求值表达式与实现', icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6' },
-      { id: 'test', label: '服务端求值测试', icon: 'M5 3l14 9-14 9V3z' },
+    summary: [
+      { label: '签名契约', value: `${fn.spec.inputs.length} 入参 → ${fn.spec.outputs.length} 返回` },
+      { label: '实现引擎', value: fn.implementation.kind === 'expression' ? '确定性标量公式' : '本体受限查询' },
+      { label: '读取边界', value: fn.spec.allowed_reads?.length ? `${fn.spec.allowed_reads.length} 类对象白名单` : '纯标量无副作用' },
     ],
-    activeTab: activeDetailTab.value,
+    tabs: [],
+    activeTab: 'closed-loop',
     onBack: backToFunctionCatalog,
-    onSelectTab: (tabId: string) => {
-      activeDetailTab.value = tabId as FnDetailTab
-    },
+    onSelectTab: () => {},
   }
 })
 
@@ -888,7 +891,12 @@ async function loadAll() {
         null
       current.value = target ? JSON.parse(JSON.stringify(target)) : null
       dirty.value = false
-      if (current.value) hydrateTestDefaults(current.value)
+      if (current.value) {
+        hydrateTestDefaults(current.value)
+        if (inFunctionDetail.value && current.value.implementation.kind === 'expression') {
+          void runServerTest()
+        }
+      }
     } else {
       errorMsg.value = fnRes.reason instanceof Error ? fnRes.reason.message : '读取函数目录失败'
     }
@@ -1140,7 +1148,6 @@ async function confirmCreateFunction() {
   showCreateModal.value = false
   current.value = created
   dirty.value = true
-  activeDetailTab.value = 'test'
   hydrateTestDefaults(created)
   await saveCurrent()
   if (current.value) {
@@ -1151,6 +1158,7 @@ async function confirmCreateFunction() {
         version: current.value.spec.version,
       },
     })
+    void runServerTest()
   }
 }
 
@@ -1855,13 +1863,14 @@ html[data-theme='dark'] .python-stub pre { color: #c4b5fd; }
 .code-editor.attached { border-radius: 0 0 9px 9px; background: var(--surface); }
 
 .test-inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.test-inputs-stack { display: grid; gap: 10px; }
 .sim-field { display: grid; gap: 5px; font-size: 12px; color: var(--ink-sub); }
 .sim-field input {
   height: 33px;
   padding: 0 10px;
   border-radius: 7px;
   border: 1px solid var(--border);
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--ink-main);
   font: 12.5px ui-monospace, monospace;
 }
@@ -1871,7 +1880,7 @@ html[data-theme='dark'] .python-stub pre { color: #c4b5fd; }
   padding: 11px 14px;
   border-radius: 10px;
   border: 1px solid var(--border);
-  background: var(--surface-2);
+  background: var(--surface);
 }
 .test-result-card.ok { border-color: rgba(16, 185, 129, 0.35); }
 .test-result-card.err { border-color: rgba(239, 68, 68, 0.35); }

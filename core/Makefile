@@ -92,7 +92,7 @@ check: layout layout-test archive-test test-specs test-specs-test progress-check
 
 .PHONY: test-dsh
 test-dsh:
-	cd "$(DSH_ROOT)" && "$(DSH_NODE)" --import tsx/esm --test "$(CURDIR)/tools/deepseek-harness/reasoning.test.mts"
+	cd "$(DSH_ROOT)" && COGNITIVE_DSH_ROOT="$$PWD" "$(DSH_NODE)" --import "$(CURDIR)/tools/deepseek-harness/dsh-loader.mjs" --import tsx/esm --test "$(CURDIR)/tools/deepseek-harness/reasoning.test.mts" "$(CURDIR)/tools/deepseek-harness/ontology-agent.test.mts"
 
 run: build
 	./bin/cognitive-server $(ARGS)

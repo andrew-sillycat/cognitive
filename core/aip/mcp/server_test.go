@@ -74,15 +74,37 @@ func TestAuth_NoVerifier_FailClosed(t *testing.T) {
 	}
 }
 
-// initialize 无需认证（握手早于鉴权）。
+// initialize 无需认证（握手早于鉴权），且携带 instructions 时原样透出给 MCP client。
 func TestInitialize_NoAuthNeeded(t *testing.T) {
-	srv := NewServer(ServerInfo{Name: "harvest-mcp", Version: "v1"}, nil)
+	srv := NewServer(ServerInfo{Name: "harvest-mcp", Version: "v1", Instructions: "使用本体只读工具"}, nil)
 	resp := doRPC(t, srv, "", `{"jsonrpc":"2.0","id":1,"method":"initialize"}`)
 	if resp.Error != nil {
 		t.Fatalf("initialize should not require auth, got %+v", resp.Error)
 	}
 	if resp.Result == nil {
 		t.Fatal("initialize should return result")
+	}
+	b, _ := json.Marshal(resp.Result)
+	if !bytes.Contains(b, []byte("使用本体只读工具")) {
+		t.Fatalf("expected initialize instructions in result, got %s", b)
+	}
+}
+
+func TestInitializedNotification_Returns202Accepted(t *testing.T) {
+	srv := NewServer(ServerInfo{Name: "t"}, stubVerifier{auth: AuthContext{TenantID: "t1", Subject: "u1"}})
+	req := httptest.NewRequest(http.MethodPost, "/mcp", bytes.NewBufferString(`{"jsonrpc":"2.0","method":"notifications/initialized"}`))
+	req.Header.Set("Authorization", "Bearer tok")
+	rec := httptest.NewRecorder()
+	srv.ServeHTTP(rec, req)
+	if rec.Code != http.StatusAccepted {
+		t.Fatalf("expected 202 Accepted for MCP Streamable HTTP notification, got %d", rec.Code)
+	}
+
+	unauthReq := httptest.NewRequest(http.MethodPost, "/mcp", bytes.NewBufferString(`{"jsonrpc":"2.0","method":"notifications/initialized"}`))
+	unauthRec := httptest.NewRecorder()
+	srv.ServeHTTP(unauthRec, unauthReq)
+	if unauthRec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 Unauthorized for unauthenticated notification, got %d", unauthRec.Code)
 	}
 }
 

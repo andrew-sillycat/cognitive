@@ -12,9 +12,8 @@ import (
 	"strings"
 	"time"
 
+	"dintal.io/harvest/aip/dshcompiler"
 	aipfunction "dintal.io/harvest/aip/function"
-	"dintal.io/harvest/aip/harness"
-	aipllm "dintal.io/harvest/aip/llm"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/skills"
 	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
@@ -35,17 +34,25 @@ type CandidateEntity struct {
 	Name       string `json:"name"`
 }
 
-// PlaybookInvokeRequest drives a live Ontology Skill turn against its pinned Function version.
+// PlaybookInvokeRequest drives a live Ontology Skill contract verification turn against its pinned Function version.
 type PlaybookInvokeRequest struct {
-	Definition    *skills.Definition            `json:"definition,omitempty"`
-	Version       string                        `json:"version,omitempty"`
-	SessionID     string                        `json:"session_id,omitempty"`
-	Message       string                        `json:"message"`
-	Inputs        map[string]any                `json:"inputs,omitempty"`
-	ScopedContext *harness.ScopedContextBinding `json:"-"`
+	Definition    *skills.Definition                `json:"definition,omitempty"`
+	Version       string                            `json:"version,omitempty"`
+	SessionID     string                            `json:"session_id,omitempty"`
+	Message       string                            `json:"message"`
+	Inputs        map[string]any                    `json:"inputs,omitempty"`
+	ScopedContext *dshcompiler.ScopedContextBinding `json:"-"`
 }
 
-// PlaybookInvokeResponse captures disambiguation, live Function execution trace, and read-only proposals.
+// DSHCompiledReceipt summarizes the compiled DeepSeek Harness target runtime bundle for this Skill contract.
+type DSHCompiledReceipt struct {
+	TargetRuntime   string   `json:"target_runtime"`
+	BundleDir       string   `json:"bundle_dir"`
+	AllowedMCPTools []string `json:"allowed_mcp_tools"`
+	BundleDigest    string   `json:"bundle_digest"`
+}
+
+// PlaybookInvokeResponse captures disambiguation, live Function execution trace, DSH compiled toolset receipt, and read-only proposals.
 type PlaybookInvokeResponse struct {
 	RunID                 string                       `json:"run_id,omitempty"`
 	SkillID               string                       `json:"skill_id"`
@@ -53,8 +60,7 @@ type PlaybookInvokeResponse struct {
 	Status                string                       `json:"status"` // "executed" | "clarification_required"
 	CalledFunctionVersion string                       `json:"called_function_version,omitempty"`
 	FunctionDigest        string                       `json:"function_digest,omitempty"`
-	HarnessSurface        *harness.TurnSurfaceReceipt  `json:"harness_surface,omitempty"`
-	TerminalSurface       *harness.TurnSurfaceReceipt  `json:"terminal_surface,omitempty"`
+	DSHBundle             *DSHCompiledReceipt          `json:"dsh_bundle,omitempty"`
 	ResolvedInputs        map[string]any               `json:"resolved_inputs,omitempty"`
 	MissingParams         []string                     `json:"missing_params,omitempty"`
 	CandidateScopes       []string                     `json:"candidate_scopes,omitempty"`
@@ -98,36 +104,30 @@ func InvokePlaybook(
 	}
 
 	pinnedURI := fmt.Sprintf("function://%s@%s", boundFn.Spec.ID, boundFn.Spec.Version)
-	var allowedTools []string
-	if actID := strings.TrimSpace(skillDef.ActionProposal.ActionID); actID != "" {
-		allowedTools = append(allowedTools, "action://"+actID)
+	domain := "cognitive_ontology"
+	ontoVer := "1.0.0"
+	if curModel := fnSvc.CurrentModel(); curModel != nil {
+		if curModel.Domain != "" {
+			domain = curModel.Domain
+		}
+		if curModel.Version != "" {
+			ontoVer = curModel.Version
+		}
 	}
-	contractVersion := strings.TrimSpace(skillDef.Version)
-	if contractVersion == "" {
-		contractVersion = "draft"
-	}
-	contract := harness.SkillExecutionContract{
-		SkillID:           skillDef.ID,
-		SkillVersion:      contractVersion,
-		OwnerNamespace:    namespace,
-		ControlsExecution: true,
-		RequiredFirstTool: pinnedURI,
-		AllowedTools:      allowedTools,
-		StrictWhitelist:   true,
-	}
-	if err := contract.Validate(); err != nil {
+	compiledBundle, err := dshcompiler.CompileSkillBundle(dshcompiler.SkillCompileInput{
+		OntologyDomain:  domain,
+		OntologyVersion: ontoVer,
+		Skill:           skillDef,
+		BoundFunction:   *boundFn,
+	})
+	if err != nil {
 		return nil, fmt.Errorf("%w: %v", skills.ErrInvalid, err)
 	}
-	baseToolDefs := []aipllm.ToolDefinition{
-		{Name: "ask_user", Description: "Request missing parameters or disambiguate homonym entities"},
-		{Name: pinnedURI, Description: boundFn.Spec.Name, DeferLoading: true},
-	}
-	for _, actURI := range allowedTools {
-		baseToolDefs = append(baseToolDefs, aipllm.ToolDefinition{
-			Name:         actURI,
-			Description:  "Read-only action proposal candidate",
-			DeferLoading: true,
-		})
+	dshReceipt := &DSHCompiledReceipt{
+		TargetRuntime:   dshcompiler.TargetRuntimeDSH,
+		BundleDir:       compiledBundle.BundleDir,
+		AllowedMCPTools: compiledBundle.AllowedMCPTools,
+		BundleDigest:    compiledBundle.BundleDigest,
 	}
 	if req.ScopedContext != nil {
 		if err := req.ScopedContext.VerifyStep(ctx, req.SessionID, "", ""); err != nil {
@@ -167,12 +167,11 @@ func InvokePlaybook(
 				if q == "" {
 					q = fmt.Sprintf("提问包含宽泛概念“%s”，请先确认具体核查对象及基准参数后再调用函数 %s@%s。", amb, boundFn.Spec.ID, boundFn.Spec.Version)
 				}
-				clarifySurface, _ := harness.BuildTurnSurfaceReceipt(harness.PhaseClarificationRequired, contract, baseToolDefs)
 				return &PlaybookInvokeResponse{
 					SkillID:         skillDef.ID,
 					SkillVersion:    skillDef.Version,
 					Status:          "clarification_required",
-					HarnessSurface:  clarifySurface,
+					DSHBundle:       dshReceipt,
 					CandidateScopes: skillDef.Clarification.CandidateScopes,
 					Headline:        "需先消歧确认核查范围（未盲调函数）",
 					Explanation:     q,
@@ -257,12 +256,11 @@ func InvokePlaybook(
 				}
 			}
 		}
-		clarifySurface, _ := harness.BuildTurnSurfaceReceipt(harness.PhaseClarificationRequired, contract, baseToolDefs)
 		return &PlaybookInvokeResponse{
 			SkillID:           skillDef.ID,
 			SkillVersion:      skillDef.Version,
 			Status:            "clarification_required",
-			HarnessSurface:    clarifySurface,
+			DSHBundle:         dshReceipt,
 			ResolvedInputs:    resolved,
 			MissingParams:     missing,
 			CandidateScopes:   skillDef.Clarification.CandidateScopes,
@@ -275,16 +273,7 @@ func InvokePlaybook(
 		}, nil
 	}
 
-	// 4. Enforce protocol-level first-tool surface & live ScopedContext revalidation right before Function execution!
-	firstSurface, err := harness.BuildTurnSurfaceReceipt(harness.PhaseFirstToolRequired, contract, baseToolDefs)
-	if err != nil {
-		return nil, err
-	}
-	if violation, _ := harness.ValidateTurnToolCalls(harness.PhaseFirstToolRequired, contract, []harness.ToolCall{
-		{ID: "pin-call-1", Name: pinnedURI, Args: resolved},
-	}); violation != "" {
-		return nil, fmt.Errorf("%w: %s", skills.ErrInvalid, violation)
-	}
+	// 4. Revalidate live ScopedContext right before Function execution!
 	if req.ScopedContext != nil {
 		if err := req.ScopedContext.VerifyStep(ctx, req.SessionID, "", pinnedURI); err != nil {
 			return nil, err
@@ -321,7 +310,6 @@ func InvokePlaybook(
 
 	fnBytes, _ := json.Marshal(boundFn)
 	fnHash := sha256.Sum256(fnBytes)
-	terminalSurface, _ := harness.BuildTurnSurfaceReceipt(harness.PhaseFinalExplanation, contract, baseToolDefs)
 
 	return &PlaybookInvokeResponse{
 		SkillID:               skillDef.ID,
@@ -329,8 +317,7 @@ func InvokePlaybook(
 		Status:                "executed",
 		CalledFunctionVersion: pinnedLabel,
 		FunctionDigest:        hex.EncodeToString(fnHash[:]),
-		HarnessSurface:        firstSurface,
-		TerminalSurface:       terminalSurface,
+		DSHBundle:             dshReceipt,
 		ResolvedInputs:        resolved,
 		FunctionOutputs:       fnRun.Outputs,
 		FunctionSteps:         fnRun.Steps,

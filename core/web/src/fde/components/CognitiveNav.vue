@@ -84,7 +84,7 @@ const items = [
       'CognitiveGraphFormationDetail', 'CognitiveFileAssetProcessing']
   },
   {
-    name: 'CognitiveAiOrchestration', label: 'AI 编排', description: '配置智能体、AI Logic 与工具',
+    name: 'CognitiveAiOrchestration', label: 'AI 编排', description: '建模任务委托契约并编译输出 DeepSeek Harness 运行包',
     icon: 'M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6',
     related: ['CognitiveAiWorkbench']
   },

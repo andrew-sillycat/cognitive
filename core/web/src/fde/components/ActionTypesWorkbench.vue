@@ -125,12 +125,12 @@
     </template>
 
     <!-- ======================================================================= -->
-    <!-- STATE 2: PALANTIR OMA SINGLE-ACTION DETAIL (Sectioned via Left Sidebar) -->
+    <!-- STATE 2: PALANTIR OMA CLOSED-LOOP ACTION WORKBENCH (Contract | Sandbox) -->
     <!-- ======================================================================= -->
     <template v-else-if="draft && selectedAction">
       <header class="oma-topbar">
         <div class="oma-title-wrap">
-          <h1>{{ detailTabTitle }}</h1>
+          <h1>{{ selectedAction.label }}</h1>
           <code class="oma-mono">{{ selectedAction.key }}</code>
           <router-link
             v-if="selectedAction.target_entity"
@@ -173,149 +173,155 @@
         </div>
       </header>
 
-      <!-- Sub-tab 1: 概览与动作入参 -->
-      <div v-if="activeDetailTab === 'overview'" class="oma-section-body" aria-label="概览与动作入参">
-        <div class="oma-kv-table">
-          <div class="oma-kv-cell">
-            <span>行动唯一标识</span>
-            <code>{{ selectedAction.key }}</code>
+      <div class="oma-closed-loop">
+        <!-- Left Pane: Action Contract (Parameters + Submission Criteria + Writeback Edits) -->
+        <div class="oma-loop-main">
+          <section class="oma-loop-block" aria-label="概览与动作入参">
+            <div class="oma-kv-table">
+              <div class="oma-kv-cell">
+                <span>行动唯一标识</span>
+                <code>{{ selectedAction.key }}</code>
+              </div>
+              <div class="oma-kv-cell">
+                <span>目标对象</span>
+                <b>{{ entityLabel(selectedAction.target_entity) }} ({{ selectedAction.target_entity }})</b>
+              </div>
+              <div class="oma-kv-cell">
+                <span>授权触发主体</span>
+                <b>{{ (selectedAction.allowed_actor_kinds || ['human']).map(actorLabel).join(' · ') }}</b>
+              </div>
+              <div class="oma-kv-cell">
+                <span>绑定技能标识</span>
+                <code>{{ selectedAction.skill_id || '—' }}</code>
+              </div>
+            </div>
+
+            <p v-if="selectedAction.description" class="desc-banner">{{ selectedAction.description }}</p>
+
+            <div class="oma-loop-head">
+              <strong>动作入参 (Parameters)</strong>
+              <span class="oma-badge">{{ selectedAction.parameters.length }} 项入参定义</span>
+            </div>
+
+            <div v-if="selectedAction.parameters.length" class="oma-table-wrap">
+              <table class="oma-table" aria-label="动作入参表">
+                <thead>
+                  <tr>
+                    <th>参数标识</th>
+                    <th>数据类型</th>
+                    <th>必填约束</th>
+                    <th>默认读取来源</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="p in selectedAction.parameters" :key="p.name">
+                    <td><code class="oma-mono">{{ p.name }}</code></td>
+                    <td><span class="type-badge">{{ p.type }}</span></td>
+                    <td>{{ p.required ? '必填' : '选填' }}</td>
+                    <td><code v-if="p.source" class="oma-mono">{{ p.source }}</code><span v-else class="muted">调用方传入</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p v-else class="muted">此行动无需额外业务入参，直接作用于目标对象标识。</p>
+          </section>
+
+          <section class="oma-loop-block" aria-label="准入条件与规则逻辑门禁">
+            <div class="oma-loop-head">
+              <strong>准入条件与规则逻辑门禁 (Submission Criteria)</strong>
+              <span class="oma-badge">{{ selectedAction.preconditions.length ? 'AND 全部满足可提交' : '无附加准入限制' }}</span>
+            </div>
+
+            <div v-if="selectedAction.preconditions.length" class="criteria-list">
+              <div v-for="(cond, idx) in selectedAction.preconditions" :key="idx" class="criterion-row">
+                <span class="crit-icon" aria-hidden="true">✓</span>
+                <code class="cond-chip">{{ cond }}</code>
+                <router-link
+                  v-if="extractRuleId(cond)"
+                  class="rule-jump"
+                  :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic', logic_id: extractRuleId(cond) } }"
+                >
+                  查看规则逻辑 {{ extractRuleId(cond) }} ↗
+                </router-link>
+              </div>
+            </div>
+            <p v-else class="muted">未配置显式准入条件，由角色权限与审批流控制执行边界。</p>
+          </section>
+
+          <section class="oma-loop-block" aria-label="属性写回与状态流转">
+            <div class="oma-loop-head">
+              <strong>属性写回与状态流转 (Rules &amp; Object Edits)</strong>
+              <span class="oma-badge ok">受控原子事务写回</span>
+            </div>
+
+            <div v-if="selectedAction.effects.length || selectedAction.state_transitions.length" class="edits-list">
+              <div v-for="(ef, idx) in selectedAction.effects" :key="'ef:' + idx" class="edit-row effect-chip">
+                <span class="edit-verb modify">{{ effectTypeLabel(ef.effect_type) }}</span>
+                <code>{{ ef.target }}</code>
+                <span v-if="ef.expression" class="expr-arrow">← <code>{{ ef.expression }}</code></span>
+              </div>
+              <div v-for="(st, idx) in selectedAction.state_transitions" :key="'st:' + idx" class="edit-row state-chip">
+                <span class="edit-verb transition">状态流转</span>
+                <code>{{ st.object_type }}.{{ st.property }}</code>
+                <span class="expr-arrow">: <code>{{ st.from }}</code> → <strong class="to-state">{{ st.to }}</strong></span>
+              </div>
+            </div>
+            <p v-else class="muted">当前行动尚未声明对象属性写回或状态流转契约。</p>
+
+            <div v-if="selectedAction.references.length" class="refs-wrap">
+              <router-link
+                v-for="ref in selectedAction.references"
+                :key="ref"
+                class="ref-card"
+                :to="{ name: 'CognitiveJourneyDefinitions', query: context }"
+              >
+                <OntologyBadge resource="journey" :size="18" />
+                <span>{{ ref }}</span>
+                <small>查看旅程阶段 ↗</small>
+              </router-link>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Pane: Persistent Action Sandbox Dry-Run Simulator -->
+        <aside class="oma-loop-bench" aria-label="行动沙箱模拟与下游旅程引用">
+          <div class="oma-loop-head">
+            <strong>行动沙箱模拟试运行</strong>
+            <button type="button" class="oma-btn primary" @click="runDrySimulation">▷ 执行沙箱预演</button>
           </div>
-          <div class="oma-kv-cell">
-            <span>目标对象</span>
-            <b>{{ entityLabel(selectedAction.target_entity) }} ({{ selectedAction.target_entity }})</b>
+
+          <p class="muted">不改写线上事实库，实时预演准入门禁校验与原子属性变更计划。</p>
+
+          <div class="sim-stack">
+            <label class="sim-field">
+              <span>目标实例 ({{ entityLabel(selectedAction.target_entity) }})</span>
+              <select v-model="simInstanceId" aria-label="模拟目标实例" class="oma-select" @change="hydrateSimParams">
+                <option v-if="!targetInstances.length" value="">无已加载实例（按默认值预演）</option>
+                <option v-for="inst in targetInstances" :key="inst.id" :value="inst.id">
+                  {{ inst.label }} ({{ inst.id }})
+                </option>
+              </select>
+            </label>
+            <label v-for="p in selectedAction.parameters" :key="p.name" class="sim-field">
+              <span>入参 <code>{{ p.name }}</code> ({{ p.type }}){{ p.required ? ' *' : '' }}</span>
+              <input
+                v-model="simParams[p.name]"
+                type="text"
+                :aria-label="'模拟入参 ' + p.name"
+                :placeholder="p.source || p.type"
+                @keydown.enter.prevent="runDrySimulation"
+              />
+            </label>
           </div>
-          <div class="oma-kv-cell">
-            <span>授权触发主体</span>
-            <b>{{ (selectedAction.allowed_actor_kinds || ['human']).map(actorLabel).join(' · ') }}</b>
-          </div>
-          <div class="oma-kv-cell">
-            <span>绑定技能标识</span>
-            <code>{{ selectedAction.skill_id || '—' }}</code>
-          </div>
-        </div>
 
-        <p v-if="selectedAction.description" class="desc-banner">{{ selectedAction.description }}</p>
-
-        <div class="stage-head">
-          <strong>动作入参 (Parameters)</strong>
-          <span class="oma-badge">{{ selectedAction.parameters.length }} 项入参定义</span>
-        </div>
-
-        <div v-if="selectedAction.parameters.length" class="oma-table-wrap">
-          <table class="oma-table" aria-label="动作入参表">
-            <thead>
-              <tr>
-                <th>参数标识</th>
-                <th>数据类型</th>
-                <th>必填约束</th>
-                <th>默认读取来源</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="p in selectedAction.parameters" :key="p.name">
-                <td><code class="oma-mono">{{ p.name }}</code></td>
-                <td><span class="type-badge">{{ p.type }}</span></td>
-                <td>{{ p.required ? '必填' : '选填' }}</td>
-                <td><code v-if="p.source" class="oma-mono">{{ p.source }}</code><span v-else class="muted">调用方传入</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p v-else class="muted">此行动无需额外业务入参，直接作用于目标对象标识。</p>
-      </div>
-
-      <!-- Sub-tab 2: 准入条件与门禁 -->
-      <div v-else-if="activeDetailTab === 'criteria'" class="oma-section-body" aria-label="准入条件与规则逻辑门禁">
-        <div class="stage-head">
-          <strong>提交准入条件与规则逻辑门禁 (Submission Criteria)</strong>
-          <span class="oma-badge">{{ selectedAction.preconditions.length ? 'AND 全部满足可提交' : '无附加准入限制' }}</span>
-        </div>
-
-        <div v-if="selectedAction.preconditions.length" class="criteria-list">
-          <div v-for="(cond, idx) in selectedAction.preconditions" :key="idx" class="criterion-row">
-            <span class="crit-icon" aria-hidden="true">✓</span>
-            <code class="cond-chip">{{ cond }}</code>
-            <router-link
-              v-if="extractRuleId(cond)"
-              class="rule-jump"
-              :to="{ name: 'CognitiveBusinessMap', query: { ...context, page: 'logic', logic_id: extractRuleId(cond) } }"
-            >
-              查看规则逻辑 {{ extractRuleId(cond) }} ↗
-            </router-link>
-          </div>
-        </div>
-        <p v-else class="muted">未配置显式准入条件，由角色权限与审批流控制执行边界。</p>
-      </div>
-
-      <!-- Sub-tab 3: 属性写回与流转 -->
-      <div v-else-if="activeDetailTab === 'edits'" class="oma-section-body" aria-label="属性写回与状态流转">
-        <div class="stage-head">
-          <strong>属性写回与状态流转 (Rules &amp; Object Edits)</strong>
-          <span class="oma-badge ok">受控原子事务写回</span>
-        </div>
-
-        <div v-if="selectedAction.effects.length || selectedAction.state_transitions.length" class="edits-list">
-          <div v-for="(ef, idx) in selectedAction.effects" :key="'ef:' + idx" class="edit-row effect-chip">
-            <span class="edit-verb modify">{{ effectTypeLabel(ef.effect_type) }}</span>
-            <code>{{ ef.target }}</code>
-            <span v-if="ef.expression" class="expr-arrow">← <code>{{ ef.expression }}</code></span>
-          </div>
-          <div v-for="(st, idx) in selectedAction.state_transitions" :key="'st:' + idx" class="edit-row state-chip">
-            <span class="edit-verb transition">状态流转</span>
-            <code>{{ st.object_type }}.{{ st.property }}</code>
-            <span class="expr-arrow">: <code>{{ st.from }}</code> → <strong class="to-state">{{ st.to }}</strong></span>
-          </div>
-        </div>
-        <p v-else class="muted">当前行动尚未声明对象属性写回或状态流转契约。</p>
-      </div>
-
-      <!-- Sub-tab 4: 沙箱试运行与引用 -->
-      <div v-else-if="activeDetailTab === 'sandbox'" class="oma-section-body" aria-label="行动沙箱模拟与下游旅程引用">
-        <div class="sim-head">
-          <strong>行动沙箱模拟试运行</strong>
-          <span class="muted">不改写线上事实库，预演准入门禁与属性变更计划</span>
-        </div>
-
-        <div class="sim-grid">
-          <label class="sim-field">
-            <span>目标实例 ({{ entityLabel(selectedAction.target_entity) }})</span>
-            <select v-model="simInstanceId" aria-label="模拟目标实例" class="oma-select" @change="hydrateSimParams">
-              <option v-if="!targetInstances.length" value="">无已加载实例（按默认值预演）</option>
-              <option v-for="inst in targetInstances" :key="inst.id" :value="inst.id">
-                {{ inst.label }} ({{ inst.id }})
-              </option>
-            </select>
-          </label>
-          <label v-for="p in selectedAction.parameters" :key="p.name" class="sim-field">
-            <span>入参 <code>{{ p.name }}</code> ({{ p.type }})</span>
-            <input v-model="simParams[p.name]" type="text" :aria-label="'模拟入参 ' + p.name" :placeholder="p.source || p.type" />
-          </label>
-        </div>
-
-        <div class="sim-foot">
-          <button type="button" class="oma-btn primary" @click="runDrySimulation">执行沙箱预演</button>
-          <div v-if="simResult" class="sim-output" data-action-sim-result>
-            <span class="oma-badge" :class="simResult.ok ? 'ok' : 'pending'">{{ simResult.verdict }}</span>
+          <div v-if="simResult" class="sim-result-card" :class="simResult.ok ? 'ok' : 'pending'" data-action-sim-result>
+            <div class="sim-head">
+              <span class="oma-badge" :class="simResult.ok ? 'ok' : 'pending'">{{ simResult.verdict }}</span>
+              <small class="muted">0 次落库写回</small>
+            </div>
             <code>{{ simResult.summary }}</code>
           </div>
-        </div>
-
-        <div class="stage-head">
-          <strong>下游旅程挂载 ({{ selectedAction.references.length }})</strong>
-        </div>
-        <div v-if="selectedAction.references.length" class="refs-wrap">
-          <router-link
-            v-for="ref in selectedAction.references"
-            :key="ref"
-            class="ref-card"
-            :to="{ name: 'CognitiveJourneyDefinitions', query: context }"
-          >
-            <OntologyBadge resource="journey" :size="18" />
-            <span>{{ ref }}</span>
-            <small>查看旅程阶段 ↗</small>
-          </router-link>
-        </div>
-        <p v-else class="muted">暂未被业务旅程阶段挂载，可在「智能体旅程」中将该行动绑定至具体推进阶段。</p>
+        </aside>
       </div>
     </template>
 
@@ -707,18 +713,7 @@ const selectedAction = computed<DesignAction | undefined>(() => {
   return all.find(a => a.key === focusedAction.value) || all.find(a => a.key === selectedKey.value) || visibleActions.value[0]
 })
 
-type ActionDetailTab = 'overview' | 'criteria' | 'edits' | 'sandbox'
-const activeDetailTab = ref<ActionDetailTab>('overview')
 const inDetail = computed(() => Boolean(route.query.action) && Boolean(selectedAction.value))
-
-const detailTabTitle = computed(() => {
-  switch (activeDetailTab.value) {
-    case 'overview': return '概览与动作入参'
-    case 'criteria': return '准入条件与门禁'
-    case 'edits': return '属性写回与流转'
-    case 'sandbox': return '沙箱试运行与引用'
-  }
-})
 
 function backToActionCatalog() {
   const nextQuery: Record<string, any> = { ...route.query }
@@ -737,28 +732,27 @@ useOntologyDetailNav(() => {
     badgeResource: 'action',
     statusLabel: act.requires_approval ? '需人工审批' : '免批派发',
     statusTone: act.changed ? 'pending' : 'ok',
-    tabs: [
-      { id: 'overview', label: '概览与动作入参', count: act.parameters.length, icon: 'M4 6h16M4 12h16M4 18h10' },
-      { id: 'criteria', label: '准入条件与门禁', count: act.preconditions.length, icon: 'M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z' },
-      { id: 'edits', label: '属性写回与流转', count: act.effects.length + act.state_transitions.length, icon: 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' },
-      { id: 'sandbox', label: '沙箱试运行与引用', count: act.references.length || undefined, icon: 'M5 3l14 9-14 9V3z' },
+    summary: [
+      { label: '目标对象', value: entityLabel(act.target_entity) },
+      { label: '入参与门禁', value: `${act.parameters.length} 入参 · ${act.preconditions.length} 门禁` },
+      { label: '原子写回', value: `${act.effects.length} 写回 · ${act.state_transitions.length} 流转` },
+      { label: '旅程挂载', value: `${act.references.length} 处阶段引用` },
     ],
-    activeTab: activeDetailTab.value,
+    tabs: [],
+    activeTab: 'closed-loop',
     onBack: backToActionCatalog,
-    onSelectTab: (tabId: string) => {
-      activeDetailTab.value = tabId as ActionDetailTab
-    },
+    onSelectTab: () => {},
   }
 })
 
 function selectAction(key: string) {
   selectedKey.value = key
-  activeDetailTab.value = 'overview'
   simResult.value = null
   void router.replace({ query: { ...route.query, action: key } })
   nextTick(() => {
     simInstanceId.value = targetInstances.value[0]?.id || ''
     hydrateSimParams()
+    runDrySimulation()
   })
 }
 
@@ -1068,6 +1062,9 @@ async function load() {
     }
     simInstanceId.value = targetInstances.value[0]?.id || ''
     hydrateSimParams()
+    if (inDetail.value) {
+      runDrySimulation()
+    }
   } catch (reason) {
     error.value = reason instanceof Error ? reason.message : '无法读取本体草稿。'
   } finally {
@@ -1469,8 +1466,11 @@ html[data-theme='dark'] .gov-badge.auto { color: #34d399; }
 }
 .sim-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.sim-stack { display: grid; gap: 10px; }
 .sim-field { display: grid; gap: 4px; font-size: 12px; }
 .sim-field input, .sim-field select {
+  width: 100%;
+  min-width: 0;
   height: 32px;
   padding: 0 9px;
   border-radius: 7px;
@@ -1481,6 +1481,21 @@ html[data-theme='dark'] .gov-badge.auto { color: #34d399; }
 }
 .sim-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .sim-output { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sim-result-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.sim-result-card.ok {
+  border-color: rgba(16, 185, 129, 0.34);
+}
+.sim-result-card code {
+  color: var(--ink-main);
+  overflow-wrap: anywhere;
+}
 
 /* Four Stages */
 .stage-section {

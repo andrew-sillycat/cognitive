@@ -55,7 +55,7 @@
             data-testid="create-ai-orchestration-btn"
             @click="startCreateAgent"
           >
-            ＋ 新建 Agent 编排
+            ＋ 新建委托契约
           </button>
         </div>
       </header>
@@ -85,10 +85,10 @@
           <table class="oma-table" aria-label="AI 编排目录">
             <thead>
               <tr>
-                <th>Agent 编排名称 / 标识</th>
+                <th>委托契约名称 / 标识</th>
                 <th>业务目标与职责边界</th>
-                <th>模型与 Harness 预算</th>
-                <th>绑定本体工具契约</th>
+                <th>获准模型与编译目标载体</th>
+                <th>锁定本体能力契约</th>
                 <th>来源与状态</th>
                 <th class="num">操作</th>
               </tr>
@@ -121,7 +121,7 @@
                 <td>
                   <div class="oma-cell-stack">
                     <code>{{ item.model || '未指定模型' }}</code>
-                    <small>{{ item.harnessRef || '未绑定 Harness' }} · ≤{{ item.maxSteps }}步 / {{ item.timeout }}s</small>
+                    <small>@deepseek-ai/dsh (Cordis) · ≤{{ item.maxSteps }}轮 / {{ item.timeout }}s</small>
                   </div>
                 </td>
                 <td>
@@ -254,12 +254,12 @@
 
       <div class="ao-builder-shell">
         <div class="ao-builder-main">
-          <!-- TAB 1: AGENTS -->
-          <section v-if="activeTab === 'agents'" class="oma-card" aria-label="Agent 定义">
+          <!-- TAB 1: AGENTS (Knowledge & Delegation Contract) -->
+          <section v-if="activeTab === 'agents'" class="oma-card" aria-label="委托契约定义">
             <header class="oma-card-head">
               <div>
-                <strong>Agent 目标与本体工具绑定</strong>
-                <span>定义智能体的业务职责、推理模型及允许调用的固定版本本体契约（零直写正式账本）。</span>
+                <strong>业务委托目标与本体知识契约绑定</strong>
+                <span>在本体平台定义任务目标、获准模型版本及锁定的本体函数/规则/技能/行动契约，编译转换为 DeepSeek Harness 运行包。</span>
               </div>
               <span class="oma-mono">{{ scopeLabel }}</span>
             </header>
@@ -360,34 +360,33 @@
             </div>
           </section>
 
-          <!-- TAB 2: HARNESS -->
-          <section v-else-if="activeTab === 'harness'" class="oma-card" aria-label="Harness 执行配置">
+          <!-- TAB 2: DSH GOAL & CORDIS CONTRACT -->
+          <section v-else-if="activeTab === 'harness'" class="oma-card" aria-label="DeepSeek Harness 目标配置">
             <header class="oma-card-head">
               <div>
-                <strong>Harness 执行预算与安全门禁</strong>
-                <span>约束单次任务规划的最大推理步数、超时上限、生命周期旅程锚点与高风险行动移交策略。</span>
+                <strong>DeepSeek Harness (`dsh-goal`) 目标与门禁契约</strong>
+                <span>Cognitive 不自建 Agent Loop；本页契约将确定性编译为 DSH Cordis 插件树与 `dsh-goal` 运行策略。</span>
               </div>
             </header>
             <div class="oma-card-body">
               <fieldset class="ao-fieldset" :disabled="editorDisabled">
                 <div class="ao-grid-2">
                   <label class="ao-field">
-                    <span>Harness 版本引用 *</span>
+                    <span>目标智能体载体（Agent Core Runtime）</span>
                     <input
-                      v-model="form.harnessRef"
+                      value="@deepseek-ai/dsh (Cordis Micro-Kernel)"
                       name="harnessRef"
                       type="text"
-                      placeholder="例如：cognitive-governed-harness@1.0.0"
-                      @input="markDirty"
+                      readonly
                     />
                   </label>
 
                   <label class="ao-field">
-                    <span>绑定智能体旅程契约（可选）</span>
+                    <span>绑定本体只读上下文基线（可选）</span>
                     <select v-model="form.journeyKey" @change="markDirty">
-                      <option value="">不限定单旅程（通用受控对话）</option>
+                      <option value="">不限定单旅程（按挂载工具作用域裁剪）</option>
                       <option v-for="j in liveJourneys" :key="j.key" :value="j.key">
-                        {{ j.label }} ({{ j.key }} · {{ j.stages.length }}阶段)
+                        {{ j.label }} ({{ j.key }} · {{ (j.reads || []).length }}项只读属性)
                       </option>
                     </select>
                   </label>
@@ -395,7 +394,7 @@
 
                 <div class="ao-grid-2">
                   <label class="ao-field">
-                    <span>最多执行步骤 (1 - 100) *</span>
+                    <span>dsh-goal 最大规划轮次 (1 - 100) *</span>
                     <input
                       v-model.number="form.maxSteps"
                       name="maxSteps"
@@ -406,7 +405,7 @@
                     />
                   </label>
                   <label class="ao-field">
-                    <span>单次执行时间预算 / 秒 (1 - 3600) *</span>
+                    <span>单次委托超时上限 / 秒 (1 - 3600) *</span>
                     <input
                       v-model.number="form.timeout"
                       name="timeout"
@@ -420,30 +419,42 @@
 
                 <div class="ao-policies">
                   <div class="ao-policy-row">
-                    <span>受控 Action 写回调用</span>
-                    <strong>仅生成候选提案 · 强制人工确认后执行</strong>
+                    <span>受控 Action 写回编译策略</span>
+                    <strong>仅编译为 validate_* 提案预演工具 · can_auto_submit = false</strong>
                   </div>
                   <div class="ao-policy-row">
                     <span>确定性函数缺证或工具异常</span>
-                    <strong>立即停算挂起并输出缺口说明，禁止模型猜测补全</strong>
+                    <strong>挂起 dsh-goal 并输出缺口清单，禁止模型猜测补数</strong>
                   </div>
                   <div class="ao-policy-row">
-                    <span>触达步骤或时间预算上限</span>
-                    <strong>安全终止当前规划轮次并固化完整推导轨迹</strong>
+                    <span>执行轨迹回流（Trajectory）</span>
+                    <strong>DSH Trajectory 仅通过 trace_ref 关联审计，不直写业务事实库</strong>
                   </div>
                 </div>
               </fieldset>
             </div>
           </section>
 
-          <!-- TAB 3: TESTS & EVALUATION -->
-          <section v-else class="oma-card" aria-label="测试与评估">
+          <!-- TAB 3: DSH COMPILER & CONTRACT VERIFICATION -->
+          <section v-else class="oma-card" aria-label="编译 DSH 运行包与校验">
             <header class="oma-card-head">
               <div>
-                <strong>契约完整性检查与运行态连接校验</strong>
-                <span>核验 Agent 名称、模型、Harness 版本预算及每条工具 URI 在当前本体中的真实存在性。</span>
+                <strong>编译生成 DeepSeek Harness 运行包与本体血缘校验</strong>
+                <span>向服务端编译器提交当前契约元数据，校验模型路由与本体工具存在性并输出 `dsh.config.json` 与 `dsh-goal.contract.json`。</span>
               </div>
-              <button type="button" class="oma-btn primary sm" @click="hasChecked = true">重新执行检查</button>
+              <div class="oma-row-actions">
+                <button type="button" class="oma-btn sm" :disabled="compilingTask" @click="compileTaskToDSH">
+                  {{ compilingTask ? '服务端编译中…' : '重新编译校验' }}
+                </button>
+                <button
+                  v-if="compiledTaskBundle"
+                  type="button"
+                  class="oma-btn primary sm"
+                  @click="downloadCompiledTaskConfig"
+                >
+                  下载 dsh.config.json
+                </button>
+              </div>
             </header>
             <div class="oma-card-body">
               <div class="ao-check-list" aria-live="polite">
@@ -459,12 +470,40 @@
                 </div>
               </div>
 
-              <div class="ao-runtime-box">
-                <div>
-                  <strong>Harness 生产运行态连接</strong>
-                  <p>当前工作区保存编排契约草稿与本体工具版本锁定清单；在线委派执行与运行证据审计由 Harness 运行时统一承载。</p>
+              <div v-if="compileError" role="alert" class="ao-banner err">{{ compileError }}</div>
+
+              <div v-if="compiledTaskBundle" class="ao-dsh-bundle" data-dsh-task-bundle>
+                <div class="ao-dsh-head">
+                  <div>
+                    <strong>编译产物已就绪 · <code>{{ compiledTaskBundle.target_runtime }}</code></strong>
+                    <small>摘要：<code>{{ compiledTaskBundle.bundle_digest }}</code></small>
+                  </div>
+                  <div class="oma-pills">
+                    <button
+                      type="button"
+                      class="oma-pill"
+                      :class="{ active: dshArtifactTab === 'cordis' }"
+                      @click="dshArtifactTab = 'cordis'"
+                    >
+                      dsh.config.json
+                    </button>
+                    <button
+                      type="button"
+                      class="oma-pill"
+                      :class="{ active: dshArtifactTab === 'goal' }"
+                      @click="dshArtifactTab = 'goal'"
+                    >
+                      dsh-goal.contract.json
+                    </button>
+                  </div>
                 </div>
-                <span class="oma-badge">草稿态 · 未发布运行</span>
+
+                <div class="oma-chip-list">
+                  <span class="oma-badge ok">MCP 工具 {{ compiledTaskBundle.resolved_mcp_tools.length }} 项</span>
+                  <code v-for="tl in compiledTaskBundle.resolved_mcp_tools" :key="tl" class="ao-tool-chip">{{ tl }}</code>
+                </div>
+
+                <pre class="ao-code-preview"><code>{{ dshArtifactTab === 'cordis' ? compiledTaskBundle.dsh_config_json : compiledTaskBundle.dsh_goal_json }}</code></pre>
               </div>
             </div>
           </section>
@@ -474,21 +513,21 @@
         <aside class="ao-builder-aside" aria-label="编排执行关系拓扑">
           <div class="oma-card">
             <header class="oma-card-head">
-              <strong>三层受控执行架构</strong>
+              <strong>知识契约 → DSH 编译拓扑</strong>
             </header>
             <div class="oma-card-body ao-arch-steps">
               <div class="ao-step">
-                <small>01 · 意图与目标层</small>
-                <strong>{{ form.name || '未命名 Agent' }}</strong>
-                <span>模型：<code>{{ form.model || '待指定' }}</code></span>
+                <small>01 · 本体知识与委托契约 (Cognitive)</small>
+                <strong>{{ form.name || '未命名委托契约' }}</strong>
+                <span>获准模型：<code>{{ form.model || '待指定' }}</code></span>
               </div>
               <div class="ao-step">
-                <small>02 · Harness 治理层</small>
-                <strong>{{ form.harnessRef || '待指定 Harness@版本' }}</strong>
-                <span>预算上限：≤{{ form.maxSteps || 0 }} 步 · {{ form.timeout || 0 }} 秒</span>
+                <small>02 · 目标智能体载体 (Runtime)</small>
+                <strong>@deepseek-ai/dsh (Cordis)</strong>
+                <span>dsh-goal：≤{{ form.maxSteps || 0 }} 轮 · {{ form.timeout || 0 }} 秒</span>
               </div>
               <div class="ao-step">
-                <small>03 · 锁定本体能力 ({{ parsedCurrentTools.length }})</small>
+                <small>03 · 编译挂载的本体能力 ({{ parsedCurrentTools.length }})</small>
                 <div v-if="parsedCurrentTools.length" class="ao-bound-list">
                   <code v-for="uri in parsedCurrentTools" :key="uri">{{ uri }}</code>
                 </div>
@@ -541,9 +580,9 @@ interface ToolPaletteOption {
 }
 
 const builderTabs: Array<{ id: BuilderTab; label: string }> = [
-  { id: 'agents', label: 'Agents' },
-  { id: 'harness', label: 'Harness' },
-  { id: 'tests', label: '测试与评估' },
+  { id: 'agents', label: '委托目标与知识契约' },
+  { id: 'harness', label: 'DSH 目标与门禁' },
+  { id: 'tests', label: '编译 DSH 运行包' },
 ]
 
 const route = useRoute()
@@ -577,6 +616,20 @@ const availableToolPalette = ref<ToolPaletteOption[]>([])
 const draftAgents = ref<AgentOrchestrationItem[]>([])
 const dirty = ref(false)
 const hasChecked = ref(false)
+const compilingTask = ref(false)
+const compileError = ref('')
+const dshArtifactTab = ref<'cordis' | 'goal'>('cordis')
+
+interface CompiledDSHTaskBundle {
+  target_runtime: string
+  task_id: string
+  resolved_mcp_tools: string[]
+  mounted_skill_packs: string[]
+  dsh_config_json: string
+  dsh_goal_json: string
+  bundle_digest: string
+}
+const compiledTaskBundle = ref<CompiledDSHTaskBundle | null>(null)
 
 const form = reactive<AgentOrchestrationItem>({
   id: '',
@@ -586,7 +639,7 @@ const form = reactive<AgentOrchestrationItem>({
   instructions: '',
   model: '',
   tools: '',
-  harnessRef: 'cognitive-governed-harness@1.0.0',
+  harnessRef: '@deepseek-ai/dsh@0.2.3',
   journeyKey: '',
   maxSteps: 12,
   timeout: 120,
@@ -709,7 +762,7 @@ const ontologyDerivedAgents = computed<AgentOrchestrationItem[]>(() => {
       instructions: `仅允许读取白名单属性（${(j.reads || []).slice(0, 4).join(', ') || j.tracked_object_type}），阶段流转遵循人工审批门禁。`,
       model: defaultModel,
       tools: combinedUris.join('\n'),
-      harnessRef: `cognitive-journey-harness@${ontologyMeta.version || '1.0.0'}`,
+      harnessRef: '@deepseek-ai/dsh@0.2.3',
       journeyKey: j.key,
       maxSteps: Math.max(8, j.stages.length * 4),
       timeout: 180,
@@ -910,11 +963,9 @@ const validationChecks = computed(() => {
       detail: form.model.trim() ? `当前引用模型：${form.model.trim()}` : '请从模型注册表选择或填写模型标识',
     },
     {
-      ok: /^.+@[^@\s]+$/.test(form.harnessRef.trim()),
-      title: 'Harness 执行核心已锁定固定版本',
-      detail: /^.+@[^@\s]+$/.test(form.harnessRef.trim())
-        ? `锁定版本：${form.harnessRef.trim()}`
-        : '格式需为 <harness-id>@<version>',
+      ok: true,
+      title: '目标智能体载体已锁定 DeepSeek Harness',
+      detail: '通过服务端契约转换器编译输出 @deepseek-ai/dsh Cordis 配置与 dsh-goal 策略（平台不自建 Agent Loop）',
     },
     {
       ok: formatOk && unmatched.length === 0,
@@ -941,8 +992,11 @@ const validationChecks = computed(() => {
 
 function populateForm(item: AgentOrchestrationItem): void {
   Object.assign(form, JSON.parse(JSON.stringify(item)))
+  form.harnessRef = '@deepseek-ai/dsh@0.2.3'
   dirty.value = false
   statusNotice.value = ''
+  compileError.value = ''
+  compiledTaskBundle.value = null
 }
 
 function nextAgentDraftId(): string {
@@ -965,7 +1019,7 @@ function initBlankDraft(): void {
     instructions: '',
     model: defaultModel,
     tools: '',
-    harnessRef: `cognitive-governed-harness@${ontologyMeta.version || '1.0.0'}`,
+    harnessRef: '@deepseek-ai/dsh@0.2.3',
     journeyKey: '',
     maxSteps: 12,
     timeout: 120,
@@ -1096,9 +1150,61 @@ function saveCurrentDraft(): void {
   }
 }
 
+async function compileTaskToDSH(): Promise<void> {
+  compilingTask.value = true
+  compileError.value = ''
+  try {
+    const qs = groupQuery(gScope.value)
+    const suffix = qs ? `?${qs}` : ''
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'http://127.0.0.1:5492'
+    const matchedJourney = liveJourneys.value.find(j => j.key === form.journeyKey)
+    const res = await cognitiveFetch(`/api/cognitive/dsh/compile-task${suffix}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        id: form.id || 'dsh_task_contract',
+        name: form.name,
+        goal: form.goal,
+        model_ref: form.model,
+        ontology_domain: ontologyMeta.domain,
+        ontology_version: ontologyMeta.version,
+        mcp_endpoint_url: `${origin}/api/osdk/v2/apps/default-osdk-app/mcp`,
+        journey_key: form.journeyKey,
+        scoped_reads: matchedJourney?.reads || [],
+        tool_uris: parsedCurrentTools.value,
+        instructions: form.instructions,
+        max_rounds: form.maxSteps,
+        timeout_sec: form.timeout,
+      }),
+    })
+    const body = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      throw new Error(body?.message || `编译失败 (${res.status})`)
+    }
+    compiledTaskBundle.value = body as CompiledDSHTaskBundle
+  } catch (e) {
+    compiledTaskBundle.value = null
+    compileError.value = e instanceof Error ? e.message : '编译 DSH 运行包失败'
+  } finally {
+    compilingTask.value = false
+  }
+}
+
+function downloadCompiledTaskConfig(): void {
+  if (!compiledTaskBundle.value) return
+  const blob = new Blob([compiledTaskBundle.value.dsh_config_json], { type: 'application/json;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${compiledTaskBundle.value.task_id}-dsh.config.json`
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 function runValidationAndOpenTab(): void {
   hasChecked.value = true
   switchTab('tests')
+  void compileTaskToDSH()
 }
 
 onBeforeRouteLeave(() => mayDiscard())
@@ -1122,6 +1228,16 @@ watch(
   () => {
     syncBuilderFromRoute()
   },
+)
+
+watch(
+  () => activeTab.value,
+  (tab) => {
+    if (tab === 'tests' && form.name.trim() && form.goal.trim() && parsedCurrentTools.value.length) {
+      void compileTaskToDSH()
+    }
+  },
+  { immediate: true }
 )
 
 onMounted(() => {
@@ -1196,6 +1312,49 @@ onMounted(() => {
   background: var(--om-surface-2, #f8fafc);
   font: 11px/1.35 var(--om-mono, ui-monospace, monospace);
   color: var(--om-ink-2, #334155);
+}
+
+.ao-dsh-bundle {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--om-border, #e5e9f0);
+  background: var(--om-surface-2, #f8fafc);
+  display: grid;
+  gap: 10px;
+}
+
+.ao-dsh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ao-dsh-head strong {
+  display: block;
+  font-size: 13px;
+  color: var(--om-ink, #0f172a);
+}
+
+.ao-dsh-head small {
+  color: var(--om-sub, #64748b);
+  font-size: 11.5px;
+}
+
+.ao-code-preview {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--om-border, #e5e9f0);
+  background: var(--om-surface, #ffffff);
+  color: var(--om-ink, #0f172a);
+  font: 11.5px/1.5 var(--om-mono, ui-monospace, monospace);
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .ao-more-chip {

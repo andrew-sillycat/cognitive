@@ -241,7 +241,7 @@ func NewOSDKHandler(runtime *osdk.Runtime) http.Handler {
 			osdkResponse(writer, status, value, err)
 		})
 	}
-	mux.HandleFunc("POST /api/osdk/v2/apps/{appId}/mcp", func(writer http.ResponseWriter, req *http.Request) {
+	mux.HandleFunc("/api/osdk/v2/apps/{appId}/mcp", func(writer http.ResponseWriter, req *http.Request) {
 		session := req.Context().Value(sessionKey{}).(*osdk.Session)
 		server, err := session.MCP(req.PathValue("appId"), strings.Fields(req.Header.Get("Authorization"))[1])
 		if err != nil {

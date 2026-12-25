@@ -20,19 +20,36 @@ specs:
       - go:aip/llm:TestTokenUsageCanonicalTotalAndBudget
       - go:aip/llm:TestHasTextualToolAttemptDistinguishesHallucinationFromCodeFence
 
-  - id: AC-HARNESS-H1-CONTRACT
-    requirement: "ARCH-09-HARNESS-H1: 受控 Harness 技能阶段工具面收窄、按请求实时撤权上下文与无进展死循环熔断"
-    acceptance_criteria: "Skill 执行契约在缺参消歧阶段仅暴露 ask_user，齐参首轮仅暴露锁定版本 Function，终态解读暴露零工具，缺失契约直接拒绝；ScopedContext 在每步调用前实时校验授权，撤权后零外呼阻断且预算超限明确标记 Truncated；ToolLoopGuard 对同工具同规范参数同错误累计 4 次或连续空进展执行确定性熔断，且不误伤人工拒绝与无人值守 policy_denied 边界"
+  - id: AC-DSH-COMPILER-CONTRACT
+    requirement: "ARCH-09-DSH-COMPILER: 本体知识与 OAG 委托契约确定性编译至 DeepSeek Harness 运行包及服务端实时撤权边界门禁"
+    acceptance_criteria: "Cognitive 不自建 Agent Loop 运行时；CompileSkillBundle 与 CompileTaskBundle 将本体技能与任务委托契约确定性编译为 @deepseek-ai/dsh 可装载的 SKILL.md、manifest.json、Cordis dsh.config.json 与 dsh-goal.contract.json（支持 oag://schema|objects|graph|evidence|all 受控原语挂载，强制 can_auto_submit=false，行动仅编译为 validate_* 提案预演工具，严禁编译 submit_*/seal_*/publish_* 等高权直写工具，且拒绝 auto/latest 浮动模型路由与未登记工具 URI）；服务端回调守卫严格执行 mcp__<server>__* 双下划线命名边界与 ScopedContext 按请求实时撤权阻断"
     category: security
     status: enforced
-    principles: [T01, T02, T04, T06, T08, T09, T10]
+    principles: [T01, T02, T04, T05, T06, T09, T10]
     invariants: [INV-04, INV-06, INV-08]
     positive_tests:
-      - go:aip/harness:TestSkillExecutionContractNarrowsSurfaceAcrossAllPhases
-      - go:aip/harness:TestPermissionModesAndMCPPrefixSanitization
-      - go:aip/skillplaybook:TestInvokePlaybookEnforcesHarnessSurfaceAcrossClarificationAndExecution
+      - go:aip/dshcompiler:TestCompileSkillBundleDeterministicAndZeroWriteTools
+      - go:aip/dshcompiler:TestCompileTaskBundleProducesCordisAndDshGoalArtifacts
+      - go:aip/skillplaybook:TestInvokePlaybookEmitsCompiledDSHBundleAndZeroWriteReceipt
     negative_tests:
-      - go:aip/harness:TestSkillExecutionContractFailsClosedWhenIncomplete
-      - go:aip/harness:TestScopedContextBindingRevokesMidRunAndFlagsTruncation
-      - go:aip/harness:TestToolLoopGuardBreaksOnlyOnEvidenceOfNoProgress
+      - go:aip/dshcompiler:TestCompileSkillBundleRejectsBrokenPinAndForbiddenAction
+      - go:aip/dshcompiler:TestCompileTaskBundleRejectsFloatingModelAndUnknownURIs
+      - go:aip/dshcompiler:TestScopedContextAndMCPPrefixBoundaryGuards
       - go:aip/skillplaybook:TestInvokePlaybookAbortsOnRevokedScopedContext
+
+  - id: AC-DSH-ONTOLOGY-AGENT
+    requirement: "ARCH-09-DSH-AGENT: DeepSeek Harness 本体智能体驻留执行、OAG 认知访问图谱双通道 MCP 统一挂载与原 Cognitive Copilot 替换"
+    acceptance_criteria: "前端全局入口由 DeepSeek Harness 本体智能体 (OntologyHarnessAgent.vue) 替代原自建 Cognitive Copilot；本体平台在 /api/cognitive/dsh/mcp 与 OSDK 应用网关 /api/osdk/v2/apps/{appId}/mcp 双通道统一向 @deepseek-ai/dsh 暴露 core/ontology/oag 四项受控原语（oag_schema_query、oag_object_query、oag_graph_traverse、oag_evidence_explain，强制租户与 agent_default 活跃生命周期隔离、精确整数 exact_properties、原件 document_id/locator 双线溯源及 relation_evidence_missing 缺证显式告警，OSDK 侧严格按 objects:read 与 evidence:read 分权裁剪），完整回传带 OAG/SKILL/MCP 分类的 Cordis 轨迹与待人工审批行动提案，同时拒绝无授权 MCP 调用、auto/latest 浮动模型与越权指令"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T04, T05, T06, T09, T11]
+    invariants: [INV-01, INV-03, INV-04, INV-06, INV-08, INV-09]
+    positive_tests:
+      - go:aip/dshbridge:TestSupervisorFiltersFloatingModelsAndDispatchesAuthenticatedTurn
+      - go:platform/transport:TestDSHOntologyAgentEndToEndViaCordisMCPAndSkillPack
+      - go:cmd/cognitive:TestOSDKCredit
+      - go:aip/mcp:TestInitializedNotification_Returns202Accepted
+    negative_tests:
+      - go:platform/transport:TestDSHOntologyAgentRejectsUnauthenticatedMCPFloatingModelAndAutoPublish
+      - go:cmd/cognitive:TestOSDKCredit
+      - go:aip/mcp:TestAuth_MissingToken_Rejected

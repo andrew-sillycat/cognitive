@@ -1,4 +1,4 @@
-package harness
+package dshcompiler
 
 import (
 	"context"
@@ -7,8 +7,8 @@ import (
 	"unicode/utf8"
 )
 
-// ScopedCoverage distinguishes complete loading, budget truncation, and verified empty results.
-// Budget truncation must NEVER be reported to the model or caller as "no relevant records".
+// ScopedCoverage distinguishes complete loading, budget truncation, and verified empty results
+// when DeepSeek Harness callbacks pull authorized context from Cognitive.
 type ScopedCoverage string
 
 const (
@@ -22,20 +22,10 @@ var (
 	ErrScopedBudgetInvalid  = errors.New("scoped context binding requires non-empty binding ID, positive maxBytes, load, and check")
 )
 
-// ScopedLoadFunc returns the current authorization/fact revision and prioritized
-// reference fragments authorized for (sessionID, model).
 type ScopedLoadFunc func(ctx context.Context, sessionID, model string) (revision string, fragments []string, err error)
-
-// ScopedCheckFunc revalidates that the grant and revision remain valid right before
-// an outbound model call or a specific toolURI execution.
 type ScopedCheckFunc func(ctx context.Context, sessionID, model, revision, toolURI string) error
-
-// ScopedObserveFunc records which fragment indexes were packed into a request.
-// Selection does not prove the model adopted those fragments.
 type ScopedObserveFunc func(revision string, selectedIndexes []int)
 
-// ScopedMaterialEnvelope represents the freshly assembled, non-persisted reference
-// context for a single turn.
 type ScopedMaterialEnvelope struct {
 	BindingID       string         `json:"binding_id"`
 	Revision        string         `json:"revision"`
@@ -47,8 +37,8 @@ type ScopedMaterialEnvelope struct {
 	Coverage        ScopedCoverage `json:"coverage"`
 }
 
-// ScopedContextBinding binds a Run to revocable, per-request OAG/case authorization.
-// No fragment or callback is ever persisted into resumable history or global caches.
+// ScopedContextBinding enforces per-callback live authorization when an external
+// DeepSeek Harness session invokes Cognitive MCP / Function endpoints.
 type ScopedContextBinding struct {
 	bindingID string
 	maxBytes  int
@@ -58,7 +48,6 @@ type ScopedContextBinding struct {
 	revision  string
 }
 
-// NewScopedContextBinding constructs and validates an isolated per-request context binding.
 func NewScopedContextBinding(
 	bindingID string,
 	maxBytes int,
@@ -77,7 +66,6 @@ func NewScopedContextBinding(
 	return b, nil
 }
 
-// WithObserver returns a shallow copy with an observation callback attached.
 func (b *ScopedContextBinding) WithObserver(obs ScopedObserveFunc) *ScopedContextBinding {
 	if b == nil {
 		return nil
@@ -87,7 +75,6 @@ func (b *ScopedContextBinding) WithObserver(obs ScopedObserveFunc) *ScopedContex
 	return &cp
 }
 
-// Validate checks structural completeness of the binding.
 func (b *ScopedContextBinding) Validate() error {
 	if b == nil || b.bindingID == "" || b.maxBytes <= 0 || b.load == nil || b.check == nil {
 		return ErrScopedBudgetInvalid
@@ -95,8 +82,6 @@ func (b *ScopedContextBinding) Validate() error {
 	return nil
 }
 
-// VerifyStep revalidates the grant before a model request or tool invocation.
-// Any cancellation, invalid binding, or failed check fails closed with ErrScopedContextRevoked.
 func (b *ScopedContextBinding) VerifyStep(ctx context.Context, sessionID, model, toolURI string) error {
 	if b == nil {
 		return nil
@@ -113,8 +98,6 @@ func (b *ScopedContextBinding) VerifyStep(ctx context.Context, sessionID, model,
 	return ctx.Err()
 }
 
-// AssembleWithinBudget fetches fresh authorized fragments, revalidates the grant,
-// deduplicates identical entries, and packs only whole UTF-8-valid fragments within maxBytes.
 func (b *ScopedContextBinding) AssembleWithinBudget(
 	ctx context.Context,
 	sessionID string,
@@ -153,7 +136,7 @@ func (b *ScopedContextBinding) AssembleWithinBudget(
 		seen[frag] = true
 		cost := len(frag)
 		if len(env.Fragments) > 0 {
-			cost++ // newline separator accounting
+			cost++
 		}
 		if env.UsedBytes+cost > b.maxBytes {
 			env.OmittedCount++
@@ -174,16 +157,70 @@ func (b *ScopedContextBinding) AssembleWithinBudget(
 	}
 
 	if b.observe != nil {
-		b.observe(rev, slicesCloneInts(env.SelectedIndexes))
+		cp := make([]int, len(env.SelectedIndexes))
+		copy(cp, env.SelectedIndexes)
+		b.observe(rev, cp)
 	}
 	return env, nil
 }
 
-func slicesCloneInts(in []int) []int {
-	if len(in) == 0 {
-		return nil
+// MCPToolRuleMatches matches an exact MCP tool name or a safe trailing-* server prefix.
+// A lone "*" matches nothing, and "mcp__<server>__*" enforces the double-underscore server boundary.
+func MCPToolRuleMatches(rule, toolName string) bool {
+	rule = strings.TrimSpace(rule)
+	toolName = strings.TrimSpace(toolName)
+	if rule == "" || toolName == "" || rule == "*" {
+		return false
 	}
-	out := make([]int, len(in))
-	copy(out, in)
-	return out
+	if !strings.HasSuffix(rule, "*") {
+		return rule == toolName
+	}
+	prefix := strings.TrimSuffix(rule, "*")
+	if prefix == "" || strings.Contains(prefix, "*") {
+		return false
+	}
+	if !strings.HasPrefix(toolName, prefix) {
+		return false
+	}
+	rest := strings.TrimPrefix(toolName, prefix)
+	if rest == "" {
+		return false
+	}
+	if strings.HasPrefix(prefix, "mcp__") {
+		if !strings.HasSuffix(prefix, "__") {
+			return false
+		}
+		if strings.HasPrefix(rest, "_") || strings.Contains(rest, "__") {
+			return false
+		}
+	}
+	return true
+}
+
+// IsForbiddenAdminOrWriteTool enforces the hard architectural boundary: direct ledger writes,
+// named adoption, rule exemptions, case sealing, and asset publication are NEVER compiled
+// into DeepSeek Harness MCP toolsets.
+func IsForbiddenAdminOrWriteTool(toolName string) bool {
+	clean := strings.ToLower(strings.TrimSpace(toolName))
+	if clean == "" {
+		return true
+	}
+	forbiddenPrefixes := []string{
+		"submit_",
+		"execute_action_",
+		"commit_",
+		"seal_",
+		"publish_",
+		"approve_",
+		"adopt_",
+		"exempt_",
+		"delete_",
+		"drop_",
+	}
+	for _, p := range forbiddenPrefixes {
+		if strings.HasPrefix(clean, p) || strings.Contains(clean, "__"+p) {
+			return true
+		}
+	}
+	return false
 }

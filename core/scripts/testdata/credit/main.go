@@ -30,6 +30,7 @@ import (
 	"dintal.io/harvest/foundry/skills"
 	"dintal.io/harvest/foundry/snapshot"
 	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
 	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/supabase"
@@ -1184,11 +1185,45 @@ func main() {
 	raw, err := design.Export(ctx, tenant, doc.Base, doc.Revision)
 	check(err)
 	check(os.WriteFile(dir+"/ontology.yaml", raw, 0600))
+	provStore := supabase.NewProvenanceStore(db)
+	edgeDocSources := map[[3]string][2]string{
+		{"equity_ownership", "ORG-B", "ORG-A"}:    {"M24-EQUITY-ORG-B-A", "工商股东名册及实缴验资底稿 第 2 页 表 1 (持股 60.00%)"},
+		{"governance_role", "PER-A", "ORG-A"}:     {"M09-GOV-PER-A", "企业工商备案高管名录 第 1 页 (法定代表人兼执行董事)"},
+		{"kinship", "PER-A", "PER-B"}:             {"M06-KIN-PER-A-B", "自然人关系申报及户籍核验底稿 第 1 页"},
+		{"actual_control", "PER-A", "ORG-A"}:      {"M24-CTRL-PER-A-ORG-A", "实控人股权与表决权穿透底稿 第 4 页 §2.1 (受益控制 73.00%)"},
+		{"consolidation", "ORG-B", "ORG-A"}:       {"M11-CONS-ORG-B-A", "集团合并审计报告附注四 第 18 页"},
+		{"credit_obligation", "ORG-A", "FIN-A"}:   {"M40-LOAN-FIN-A", "对公设备融资授信主合同 第 1 页 第 1 条"},
+		{"facility_mitigation", "ASSET-A", "FIN-A"}: {"M56-PLEDGE-ASSET-A", "工业厂房一顺位抵押权证及评估报告 第 3 页 表 2-1"},
+		{"external_guarantee", "ORG-B", "ORG-A"}:  {"M28-GUAR-ORG-B-A", "最高额连带责任保证合同(青川集团保青川制造) 第 3 页 第 2 段 (3,000 万元)"},
+		{"asset_ownership", "ORG-A", "ASSET-A"}:   {"M51-DEED-ASSET-A", "不动产权证书 第 1 页 权利人栏"},
+		{"asset_lease", "ORG-C", "ASSET-A"}:       {"M77-LEASE-ASSET-A", "工业厂房租赁备案合同 第 1 页"},
+		{"supply_trade", "ORG-C", "ORG-A"}:        {"M27-TRADE-ORG-C-A", "年度购销框架结算单 第 2 页"},
+		{"contract_party", "ORG-A", "CON-A"}:      {"M27-CON-A-PARTY1", "采购合同签章页 甲方栏"},
+		{"contract_party", "ORG-C", "CON-A"}:      {"M27-CON-A-PARTY2", "采购合同签章页 乙方栏"},
+		{"facility_mitigation", "ORG-B", "FIN-A"}: {"M28-GUAR-FIN-A", "集团授信增信担保函 第 1 页"},
+		{"external_guarantee", "ORG-A", "ORG-C"}:  {"M28-GUAR-ORG-A-C", "对外连带保证合同(青川制造保星桥供应链) 第 2 页 第 4 条 (1,800 万元)"},
+		// Intentionally omit provenance for {"external_guarantee", "ORG-C", "ORG-B"} so OAG flags relation_evidence_missing on the 3rd ring hop!
+		{"equity_ownership", "PER-A", "ORG-B"}:    {"M24-EQUITY-PER-A-B", "青川集团工商章程股东表 第 3 页 (持股 80.00%)"},
+		{"equity_ownership", "PER-A", "ORG-A"}:    {"M24-EQUITY-PER-A-A", "青川制造工商章程股东表 第 2 页 (直接持股 25.00%)"},
+	}
 	for i, row := range edges {
 		ref := fmt.Sprintf("relations.csv:%d", i+2)
+		var provRefs []int64
+		if docMeta, hasDoc := edgeDocSources[[3]string(row)]; hasDoc {
+			rec := &provenance.Provenance{
+				EntityID: ref,
+				Origin: provenance.Origin{
+					SourceID:        "credit_dd_archive",
+					RawItemID:       docMeta[0],
+					EvidenceLocator: docMeta[1],
+				},
+			}
+			check(provStore.Record(ctx, rec))
+			provRefs = []int64{rec.ID}
+		}
 		check(store.PutRelation(ctx, &registry.RelationInstance{
 			ID: ref, TenantID: tenant, RelationType: row[0], FromEntityID: row[1], ToEntityID: row[2],
-			Props: edgeProps[[3]string(row)], RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive,
+			Props: edgeProps[[3]string(row)], ProvenanceRefs: provRefs, RunID: ref, ReviewState: registry.ReviewApproved, LifecycleState: registry.LifecycleActive,
 		}))
 	}
 	seedRuleLogicAssets(ctx, logicStore, enterpriseNamespace())

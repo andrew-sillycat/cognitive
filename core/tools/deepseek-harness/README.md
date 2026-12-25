@@ -1,18 +1,21 @@
-# DeepSeek Harness 模型调用的离线验证
+# DeepSeek Harness 本体智能体运行时与受控模型调用
 
-本目录由 Cognitive 维护。使用 DSH 现有的 Cordis 和 LLM 运行时。测试只注册内存模型适配器，使用合成文字，既不读个人账号也不访问模型服务。
+本目录由 Cognitive 维护，复用已安装工作区依赖的官方 DeepSeek Harness（`@deepseek-ai/dsh` / Cordis）作为平台唯一的智能体运行时载体。企业本体知识、函数公式、规则逻辑与执业技能 100% 沉淀在 Cognitive 本体平台，经确定性编译为 `SKILL.md` 与受控 Ontology MCP 服务后交由 DSH 执行。
 
-## 运行
+## 模块职责
 
-使用已安装工作区依赖的 DeepSeek Harness 源码。验证基线为 `841f76d3c5`，其 Node 版本要求为 `^24.22.3 || >=26.13.1`。在 Cognitive 根目录执行以下命令。
+- [`dsh-loader.mjs`](dsh-loader.mjs)：Node ESM 钩子，在不改动 `DSH_ROOT` 源码树的前提下解析其 `.pnpm` 工作区传递依赖。
+- [`openai-adapter.mts`](openai-adapter.mts)：实现 `@deepseek-ai/dsh-llm` `LlmAdapter`，对接服务端显式批准的非浮动模型网关（拒绝 `auto` / `latest`），保留 `attributionHeaders()`、工具调用、推理块与 Token 计量。
+- [`ontology-agent.mts`](ontology-agent.mts)：装配真实 `@deepseek-ai/dsh` Agent Spine（`AgentLoop` + `SessionStore` + `SkillRegistry` + `SkillFileSystem` + `toolSkill` + `ToolRuntime`），通过 Streamable HTTP JSON-RPC 2.0 挂载 Cognitive `/api/cognitive/dsh/mcp` 只读与候选提案工具（`mcp__cognitive__*`）。**显式排除 `dsh-tool-bash` 与一切文件写入/数据库直写工具**，并从 `Session.snapshotEvents()` 折叠完整 Cordis 执行轨迹。
+- [`server.mts`](server.mts)：仅供本机 Go `aip/dshbridge` 调用的 `127.0.0.1` 回环驻留桥接服务（`X-DSH-Bridge-Secret` 双向鉴权，凭据经 `0600` 临时文件传递且启动后即刻销毁）。
+- [`reasoning.mts`](reasoning.mts)：单次受控模型候选推理与结构化输出核验模块，异常或截断一律返回 `needs_human_review`。
+
+## 运行测试
 
 ```sh
 make test-dsh DSH_ROOT=/path/to/deepseek-harness
-go test ./ontology/loader -run '^TestParseRequiresDeclaredModelVersion$' -count=1
-go test ./aip/logic -run '^TestDryRunModelNeverFallsBackToDefaultChat$' -count=1
+go test -count=1 ./aip/dshcompiler ./aip/dshbridge ./platform/transport -run 'Test(Compile|Supervisor|DSHOntologyAgent)'
 ```
-
-`DSH_ROOT` 默认 `../../harness/deepseek-harness`（以 core 为起点）。如需指定 Node，可传 `DSH_NODE=/absolute/path/to/node`。测试在 DSH 根目录加载 `tsx/esm` 和源码路径映射。此目标独立于 Go 构建和测试。
 
 ## 已验证的边界
 

@@ -26,6 +26,7 @@ import (
 	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/copilot"
+	"dintal.io/harvest/aip/dshbridge"
 	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/graph"
 	"dintal.io/harvest/aip/intent"
@@ -627,10 +628,16 @@ func main() {
 		log.Printf("warning: Copilot model disabled: %v", modelErr)
 	}
 	globalCopilot, err := copilot.NewWithModels(ctx, db, snap, assistantModels)
-	if err != nil {
-		log.Printf("warning: global Copilot unavailable: %v", err)
-	} else if globalCopilot.ModelAvailable() {
-		log.Printf("Copilot models configured (default=%s, count=%d, local_demo=%t)", globalCopilot.ModelName(), len(assistantModels), localBrowserDemo)
+	dshModels := dshApprovedModels(llmCfg, *addr, authSetting)
+	dshSupervisor := dshbridge.NewSupervisor(dshbridge.Config{
+		Models:    dshModels,
+		ProbeLive: true,
+	})
+	defer dshSupervisor.Close()
+	if dshSupervisor.RuntimeAvailable() {
+		defModel, _ := dshSupervisor.DefaultModel()
+		log.Printf("DeepSeek Harness (@deepseek-ai/dsh) Ontology Agent ready (models=%d, live=%t, default=%s/%s)",
+			len(dshSupervisor.PublicModels()), dshSupervisor.ModelAvailable(), defModel.Provider, defModel.ID)
 	}
 	factoryPackImportService := factory.NewFactoryPackImportService(workspaceService, resolveRuntimeDir(*industryPackRoot))
 	var factoryRepository factory.FactoryRepositoryDescriptor
@@ -695,8 +702,9 @@ func main() {
 		FactoryBuilder:     factoryBuilderService,
 		FactoryCopilot:     factoryCopilotService,
 		Copilot:            globalCopilot,
+		DSH:                dshSupervisor,
 		LocalBrowserDemo:   localBrowserDemo,
-		LocalCopilot:       localBrowserDemo && len(assistantModels) > 0,
+		LocalCopilot:       localBrowserDemo && (len(assistantModels) > 0 || len(dshModels) > 0),
 		FactoryPackImport:  factoryPackImportService,
 		MarketCatalog:      catalog.NewMarketCatalogService(envOr("COGNITIVE_SOLUTIONS_ROOT", "../solutions")),
 		FactoryRepository:  factoryRepository,

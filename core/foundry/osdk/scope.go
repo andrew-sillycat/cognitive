@@ -19,6 +19,10 @@ func (resolved *ResolvedApplication) validate() []string {
 		resolved.Tools = append(resolved.Tools, Tool{name, kind, desc, true, id, link, permission})
 	}
 	objects, links, aliases, interfaces, actions, functions := map[string]bool{}, map[string]bool{}, map[string]bool{}, map[string]bool{}, map[string]bool{}, map[string]bool{}
+	if len(catalog.Objects) > 0 {
+		add("oag_schema_query", "oag_schema", "通过 OAG 查询应用授权范围内的本体类型与属性契约", "", "", "objects:read")
+		add("oag_object_query", "oag_object", "通过 OAG 按过滤条件与关键字检索已生效本体对象及特征", "", "", "objects:read")
+	}
 	for _, obj := range catalog.Objects {
 		objects[obj.Key] = true
 		add("get_"+obj.Key, "object", "读取"+obj.Name, obj.Key, "", "objects:read")
@@ -26,6 +30,10 @@ func (resolved *ResolvedApplication) validate() []string {
 	}
 	for _, item := range catalog.Interfaces {
 		interfaces[item.Key] = true
+	}
+	if len(catalog.Links) > 0 {
+		add("oag_graph_traverse", "oag_graph", "通过 OAG 执行受控邻居关系查询与多跳图谱穿透遍历", "", "", "objects:read")
+		add("oag_evidence_explain", "oag_evidence", "通过 OAG 溯源关系原件证据定位与采信解释", "", "", "evidence:read")
 	}
 	for _, link := range catalog.Links {
 		links[link.Key] = true

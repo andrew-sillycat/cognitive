@@ -56,16 +56,19 @@
           ref="copilotTrigger"
           class="copilot-trigger"
           type="button"
-          title="全局助手"
-          aria-label="全局助手"
+          title="DeepSeek Harness · 本体智能体"
+          aria-label="本体智能体"
           aria-controls="global-copilot"
           :aria-expanded="copilotOpen"
           @click="panel = copilotOpen ? undefined : 'copilot'">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
-            <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4Z" />
-            <path d="M18 2Q18 6 14 6Q18 6 18 10Q18 6 22 6Q18 6 18 2Z" />
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.2" />
+            <circle cx="5" cy="7" r="2" />
+            <circle cx="19" cy="7" r="2" />
+            <circle cx="12" cy="20" r="2" />
+            <path d="M6.8 8.2 9.4 10.1M17.2 8.2 14.6 10.1M12 15.2V18" />
           </svg>
-          <span>全局助手</span>
+          <span>本体智能体</span>
         </button>
       </div>
     </header>
@@ -75,7 +78,7 @@
         <router-view :key="viewKey" />
       </n-config-provider>
     </main>
-    <GlobalCopilot :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="panel = 'copilot'" @close="closeCopilot" />
+    <OntologyHarnessAgent :key="identityKey" :open="copilotOpen" :modal="copilotModal" @open="panel = 'copilot'" @close="closeCopilot" />
   </div>
 </template>
 
@@ -97,7 +100,7 @@ import { provideExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import { provideGraphCopilot } from '../composables/graphCopilot'
 import { provideBlueprintCopilot } from '../composables/blueprintCopilot'
-import GlobalCopilot from '../components/GlobalCopilot.vue'
+import OntologyHarnessAgent from '../components/OntologyHarnessAgent.vue'
 import { draftSelectionKey } from '../composables/draftSelection'
 import '../styles/ontology-shell.css'
 
