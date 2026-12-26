@@ -282,18 +282,16 @@ func TestOntologyDesignValueTypeAndInterfaceHTTP(t *testing.T) {
 	req("POST", designRoot+"/journeys",
 		`{"base":"`+draft.Base+`","revision":4,"key":"company_onboarding","label":"企业准入核验旅程","tracked_object_type":"Company","objective":"核验企业商事主体资格并落库信用代码","reads":["Company.name","Company.credit_code"],"requires_approval":true,"success_field":"credit_code","stages":[{"id":"check","name":"资格核验","action_refs":["verify_registration"]}]}`, 201)
 
-	// Pilot write protection rejects old clients before replacing a partial projection.
+	// A pilot can edit legacy journeys, subject to the same validation and CAS.
 	deps.PilotTenant = "T1"
 	h = NewHandler(deps)
-	for _, method := range []string{"PATCH", "DELETE"} {
-		req(method, designRoot+"/journeys/company_onboarding", `{"base":"`+draft.Base+`","revision":5,"key":"company_onboarding"}`, 409)
-	}
-	req("POST", designRoot+"/journeys", `{"base":"`+draft.Base+`","revision":5,"key":"new"}`, 409)
-	if raw := req("GET", designRoot+"/export?base="+draft.Base+"&revision=5", "", 200); !strings.Contains(string(raw), "company_onboarding") {
-		t.Fatal("read-only journey missing from export")
+	req("PATCH", designRoot+"/journeys/company_onboarding", `{"base":"`+draft.Base+`","revision":5,"label":"核验旅程","tracked_object_type":"Company","objective":"核验","stages":[{"id":"check","name":"核验","action_refs":["verify_registration"]}]}`, 200)
+	req("DELETE", designRoot+"/journeys/company_onboarding", `{"base":"`+draft.Base+`","revision":5}`, 409)
+	if raw := req("GET", designRoot+"/export?base="+draft.Base+"&revision=6", "", 200); !strings.Contains(string(raw), "company_onboarding") {
+		t.Fatal("journey missing from export")
 	}
 	// Publish to active runtime snapshot and verify schema-graph projects both term_refs and interfaces.
-	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":5,"version":"1.1.0"}`, 200)
+	req("POST", designRoot+"/publish", `{"base":"`+draft.Base+`","revision":6,"version":"1.1.0"}`, 200)
 	if len(live.CurrentModel().Actions) != 1 || len(live.CurrentModel().Journeys) != 1 {
 		t.Fatalf("expected published actions and journeys on live model: %+v", live.CurrentModel())
 	}

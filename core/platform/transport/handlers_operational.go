@@ -687,9 +687,20 @@ func (s *server) acceptPilotAction(w http.ResponseWriter, r *http.Request, id st
 		return
 	}
 	cmd := operational.ActionCommand{Authorize: principal.AllowsAction, Tenant: principal.TenantID, Org: principal.OrgID, Actor: principal.Subject, ProposalID: id, CommandID: command, Note: body.Note}
+	reconcile, err := s.checkJourneyApproval(r.Context(), principal, id)
+	if err != nil {
+		journeyError(w, err)
+		return
+	}
 	res, err := s.deps.SceneViews.AcceptAction(r.Context(), s.deps.Operational, cmd, s.deps.ActionArtifacts, func(reader *logicassets.Reader) sceneview.CheckEvaluator { return sceneEvaluator{s, reader} })
 	switch {
 	case err == nil:
+		if reconcile != nil {
+			if syncErr := reconcile(); syncErr != nil {
+				writeJSONStatus(w, 202, map[string]any{"receipt": res, "status": "completion_pending_sync"})
+				return
+			}
+		}
 		writeJSONStatus(w, 200, res)
 	case errors.Is(err, operational.ErrCaseChanged), errors.Is(err, sceneview.ErrDrift), errors.Is(err, sceneview.ErrNotFound), errors.Is(err, sceneview.ErrConflict):
 		writeJSONStatus(w, 409, map[string]string{"error": sceneview.ErrDrift.Error()})

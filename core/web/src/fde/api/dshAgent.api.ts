@@ -119,6 +119,8 @@ export interface DshAgentStatusResponse {
 }
 
 export interface DshAgentTurnPayload {
+  journey_instance_id?: string
+  dedup_key?: string
   session_id?: string
   model_ref?: string
   message: string
@@ -130,6 +132,61 @@ export interface DshAgentTurnPayload {
   direct_mcp_tool?: string
   direct_mcp_args?: Record<string, unknown>
 }
+
+export interface JourneyInstance {
+  id: string
+  tracked_object_ref: string
+  subject_ref: string
+  stage_ref: string
+  status: string
+  waiting_for?: string
+  revision: number
+}
+
+export interface JourneyActivation {
+  id: string
+  at: string
+  proposal_id?: string
+  package: {
+    instance: JourneyInstance
+    goal: string
+    package_digest: string
+    release_digest: string
+    state_snapshot_digest: string
+    tools: string[] | null
+    skills: string[] | null
+  }
+  result?: {
+    result_kind: string
+    supporting_evidence_refs: string[] | null
+    counter_evidence_refs: string[] | null
+    uncertainties: string[] | null
+    action_proposals: {
+      action_id: string
+      target_id: string
+      rule: string
+      guard: string
+      parameters: { adjusted_exposure_fen: number; supplement_margin_bps: number }
+    }[] | null
+    trace_refs: string[] | null
+  }
+}
+
+export interface JourneyDetail {
+  instance: JourneyInstance
+  activations: JourneyActivation[] | null
+  can_activate: boolean
+  outcome: {
+    receipt: {
+      approver: string
+      command_id: string
+      log_id: string
+      readback: { exposure_amount_fen: number; margin_ratio_bps: number }
+    }
+  } | null
+}
+
+const journeys = '/api/cognitive/journey-instances'
 
 export class DshAgentError extends Error {
   constructor(
@@ -182,6 +239,28 @@ function buildScopeQuery(scopeQuery?: Record<string, string>): string {
 }
 
 export const dshAgentApi = {
+  journeys(signal: AbortSignal) {
+    return requestDshJson<JourneyInstance[]>(journeys, { signal })
+  },
+  resolveJourney(caseId: string, assetId: string, signal: AbortSignal) {
+    return requestDshJson<JourneyInstance>(journeys, {
+      method: 'POST', signal,
+      body: JSON.stringify({ definition_id: 'collateral_review', case_id: caseId, asset_id: assetId }),
+    })
+  },
+  journey(id: string, signal: AbortSignal) {
+    return requestDshJson<JourneyDetail>(`${journeys}/${encodeURIComponent(id)}`, { signal })
+  },
+  activateJourney(id: string, signal: AbortSignal) {
+    return requestDshJson<JourneyActivation>(`${journeys}/${encodeURIComponent(id)}/activations`, {
+      method: 'POST', signal, body: JSON.stringify({ dedup_key: crypto.randomUUID() }),
+    })
+  },
+  submitJourneyProposal(id: string, activation: string, signal: AbortSignal) {
+    return requestDshJson(`${journeys}/${encodeURIComponent(id)}/activations/${encodeURIComponent(activation)}/proposals`, {
+      method: 'POST', signal, body: '{}',
+    })
+  },
   status(signal?: AbortSignal, scopeQuery?: Record<string, string>): Promise<DshAgentStatusResponse> {
     return requestDshJson<DshAgentStatusResponse>(
       `/api/cognitive/dsh/agent/status${buildScopeQuery(scopeQuery)}`,

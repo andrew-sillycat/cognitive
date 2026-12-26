@@ -225,6 +225,9 @@ func normalizeJourneyGuards(m *schema.OntologyModel) {
 		if guard == nil {
 			continue
 		}
+		// Unknown condition outcomes are an engine invariant, never an editable
+		// policy switch. Normalization removes the legacy FailClosed=false trap.
+		guard.FailClosed = true
 		for _, check := range guard.Checks {
 			switch check {
 			case "identity":

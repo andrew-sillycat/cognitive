@@ -11,6 +11,7 @@ import (
 	"log"
 	"maps"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -26,10 +27,12 @@ import (
 	"dintal.io/harvest/foundry/objectset"
 	"dintal.io/harvest/foundry/ontologydesign"
 	"dintal.io/harvest/foundry/osdk"
+	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/foundry/skills"
 	"dintal.io/harvest/foundry/snapshot"
 	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 	"github.com/andrew-sillycat/cognitive/core/ontology/provenance"
 	"github.com/andrew-sillycat/cognitive/core/ontology/registry"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
@@ -1023,7 +1026,70 @@ func seedGraphInstances(ctx context.Context, svc *graphreasoning.Service, tenant
 	check(err)
 }
 
+func collateralGoal() schema.JourneyDef {
+	const action = "confirm_collateral_ltv_margin"
+	risk := schema.ConditionExpr{StageIn: []string{"risk_review"}}
+	ready := schema.ConditionExpr{All: []schema.ConditionExpr{
+		{Evidence: &schema.EvidencePresentPredicate{MaterialCode: "M56"}},
+		{Evidence: &schema.EvidencePresentPredicate{MaterialCode: "M41"}},
+		{Fact: &schema.FactComparePredicate{ObjectRef: "$subject", PropertyRef: "appraised_value_fen", Operator: "gt", Value: 0}},
+		{Fact: &schema.FactComparePredicate{ObjectRef: "$subject", PropertyRef: "lien_rank", Operator: "gt", Value: 0}},
+		{Fact: &schema.FactComparePredicate{ObjectRef: "CreditFacility", PropertyRef: "exposure_amount_fen", Operator: "gt", Value: 0}},
+	}}
+	scope := schema.JourneyOAGScope{
+		EntityTypes: []schema.JourneyOAGEntityScope{
+			{EntityType: "CreditFacility", Properties: []string{"scope", "exposure_amount_fen", "margin_ratio_bps"}},
+			{EntityType: "CollateralAsset", Properties: []string{"appraised_value_fen", "lien_rank"}},
+		},
+		RelationTypes: []schema.JourneyOAGRelationScope{{RelationType: "facility_mitigation", SourceTypes: []string{"CollateralAsset"}, TargetTypes: []string{"CreditFacility"}}},
+		MaterialCodes: []string{"M56", "M41"}, ExcludedProperties: []string{"CollateralAsset.book_value_fen"}, ExcludedEntityTypes: []string{"BusinessContract"},
+	}
+	return schema.JourneyDef{ID: "collateral_review", Name: "押品核验与保证金补足", SchemaVersion: schema.JourneyDefinitionSchemaVersion, Version: "1.0.0", Status: "published",
+		TrackedObjectType: "DDCase", SubjectType: "CollateralAsset", ConcurrencyKey: []string{"case_id", "collateral_asset_id"}, Cardinality: "one_active_per_key",
+		Objective: "核验本案押品和保证金，按审批回执核对授信敞口", InitialStage: "evidence_collection",
+		GoalStages: []schema.JourneyGoalStage{
+			{ID: "evidence_collection", Objective: "核对本案 M56、M41 和关键字段，缺证则等待", WaitFor: &schema.JourneyWaitDef{WaitType: "event", EventType: "material_verified"}, AdvanceWhen: &ready, NextStages: []string{"risk_review"}},
+			{ID: "risk_review", Objective: "计算抵质押率并按规则预检保证金提案，等待具名复核", WaitFor: &schema.JourneyWaitDef{WaitType: "human_decision"}},
+		},
+		ContextBindings: []schema.JourneyContextBinding{
+			{BlockType: "oag_scope", Ref: "oag_scope://collateral", When: schema.ConditionExpr{StageIn: []string{"evidence_collection", "risk_review"}}, OAGScope: &scope},
+			{BlockType: "skill", Ref: "skill://skill_collateral_ltv@1.0.0", When: risk},
+			{BlockType: "tool", Ref: "function://calc_collateral_ltv_bps@1.1.0", When: risk},
+			{BlockType: "policy", Ref: "rule://RULE_FACILITY_COLLATERAL_LTV@1.0.0", When: risk},
+			{BlockType: "tool", Ref: "action://" + action, When: risk},
+		},
+		ActionContract: &schema.JourneyActionContract{ApprovalRequired: true, AllowedActionRefs: []string{action}, StageConstraints: []schema.StageActionConstraint{{Stage: "risk_review", ActionRefs: []string{action}}}},
+		GuardContract:  &schema.JourneyGuardContract{FailClosed: true, Checks: []string{"identity", "permission", "logic", "evidence", "state", "approval", "idempotency", "freshness"}},
+		Outcome: &schema.JourneyOutcomeSpec{RequiredEvidence: []string{"M41", "M56"}, UnknownPolicy: "block", Success: &schema.ConditionExpr{All: []schema.ConditionExpr{
+			risk, ready, {ReceiptOrDecision: &schema.ReceiptOrDecisionPredicate{ActionRef: "action://" + action, State: "approved"}},
+			{Fact: &schema.FactComparePredicate{ObjectRef: "CreditFacility", PropertyRef: "scope", Operator: "eq", Value: "our_bank_existing"}},
+		}}},
+	}
+}
+
+func seedJourneyCases(ctx context.Context, ops *operational.Coordinator, dir string) {
+	files, err := pipeline.NewFilePipelineArtifactStore(filepath.Join(dir, "artifacts"))
+	check(err)
+	ctx = operational.WithCallerBranch(ctx, creditScope.Org)
+	for _, id := range []string{"CASE-FIN-A-01", "CASE-FIN-A-02"} {
+		tenant := creditScope.Tenant
+		_, err = ops.CreateCase(ctx, &operational.DDCase{ID: id, TenantID: tenant, BranchOrgID: creditScope.Org, SubjectEntityID: "FIN-A", Title: id, OwnerActorID: "alice"})
+		check(err)
+		_, err = ops.AssignReviewer(ctx, tenant, id, "manager", "reviewer")
+		check(err)
+		_, err = ops.AdvanceCaseStatus(ctx, tenant, id, schema.CaseStatusInReview)
+		check(err)
+		line := "案卷 " + id + " 授信 FIN-A 核定敞口 3150000000 分，保证金比例 3700 基点"
+		blob, err := files.PutBlob(ctx, id, "review", "M41", "text/plain", []byte(line))
+		check(err)
+		art, err := ops.RegisterArtifact(ctx, &operational.DocumentArtifact{ID: id + "-M41", TenantID: tenant, CaseID: id, MaterialCode: "M41", Status: schema.ArtifactStatusUploaded, StorageURI: blob.URI, ContentHash: blob.Digest})
+		check(err)
+		check(ops.VerifyArtifact(ctx, tenant, id, art.ID, blob.Digest, "reviewer"))
+	}
+}
+
 func main() {
+	journey := flag.Bool("journey-pilot", false, "Seed two independent collateral reviews awaiting verified M56")
 	secondFacility := flag.Bool("second-facility", false, "Add a separate credit application secured by ASSET-A")
 	pilot := flag.Bool("case-pilot", false, "Require independent review of M78 for this isolated case model")
 	testReopen := flag.Bool("test-saved-scenarios", false, "Exercise reopening historical scenarios in browser tests")
@@ -1031,6 +1097,16 @@ func main() {
 	ctx := context.Background()
 	m, err := loader.LoadYAML("ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
 	check(err)
+	if *journey {
+		if *pilot {
+			log.Fatal("choose one credit pilot")
+		}
+		op := schema.DefaultHighRiskOperationalSpec()
+		op.CasePolicy.RequiredMaterials = []string{"M41", "M56"}
+		m.Operational = &op
+		m.MaterialCatalog = []schema.MaterialSpecDef{{Code: "M41", Name: "保证金测算表", MaxAgeDays: 30}, {Code: "M56", Name: "押品评估报告", MaxAgeDays: 30}}
+		m.EventTypes = append(m.EventTypes, schema.EventTypeDef{Name: "material_verified", Alias: "本案材料已核验", Category: "business"})
+	}
 	if *pilot {
 		op := schema.DefaultHighRiskOperationalSpec()
 		op.CasePolicy.RequiredMaterials = []string{"M78"}
@@ -1182,29 +1258,34 @@ func main() {
 	doc = seedInterfaceContracts(ctx, design, termStore, tenant, doc)
 	doc = seedActionContracts(ctx, design, tenant, doc)
 	doc = seedJourneysAndFunctions(ctx, design, fnSvc, tenant, doc)
+	if *journey {
+		d := collateralGoal()
+		doc, err = design.Change(ctx, tenant, "demo", ontologydesign.Change{Base: doc.Base, Revision: doc.Revision, Kind: "journey", Action: "create", Key: d.ID, Label: d.Name, JourneyContract: &d})
+		check(err)
+	}
 	raw, err := design.Export(ctx, tenant, doc.Base, doc.Revision)
 	check(err)
 	check(os.WriteFile(dir+"/ontology.yaml", raw, 0600))
 	provStore := supabase.NewProvenanceStore(db)
 	edgeDocSources := map[[3]string][2]string{
-		{"equity_ownership", "ORG-B", "ORG-A"}:    {"M24-EQUITY-ORG-B-A", "工商股东名册及实缴验资底稿 第 2 页 表 1 (持股 60.00%)"},
-		{"governance_role", "PER-A", "ORG-A"}:     {"M09-GOV-PER-A", "企业工商备案高管名录 第 1 页 (法定代表人兼执行董事)"},
-		{"kinship", "PER-A", "PER-B"}:             {"M06-KIN-PER-A-B", "自然人关系申报及户籍核验底稿 第 1 页"},
-		{"actual_control", "PER-A", "ORG-A"}:      {"M24-CTRL-PER-A-ORG-A", "实控人股权与表决权穿透底稿 第 4 页 §2.1 (受益控制 73.00%)"},
-		{"consolidation", "ORG-B", "ORG-A"}:       {"M11-CONS-ORG-B-A", "集团合并审计报告附注四 第 18 页"},
-		{"credit_obligation", "ORG-A", "FIN-A"}:   {"M40-LOAN-FIN-A", "对公设备融资授信主合同 第 1 页 第 1 条"},
+		{"equity_ownership", "ORG-B", "ORG-A"}:      {"M24-EQUITY-ORG-B-A", "工商股东名册及实缴验资底稿 第 2 页 表 1 (持股 60.00%)"},
+		{"governance_role", "PER-A", "ORG-A"}:       {"M09-GOV-PER-A", "企业工商备案高管名录 第 1 页 (法定代表人兼执行董事)"},
+		{"kinship", "PER-A", "PER-B"}:               {"M06-KIN-PER-A-B", "自然人关系申报及户籍核验底稿 第 1 页"},
+		{"actual_control", "PER-A", "ORG-A"}:        {"M24-CTRL-PER-A-ORG-A", "实控人股权与表决权穿透底稿 第 4 页 §2.1 (受益控制 73.00%)"},
+		{"consolidation", "ORG-B", "ORG-A"}:         {"M11-CONS-ORG-B-A", "集团合并审计报告附注四 第 18 页"},
+		{"credit_obligation", "ORG-A", "FIN-A"}:     {"M40-LOAN-FIN-A", "对公设备融资授信主合同 第 1 页 第 1 条"},
 		{"facility_mitigation", "ASSET-A", "FIN-A"}: {"M56-PLEDGE-ASSET-A", "工业厂房一顺位抵押权证及评估报告 第 3 页 表 2-1"},
-		{"external_guarantee", "ORG-B", "ORG-A"}:  {"M28-GUAR-ORG-B-A", "最高额连带责任保证合同(青川集团保青川制造) 第 3 页 第 2 段 (3,000 万元)"},
-		{"asset_ownership", "ORG-A", "ASSET-A"}:   {"M51-DEED-ASSET-A", "不动产权证书 第 1 页 权利人栏"},
-		{"asset_lease", "ORG-C", "ASSET-A"}:       {"M77-LEASE-ASSET-A", "工业厂房租赁备案合同 第 1 页"},
-		{"supply_trade", "ORG-C", "ORG-A"}:        {"M27-TRADE-ORG-C-A", "年度购销框架结算单 第 2 页"},
-		{"contract_party", "ORG-A", "CON-A"}:      {"M27-CON-A-PARTY1", "采购合同签章页 甲方栏"},
-		{"contract_party", "ORG-C", "CON-A"}:      {"M27-CON-A-PARTY2", "采购合同签章页 乙方栏"},
-		{"facility_mitigation", "ORG-B", "FIN-A"}: {"M28-GUAR-FIN-A", "集团授信增信担保函 第 1 页"},
-		{"external_guarantee", "ORG-A", "ORG-C"}:  {"M28-GUAR-ORG-A-C", "对外连带保证合同(青川制造保星桥供应链) 第 2 页 第 4 条 (1,800 万元)"},
+		{"external_guarantee", "ORG-B", "ORG-A"}:    {"M28-GUAR-ORG-B-A", "最高额连带责任保证合同(青川集团保青川制造) 第 3 页 第 2 段 (3,000 万元)"},
+		{"asset_ownership", "ORG-A", "ASSET-A"}:     {"M51-DEED-ASSET-A", "不动产权证书 第 1 页 权利人栏"},
+		{"asset_lease", "ORG-C", "ASSET-A"}:         {"M77-LEASE-ASSET-A", "工业厂房租赁备案合同 第 1 页"},
+		{"supply_trade", "ORG-C", "ORG-A"}:          {"M27-TRADE-ORG-C-A", "年度购销框架结算单 第 2 页"},
+		{"contract_party", "ORG-A", "CON-A"}:        {"M27-CON-A-PARTY1", "采购合同签章页 甲方栏"},
+		{"contract_party", "ORG-C", "CON-A"}:        {"M27-CON-A-PARTY2", "采购合同签章页 乙方栏"},
+		{"facility_mitigation", "ORG-B", "FIN-A"}:   {"M28-GUAR-FIN-A", "集团授信增信担保函 第 1 页"},
+		{"external_guarantee", "ORG-A", "ORG-C"}:    {"M28-GUAR-ORG-A-C", "对外连带保证合同(青川制造保星桥供应链) 第 2 页 第 4 条 (1,800 万元)"},
 		// Intentionally omit provenance for {"external_guarantee", "ORG-C", "ORG-B"} so OAG flags relation_evidence_missing on the 3rd ring hop!
-		{"equity_ownership", "PER-A", "ORG-B"}:    {"M24-EQUITY-PER-A-B", "青川集团工商章程股东表 第 3 页 (持股 80.00%)"},
-		{"equity_ownership", "PER-A", "ORG-A"}:    {"M24-EQUITY-PER-A-A", "青川制造工商章程股东表 第 2 页 (直接持股 25.00%)"},
+		{"equity_ownership", "PER-A", "ORG-B"}: {"M24-EQUITY-PER-A-B", "青川集团工商章程股东表 第 3 页 (持股 80.00%)"},
+		{"equity_ownership", "PER-A", "ORG-A"}: {"M24-EQUITY-PER-A-A", "青川制造工商章程股东表 第 2 页 (直接持股 25.00%)"},
 	}
 	for i, row := range edges {
 		ref := fmt.Sprintf("relations.csv:%d", i+2)
@@ -1233,6 +1314,11 @@ func main() {
 	skillSvc, err := skills.NewService(ctx, db, snapshot.NewLive(model), fnSvc)
 	check(err)
 	seedOntologySkills(ctx, skillSvc)
+	if *journey {
+		_, err = skillSvc.Publish(ctx, creditScope.Namespace(), groups.Actor{ID: "local-developer", Admin: true}, "skill_collateral_ltv", "1.0.0")
+		check(err)
+		seedJourneyCases(ctx, operational.NewCoordinator(snapshot.NewLive(model), operational.NewSQLStore(db), nil), dir)
+	}
 	views, err := sceneview.New(ctx, db, snapshot.NewLive(model))
 	check(err)
 	seedSceneViews(ctx, views.WithAssets(fnSvc, logicStore))

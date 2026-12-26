@@ -14,6 +14,21 @@ type Authenticator interface {
 	Verify(ctx context.Context, bearer string) (Principal, error)
 }
 
+type recheckKey struct{}
+type principalCheck func(context.Context) (Principal, error)
+
+// Recheck reuses the host verifier without forwarding user credentials to MCP.
+func Recheck(ctx context.Context) (Principal, error) {
+	if verify, ok := ctx.Value(recheckKey{}).(principalCheck); ok {
+		return verify(ctx)
+	}
+	p, ok := PrincipalFromContext(ctx)
+	if !ok {
+		return p, errors.New("no principal")
+	}
+	return p, nil
+}
+
 // MiddlewareOptions controls transitional token transport behavior.
 type MiddlewareOptions struct {
 	// CookieName optionally accepts a token cookie for legacy web deployments.
@@ -46,7 +61,9 @@ func RequireForPrefix(prefix string, authenticator Authenticator, options Middle
 				writeUnauthorized(w, "invalid_token")
 				return
 			}
-			next.ServeHTTP(w, r.WithContext(WithPrincipal(r.Context(), principal)))
+			check := principalCheck(func(ctx context.Context) (Principal, error) { return authenticator.Verify(ctx, bearer) })
+			ctx := context.WithValue(r.Context(), recheckKey{}, check)
+			next.ServeHTTP(w, r.WithContext(WithPrincipal(ctx, principal)))
 		})
 	}
 }

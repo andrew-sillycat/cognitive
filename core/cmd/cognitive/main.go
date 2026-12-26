@@ -59,6 +59,7 @@ import (
 	"dintal.io/harvest/foundry/groups"
 	"dintal.io/harvest/foundry/harvestschedule"
 	instances "dintal.io/harvest/foundry/instances"
+	"dintal.io/harvest/foundry/journeyruntime"
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
@@ -387,6 +388,10 @@ func main() {
 	if err != nil {
 		log.Fatalf("Groups repository: %v", err)
 	}
+	journeyRuntime, err := journeyruntime.New(ctx, db)
+	if err != nil {
+		log.Fatalf("Journey storage: %v", err)
+	}
 	functionService, err := functions.NewService(ctx, db, snap)
 	if err != nil {
 		log.Fatalf("Functions repository: %v", err)
@@ -682,6 +687,7 @@ func main() {
 		BusinessMap:        businessMap,
 		OntologyDesign:     ontologyDesign,
 		SceneViews:         sceneViews,
+		JourneyRuntime:     journeyRuntime,
 		ObjectSets:         objectSets,
 		PilotTenant:        *pilotTenant,
 		ActionArtifacts:    pipelineArtifactStore,

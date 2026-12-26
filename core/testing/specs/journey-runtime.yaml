@@ -1,0 +1,108 @@
+schema_version: "1.0"
+domain: journey-runtime
+specs:
+  - id: AC-JOURNEY-DUAL-CASE
+    requirement: "OT.20 同一押品的两个授信案卷独立办理"
+    acceptance_criteria: "01 补入有效 M56 才能产生 7500 bps 的核验结果；02 继续等待，不共享原件、提案或结论。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T09]
+    invariants: [INV-01, INV-09]
+    positive_tests:
+      - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+    negative_tests:
+      - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+      - go:cmd/cognitive:TestGraphReasoningCredit
+
+  - id: AC-JOURNEY-EVENT-CURSOR
+    requirement: "OT.20 非终态唯一与激活事件去重"
+    acceptance_criteria: "SQLite 和 PostgreSQL 重复解析同一实例；拒绝重复键、迟到游标和旧 revision，历史中无重复激活。"
+    category: integration
+    status: enforced
+    principles: [T01, T02]
+    invariants: [INV-10]
+    positive_tests:
+      - go:foundry/journeyruntime:TestJourneyCursorPostgres
+      - go:foundry/journeyruntime:TestJourneyCursorSQLite
+    negative_tests:
+      - go:foundry/journeyruntime:TestJourneyCursorPostgres
+      - go:foundry/journeyruntime:TestJourneyCursorSQLite
+
+  - id: AC-JOURNEY-MINIMAL-PACKAGE
+    requirement: "AI.14 类型化条件引用与阶段最小披露"
+    acceptance_criteria: "缺证只有两个只读工具；复核期五个工具和一个技能。实际 tools/list 与执行包一致，不披露账面原值或无关合同。"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T03]
+    invariants: [INV-01, INV-08]
+    positive_tests:
+      - go:aip/dshcompiler:TestActivationProgressiveDisclosure
+      - go:cmd/cognitive:TestJourneyScopedMCP
+    negative_tests:
+      - go:ontology/modelcheck:TestJourneyReleaseReferences
+      - go:ontology/schema:TestParseJourneyRef
+      - go:foundry/ontologydesign:TestJourneyFullContractSurvivesSimpleEdit
+
+  - id: AC-JOURNEY-LIVE-GATE
+    requirement: "AI.03 每次 MCP 回调核对授权、版本和业务事实"
+    acceptance_criteria: "首次读取成功后撤权、核验新原件或停用 1.1.0 函数版本，下一次调用立即被拒，激活记录 blocked。"
+    category: integration
+    status: enforced
+    principles: [T01, T02]
+    invariants: [INV-01, INV-08]
+    positive_tests:
+      - go:cmd/cognitive:TestJourneyScopedMCP
+    negative_tests:
+      - go:cmd/cognitive:TestJourneyScopedMCP
+
+  - id: AC-JOURNEY-AGENT-BOUNDARY
+    requirement: "AI.03 Agent 没有业务状态写入权"
+    acceptance_criteria: "模型自称完成、假冒租户、未挂载行动均不能送审或完成；未绑定工作区不暴露 validate 工具。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T06]
+    invariants: [INV-01, INV-08]
+    positive_tests:
+      - go:cmd/cognitive:TestJourneyScopedMCP
+    negative_tests:
+      - go:platform/transport:TestDSHOntologyAgentEndToEndViaCordisMCPAndSkillPack
+      - go:cmd/cognitive:TestJourneyScopedMCP
+
+  - id: AC-JOURNEY-OFFLINE
+    requirement: "OT.20 无会话及无模型仍可办理"
+    acceptance_criteria: "重建 HTTP 服务以后在原实例重编译，确定性核验与人工复核完成审批；禁止自批。"
+    category: integration
+    status: enforced
+    principles: [T01, T02]
+    invariants: [INV-09]
+    positive_tests:
+      - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+    negative_tests:
+      - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+
+  - id: AC-JOURNEY-UNKNOWN
+    requirement: "OT.11 三值条件阻断未知输入"
+    acceptance_criteria: "缺失、过期、冲突、未核验及关键字段缺失为 Unknown，不能反转成放行；精确区分相邻大额金额。"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T03]
+    invariants: [INV-05, INV-08]
+    positive_tests:
+      - go:ontology/schema:TestEvaluateConditionTruthTables
+      - go:ontology/schema:TestJourneyExactAmounts
+    negative_tests:
+      - go:ontology/schema:TestConditionExprDepthAndThreeValuedMissingFacts
+      - go:foundry/journeyruntime:TestJourneyOutcomeRequiresOneVerifiedResult
+
+  - id: AC-JOURNEY-OUTCOME
+    requirement: "OT.20 按案卷、提案、审批回执和权威读数核验终态"
+    acceptance_criteria: "能回溯定义与执行包摘要、规则、门禁、工具轨迹、正反证据、审批人及回执；重复审批无二次执行，终态不可再激活。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T06]
+    invariants: [INV-01, INV-09]
+    positive_tests:
+      - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+    negative_tests:
+      - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+      - go:foundry/journeyruntime:TestJourneyOutcomeRequiresOneVerifiedResult

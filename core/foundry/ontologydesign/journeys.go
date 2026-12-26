@@ -1,6 +1,7 @@
 package ontologydesign
 
 import (
+	"encoding/json"
 	"fmt"
 	"slices"
 	"sort"
@@ -18,18 +19,19 @@ type JourneyStage struct {
 }
 
 type Journey struct {
-	Key               string         `json:"key"`
-	Label             string         `json:"label"`
-	Description       string         `json:"description"`
-	TrackedObjectType string         `json:"tracked_object_type"`
-	SubjectType       string         `json:"subject_type,omitempty"`
-	Objective         string         `json:"objective"`
-	Reads             []string       `json:"reads"`
-	ApprovalRequired  bool           `json:"approval_required"`
-	SuccessField      string         `json:"success_field,omitempty"`
-	SuccessValue      string         `json:"success_value,omitempty"`
-	Stages            []JourneyStage `json:"stages"`
-	Changed           bool           `json:"changed"`
+	JourneyContract   json.RawMessage `json:"journey_contract"`
+	Key               string          `json:"key"`
+	Label             string          `json:"label"`
+	Description       string          `json:"description"`
+	TrackedObjectType string          `json:"tracked_object_type"`
+	SubjectType       string          `json:"subject_type,omitempty"`
+	Objective         string          `json:"objective"`
+	Reads             []string        `json:"reads"`
+	ApprovalRequired  bool            `json:"approval_required"`
+	SuccessField      string          `json:"success_field,omitempty"`
+	SuccessValue      string          `json:"success_value,omitempty"`
+	Stages            []JourneyStage  `json:"stages"`
+	Changed           bool            `json:"changed"`
 }
 
 func nonNilJourneys(list []schema.JourneyDef) []schema.JourneyDef {
@@ -92,7 +94,9 @@ func (d *draft) describeJourneys(doc *Document) {
 				successValue = fmt.Sprint(def.SuccessCriteria[0].Value)
 			}
 		}
+		contract, _ := json.Marshal(def)
 		item := Journey{
+			JourneyContract:   contract,
 			Key:               def.ID,
 			Label:             nonempty(def.Alias, nonempty(def.Name, def.ID)),
 			Description:       def.Description,
@@ -107,6 +111,9 @@ func (d *draft) describeJourneys(doc *Document) {
 			Changed:           !exists || !sameDefinition(orig, def),
 		}
 		doc.Dirty = doc.Dirty || item.Changed
+		for _, st := range def.GoalStages {
+			item.Stages = append(item.Stages, JourneyStage{ID: st.ID, Name: nonempty(st.Name, st.ID), Description: st.Description, NextStages: st.NextStages, ActionRefs: []string{}})
+		}
 		for _, st := range def.Stages {
 			nexts := append([]string{}, st.NextStages...)
 			for _, tr := range st.Transitions {
@@ -141,12 +148,42 @@ func changeJourney(m *schema.OntologyModel, c Change) error {
 		return nil
 	}
 
+	if def := c.JourneyContract; def != nil {
+		if def.ID != c.Key || strings.TrimSpace(def.Objective) == "" || !validText(def.Name, def.Objective) || len(def.Stages)+len(def.GoalStages) == 0 {
+			return invalid("完整旅程契约需要一致的标识、目标与阶段")
+		}
+		next := *def
+		if next.GuardContract != nil {
+			guard := *next.GuardContract
+			guard.FailClosed = true
+			next.GuardContract = &guard
+		}
+		if idx < 0 {
+			m.Journeys = append(m.Journeys, next)
+		} else {
+			m.Journeys[idx] = next
+		}
+		return nil
+	}
+	if idx >= 0 {
+		j := m.Journeys[idx]
+		advanced := len(j.GoalStages) > 0 || j.Outcome != nil || len(j.ContextBindings) > 0 || j.GuardContract != nil || len(j.SuccessCriteria) > 1
+		for _, st := range j.Stages {
+			advanced = advanced || st.WaitFor != nil || len(st.GuardRefs)+len(st.EventRefs)+len(st.CompletionCriteria)+len(st.Conditions) > 0
+			for _, tr := range st.Transitions {
+				advanced = advanced || tr.EventRef != "" || tr.Condition != "" || len(tr.GuardRefs)+len(tr.EvidenceRefs) > 0
+			}
+		}
+		if advanced {
+			return invalid("此旅程含高级契约，请通过 journey_contract 提交完整定义，简化编辑不能覆盖")
+		}
+	}
 	tracked := strings.TrimSpace(c.TrackedObjectType)
 	if tracked == "" {
 		return invalid("请选择业务旅程跟踪的核心对象类型")
 	}
 	trackedEntity, ok := m.EntityTypes[tracked]
-	if !ok {
+	if !ok && !schema.IsReservedOperationalTypeName(tracked) {
 		return invalid("跟踪对象类型 %q 不存在", tracked)
 	}
 

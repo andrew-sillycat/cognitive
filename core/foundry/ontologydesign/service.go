@@ -28,6 +28,7 @@ var (
 )
 
 type Change struct {
+	JourneyContract   *schema.JourneyDef           `json:"journey_contract,omitempty"`
 	GraphTemplate     *schema.GraphReasoningPreset `json:"graph_template,omitempty"`
 	Base              string                       `json:"base"`
 	Revision          int                          `json:"revision"`
@@ -64,9 +65,9 @@ type Change struct {
 	Reads             []string                     `json:"reads,omitempty"`
 	SuccessField      string                       `json:"success_field,omitempty"`
 	SuccessValue      string                       `json:"success_value,omitempty"`
-	Stages             []JourneyStage             `json:"stages,omitempty"`
-	Blueprint          *schema.BlueprintDef       `json:"blueprint,omitempty"`
-	Required           bool                       `json:"required,omitempty"`
+	Stages            []JourneyStage               `json:"stages,omitempty"`
+	Blueprint         *schema.BlueprintDef         `json:"blueprint,omitempty"`
+	Required          bool                         `json:"required,omitempty"`
 	Source            string                       `json:"source,omitempty"`
 	Target            string                       `json:"target,omitempty"`
 	Cardinality       string                       `json:"cardinality,omitempty"`
@@ -192,10 +193,17 @@ type RelationUsage struct {
 }
 
 type Service struct {
-	catalog snapshot.RelationCatalog
-	views   ViewStore
-	db      *sqlutil.DB
-	snap    snapshot.Provider
+	journeyAsset func(context.Context, string, string, schema.JourneyRefParts) bool
+	catalog      snapshot.RelationCatalog
+	views        ViewStore
+	db           *sqlutil.DB
+	snap         snapshot.Provider
+}
+
+func (s *Service) WithJourneyAssets(lookup func(context.Context, string, string, schema.JourneyRefParts) bool) *Service {
+	copy := *s
+	copy.journeyAsset = lookup
+	return &copy
 }
 
 func (s *Service) WithRelationCatalog(c snapshot.RelationCatalog) *Service {

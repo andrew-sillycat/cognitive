@@ -65,7 +65,7 @@ func (pub *Published) selectedCase(ctx context.Context, detail Detail, id string
 	return dd, nil
 }
 
-func (pub *Published) submitExisting(ctx context.Context, dd *operational.DDCase, detail Detail, result ActionResult, digest, encoded, expectedFacts string, plan actionPlan, params map[string]any) (ActionResult, error) {
+func (pub *Published) submitExisting(ctx context.Context, dd *operational.DDCase, detail Detail, result ActionResult, digest, encoded, expectedFacts string, plan actionPlan, params map[string]any, bind func(*sqlutil.Tx, string) error) (ActionResult, error) {
 	scope := pub.scope
 	patch := map[string]any{}
 	for _, edit := range result.PlannedEdits {
@@ -93,6 +93,11 @@ func (pub *Published) submitExisting(ctx context.Context, dd *operational.DDCase
 		}
 		if n != 1 {
 			return ErrReplay
+		}
+		if bind != nil {
+			if err := bind(tx, result.ProposalID); err != nil {
+				return err
+			}
 		}
 		if result.ActionID == confirmLTV {
 			return pub.bindAction(ctx, tx, dd, result, params, digest, expectedFacts)

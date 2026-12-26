@@ -155,7 +155,7 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 	}
 	for i, journey := range m.Journeys {
 		loc := fmt.Sprintf("journeys[%d]", i)
-		if journey.SubjectType != "" {
+		if journey.SubjectType != "" && !schema.IsReservedOperationalTypeName(journey.SubjectType) {
 			if _, ok := m.EntityTypes[journey.SubjectType]; !ok {
 				r.add(SeverityError, "journey.subject_type_dangling", loc, "subject_type %q is not declared", journey.SubjectType)
 			}
@@ -166,11 +166,14 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 		}
 		if tracked == "" {
 			r.add(SeverityError, "journey.tracked_object_missing", loc, "tracked_object_type or legacy bound_object_type is required")
-		} else if _, ok := m.EntityTypes[tracked]; !ok {
+		} else if _, ok := m.EntityTypes[tracked]; !ok && !schema.IsReservedOperationalTypeName(tracked) {
 			r.add(SeverityError, "journey.tracked_object_dangling", loc, "tracked object type %q is not declared", tracked)
 		}
-		stageIDs := make(map[string]struct{}, len(journey.Stages))
+		stageIDs := make(map[string]struct{}, len(journey.Stages)+len(journey.GoalStages))
 		for _, stage := range journey.Stages {
+			stageIDs[stage.ID] = struct{}{}
+		}
+		for _, stage := range journey.GoalStages {
 			stageIDs[stage.ID] = struct{}{}
 		}
 		timeoutIDs := make(map[string]struct{}, len(journey.Timeouts))
@@ -234,10 +237,6 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 					r.add(SeverityError, "journey.allowed_action_dangling", loc, "allowed action %q is not declared", actionRef)
 				}
 			}
-			stageIDs := map[string]struct{}{}
-			for _, stage := range journey.Stages {
-				stageIDs[stage.ID] = struct{}{}
-			}
 			for j, constraint := range journey.ActionContract.StageConstraints {
 				constraintLoc := fmt.Sprintf("%s.action_contract.stage_constraints[%d]", loc, j)
 				if _, ok := stageIDs[constraint.Stage]; !ok {
@@ -291,6 +290,7 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 				}
 			}
 		}
+		checkJourneyProtocol(m, journey, tracked, loc, stageIDs, timeoutIDs, actionIDs, eventIDs, r)
 	}
 }
 

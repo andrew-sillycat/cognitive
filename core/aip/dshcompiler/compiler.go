@@ -397,7 +397,6 @@ type TaskCompileInput struct {
 	OntologyDomain  string          `json:"ontology_domain"`
 	OntologyVersion string          `json:"ontology_version"`
 	MCPEndpointURL  string          `json:"mcp_endpoint_url,omitempty"`
-	JourneyKey      string          `json:"journey_key,omitempty"`
 	ScopedReads     []string        `json:"scoped_reads,omitempty"`
 	ToolURIs        []string        `json:"tool_uris"`
 	Instructions    string          `json:"instructions,omitempty"`
@@ -595,7 +594,6 @@ func CompileTaskBundle(in TaskCompileInput) (*DSHTaskBundle, error) {
 		"ontology_version":        ontoVer,
 		"goal":                    goal,
 		"instructions":            strings.TrimSpace(in.Instructions),
-		"journey_anchor":          strings.TrimSpace(in.JourneyKey),
 		"scoped_reads":            scopedReads,
 		"pinned_contracts":        pins,
 		"can_auto_submit":         false,

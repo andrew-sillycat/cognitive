@@ -151,11 +151,11 @@ func TestDSHOntologyAgentEndToEndViaCordisMCPAndSkillPack(t *testing.T) {
 						"role": "assistant",
 						"content": null,
 						"tool_calls": [{
-							"id": "call_validate_3",
+							"id": "call_read_3",
 							"type": "function",
 							"function": {
-								"name": "mcp__cognitive__validate_confirm_collateral_ltv_margin",
-								"arguments": "{\"primaryKey\":\"FIN-A\",\"parameters\":{\"margin_supplement_fen\":500000000}}"
+								"name": "mcp__cognitive__oag_schema_query",
+								"arguments": "{\"meta_concept\":\"EntityTypes\"}"
 							}
 						}]
 					}
@@ -296,8 +296,8 @@ func TestDSHOntologyAgentEndToEndViaCordisMCPAndSkillPack(t *testing.T) {
 	if statusBody.Runtime != "@deepseek-ai/dsh" || statusBody.Engine != "cordis" || !statusBody.DSHAvailable || !statusBody.ModelAvailable || statusBody.MCPToolCount < 5 {
 		t.Fatalf("unexpected DSH status response: %+v", statusBody)
 	}
-	if strings.Contains(statusRec.Body.String(), "synthetic-key") {
-		t.Fatal("DSH status endpoint leaked model API key")
+	if strings.Contains(statusRec.Body.String(), "synthetic-key") || strings.Contains(statusRec.Body.String(), "validate_confirm_collateral_ltv_margin") {
+		t.Fatal("unbound DSH status leaked credentials or a business action")
 	}
 
 	// 2. Execute multi-step DSH AgentLoop turn calling Cognitive Ontology MCP back over loopback JSON-RPC
@@ -339,7 +339,7 @@ func TestDSHOntologyAgentEndToEndViaCordisMCPAndSkillPack(t *testing.T) {
 	if len(turn.Trajectory) != 3 ||
 		turn.Trajectory[0].RawToolName != "oag_schema_query" ||
 		turn.Trajectory[1].RawToolName != "oag_evidence_explain" ||
-		turn.Trajectory[2].RawToolName != "validate_confirm_collateral_ltv_margin" {
+		turn.Trajectory[2].RawToolName != "oag_schema_query" {
 		t.Fatalf("unexpected Cordis OAG tool trajectory: %+v", turn.Trajectory)
 	}
 	if !strings.Contains(turn.Trajectory[1].OutputText, "M28-GUAR-ORG-B-A") ||
@@ -347,19 +347,15 @@ func TestDSHOntologyAgentEndToEndViaCordisMCPAndSkillPack(t *testing.T) {
 		strings.Contains(turn.Trajectory[1].OutputText, "ORG-OTHER-TENANT") {
 		t.Fatalf("expected OAG evidence locator & tenant isolation in oag_evidence_explain output, got: %s", turn.Trajectory[1].OutputText)
 	}
-	if len(turn.ProposedActions) != 1 ||
-		turn.ProposedActions[0].ActionID != "confirm_collateral_ltv_margin" ||
-		turn.ProposedActions[0].Mode != "VALIDATE_ONLY" ||
-		turn.ProposedActions[0].CanAutoSubmit ||
-		!turn.ProposedActions[0].RequiresHumanApproval {
-		t.Fatalf("expected governed VALIDATE_ONLY action proposal receipt, got %+v", turn.ProposedActions)
+	if len(turn.ProposedActions) != 0 {
+		t.Fatalf("model text must not generate an action proposal: %+v", turn.ProposedActions)
 	}
 
 	// 3. Verify session persistence via GET /api/cognitive/dsh/agent/sessions/{id}
 	getReq := attachTestPrincipal(httptest.NewRequest(http.MethodGet, "/api/cognitive/dsh/agent/sessions/"+convo.ID, nil))
 	getRec := httptest.NewRecorder()
 	h.ServeHTTP(getRec, getReq)
-	if getRec.Code != http.StatusOK || !strings.Contains(getRec.Body.String(), "validate_confirm_collateral_ltv_margin") {
+	if getRec.Code != http.StatusOK || !strings.Contains(getRec.Body.String(), "oag_evidence_explain") {
 		t.Fatalf("expected persisted DSH session detail, got %d: %s", getRec.Code, getRec.Body.String())
 	}
 }

@@ -151,6 +151,18 @@ func (pub *Published) Request(ctx context.Context, ops *operational.Coordinator,
 }
 
 func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, recordID, actionID, key string, input ActionInput) (ActionResult, error) {
+	return pub.apply(ctx, ops, recordID, actionID, key, input, nil)
+}
+
+// SubmitBound records a server-side causation link in the signed case transaction.
+func (pub *Published) SubmitBound(ctx context.Context, recordID, actionID, key string, input ActionInput, bind func(*sqlutil.Tx, string) error) (ActionResult, error) {
+	if pub.caseOps == nil || bind == nil || input.CaseID == "" || actionID != confirmLTV {
+		return ActionResult{}, ErrInvalid
+	}
+	return pub.apply(ctx, pub.caseOps, recordID, actionID, key, input, bind)
+}
+
+func (pub *Published) apply(ctx context.Context, ops *operational.Coordinator, recordID, actionID, key string, input ActionInput, bind func(*sqlutil.Tx, string) error) (ActionResult, error) {
 	if !validKey(key) {
 		return ActionResult{}, fmt.Errorf("%w：需要合法的 Idempotency-Key", ErrInvalid)
 	}
@@ -210,7 +222,7 @@ func (pub *Published) Apply(ctx context.Context, ops *operational.Coordinator, r
 	}
 	scope := pub.scope
 	if dd != nil {
-		return pub.submitExisting(ctx, dd, detail, result, digest, string(encoded), facts, plan, input.Parameters)
+		return pub.submitExisting(ctx, dd, detail, result, digest, string(encoded), facts, plan, input.Parameters, bind)
 	}
 	reserved, err := pub.service.db.ExecContext(ctx, reserveRequestSQL, scope.Tenant, scope.Org, scope.User, key, pub.Base, pub.View.ID, pub.View.Revision, digest, detail.tenant, string(encoded))
 	if err != nil {

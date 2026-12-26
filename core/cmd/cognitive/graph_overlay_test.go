@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"reflect"
 	"slices"
@@ -88,7 +90,32 @@ func checkCreditBranches(t *testing.T, db *sql.DB, svc *graph.Service, snap *sna
 		req.ScopeNodeIDs = canvas
 		live, err := svc.Query(ctx, scope, req)
 		must(err)
-		if frozen.Baseline.SnapshotID != id || live.Baseline != nil || live.Truncated || !reflect.DeepEqual(frozen.Graph, live.Graph) || !reflect.DeepEqual(frozen.Paths, live.Paths) || !reflect.DeepEqual(frozen.Cycles, live.Cycles) || !reflect.DeepEqual(frozen.Penetration, live.Penetration) {
+		// A frozen ordinary edge has provenance IDs, not live document access.
+		for idx, edge := range frozen.Graph.Edges {
+			if len(edge.BackingSources) != 0 {
+				continue
+			}
+			if !edge.EvidenceMissing || len(edge.Evidence) != 0 {
+				t.Fatalf("frozen branch disclosed live evidence: %s", edge.ID)
+			}
+			if idx >= len(live.Graph.Edges) {
+				t.Fatal("missing live edge")
+			}
+			current := &live.Graph.Edges[idx]
+			if current.EvidenceMissing != (len(current.Evidence) == 0) {
+				t.Fatalf("inconsistent live evidence for %s", current.ID)
+			}
+			if current.ID == "relations.csv:10" && (len(current.Evidence) != 1 || current.Evidence[0].DocumentID != "M51-DEED-ASSET-A") {
+				t.Fatal("missing live deed evidence")
+			}
+			current.Evidence, current.EvidenceMissing = nil, true
+		}
+		// Compare every public field, not the private evidence indexes in metric.basis.
+		frozenGraph, err := json.Marshal(frozen.Graph)
+		must(err)
+		liveGraph, err := json.Marshal(live.Graph)
+		must(err)
+		if frozen.Baseline.SnapshotID != id || live.Baseline != nil || live.Truncated || !bytes.Equal(frozenGraph, liveGraph) || !reflect.DeepEqual(frozen.Paths, live.Paths) || !reflect.DeepEqual(frozen.Cycles, live.Cycles) || !reflect.DeepEqual(frozen.Penetration, live.Penetration) {
 			t.Fatalf("live/frozen mismatch for %s", req.Mode)
 		}
 		t.Logf("%s: %d nodes, %d edges, %d paths, %d cycles", req.Mode, len(frozen.Graph.Nodes), len(frozen.Graph.Edges), len(frozen.Paths), len(frozen.Cycles))

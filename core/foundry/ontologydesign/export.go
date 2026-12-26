@@ -3,9 +3,11 @@ package ontologydesign
 import (
 	"context"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/andrew-sillycat/cognitive/core/ontology/modelcheck"
+	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"gopkg.in/yaml.v3"
 )
 
@@ -50,6 +52,8 @@ func (s *Service) Export(ctx context.Context, tenant, base string, revision int)
 	return yaml.Marshal(&root)
 }
 
+var journeyAssetURI = regexp.MustCompile(`^(skill|function|rule|workflow|knowledge|memory)://[A-Za-z_][A-Za-z0-9_.-]*@[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$`)
+
 func hasCredential(n *yaml.Node) bool {
 	if n.Kind == yaml.ScalarNode && strings.Contains(n.Value, "://") {
 		if uri, err := url.Parse(n.Value); err == nil {
@@ -63,8 +67,12 @@ func hasCredential(n *yaml.Node) bool {
 			}
 		}
 	}
+	var binding string
 	if n.Kind == yaml.MappingNode {
 		for i := 0; i < len(n.Content); i += 2 {
+			if n.Content[i].Value == "block_type" {
+				binding = n.Content[i+1].Value
+			}
 			// A field named "password" may be declared in a schema. Only a
 			// scalar value can represent an inline secret in its place.
 			if v := n.Content[i+1]; v.Kind == yaml.ScalarNode && v.Value != "" && credentialKey(n.Content[i].Value) {
@@ -72,7 +80,13 @@ func hasCredential(n *yaml.Node) bool {
 			}
 		}
 	}
-	for _, child := range n.Content {
+	for i, child := range n.Content {
+		// Versioned asset refs use @ as a separator, not URL userinfo.
+		if binding != "" && i%2 == 1 && n.Content[i-1].Value == "ref" && journeyAssetURI.MatchString(child.Value) {
+			if _, err := schema.ParseJourneyRef(binding, child.Value); err == nil {
+				continue
+			}
+		}
 		if hasCredential(child) {
 			return true
 		}

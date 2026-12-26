@@ -12,6 +12,23 @@ import (
 
 func boolPtr(v bool) *bool { return &v }
 
+func TestJourneyFullContractSurvivesSimpleEdit(t *testing.T) {
+	m := exampleModel()
+	d := schema.JourneyDef{ID: "credit_review", Name: "核验", Version: "1.0.0", TrackedObjectType: "Company", Objective: "核验授信",
+		InitialStage: "collect", GoalStages: []schema.JourneyGoalStage{{ID: "collect"}},
+		Outcome:       &schema.JourneyOutcomeSpec{Success: &schema.ConditionExpr{StageIn: []string{"collect"}}},
+		GuardContract: &schema.JourneyGuardContract{}}
+	if err := changeJourney(m, Change{Action: "create", Kind: "journey", Key: d.ID, JourneyContract: &d}); err != nil {
+		t.Fatal(err)
+	}
+	if err := changeJourney(m, Change{Action: "update", Kind: "journey", Key: d.ID, TrackedObjectType: "Company", Objective: "覆盖", Stages: []JourneyStage{{ID: "other", Name: "other"}}}); err == nil || !strings.Contains(err.Error(), "journey_contract") {
+		t.Fatal("lossy update allowed", err)
+	}
+	if got := m.Journeys[findJourney(m, d.ID)]; got.Outcome == nil || !got.GuardContract.FailClosed || got.GoalStages[0].ID != "collect" {
+		t.Fatal(got)
+	}
+}
+
 func TestActionAndJourneyContractLifecycle(t *testing.T) {
 	m := exampleModel()
 	m.Governance = &schema.GovernanceDef{RiskTier: schema.RiskTierHighRiskDecision}

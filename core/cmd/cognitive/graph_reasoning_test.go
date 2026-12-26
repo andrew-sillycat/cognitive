@@ -148,7 +148,19 @@ func TestGraphReasoningCredit(t *testing.T) {
 	if first != send(alice, "", "", 200, nil) || changes() != before || strings.Contains(first, ":null") || !overview.CanWriteSets || !overview.CanWriteGraphs || len(overview.Graphs) != 2 || overview.Sample || len(overview.SeedNodes) != 9 || len(overview.InitialGraph.Edges) != 18 || len(overview.RelationTypes) != 12 {
 		t.Fatalf("unexpected overview: %.1200s", first)
 	}
-	if len(overview.Skeleton.EntityTypes) != 5 || len(overview.Skeleton.Interfaces) != 2 || len(overview.Skeleton.Relations) != 12 || len(overview.Skeleton.Functions) != 3 || len(overview.Skeleton.Rules) != 4 || len(overview.Skeleton.Actions) != 3 {
+	var versions []string
+	for _, fn := range overview.Skeleton.Functions {
+		versions = append(versions, fn.ID+"@"+fn.Version)
+	}
+	slices.Sort(versions)
+	if !slices.Equal(versions, []string{
+		"calc_collateral_ltv_bps@1.0.0", "calc_collateral_ltv_bps@1.1.0",
+		"calc_effective_collateral_limit@1.0.0", "guarantee_review@1.1.0",
+		"guarantee_review@1.2.0", "query_group_guarantee_exposure@1.0.0",
+	}) {
+		t.Fatalf("unexpected credit function versions: %v", versions)
+	}
+	if len(overview.Skeleton.EntityTypes) != 5 || len(overview.Skeleton.Interfaces) != 2 || len(overview.Skeleton.Relations) != 12 || len(overview.Skeleton.Rules) != 4 || len(overview.Skeleton.Actions) != 3 {
 		t.Fatalf("unexpected ontology skeleton: %+v", overview.Skeleton)
 	}
 	if len(overview.ReasoningPresets) != 3 || overview.ReasoningPresets[0].ID != "equity_penetration" || overview.ReasoningPresets[0].Label != "股权穿透" || len(overview.ReasoningPresets[0].Verification.BasisLabels) != 3 || overview.ReasoningPresets[1].ID != "guarantee_cycles" || len(overview.ReasoningPresets[1].Variants) != 2 || overview.ReasoningPresets[2].ID != "credit_sandbox" || len(overview.ReasoningPresets[2].Scenarios) != 0 || overview.ReasoningPresets[2].Finance == nil || overview.ReasoningPresets[2].Finance.BreachBps != 8500 {

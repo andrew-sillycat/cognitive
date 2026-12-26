@@ -348,6 +348,11 @@ func (pub *Published) facts(ctx context.Context, view View, id string) (Detail, 
 	return detail, nil
 }
 
+// ProjectFacts reads the published projection without running any checks.
+func (pub *Published) ProjectFacts(ctx context.Context, id string) (Detail, error) {
+	return pub.facts(ctx, pub.View, id)
+}
+
 func (pub *Published) Detail(ctx context.Context, id, perspective string) (View, Detail, error) {
 	view := pub.View
 	if perspective != "" {

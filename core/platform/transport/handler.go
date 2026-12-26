@@ -39,6 +39,7 @@ import (
 	"dintal.io/harvest/foundry/graphreasoning"
 	"dintal.io/harvest/foundry/groups"
 	instances "dintal.io/harvest/foundry/instances"
+	"dintal.io/harvest/foundry/journeyruntime"
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/metamodel"
@@ -55,6 +56,7 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
+	JourneyRuntime     *journeyruntime.Store
 	PilotTenant        string
 	ActionArtifacts    *pipeline.FilePipelineArtifactStore
 	OSDK               *osdk.Runtime
@@ -173,6 +175,9 @@ func NewHandler(deps Deps) http.Handler {
 	if deps.SceneViews != nil && (deps.Functions != nil || deps.LogicAssets != nil) {
 		deps.SceneViews = deps.SceneViews.WithAssets(deps.Functions, deps.LogicAssets)
 	}
+	if deps.OntologyDesign != nil {
+		deps.OntologyDesign = deps.OntologyDesign.WithJourneyAssets(deps.journeyAssetPublished)
+	}
 	deps.GraphReasoning = deps.GraphService()
 	if deps.GraphReasoning != nil && deps.Copilot != nil {
 		deps.Copilot = deps.Copilot.WithGraph(deps.GraphReasoning, deps.PilotTenant)
@@ -248,6 +253,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/ai-foundation", s.handleAIFoundation)
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
 	s.registerOntologyDesign(mux)
+	s.registerJourneys(mux)
 	s.registerSceneViews(mux)
 	mux.HandleFunc("GET /api/cognitive/graph-reasoning/overview", s.handleGraphReasoning)
 	mux.HandleFunc("POST /api/cognitive/graph-reasoning/query", s.handleGraphReasoning)

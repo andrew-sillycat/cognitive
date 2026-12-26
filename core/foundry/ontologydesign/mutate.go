@@ -59,7 +59,7 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 	if c.Kind != "action" && (c.TargetEntity != "" || c.SkillID != "" || c.Parameters != nil || c.Preconditions != nil || c.Effects != nil || c.StateTransitions != nil || c.AllowedActorKinds != nil) {
 		return invalid("仅行动类型允许指定目标对象、参数、前置条件与写回效果")
 	}
-	if c.Kind != "journey" && (c.TrackedObjectType != "" || c.SubjectType != "" || c.Objective != "" || c.Reads != nil || c.Stages != nil || c.SuccessField != "" || c.SuccessValue != "") {
+	if c.Kind != "journey" && (c.JourneyContract != nil || c.TrackedObjectType != "" || c.SubjectType != "" || c.Objective != "" || c.Reads != nil || c.Stages != nil || c.SuccessField != "" || c.SuccessValue != "") {
 		return invalid("仅智能体旅程允许指定跟踪对象、业务目标与阶段定义")
 	}
 	if c.Kind != "blueprint" && c.Blueprint != nil {

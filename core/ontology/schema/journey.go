@@ -39,6 +39,10 @@ type JourneyDef struct {
 
 	// Final contract fields. The legacy fields above remain readable during
 	// migration; these fields are the canonical design-time shape.
+	InitialStage       string                     `yaml:"initial_stage,omitempty" json:"initial_stage,omitempty"`
+	GoalStages         []JourneyGoalStage         `yaml:"goal_stages,omitempty" json:"goal_stages,omitempty"`
+	Outcome            *JourneyOutcomeSpec        `yaml:"outcome,omitempty" json:"outcome,omitempty"`
+	ContextBindings    []JourneyContextBinding    `yaml:"context_bindings,omitempty" json:"context_bindings,omitempty"`
 	ActivationContract *JourneyActivationContract `yaml:"activation_contract,omitempty" json:"activation_contract,omitempty"`
 	ContextContract    *JourneyContextContract    `yaml:"context_contract,omitempty" json:"context_contract,omitempty"`
 	DecisionContract   *JourneyDecisionContract   `yaml:"decision_contract,omitempty" json:"decision_contract,omitempty"`

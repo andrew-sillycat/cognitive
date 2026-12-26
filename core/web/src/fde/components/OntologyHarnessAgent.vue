@@ -22,6 +22,7 @@
         <div class="dsh-contract-meta">
           <span>{{ ontologyDomain || 'cognitive' }}<template v-if="ontologyVersion">@{{ ontologyVersion }}</template></span>
           <button
+            v-if="!journeyId"
             type="button"
             class="dsh-surface-btn"
             :aria-expanded="showSurface"
@@ -44,6 +45,24 @@
       </button>
     </header>
 
+    <div v-if="journeys" class="dsh-sessions">
+      <select v-model="journeyId" aria-label="业务旅程" :disabled="busy || journeyBusy">
+        <option value="">工作区问答</option>
+        <option v-for="item in journeys" :key="item.id" :value="item.id">
+          {{ item.tracked_object_ref }} · {{ item.subject_ref }} · {{ item.status === 'completed' ? '已完成' : `r${item.revision}` }}
+        </option>
+        <option value="resolve">按案号绑定押品</option>
+      </select>
+    </div>
+    <JourneyInspector
+      v-if="journeyId && open"
+      :key="journeyId"
+      :id="journeyId"
+      :model-ref="modelAvailable && dshAvailable ? defaultModelRef : ''"
+      @busy="journeyBusy = $event"
+      @update="updateJourney"
+    />
+    <template v-if="!journeyId">
     <section v-if="showSurface" class="dsh-surface-drawer" aria-label="DeepSeek Harness 挂载契约面">
       <div v-if="oagTools.length" class="surface-block">
         <div class="surface-head">
@@ -81,7 +100,7 @@
 
       <div class="surface-block">
         <div class="surface-head">
-          <strong>受控计算、规则与行动提案 MCP</strong>
+          <strong>受控计算与规则 MCP</strong>
           <small>0 数据库直写 · 0 Shell</small>
         </div>
         <div class="surface-chips">
@@ -565,6 +584,7 @@
         <small>零公式副本 · 零数据库直写</small>
       </div>
     </form>
+    </template>
   </aside>
 </template>
 
@@ -580,6 +600,7 @@ import {
   type DshPublicModel,
   type DshSessionSummary,
   type DshTrajectoryStep,
+  type JourneyInstance,
 } from '../api/dshAgent.api'
 import type { CopilotContext, GraphPreview } from '../api/copilot.api'
 import type { GraphSkill } from '../api/graphReasoning.api'
@@ -595,6 +616,7 @@ import {
 } from '../composables/usePageCopilotProfile'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import GraphSkillObject from './GraphSkillObject.vue'
+import JourneyInspector from './JourneyInspector.vue'
 
 const props = defineProps<{ open: boolean; modal: boolean }>()
 const emit = defineEmits<{ close: []; open: [] }>()
@@ -620,6 +642,14 @@ const oagTools = computed(() => mcpTools.value.filter(t => t.category === 'oag' 
 const contractTools = computed(() => mcpTools.value.filter(t => t.category !== 'oag' && !t.name.startsWith('oag_')))
 const skillPacks = ref<DshCompiledSkillPackSummary[]>([])
 const history = ref<DshSessionSummary[]>([])
+const journeys = ref<JourneyInstance[]>()
+const journeyId = ref('')
+const journeyBusy = ref(false)
+
+function updateJourney(item: JourneyInstance) {
+  journeys.value = [item, ...(journeys.value ?? []).filter(j => j.id !== item.id)]
+  journeyId.value = item.id
+}
 const conversation = ref<DshAgentConversation>()
 const currentId = computed(() => conversation.value?.id ?? '')
 const latestTurnId = computed(() => conversation.value?.turns.at(-1)?.id ?? '')
@@ -664,9 +694,9 @@ const dshDelegatePrompts = [
     prompt: '请通过 OAG 检索青川制造的主体编号，并调用同控关联担保复核函数核查其担保敞口与缺证情况。',
   },
   {
-    label: 'DSH 委托 · 测算押品抵质押率并预检保证金行动提案',
-    hint: '调用 query_calc_collateral_ltv_bps 与 validate_confirm_collateral_ltv_margin（0 直写）',
-    prompt: '融资项 FIN-A 风险敞口 4500000000 分，押品评估净值 6000000000 分，请调用函数计算抵质押率(bps)，若超 7000 bps 请预检核定押品增信与保证金补足行动提案。',
+    label: 'DSH 委托 · 测算押品抵质押率',
+    hint: '调用 query_calc_collateral_ltv_bps 测算抵质押率',
+    prompt: '融资项 FIN-A 风险敞口 4500000000 分，押品评估净值 6000000000 分，请调用函数计算抵质押率(bps)。',
   },
 ]
 
@@ -942,8 +972,13 @@ async function refresh(targetSessionId?: string) {
   loading.value = true
   error.value = ''
   try {
-    const status = await dshAgentApi.status(signal, scopeQueryParams())
+    const [status, instances] = await Promise.all([
+      dshAgentApi.status(signal, scopeQueryParams()),
+      dshAgentApi.journeys(signal).catch(() => undefined),
+    ])
     if (signal.aborted) return
+    journeys.value = instances
+    if (!instances?.some(i => i.id === journeyId.value)) journeyId.value = ''
     dshAvailable.value = status.dsh_available
     modelAvailable.value = status.model_available
     ontologyDomain.value = status.ontology_domain
@@ -1070,7 +1105,8 @@ async function ask(text: string, reference?: CopilotContext) {
 const sceneRoutes = new Set(['CognitiveSceneViews', 'CognitiveSceneViewPublished'])
 
 async function inspectView(event: Event) {
-  if (!sceneRoutes.has(String(route.name || '')) || busy.value) return
+  if (!sceneRoutes.has(String(route.name || '')) || busy.value || journeyBusy.value) return
+  journeyId.value = ''
   const detail = (event as CustomEvent).detail
   if (!detail?.viewId || !detail.base || !detail.recordId || !detail.revision) return
   const reference: CopilotContext = {

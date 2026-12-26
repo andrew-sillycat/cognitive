@@ -646,6 +646,13 @@ func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draf
 		}
 	}
 	curCheck := modelcheck.ValidateModel(candidate)
+	if schemaErr == "" {
+		if err := modelcheck.ValidateJourneyAssets(candidate, func(ref schema.JourneyRefParts) bool {
+			return s.journeyAsset != nil && s.journeyAsset(ctx, tenant, org, ref)
+		}); err != nil {
+			schemaErr = err.Error()
+		}
+	}
 	newIssues := []modelcheck.Issue{}
 	for _, iss := range curCheck.Issues {
 		if iss.Severity == modelcheck.SeverityError && !baseErrors[iss.Code+"@"+iss.Location] {

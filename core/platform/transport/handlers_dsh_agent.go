@@ -28,6 +28,7 @@ import (
 	"dintal.io/harvest/aip/mcp"
 	"dintal.io/harvest/foundry/functions"
 	"dintal.io/harvest/foundry/graphreasoning"
+	j "dintal.io/harvest/foundry/journeyruntime"
 	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/ontologydesign"
 	scope "dintal.io/harvest/foundry/osdk"
@@ -74,6 +75,7 @@ type dshTurnCollector struct {
 }
 
 type dshEphemeralGrant struct {
+	Journey   *journeyRun
 	Token     string
 	ExpiresAt time.Time
 	Caller    dshCallerIdentity
@@ -82,6 +84,7 @@ type dshEphemeralGrant struct {
 }
 
 type dshAgentTurn struct {
+	Activation        *j.Activation                            `json:"activation,omitempty"`
 	ID                string                                   `json:"id"`
 	Message           string                                   `json:"message"`
 	Answer            string                                   `json:"answer"`
@@ -171,7 +174,7 @@ func (s *server) ensureInternalLoopbackMCP() (string, error) {
 	return hub.internalMCPURL, nil
 }
 
-func (s *server) mintDSHGrant(caller dshCallerIdentity, graphPage *copilot.GraphPage) *dshEphemeralGrant {
+func (s *server) mintDSHGrant(caller dshCallerIdentity, graphPage *copilot.GraphPage, run *journeyRun) *dshEphemeralGrant {
 	hub := s.ensureDSHHub()
 	var raw [24]byte
 	_, _ = rand.Read(raw[:])
@@ -181,6 +184,7 @@ func (s *server) mintDSHGrant(caller dshCallerIdentity, graphPage *copilot.Graph
 		ExpiresAt: time.Now().Add(4 * time.Minute),
 		Caller:    caller,
 		GraphPage: graphPage,
+		Journey:   run,
 		Collector: &dshTurnCollector{},
 	}
 	hub.mu.Lock()
@@ -336,7 +340,7 @@ func (s *server) compileWorkspaceSkillBundles(ctx context.Context, ns, mcpURL st
 	var bundles []dshcompiler.DSHSkillBundle
 	var packs []dshbridge.CompiledSkillPack
 	for _, sk := range defs {
-		if sk.FunctionPin.FunctionID == "" {
+		if sk.FunctionPin.FunctionID == "" || sk.ActionProposal.ActionID != "" {
 			continue
 		}
 		fnVer := strings.TrimSpace(sk.FunctionPin.FunctionVersion)
@@ -413,14 +417,26 @@ func (s *server) buildOntologyHarnessMCPServer(ctx context.Context, grant *dshEp
 					return dshMCPResult(nil, fmt.Errorf("invalid arguments JSON: %w", err))
 				}
 			}
-			// AUTH-2: strictly drop any caller-supplied tenant_id / actor_kind
-			delete(args, "tenant_id")
-			delete(args, "actor_kind")
+			// A bound tool rejects every supplied argument, including identity overrides.
+			if grant.Journey == nil {
+				delete(args, "tenant_id")
+				delete(args, "actor_kind")
+			}
 			val, err := fn(callCtx, args)
 			return dshMCPResult(val, err)
 		}
 	}
 
+	if grant != nil && grant.Journey != nil {
+		run := grant.Journey
+		for _, name := range run.a.Package.Tools {
+			addTool(name, "仅使用当前案卷已授权的权威输入。无需参数，行动只作预检。", `{"type":"object","properties":{},"additionalProperties":false}`, func(_ context.Context, args map[string]any) (any, error) {
+				return run.call(name, args)
+			})
+		}
+		srv.Registry().ReplaceDynamic(tools, handlers)
+		return srv
+	}
 	// 1. oag_schema_query (OAG TBox & Ontology Contract Plane)
 	addTool(
 		"oag_schema_query",
@@ -565,13 +581,13 @@ func (s *server) buildOntologyHarnessMCPServer(ctx context.Context, grant *dshEp
 						return nil, evalErr
 					}
 					return map[string]any{
-						"function_id":      defCopy.Spec.ID,
-						"function_name":    defCopy.Spec.Name,
-						"version":          defCopy.Spec.Version,
-						"revision":         defCopy.Revision,
-						"engine":           defCopy.Implementation.Kind,
-						"resolved_inputs":  args,
-						"outputs":          res.Outputs,
+						"function_id":       defCopy.Spec.ID,
+						"function_name":     defCopy.Spec.Name,
+						"version":           defCopy.Spec.Version,
+						"revision":          defCopy.Revision,
+						"engine":            defCopy.Implementation.Kind,
+						"resolved_inputs":   args,
+						"outputs":           res.Outputs,
 						"zero_formula_copy": true,
 					}, nil
 				})
@@ -638,84 +654,6 @@ func (s *server) buildOntologyHarnessMCPServer(ctx context.Context, grant *dshEp
 					}, nil
 				})
 			}
-		}
-	}
-
-	// 11. Dynamic Action Proposal Precheck Tools: validate_<action_id> (NEVER auto-executes!)
-	if s.deps.Snapshot != nil && s.deps.Snapshot.CurrentModel() != nil {
-		m := s.deps.Snapshot.CurrentModel()
-		for _, act := range m.Actions {
-			actCopy := act
-			if actCopy.ID == "" || dshcompiler.IsForbiddenAdminOrWriteTool(actCopy.ID) {
-				continue
-			}
-			toolName := "validate_" + actCopy.ID
-			props := map[string]any{
-				"primaryKey": map[string]any{
-					"type":        "string",
-					"description": fmt.Sprintf("目标 %s 实例主键 ID", actCopy.TargetEntity),
-				},
-				"parameters": map[string]any{
-					"type":        "object",
-					"description": "候选行动参数键值对象",
-				},
-			}
-			schemaRaw, _ := json.Marshal(map[string]any{
-				"type":       "object",
-				"properties": props,
-				"required":   []string{"primaryKey"},
-			})
-			actLabel := cmp.Or(actCopy.Alias, actCopy.Name, actCopy.ID)
-			desc := fmt.Sprintf("【仅预检候选提案 · 0 自动执行】校验受控行动 %s (%s，目标实体 %s) 的前置规则门禁并生成待人工审批的行动提案卡片。",
-				actLabel, actCopy.ID, actCopy.TargetEntity)
-			addTool(toolName, desc, string(schemaRaw), func(_ context.Context, args map[string]any) (any, error) {
-				pk, _ := args["primaryKey"].(string)
-				params, _ := args["parameters"].(map[string]any)
-				if params == nil {
-					params = map[string]any{}
-				}
-				var missingParams []string
-				for _, p := range actCopy.Parameters {
-					if p.Required {
-						if _, exists := params[p.Name]; !exists {
-							missingParams = append(missingParams, p.Name)
-						}
-					}
-				}
-				gateDesc := strings.Join(actCopy.Preconditions, " && ")
-				if gateDesc == "" {
-					gateDesc = "L3 角色权限与人工复核门禁"
-				}
-				card := dshProposedActionCard{
-					ActionID:              actCopy.ID,
-					ActionName:            actLabel,
-					TargetEntity:          actCopy.TargetEntity,
-					PrimaryKey:            strings.TrimSpace(pk),
-					Mode:                  "VALIDATE_ONLY",
-					RequiresHumanApproval: true,
-					CanAutoSubmit:         false,
-					GateSummary:           gateDesc,
-					Parameters:            params,
-				}
-				grant.Collector.mu.Lock()
-				grant.Collector.proposedActions = append(grant.Collector.proposedActions, card)
-				grant.Collector.mu.Unlock()
-
-				return map[string]any{
-					"action_id":               actCopy.ID,
-					"action_name":             actLabel,
-					"target_entity":           actCopy.TargetEntity,
-					"primary_key":             pk,
-					"mode":                    "VALIDATE_ONLY",
-					"actions_executed":        0,
-					"can_auto_submit":         false,
-					"requires_human_approval": true,
-					"precondition_gates":      actCopy.Preconditions,
-					"missing_required_params": missingParams,
-					"status":                  cmp.Or( func() string { if len(missingParams) > 0 { return "NEEDS_PARAMETERS" }; return "PROPOSAL_READY_FOR_HUMAN_APPROVAL" }(), "PROPOSAL_READY_FOR_HUMAN_APPROVAL"),
-					"next_step":               "已生成受控行动候选提案（0 次自动落库），请业务人员在场景工作台核对证据后人工审批提交。",
-				}, nil
-			})
 		}
 	}
 
@@ -1937,6 +1875,8 @@ func (s *server) handleDSHAgentSessionDetail(w http.ResponseWriter, r *http.Requ
 }
 
 type dshTurnHTTPRequest struct {
+	JourneyID         string             `json:"journey_instance_id,omitempty"`
+	DedupKey          string             `json:"dedup_key,omitempty"`
 	SessionID         string             `json:"session_id,omitempty"`
 	ModelRef          string             `json:"model_ref,omitempty"`
 	Message           string             `json:"message"`
@@ -1981,6 +1921,10 @@ func (s *server) handleDSHAgentTurns(w http.ResponseWriter, r *http.Request) {
 	}
 	if len([]rune(msg)) > 8000 {
 		fail(http.StatusRequestEntityTooLarge, "message_too_long", "单轮输入请控制在 8000 字符以内。")
+		return
+	}
+	if req.JourneyID != "" {
+		s.journeyTurn(w, r, caller, req)
 		return
 	}
 
@@ -2028,7 +1972,7 @@ func (s *server) handleDSHAgentTurns(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	grant := s.mintDSHGrant(caller, req.Graph)
+	grant := s.mintDSHGrant(caller, req.Graph, nil)
 	defer s.revokeDSHGrant(grant.Token)
 
 	_, skillPacks := s.compileWorkspaceSkillBundles(r.Context(), caller.Namespace, mcpURL)
