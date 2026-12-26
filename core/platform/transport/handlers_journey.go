@@ -18,13 +18,15 @@ import (
 	j "dintal.io/harvest/foundry/journeyruntime"
 	"dintal.io/harvest/foundry/sceneview"
 	"dintal.io/harvest/platform/authn"
+	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
 const journeyRoot = "/api/cognitive/journey-instances"
 
-func (s *server) checkJourneyApproval(ctx context.Context, p authn.Principal, proposal string) (func() error, error) {
+func (s *server) checkJourneyApproval(ctx context.Context, p authn.Principal, cmd *operational.ActionCommand) (func() error, error) {
+	proposal := cmd.ProposalID
 	store := s.deps.JourneyRuntime
 	if store == nil {
 		return nil, nil
@@ -36,37 +38,58 @@ func (s *server) checkJourneyApproval(ctx context.Context, p authn.Principal, pr
 	if err != nil {
 		return nil, err
 	}
-	x, err := s.creditFacts(ctx, i)
+	x, err := s.journeyProjection(ctx, i)
 	if err != nil {
 		return nil, err
 	}
-	if p.Subject != x.dd.ReviewerActorID || p.Subject == a.Event.Actor {
+	if p.Subject != x.Reviewer() || p.Subject == a.Event.Actor {
 		return nil, j.ErrDenied
 	}
 	if i.OutcomeRef != "" {
 		return nil, nil
 	}
-	if i.Revision != a.Package.Instance.Revision+1 || i.Waiting != "human_decision" {
+	if !i.BoundTo(a) {
 		return nil, j.ErrStale
 	}
 	reconcile := func() error {
-		current, err := s.creditFacts(ctx, i)
-		if err != nil {
-			return err
-		}
-		return store.Reconcile(ctx, i, current.def, current.facts, p.OrgID, current.dd.SubjectEntityID, current.objects["CreditFacility"].Values)
+		return s.syncJourneyDecision(ctx, p.TenantID, proposal)
 	}
 	pending, err := s.deps.Operational.Store().GetProposal(ctx, p.TenantID, proposal)
 	if err != nil || pending == nil {
 		return nil, j.ErrStale
 	}
 	if pending.Status != schema.ProposalStatusAccepted {
-		pack, _, err := s.creditPackage(ctx, x, a.Package.Instance)
+		pack, _, err := x.Compile(ctx, a.Package.Instance)
 		if err != nil || pack.PackageDigest != a.Package.PackageDigest {
 			return nil, j.ErrStale
 		}
+		cmd.OnApplied = func(ctx context.Context, tx *sqlutil.Tx) error {
+			return j.MarkApplied(ctx, tx, i, a, x.ReadDecision)
+		}
 	}
 	return reconcile, nil
+}
+
+func (s *server) syncJourneyDecision(ctx context.Context, tenant, proposal string) error {
+	store := s.deps.JourneyRuntime
+	if store == nil {
+		return nil
+	}
+	i, a, err := store.Proposal(ctx, tenant, proposal)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if !i.BoundTo(a) {
+		return nil
+	}
+	current, err := s.journeyProjection(ctx, i)
+	if err != nil {
+		return err
+	}
+	return store.Reconcile(ctx, i, current.Definition, current.Facts, nil, current.ReadDecision)
 }
 
 func (s *server) registerJourneys(mux *http.ServeMux) {
@@ -116,7 +139,7 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 			}
 			visible := []j.Instance{}
 			for _, i := range list {
-				if _, err := s.creditCase(ctx, p, i); err == nil {
+				if _, err := s.journeyDomain().Access(ctx, p, i); err == nil {
 					visible = append(visible, i)
 				}
 			}
@@ -131,16 +154,16 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 		if !journeyBody(w, r, &body) {
 			return
 		}
-		x, err := s.creditFacts(ctx, j.Instance{Tenant: p.TenantID, Definition: body.Definition, Case: body.Case, Asset: body.Asset})
+		x, err := s.journeyProjection(ctx, j.Instance{Tenant: p.TenantID, Definition: body.Definition, Case: body.Case, Asset: body.Asset})
 		if err != nil {
 			journeyError(w, err)
 			return
 		}
-		if x.dd.OwnerActorID != p.Subject || x.dd.Status == schema.CaseStatusSealed {
+		if x.Owner() != p.Subject || !x.Open() {
 			journeyError(w, j.ErrDenied)
 			return
 		}
-		i, err := store.Resolve(ctx, p.TenantID, x.def, body.Case, body.Asset)
+		i, err := store.Resolve(ctx, p.TenantID, x.Definition, body.Case, body.Asset, x.Identity())
 		if err != nil {
 			journeyError(w, err)
 			return
@@ -154,7 +177,7 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method == "GET" {
-		dd, err := s.creditCase(ctx, p, i)
+		allowed, err := s.journeyDomain().Access(ctx, p, i)
 		if err != nil {
 			journeyError(w, err)
 			return
@@ -169,15 +192,15 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 			journeyError(w, err)
 			return
 		}
-		canActivate := p.Subject == dd.OwnerActorID && dd.Status != schema.CaseStatusSealed && i.OutcomeRef == "" && i.Waiting != "human_decision"
+		canActivate := allowed && i.OutcomeRef == "" && !i.AwaitingDecision()
 		if canActivate {
-			_, err = s.creditFacts(ctx, i)
+			_, err = s.journeyProjection(ctx, i)
 			canActivate = err == nil
 		}
 		writeJSON(w, map[string]any{"instance": i, "activations": history, "outcome": out, "can_activate": canActivate})
 		return
 	}
-	x, err := s.creditFacts(ctx, i)
+	x, err := s.journeyProjection(ctx, i)
 	if err != nil {
 		journeyError(w, err)
 		return
@@ -186,7 +209,7 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 		if !journeyBody(w, r, &struct{}{}) {
 			return
 		}
-		if p.Subject != x.dd.OwnerActorID {
+		if p.Subject != x.Owner() {
 			journeyError(w, j.ErrDenied)
 			return
 		}
@@ -200,28 +223,7 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 			journeyError(w, j.ErrStale)
 			return
 		}
-		if i.Waiting == "human_decision" || i.OutcomeRef != "" {
-			res, err := x.pub.Request(ctx, s.deps.Operational, aid, "")
-			if err != nil {
-				journeyError(w, err)
-				return
-			}
-			writeJSON(w, res)
-			return
-		}
-		pack, _, err := s.creditPackage(ctx, x, i)
-		if err != nil || pack.PackageDigest != a.Package.PackageDigest || !slices.Contains(pack.Tools, "validate_"+marginAction) || j.Digest(x.params) != j.Digest(a.Result.Proposals[0].Parameters) {
-			journeyError(w, j.ErrStale)
-			return
-		}
-		in := sceneview.ActionInput{CaseID: i.Case, Parameters: x.params}
-		pre, err := x.pub.Validate(ctx, x.dd.SubjectEntityID, marginAction, in)
-		if err != nil || !pre.Valid || !pre.RequiresApproval {
-			journeyError(w, j.ErrStale)
-			return
-		}
-		in.PreflightToken = pre.PreflightToken
-		res, err := x.pub.SubmitBound(ctx, x.dd.SubjectEntityID, marginAction, aid, in, func(tx *sqlutil.Tx, proposal string) error { return j.BindProposal(ctx, tx, a, proposal) })
+		res, err := x.Submit(ctx, i, a)
 		if err != nil {
 			journeyError(w, err)
 			return
@@ -236,8 +238,9 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 	if !journeyBody(w, r, &event) {
 		return
 	}
-	if i.Waiting == "human_decision" && strings.HasSuffix(r.URL.Path, "/events") {
-		err = store.Reconcile(ctx, i, x.def, x.facts, p.OrgID, x.dd.SubjectEntityID, x.objects["CreditFacility"].Values)
+	e := j.Event{Actor: p.Subject, Source: r.Pattern, Key: event.Key, Cursor: event.Cursor}
+	if i.AwaitingDecision() && strings.HasSuffix(r.URL.Path, "/events") {
+		err = store.Reconcile(ctx, i, x.Definition, x.Facts, &e, x.ReadDecision)
 		if err != nil {
 			journeyError(w, err)
 			return
@@ -250,16 +253,13 @@ func (s *server) handleJourney(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, next)
 		return
 	}
-	run, err := s.startJourney(ctx, i, x, j.Event{Actor: p.Subject, Source: r.Pattern, Key: event.Key, Cursor: event.Cursor})
+	run, err := s.startJourney(ctx, i, x, e)
 	if err != nil {
 		journeyError(w, err)
 		return
 	}
 	defer run.cancel()
-	tool := "oag_evidence_explain"
-	if slices.Contains(run.a.Package.Tools, "validate_"+marginAction) {
-		tool = "validate_" + marginAction
-	}
+	tool := journeyDefaultTool(run.a.Package)
 	_, err = run.call(tool, nil)
 	a, err := run.finish(err)
 	if err != nil {
@@ -280,13 +280,13 @@ type journeyRun struct {
 	stopped error
 }
 
-func (s *server) startJourney(ctx context.Context, i j.Instance, x *creditProjection, event j.Event) (*journeyRun, error) {
-	if x.dd.OwnerActorID != event.Actor || x.dd.Status == schema.CaseStatusSealed || i.OutcomeRef != "" {
+func (s *server) startJourney(ctx context.Context, i j.Instance, x *journeyProjection, event j.Event) (*journeyRun, error) {
+	if x.Owner() != event.Actor || !x.Open() || i.OutcomeRef != "" {
 		return nil, j.ErrDenied
 	}
 	run := &journeyRun{s: s, result: j.Result{Kind: "no_progress"}}
-	a, err := s.deps.JourneyRuntime.Activate(ctx, i, x.def, event, x.facts, func(next j.Instance) (j.Package, error) {
-		p, packs, err := s.creditPackage(ctx, x, next)
+	a, err := s.deps.JourneyRuntime.Activate(ctx, i, x.Definition, event, x.Facts, func(next j.Instance) (j.Package, error) {
+		p, packs, err := x.Compile(ctx, next)
 		run.packs = packs
 		return p, err
 	})
@@ -298,7 +298,7 @@ func (s *server) startJourney(ctx context.Context, i j.Instance, x *creditProjec
 	return run, nil
 }
 
-func (run *journeyRun) current() (*creditProjection, error) {
+func (run *journeyRun) current() (*journeyProjection, error) {
 	p, err := authn.Recheck(run.ctx)
 	i := run.a.Package.Instance
 	old, _ := authn.PrincipalFromContext(run.ctx)
@@ -310,14 +310,14 @@ func (run *journeyRun) current() (*creditProjection, error) {
 	if err != nil || cur != i {
 		return nil, j.ErrStale
 	}
-	x, err := run.s.creditFacts(ctx, cur)
+	x, err := run.s.journeyProjection(ctx, cur)
 	if err != nil {
 		return nil, err
 	}
-	if x.dd.OwnerActorID != p.Subject {
+	if x.Owner() != p.Subject {
 		return nil, j.ErrDenied
 	}
-	now, _, err := run.s.creditPackage(ctx, x, cur)
+	now, _, err := x.Compile(ctx, cur)
 	if err != nil || now.PackageDigest != run.a.Package.PackageDigest {
 		return nil, j.ErrStale
 	}
@@ -341,57 +341,7 @@ func (run *journeyRun) call(tool string, args map[string]any) (any, error) {
 		run.cancel()
 		return nil, err
 	}
-	r := &run.result
-	r.Supporting = nil
-	r.Uncertainties = nil
-	for _, code := range p.Scope.MaterialCodes {
-		if ref := x.refs[code]; ref != "" {
-			r.Supporting = append(r.Supporting, ref)
-		} else {
-			r.Uncertainties = append(r.Uncertainties, code+":"+string(x.facts.Evidence[code]))
-		}
-	}
-	if len(r.Uncertainties) > 0 {
-		r.Kind = "missing_evidence"
-	} else if p.Instance.Status == "waiting" {
-		r.Kind = "blocked"
-		r.Uncertainties = []string{"required_facts_incomplete"}
-	} else if r.Kind == "no_progress" {
-		r.Kind = "findings"
-	}
-	switch tool {
-	case "oag_object_query":
-		return x.project(p), nil
-	case "oag_evidence_explain":
-		return *r, nil
-	case "query_" + ltvFunction, "rule_" + ltvRule:
-		return x.evaluate(run.ctx, p, tool)
-	case "validate_" + marginAction:
-		if len(r.Uncertainties) > 0 || x.params == nil {
-			return nil, j.ErrStale
-		}
-		fn, err := x.evaluate(run.ctx, p, "query_"+ltvFunction)
-		if err != nil {
-			return nil, err
-		}
-		rule, err := x.evaluate(run.ctx, p, "rule_"+ltvRule)
-		if err != nil {
-			return nil, err
-		}
-		r.Trace = append(r.Trace, "query_"+ltvFunction+"@1.1.0", "rule_"+ltvRule+"@1.0.0:"+rule.RunID)
-		if !rule.Matched {
-			return *r, nil
-		}
-		pre, err := x.pub.Validate(run.ctx, x.dd.SubjectEntityID, marginAction, sceneview.ActionInput{CaseID: x.dd.ID, Parameters: x.params})
-		if err != nil || !pre.Valid || !pre.RequiresApproval || len(pre.RuleRuns) != 1 || pre.RuleRuns[0].ID != ltvRule || pre.RuleRuns[0].Version != "1.0.0" || !pre.RuleRuns[0].Matched {
-			return nil, j.ErrStale
-		}
-		r.Kind = "action_proposals"
-		r.Counter = []string{fmt.Sprintf("LTV %v bps > 7000 bps", fn.Value)}
-		r.Proposals = []j.Proposal{{Action: marginAction, Target: x.dd.SubjectEntityID, Parameters: x.params, Rule: ltvRule + "@1.0.0:matched", Guard: "preflight_valid:human_approval_required"}}
-		return *r, nil
-	}
-	return nil, j.ErrDenied
+	return x.Call(run.ctx, p, tool, &run.result)
 }
 
 func (run *journeyRun) finish(cause error) (j.Activation, error) {
@@ -435,7 +385,7 @@ func (s *server) journeyTurn(w http.ResponseWriter, r *http.Request, caller dshC
 		journeyError(w, err)
 		return
 	}
-	x, err := s.creditFacts(ctx, i)
+	x, err := s.journeyProjection(ctx, i)
 	if err != nil {
 		journeyError(w, err)
 		return
@@ -484,10 +434,7 @@ func (s *server) journeyTurn(w http.ResponseWriter, r *http.Request, caller dshC
 	} else {
 		tool := req.DirectMCPTool
 		if tool == "" {
-			tool = "oag_evidence_explain"
-			if slices.Contains(pack.Tools, "validate_"+marginAction) {
-				tool = "validate_" + marginAction
-			}
+			tool = journeyDefaultTool(pack)
 		}
 		var value any
 		value, err = run.call(tool, nil)

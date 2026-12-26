@@ -1,8 +1,11 @@
 package schema
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
+
+	"gopkg.in/yaml.v3"
 )
 
 func TestParseJourneyRef(t *testing.T) {
@@ -140,5 +143,30 @@ func TestJourneyExactAmounts(t *testing.T) {
 	p.Value = nil
 	if EvaluateCondition(expr, ctx) != TruthUnknown {
 		t.Fatal("missing comparison value granted a transition")
+	}
+	for _, op := range []string{"eq", "in"} {
+		p.Operator, p.Value = op, int64(9007199254740993)
+		if op == "in" {
+			p.Value = []any{p.Value}
+		}
+		raw, err := json.Marshal(expr)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var stored, published ConditionExpr
+		if err = json.Unmarshal(raw, &stored); err != nil || EvaluateCondition(&stored, ctx) != TruthTrue {
+			t.Fatalf("%s lost a fen on JSON readback: %s, %v", op, raw, err)
+		}
+		doc, err := yaml.Marshal(stored)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = yaml.Unmarshal(doc, &published); err != nil || EvaluateCondition(&published, ctx) != TruthTrue {
+			t.Fatalf("%s lost a fen at publish: %s, %v", op, doc, err)
+		}
+		again, err := json.Marshal(published)
+		if err != nil || string(again) != string(raw) {
+			t.Fatalf("changed contract: %s -> %s", raw, again)
+		}
 	}
 }

@@ -16,7 +16,6 @@ import (
 	"dintal.io/harvest/foundry/logicassets"
 	"dintal.io/harvest/foundry/pipeline"
 	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
-	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
 
@@ -219,7 +218,7 @@ func (s *Service) AcceptAction(ctx context.Context, ops *operational.Coordinator
 			return decision, ErrDrift
 		}
 
-		anchor, err := confirmEvidence(ctx, files, arts, p, detail)
+		anchor, err := confirmEvidence(ctx, files, dd, arts, p, detail)
 		if err != nil {
 			return decision, err
 		}
@@ -274,7 +273,7 @@ func lockInputs(ctx context.Context, tx *sqlutil.Tx, dd *operational.DDCase) err
 	return rows.Err()
 }
 
-func confirmEvidence(ctx context.Context, files *pipeline.FilePipelineArtifactStore, arts []*operational.DocumentArtifact, p *operational.ChangeProposal, detail Detail) (operational.SourceAnchorRef, error) {
+func confirmEvidence(ctx context.Context, files *pipeline.FilePipelineArtifactStore, dd *operational.DDCase, arts []*operational.DocumentArtifact, p *operational.ChangeProposal, detail Detail) (operational.SourceAnchorRef, error) {
 	var empty operational.SourceAnchorRef
 	amount, a := number(p.PatchProps["exposure_amount_fen"])
 	rate, b := number(p.PatchProps["margin_ratio_bps"])
@@ -285,8 +284,9 @@ func confirmEvidence(ctx context.Context, files *pipeline.FilePipelineArtifactSt
 	}
 	line := fmt.Sprintf("案卷 %s 授信 %s 核定敞口 %.0f 分，保证金比例 %.0f 基点", p.CaseID, p.TargetEntityID, amount, rate)
 	var match *operational.DocumentArtifact
+	now := time.Now().UTC()
 	for _, art := range arts {
-		if art.MaterialCode != "M41" || art.Status != schema.ArtifactStatusValid {
+		if art.MaterialCode != "M41" || !art.VerifiedFor(dd, now) {
 			continue
 		}
 		if match != nil {

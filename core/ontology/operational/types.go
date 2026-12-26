@@ -119,6 +119,31 @@ type DocumentArtifact struct {
 	UpdatedAt            time.Time         `json:"updated_at"`
 }
 
+const pipelineSource = "artifact://pipeline/"
+
+// Case uploads use the case identifier as the pipeline run directory.
+// A reuse grant references the original record; it never changes its owner.
+func (a *DocumentArtifact) HasOwnSource() bool {
+	if !strings.HasPrefix(strings.ToLower(a.StorageURI), "artifact:") {
+		return true
+	}
+	path, ok := strings.CutPrefix(a.StorageURI, pipelineSource)
+	parts := strings.Split(path, "/")
+	if !ok || len(parts) != 4 || parts[0] != a.CaseID || a.CaseID == "" || parts[1] == "" || parts[2] == "" ||
+		strings.ContainsAny(path, "%\\?#") || a.ContentHash != "sha256:"+parts[3] || len(parts[3]) != 64 {
+		return false
+	}
+	_, err := hex.DecodeString(parts[3])
+	return err == nil
+}
+
+func (a *DocumentArtifact) VerifiedFor(dd *DDCase, now time.Time) bool {
+	return a != nil && dd != nil && a.TenantID == dd.TenantID && a.CaseID == dd.ID &&
+		a.HasOwnSource() && a.Status == schema.ArtifactStatusValid && !a.IsExpiredAt(now) && !a.CollectedAt.After(now) &&
+		dd.ReviewerActorID != "" && dd.ReviewerActorID != dd.OwnerActorID &&
+		a.Metadata["verified_by"] == dd.ReviewerActorID && a.Metadata["verified_hash"] == a.ContentHash && a.Metadata["verified_at"] != ""
+}
+
 // IsExpiredAt 判断收件原件在指定时间点是否已超期失效。
 func (a *DocumentArtifact) IsExpiredAt(at time.Time) bool {
 	if a == nil {
@@ -127,7 +152,7 @@ func (a *DocumentArtifact) IsExpiredAt(at time.Time) bool {
 	if a.Status == schema.ArtifactStatusExpired || a.Status == schema.ArtifactStatusSuperseded {
 		return true
 	}
-	if a.ExpiresAt != nil && at.After(*a.ExpiresAt) {
+	if a.ExpiresAt != nil && !at.Before(*a.ExpiresAt) {
 		return true
 	}
 	return false

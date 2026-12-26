@@ -894,6 +894,7 @@ var migrations = []string{
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_op_artifact_case ON op_document_artifact (tenant_id, case_id, material_code)`,
 	`CREATE INDEX IF NOT EXISTS idx_op_artifact_hash ON op_document_artifact (tenant_id, content_hash)`,
+	`CREATE INDEX IF NOT EXISTS idx_op_artifact_source ON op_document_artifact (storage_uri)`,
 
 	`CREATE TABLE IF NOT EXISTS op_issue_alert (
 		id                VARCHAR(128) NOT NULL,

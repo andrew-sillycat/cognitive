@@ -40,6 +40,8 @@ type SkillCompileInput struct {
 	AppID           string
 	Skill           skills.Definition
 	BoundFunction   functions.Definition
+	// In a bound activation the server supplies arguments and evaluates this rule.
+	ActivationRule string
 }
 
 type PinnedFunctionManifest struct {
@@ -162,6 +164,13 @@ func CompileSkillBundle(in SkillCompileInput) (*DSHSkillBundle, error) {
 		}
 	}
 
+	if in.ActivationRule != "" {
+		if !safeIdentPattern.MatchString(in.ActivationRule) || actionManifest == nil {
+			return nil, ErrInvalidContract
+		}
+		actionManifest.TriggerField, actionManifest.TriggerEquals = "", ""
+		toolSet = []string{fnTool, "rule_" + in.ActivationRule, actionManifest.MCPToolName}
+	}
 	toolSet = uniqueSortedStrings(toolSet)
 	for _, t := range toolSet {
 		if IsForbiddenAdminOrWriteTool(t) {
@@ -170,7 +179,7 @@ func CompileSkillBundle(in SkillCompileInput) (*DSHSkillBundle, error) {
 	}
 
 	dshSkillName := SanitizeDSHSkillName(sk.ID)
-	skillMD := renderDSHSkillMarkdown(domain, ontoVer, dshSkillName, sk, fn, fnTool, actionManifest, toolSet)
+	skillMD := renderDSHSkillMarkdown(domain, ontoVer, dshSkillName, sk, fn, fnTool, actionManifest, toolSet, in.ActivationRule)
 
 	manifest := DSHSkillManifest{
 		SchemaVersion:   SkillBundleSchemaVersion,
@@ -287,6 +296,7 @@ func renderDSHSkillMarkdown(
 	fnTool string,
 	act *ActionProposalManifest,
 	tools []string,
+	activationRule string,
 ) string {
 	var b strings.Builder
 	skillVer := cmpOr(strings.TrimSpace(sk.Version), "1.0.0")
@@ -318,6 +328,15 @@ func renderDSHSkillMarkdown(
 	b.WriteString("---\n\n")
 
 	b.WriteString(fmt.Sprintf("# %s (`%s@%s`)\n\n", strings.TrimSpace(sk.Name), sk.ID, skillVer))
+	if activationRule != "" {
+		fmt.Fprintf(&b, "本轮已绑定业务对象，所有工具只传空对象 `{}`。不得补写或替换参数。调用 `%s` 读取显示值 `Value`，以 `rule_%s` 的 `Matched` 判定是否命中，不自行计算或比较取整值。\n\n", fnTool, activationRule)
+		fmt.Fprintf(&b, "仅调用 `%s` 预检候选，结果以服务端返回为准。缺证或拒绝时停止，禁止代办提交、审批或宣告完成。\n", act.MCPToolName)
+		for _, keyword := range sk.Clarification.RefuseOverrideKeywords {
+			fmt.Fprintf(&b, "- 拒止词：%s\n", keyword)
+		}
+		b.WriteString(sk.Clarification.RefusalTemplate)
+		return b.String()
+	}
 	if desc := strings.TrimSpace(sk.Description); desc != "" {
 		b.WriteString(desc + "\n\n")
 	}
@@ -383,10 +402,10 @@ func renderDSHSkillMarkdown(
 // CatalogSnapshot provides optional live registry verification during Task compilation.
 type CatalogSnapshot struct {
 	EnforceKnown   bool
-	KnownFunctions map[string]bool // id or id@version
-	KnownRules     map[string]bool // id or id@version
+	KnownFunctions map[string]bool   // id or id@version
+	KnownRules     map[string]bool   // id or id@version
 	KnownSkills    map[string]string // skill id or id@version -> pinned function ID
-	KnownActions   map[string]bool // action key
+	KnownActions   map[string]bool   // action key
 }
 
 type TaskCompileInput struct {

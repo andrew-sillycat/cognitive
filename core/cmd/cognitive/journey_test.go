@@ -270,6 +270,11 @@ func TestJourneyScopedMCP(t *testing.T) {
 		if readOnly && len(turn.SkillPacks) != 0 || !readOnly && (len(turn.SkillPacks) != 1 || turn.SkillPacks[0].SkillID != "skill_collateral_ltv" || turn.SkillPacks[0].SkillMD == "") {
 			t.Error("wrong skill mount")
 		}
+		for _, pack := range turn.SkillPacks {
+			if strings.Contains(pack.SkillMD, "7500") || strings.Contains(pack.SkillMD, "oag_graph_traverse") || !strings.Contains(pack.SkillMD, "rule_RULE_FACILITY_COLLATERAL_LTV") || !strings.Contains(pack.SkillMD, "`{}`") {
+				t.Error("bound skill must use server inputs and the mounted decision rule")
+			}
+		}
 		out := rpc("tools/call", "oag_object_query", map[string]any{})
 		if !strings.Contains(out, "ASSET-A") || strings.Contains(out, "book_value_fen") || strings.Contains(out, "BusinessContract") || strings.Contains(out, "appraised_value_fen") == readOnly {
 			t.Error(out)

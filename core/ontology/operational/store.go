@@ -224,6 +224,13 @@ func (s *MemoryStore) InsertArtifact(_ context.Context, a *DocumentArtifact) err
 	if _, err := s.requireUnsealedCaseLocked(a.TenantID, a.CaseID); err != nil {
 		return err
 	}
+	if strings.HasPrefix(a.StorageURI, pipelineSource) {
+		for _, stored := range s.artifacts {
+			if stored.StorageURI == a.StorageURI {
+				return ErrArtifactInvalidOrUnauthorized
+			}
+		}
+	}
 	s.artifacts[k] = cloneArtifact(a)
 	return nil
 }
@@ -741,6 +748,20 @@ func (s *SQLStore) InsertArtifact(ctx context.Context, a *DocumentArtifact) erro
 
 	if err := s.lockUnsealedCaseForChildWrite(ctx, tx, a.TenantID, a.CaseID); err != nil {
 		return err
+	}
+	// The file store is shared: tenant-scoped case locks cannot prevent two
+	// tenants claiming the same immutable URI. Serialize only that source.
+	if strings.HasPrefix(a.StorageURI, pipelineSource) {
+		if _, err := tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(hashtextextended(?,0))`, a.StorageURI); err != nil {
+			return err
+		}
+		var registered bool
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM op_document_artifact WHERE storage_uri=?)`, a.StorageURI).Scan(&registered); err != nil {
+			return err
+		}
+		if registered {
+			return ErrArtifactInvalidOrUnauthorized
+		}
 	}
 	metaJSON, _ := json.Marshal(a.Metadata)
 	reuseJSON, _ := json.Marshal(a.ReuseAuthorizedCases)

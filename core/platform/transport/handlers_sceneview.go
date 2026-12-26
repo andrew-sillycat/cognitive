@@ -273,16 +273,8 @@ type sceneEvaluator struct {
 
 func (adapter sceneEvaluator) Evaluate(ctx context.Context, namespace, actor string, option sceneview.CheckOption, inputs map[string]any, persist bool) (sceneview.Evaluation, error) {
 	deps := adapter.server.deps
-	values := make(map[string]any, len(inputs))
-	for name, value := range inputs {
-		switch typed := value.(type) {
-		case int64:
-			value = float64(typed)
-		case int:
-			value = float64(typed)
-		}
-		values[name] = value
-	}
+	// Integer units select the exact rule evaluator, including intermediate products.
+	values := inputs
 	if option.Kind == "function" && deps.Functions != nil {
 		definition, err := deps.Functions.Get(ctx, namespace, option.Ref, option.Version)
 		if err != nil {

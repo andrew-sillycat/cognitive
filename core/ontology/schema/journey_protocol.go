@@ -1,6 +1,7 @@
 package schema
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -279,6 +280,42 @@ type FactComparePredicate struct {
 	PropertyRef string `yaml:"property_ref" json:"property_ref"`
 	Operator    string `yaml:"operator" json:"operator"`
 	Value       any    `yaml:"value,omitempty" json:"value,omitempty"`
+}
+
+// Decode integral literals before an interface{} round-trip can round them.
+// Use native integers so YAML publication does not turn them into strings.
+func (p *FactComparePredicate) UnmarshalJSON(data []byte) error {
+	type predicate FactComparePredicate
+	var decoded predicate
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.UseNumber()
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&decoded); err != nil {
+		return err
+	}
+	normalize := func(value any) (any, error) {
+		n, ok := value.(json.Number)
+		if !ok {
+			return value, nil
+		}
+		if intLiteralRe.MatchString(n.String()) {
+			return n.Int64()
+		}
+		return n.Float64()
+	}
+	var err error
+	if list, ok := decoded.Value.([]any); ok {
+		for k, v := range list {
+			list[k], err = normalize(v)
+			if err != nil {
+				return err
+			}
+		}
+	} else if decoded.Value, err = normalize(decoded.Value); err != nil {
+		return err
+	}
+	*p = FactComparePredicate(decoded)
+	return nil
 }
 
 type EvidencePresentPredicate struct {

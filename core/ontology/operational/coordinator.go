@@ -450,6 +450,9 @@ func (c *Coordinator) RegisterArtifact(ctx context.Context, art *DocumentArtifac
 	if _, err := c.mustMutableCase(ctx, spec, art.TenantID, art.CaseID); err != nil {
 		return nil, err
 	}
+	if !art.HasOwnSource() {
+		return nil, ErrArtifactInvalidOrUnauthorized
+	}
 
 	var matDef *schema.MaterialSpecDef
 	for i := range model.MaterialCatalog {
@@ -529,7 +532,7 @@ func (c *Coordinator) AuthorizeCrossCaseReuse(ctx context.Context, tenantID, art
 	if err != nil {
 		return nil, err
 	}
-	if art == nil || art.Status != schema.ArtifactStatusValid || art.IsExpiredAt(c.nowFn()) {
+	if art == nil || !art.HasOwnSource() || art.Status != schema.ArtifactStatusValid || art.IsExpiredAt(c.nowFn()) {
 		return nil, ErrArtifactInvalidOrUnauthorized
 	}
 	// B1: 在 branch_org 隔离下，源原件所属案卷同样必须属于同一支行，防止跨支行捞取原件。
@@ -1106,7 +1109,7 @@ func (c *Coordinator) verifyProposalArtifactsAndAnchorHashes(ctx context.Context
 		if err != nil {
 			return err
 		}
-		if art == nil || art.Status != schema.ArtifactStatusValid || art.IsExpiredAt(now) {
+		if art == nil || !art.HasOwnSource() || art.Status != schema.ArtifactStatusValid || art.IsExpiredAt(now) {
 			return fmt.Errorf("%w: artifact %q", ErrArtifactInvalidOrUnauthorized, artID)
 		}
 		if maxSourceAgeDays > 0 {

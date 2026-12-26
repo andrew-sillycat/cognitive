@@ -55,10 +55,7 @@ func materialBlockers(spec schema.OperationalSpecDef, dd *DDCase, arts []*Docume
 	var missing []string
 	for _, code := range spec.CasePolicy.RequiredMaterials {
 		if !slices.ContainsFunc(arts, func(a *DocumentArtifact) bool {
-			return a.TenantID == dd.TenantID && a.CaseID == dd.ID && a.MaterialCode == code &&
-				a.Status == schema.ArtifactStatusValid && !a.IsExpiredAt(at) &&
-				a.Metadata["verified_by"] != "" && a.Metadata["verified_by"] == dd.ReviewerActorID && dd.ReviewerActorID != dd.OwnerActorID &&
-				a.Metadata["verified_hash"] == a.ContentHash && a.Metadata["verified_at"] != ""
+			return a.MaterialCode == code && a.VerifiedFor(dd, at)
 		}) {
 			missing = append(missing, fmt.Sprintf("必需材料 %s 缺失、未由当前复核人核验或已过期", code))
 		}
@@ -101,7 +98,7 @@ func (c *Coordinator) VerifyArtifact(ctx context.Context, tenant, caseID, artifa
 	}
 	now := c.nowFn()
 	for _, a := range arts {
-		if a.ID != artifactID || a.ContentHash != hash || a.IsExpiredAt(now) || !(slices.Contains(spec.CasePolicy.RequiredMaterials, a.MaterialCode) || slices.ContainsFunc(model.MaterialCatalog, func(m schema.MaterialSpecDef) bool { return m.Code == a.MaterialCode })) {
+		if a.ID != artifactID || a.ContentHash != hash || !a.HasOwnSource() || a.IsExpiredAt(now) || !(slices.Contains(spec.CasePolicy.RequiredMaterials, a.MaterialCode) || slices.ContainsFunc(model.MaterialCatalog, func(m schema.MaterialSpecDef) bool { return m.Code == a.MaterialCode })) {
 			continue
 		}
 		if a.Status != schema.ArtifactStatusUploaded && a.Status != schema.ArtifactStatusParsed && a.Status != schema.ArtifactStatusValid {

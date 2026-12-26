@@ -18,6 +18,8 @@ import (
 type ActionCommand struct {
 	Tenant, Org, Actor, ProposalID, CommandID, Note string
 	Authorize                                       func(action, kind, object string) bool
+	// Runs once, after the authoritative receipt is written and before commit.
+	OnApplied func(context.Context, *sqlutil.Tx) error
 }
 type ActionReceipt struct {
 	*ChangeProposal
@@ -158,6 +160,11 @@ func (c *Coordinator) AcceptAction(ctx context.Context, cmd ActionCommand, check
 	if err = recordAction(ctx, tx, cmd, receipt, decision, model.Version, version, digest, c.nowFn()); err != nil {
 		return nil, err
 	}
+	if cmd.OnApplied != nil {
+		if err = cmd.OnApplied(ctx, tx); err != nil {
+			return nil, err
+		}
+	}
 	// Return the exact database representation (including timestamp precision)
 	// on both the initial delivery and any later replay.
 	receipt.ChangeProposal, err = getProposal(ctx, tx, cmd.Tenant, p.ID)
@@ -178,7 +185,7 @@ func checkDecisionEvidence(spec schema.OperationalSpecDef, dd *DDCase, arts []*D
 		return ErrFiveAnchorsRequired
 	}
 	for _, a := range arts {
-		if a.ID == anchor.ArtifactID && a.Status == schema.ArtifactStatusValid && a.ContentHash == anchor.ContentHash && a.Metadata["verified_hash"] == a.ContentHash && a.Metadata["verified_by"] == dd.ReviewerActorID && a.Metadata["verified_at"] != "" && !a.IsExpiredAt(now) && !a.CollectedAt.After(now) && (days <= 0 || now.Before(a.CollectedAt.AddDate(0, 0, days))) {
+		if a.ID == anchor.ArtifactID && a.ContentHash == anchor.ContentHash && a.VerifiedFor(dd, now) && (days <= 0 || now.Before(a.CollectedAt.AddDate(0, 0, days))) {
 			return nil
 		}
 	}

@@ -3,34 +3,41 @@ domain: journey-runtime
 specs:
   - id: AC-JOURNEY-DUAL-CASE
     requirement: "OT.20 同一押品的两个授信案卷独立办理"
-    acceptance_criteria: "01 补入有效 M56 才能产生 7500 bps 的核验结果；02 继续等待，不共享原件、提案或结论。"
+    acceptance_criteria: "01 补入有效 M56 才能产生 7500 bps 的核验结果；02 不共享原件、提案或结论。禁止跨案、跨租户同 URI 重登记；过期件不阻断续件，多份有效件冲突。"
     category: integration
     status: enforced
     principles: [T01, T02, T09]
     invariants: [INV-01, INV-09]
     positive_tests:
       - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
+      - go:cmd/cognitive:TestJourneyEvidenceReplacement
     negative_tests:
+      - go:cmd/cognitive:TestJourneyOriginalCannotBeRelabelled
+      - go:cmd/cognitive:TestJourneyEvidenceReplacement
       - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
       - go:cmd/cognitive:TestGraphReasoningCredit
 
   - id: AC-JOURNEY-EVENT-CURSOR
     requirement: "OT.20 非终态唯一与激活事件去重"
-    acceptance_criteria: "SQLite 和 PostgreSQL 重复解析同一实例；拒绝重复键、迟到游标和旧 revision，历史中无重复激活。"
+    acceptance_criteria: "SQLite 和 PostgreSQL 按定义解析非授信并发键；拒绝重复键、迟到游标和旧 revision。驳回恢复办理，丢失通知可补投，不重复激活。"
     category: integration
     status: enforced
     principles: [T01, T02]
     invariants: [INV-10]
     positive_tests:
+      - go:cmd/cognitive:TestJourneyRejectedDelivery
+      - go:cmd/cognitive:TestJourneyMissedRejection
       - go:foundry/journeyruntime:TestJourneyCursorPostgres
       - go:foundry/journeyruntime:TestJourneyCursorSQLite
     negative_tests:
+      - go:cmd/cognitive:TestJourneyRejectedDelivery
+      - go:cmd/cognitive:TestJourneyMissedRejection
       - go:foundry/journeyruntime:TestJourneyCursorPostgres
       - go:foundry/journeyruntime:TestJourneyCursorSQLite
 
   - id: AC-JOURNEY-MINIMAL-PACKAGE
     requirement: "AI.14 类型化条件引用与阶段最小披露"
-    acceptance_criteria: "缺证只有两个只读工具；复核期五个工具和一个技能。实际 tools/list 与执行包一致，不披露账面原值或无关合同。"
+    acceptance_criteria: "缺证只有两个只读工具；复核期五个工具和一个技能。绑定技能只传空参数、按已挂载规则判断。实际 tools/list 与执行包一致，不披露账面原值或无关合同。"
     category: contract
     status: enforced
     principles: [T01, T02, T03]
@@ -82,7 +89,7 @@ specs:
 
   - id: AC-JOURNEY-UNKNOWN
     requirement: "OT.11 三值条件阻断未知输入"
-    acceptance_criteria: "缺失、过期、冲突、未核验及关键字段缺失为 Unknown，不能反转成放行；精确区分相邻大额金额。"
+    acceptance_criteria: "缺失、过期、冲突、未核验及关键字段缺失为 Unknown，不能反转成放行；单值与列表金额判据经 JSON 和 YAML 往返仍精确。核验、预检与审批识别刚超限的金额，不使用取整显示值裁决。"
     category: contract
     status: enforced
     principles: [T01, T02, T03]
@@ -90,19 +97,24 @@ specs:
     positive_tests:
       - go:ontology/schema:TestEvaluateConditionTruthTables
       - go:ontology/schema:TestJourneyExactAmounts
+      - go:cmd/cognitive:TestJourneyExactThreshold
     negative_tests:
+      - go:cmd/cognitive:TestJourneyExactThreshold
       - go:ontology/schema:TestConditionExprDepthAndThreeValuedMissingFacts
       - go:foundry/journeyruntime:TestJourneyOutcomeRequiresOneVerifiedResult
 
   - id: AC-JOURNEY-OUTCOME
     requirement: "OT.20 按案卷、提案、审批回执和权威读数核验终态"
-    acceptance_criteria: "能回溯定义与执行包摘要、规则、门禁、工具轨迹、正反证据、审批人及回执；重复审批无二次执行，终态不可再激活。"
+    acceptance_criteria: "按编号回查规则运行。结论写入失败后按原命令或事件恢复，版本前进不冒用新读数，关键字段变化不结案；只有一张回执，终态不可再激活。"
     category: integration
     status: enforced
     principles: [T01, T02, T06]
     invariants: [INV-01, INV-09]
     positive_tests:
+      - go:cmd/cognitive:TestJourneyRuleTraceResolves
+      - go:cmd/cognitive:TestJourneyReceiptRecovery
       - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
     negative_tests:
+      - go:cmd/cognitive:TestJourneyReceiptRecovery
       - go:cmd/cognitive:TestJourneyDualCaseOfflineOutcome
       - go:foundry/journeyruntime:TestJourneyOutcomeRequiresOneVerifiedResult

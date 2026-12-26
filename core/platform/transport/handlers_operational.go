@@ -605,6 +605,10 @@ func (s *server) handleOperationalProposals(w http.ResponseWriter, r *http.Reque
 				writeOperationalError(w, err)
 				return
 			}
+			if err = s.syncJourneyDecision(r.Context(), tenantID, proposalID); err != nil {
+				writeJSONStatus(w, 202, map[string]any{"proposal": res, "status": "rejection_pending_sync"})
+				return
+			}
 			writeJSONStatus(w, http.StatusOK, res)
 			return
 		}
@@ -687,7 +691,7 @@ func (s *server) acceptPilotAction(w http.ResponseWriter, r *http.Request, id st
 		return
 	}
 	cmd := operational.ActionCommand{Authorize: principal.AllowsAction, Tenant: principal.TenantID, Org: principal.OrgID, Actor: principal.Subject, ProposalID: id, CommandID: command, Note: body.Note}
-	reconcile, err := s.checkJourneyApproval(r.Context(), principal, id)
+	reconcile, err := s.checkJourneyApproval(r.Context(), principal, &cmd)
 	if err != nil {
 		journeyError(w, err)
 		return

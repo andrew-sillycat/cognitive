@@ -29,6 +29,7 @@ type Instance struct {
 	Tenant     string `json:"tenant_id"`
 	Definition string `json:"definition_id"`
 	Release    string `json:"definition_release"`
+	// Keep the original Go names for the tracked object and subject references.
 	Case       string `json:"tracked_object_ref"`
 	Asset      string `json:"subject_ref"`
 	Key        string `json:"concurrency_key"`
@@ -117,6 +118,7 @@ func New(ctx context.Context, db *sql.DB) (*Store, error) {
 		`CREATE TABLE IF NOT EXISTS journey_instance(tenant_id TEXT NOT NULL,id TEXT NOT NULL,definition_id TEXT NOT NULL,tracked_object_ref TEXT NOT NULL,concurrency_key TEXT NOT NULL,revision BIGINT NOT NULL,terminal INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(tenant_id,id))`,
 		`CREATE UNIQUE INDEX IF NOT EXISTS journey_live ON journey_instance(tenant_id,definition_id,tracked_object_ref,concurrency_key) WHERE terminal=0`,
 		`CREATE TABLE IF NOT EXISTS journey_activation(tenant_id TEXT NOT NULL,id TEXT NOT NULL,instance_id TEXT NOT NULL,dedup_key TEXT NOT NULL,revision BIGINT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(tenant_id,id),UNIQUE(tenant_id,instance_id,dedup_key),UNIQUE(tenant_id,instance_id,revision))`,
+		`CREATE TABLE IF NOT EXISTS journey_event(tenant_id TEXT NOT NULL,instance_id TEXT NOT NULL,origin TEXT NOT NULL,dedup_key TEXT NOT NULL,revision BIGINT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(tenant_id,instance_id,origin,dedup_key),UNIQUE(tenant_id,instance_id,revision))`,
 		`CREATE TABLE IF NOT EXISTS journey_result(tenant_id TEXT NOT NULL,activation_id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(tenant_id,activation_id))`,
 		`CREATE TABLE IF NOT EXISTS journey_proposal(tenant_id TEXT NOT NULL,proposal_id TEXT NOT NULL,activation_id TEXT NOT NULL,instance_id TEXT NOT NULL,PRIMARY KEY(tenant_id,proposal_id),UNIQUE(tenant_id,activation_id))`,
 		`CREATE TABLE IF NOT EXISTS journey_outcome(tenant_id TEXT NOT NULL,instance_id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(tenant_id,instance_id))`,
@@ -128,27 +130,35 @@ func New(ctx context.Context, db *sql.DB) (*Store, error) {
 	return s, nil
 }
 
-func (s *Store) Resolve(ctx context.Context, tenant string, d schema.JourneyDef, caseID, asset string) (Instance, error) {
+func (s *Store) Resolve(ctx context.Context, tenant string, d schema.JourneyDef, tracked, subject string, identity map[string]string) (Instance, error) {
 	var i Instance
-	if d.Status != "published" || tenant == "" || caseID == "" || asset == "" || d.InitialStage == "" || strings.ContainsAny(caseID+asset, ":") || !slices.Equal(d.ConcurrencyKey, []string{"case_id", "collateral_asset_id"}) {
+	if d.Status != "published" || tenant == "" || tracked == "" || subject == "" || d.ID == "" || d.InitialStage == "" || len(d.ConcurrencyKey) == 0 {
 		return i, ErrDenied
 	}
-	i = Instance{ID: "ji_" + rand.Text(), Tenant: tenant, Definition: d.ID, Release: Digest(d), Case: caseID, Asset: asset, Key: caseID + ":" + asset, Stage: d.InitialStage, Status: "active", Revision: 1}
+	parts := make([]string, len(d.ConcurrencyKey))
+	for n, key := range d.ConcurrencyKey {
+		v := identity[key]
+		if key == "" || slices.Contains(d.ConcurrencyKey[:n], key) || strings.TrimSpace(v) == "" || strings.Contains(v, ":") {
+			return i, ErrDenied
+		}
+		parts[n] = v
+	}
+	i = Instance{ID: "ji_" + rand.Text(), Tenant: tenant, Definition: d.ID, Release: Digest(d), Case: tracked, Asset: subject, Key: strings.Join(parts, ":"), Stage: d.InitialStage, Status: "active", Revision: 1}
 	b, err := json.Marshal(i)
 	if err != nil || i.Release == "" {
 		return Instance{}, ErrStale
 	}
-	_, err = s.db.ExecContext(ctx, `INSERT INTO journey_instance(tenant_id,id,definition_id,tracked_object_ref,concurrency_key,revision,terminal,payload) VALUES(?,?,?,?,?,1,0,?) ON CONFLICT DO NOTHING`, tenant, i.ID, d.ID, caseID, i.Key, string(b))
+	_, err = s.db.ExecContext(ctx, `INSERT INTO journey_instance(tenant_id,id,definition_id,tracked_object_ref,concurrency_key,revision,terminal,payload) VALUES(?,?,?,?,?,1,0,?) ON CONFLICT DO NOTHING`, tenant, i.ID, d.ID, tracked, i.Key, string(b))
 	if err != nil {
 		return Instance{}, err
 	}
 	var raw string
-	err = s.db.QueryRowContext(ctx, `SELECT payload FROM journey_instance WHERE tenant_id=? AND definition_id=? AND tracked_object_ref=? AND concurrency_key=? AND terminal=0`, tenant, d.ID, caseID, i.Key).Scan(&raw)
+	err = s.db.QueryRowContext(ctx, `SELECT payload FROM journey_instance WHERE tenant_id=? AND definition_id=? AND tracked_object_ref=? AND concurrency_key=? AND terminal=0`, tenant, d.ID, tracked, i.Key).Scan(&raw)
 	if err != nil {
 		return Instance{}, err
 	}
 	var current Instance
-	if err = json.Unmarshal([]byte(raw), &current); err != nil || current.Release != i.Release {
+	if err = json.Unmarshal([]byte(raw), &current); err != nil || current.Release != i.Release || current.Asset != subject {
 		return Instance{}, ErrStale
 	}
 	return current, nil
@@ -234,34 +244,63 @@ func cas(ctx context.Context, tx *sqlutil.Tx, i Instance, terminal int) error {
 	return nil
 }
 
-func (s *Store) Activate(ctx context.Context, i Instance, d schema.JourneyDef, e Event, f schema.ConditionEvaluationContext, compile func(Instance) (Package, error)) (Activation, error) {
-	var a Activation
-	if e.Actor == "" || e.Key == "" || len(e.Key) > 192 || i.Release != Digest(d) || i.OutcomeRef != "" {
-		return a, ErrStale
+func (s *Store) prepareEvent(ctx context.Context, i *Instance, e *Event) error {
+	if e.Actor == "" || strings.TrimSpace(e.Key) == "" || len(e.Key) > 192 || i.OutcomeRef != "" {
+		return ErrStale
 	}
-	var prev string
-	err := s.db.QueryRowContext(ctx, `SELECT payload FROM journey_activation WHERE tenant_id=? AND instance_id=? AND dedup_key=?`, i.Tenant, i.ID, e.Key).Scan(&prev)
-	if err == nil {
-		if err = json.Unmarshal([]byte(prev), &a); err != nil {
-			return a, err
-		}
-		return a, ErrDuplicate
+	// Older databases recorded deduplication keys only on activations.
+	var seen bool
+	err := s.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM journey_event WHERE tenant_id=? AND instance_id=? AND origin='external' AND dedup_key=?
+	UNION ALL SELECT 1 FROM journey_activation WHERE tenant_id=? AND instance_id=? AND dedup_key=?)`, i.Tenant, i.ID, e.Key, i.Tenant, i.ID, e.Key).Scan(&seen)
+	if err != nil {
+		return err
 	}
-	if !errors.Is(err, sql.ErrNoRows) {
-		return a, err
-	}
-	if i.Waiting == "human_decision" {
-		return a, ErrStale
+	if seen {
+		return ErrDuplicate
 	}
 	if e.Cursor == 0 {
 		e.Cursor = i.Cursor + 1
 	}
 	if e.Cursor <= i.Cursor {
+		return ErrStale
+	}
+	i.Cursor = e.Cursor
+	return nil
+}
+
+// The revision CAS and event insert always commit or roll back together.
+func recordEvent(ctx context.Context, tx *sqlutil.Tx, i Instance, origin, key string, payload any) error {
+	raw, err := json.Marshal(payload)
+	if err != nil {
+		return err
+	}
+	terminal := 0
+	if i.OutcomeRef != "" {
+		terminal = 1
+	}
+	if err = cas(ctx, tx, i, terminal); err != nil {
+		return err
+	}
+	res, err := tx.ExecContext(ctx, `INSERT INTO journey_event(tenant_id,instance_id,origin,dedup_key,revision,payload) VALUES(?,?,?,?,?,?) ON CONFLICT DO NOTHING`, i.Tenant, i.ID, origin, key, i.Revision, string(raw))
+	if err != nil {
+		return err
+	}
+	if n, err := res.RowsAffected(); err != nil || n != 1 {
+		return ErrDuplicate
+	}
+	return nil
+}
+
+func (s *Store) Activate(ctx context.Context, i Instance, d schema.JourneyDef, e Event, f schema.ConditionEvaluationContext, compile func(Instance) (Package, error)) (Activation, error) {
+	var a Activation
+	if i.Release != Digest(d) || i.AwaitingDecision() {
 		return a, ErrStale
 	}
+	if err := s.prepareEvent(ctx, &i, &e); err != nil {
+		return a, err
+	}
 	i.Revision++
-	i.Cursor = e.Cursor
-	if err = advance(&i, d, f); err != nil {
+	if err := advance(&i, d, f); err != nil {
 		return a, err
 	}
 	p, err := compile(i)
@@ -281,7 +320,7 @@ func (s *Store) Activate(ctx context.Context, i Instance, d schema.JourneyDef, e
 		return a, err
 	}
 	defer tx.Rollback()
-	if err = cas(ctx, tx, i, 0); err != nil {
+	if err = recordEvent(ctx, tx, i, "external", e.Key, e); err != nil {
 		return Activation{}, err
 	}
 	if _, err = tx.ExecContext(ctx, `INSERT INTO journey_activation(tenant_id,id,instance_id,dedup_key,revision,payload) VALUES(?,?,?,?,?,?)`, i.Tenant, a.ID, i.ID, e.Key, i.Revision, string(b)); err != nil {

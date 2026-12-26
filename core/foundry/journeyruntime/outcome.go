@@ -3,9 +3,7 @@ package journeyruntime
 import (
 	"context"
 	"crypto/rand"
-	"database/sql"
 	"encoding/json"
-	"errors"
 	"time"
 
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
@@ -41,6 +39,7 @@ func (s *Store) Proposal(ctx context.Context, tenant, proposal string) (Instance
 	if json.Unmarshal([]byte(raw), &i) != nil || json.Unmarshal([]byte(payload), &a) != nil || json.Unmarshal([]byte(res), &a.Result) != nil || a.Result == nil || len(a.Result.Proposals) != 1 {
 		return i, a, ErrStale
 	}
+	a.ProposalID = proposal
 	return i, a, nil
 }
 
@@ -87,66 +86,115 @@ func EvaluateOutcome(spec *schema.JourneyOutcomeSpec, f schema.ConditionEvaluati
 	return result
 }
 
-// Reconcile is retryable after a crash between action commit and goal update.
-// Receipt lookup is anchored to the proposal, never just the shared facility.
-func (s *Store) Reconcile(ctx context.Context, i Instance, d schema.JourneyDef, f schema.ConditionEvaluationContext, org, facility string, values map[string]any) error {
-	if i.Waiting != "human_decision" || i.Release != Digest(d) || d.Outcome == nil {
+const PendingSync = "completion_pending_sync"
+
+func (i Instance) AwaitingDecision() bool {
+	return i.Waiting == "human_decision" || i.Waiting == PendingSync
+}
+
+func (i Instance) BoundTo(a Activation) bool {
+	from := a.Package.Instance
+	from.Revision++
+	if i.Waiting == PendingSync {
+		from.Revision++
+	}
+	from.Waiting, from.Status = i.Waiting, "waiting"
+	return i.AwaitingDecision() && i == from
+}
+
+// DecisionReader verifies the bound proposal against authoritative domain records.
+type DecisionReader func(context.Context, *sqlutil.Tx, Activation) (Decision, error)
+type Decision struct {
+	Returned bool
+	Receipt  Receipt
+}
+
+func validReceipt(a Activation, r Receipt) bool {
+	return r.ProposalID != "" && r.ProposalID == a.ProposalID && r.Command != "" && r.LogID != "" &&
+		r.Approver != "" && r.Approver != a.Event.Actor && r.Version > 0 && r.Readback != nil
+}
+
+// Persist the observed readback in the action transaction, before attempting
+// the independently retryable Outcome append.
+func MarkApplied(ctx context.Context, tx *sqlutil.Tx, i Instance, a Activation, read DecisionReader) error {
+	if i.Waiting != "human_decision" || !i.BoundTo(a) {
 		return ErrStale
 	}
-	var rec Receipt
-	var action, status string
-	err := s.db.QueryRowContext(ctx, `SELECT p.proposal_id,c.status FROM journey_proposal p JOIN op_change_proposal c ON c.tenant_id=p.tenant_id AND c.id=p.proposal_id
-	JOIN journey_activation a ON a.tenant_id=p.tenant_id AND a.id=p.activation_id
-	WHERE p.tenant_id=? AND p.instance_id=? AND c.case_id=? AND a.revision=?`, i.Tenant, i.ID, i.Case, i.Revision-1).Scan(&rec.ProposalID, &status)
+	decision, err := read(ctx, tx, a)
 	if err != nil {
 		return err
 	}
-	if status == schema.ProposalStatusRejected || status == schema.ProposalStatusSuperseded {
-		i.Revision++
-		i.Status, i.Waiting = "active", ""
-		tx, err := s.db.BeginTx(ctx, nil)
-		if err != nil {
-			return err
-		}
-		defer tx.Rollback()
-		if err = cas(ctx, tx, i, 0); err != nil {
-			return err
-		}
-		return tx.Commit()
+	if decision.Returned || !validReceipt(a, decision.Receipt) {
+		return ErrStale
 	}
-	_, a, err := s.Proposal(ctx, i.Tenant, rec.ProposalID)
+	i.Revision++
+	i.Waiting = PendingSync
+	return recordEvent(ctx, tx, i, "applied", a.ProposalID, decision.Receipt)
+}
+
+// Internal delivery does not consume an external event cursor.
+func (s *Store) Reconcile(ctx context.Context, i Instance, d schema.JourneyDef, f schema.ConditionEvaluationContext, event *Event, read DecisionReader) error {
+	if !i.AwaitingDecision() || i.Release != Digest(d) || d.Outcome == nil {
+		return ErrStale
+	}
+	var proposal string
+	err := s.db.QueryRowContext(ctx, `SELECT p.proposal_id FROM journey_proposal p JOIN journey_activation a ON a.tenant_id=p.tenant_id AND a.id=p.activation_id AND a.instance_id=p.instance_id
+	WHERE p.tenant_id=? AND p.instance_id=? ORDER BY a.revision DESC LIMIT 1`, i.Tenant, i.ID).Scan(&proposal)
 	if err != nil {
 		return err
 	}
-	prop := a.Result.Proposals[0]
-	if prop.Target != facility || a.Package.Instance.Case != i.Case || a.Package.Instance.Asset != i.Asset {
+	current, a, err := s.Proposal(ctx, i.Tenant, proposal)
+	if err != nil {
+		return err
+	}
+	if current != i || !i.BoundTo(a) {
 		return ErrStale
+	}
+	origin, key, payload := "decision", proposal, any(proposal)
+	if event != nil {
+		e := *event
+		if err = s.prepareEvent(ctx, &i, &e); err != nil {
+			return err
+		}
+		origin, key, payload = "external", e.Key, e
 	}
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
-	err = tx.QueryRowContext(ctx, `SELECT r.log_id,r.command_id,r.actor_id,r.instance_rev,r.action_id FROM action_receipt r
-	JOIN entity e ON e.tenant_id=r.tenant_id AND e.id=? AND e.instance_rev=r.instance_rev
-	WHERE r.tenant_id=? AND r.org_id=? AND r.case_id=? AND r.proposal_id=?`, facility, i.Tenant, org, i.Case, rec.ProposalID).Scan(&rec.LogID, &rec.Command, &rec.Approver, &rec.Version, &action)
-	if errors.Is(err, sql.ErrNoRows) {
-		return ErrStale
-	}
+	observed, err := read(ctx, tx, a)
 	if err != nil {
 		return err
 	}
-	if action != prop.Action || rec.Approver == "" || rec.Approver == a.Event.Actor || status != schema.ProposalStatusAccepted {
-		return ErrStale
-	}
-	rec.Readback = map[string]any{"scope": values["scope"], "margin_ratio_bps": values["margin_ratio_bps"], "exposure_amount_fen": values["exposure_amount_fen"]}
-	for field, param := range map[string]string{"exposure_amount_fen": "adjusted_exposure_fen", "margin_ratio_bps": "supplement_margin_bps"} {
-		if values[field] == nil || Digest(values[field]) != Digest(prop.Parameters[param]) {
+	if observed.Returned {
+		if i.Waiting != "human_decision" {
 			return ErrStale
 		}
+		i.Revision++
+		i.Status, i.Waiting = "active", ""
+		if err = recordEvent(ctx, tx, i, origin, key, payload); err != nil {
+			return err
+		}
+		return tx.Commit()
+	}
+	rec := observed.Receipt
+	if !validReceipt(a, rec) {
+		return ErrStale
+	}
+	if i.Waiting == PendingSync {
+		var raw string
+		if err = tx.QueryRowContext(ctx, `SELECT payload FROM journey_event WHERE tenant_id=? AND instance_id=? AND origin='applied' AND dedup_key=? AND revision=?`, i.Tenant, i.ID, proposal, i.Revision).Scan(&raw); err != nil {
+			return err
+		}
+		var original Receipt
+		if err = json.Unmarshal([]byte(raw), &original); err != nil || Digest(original) != Digest(rec) {
+			return ErrStale
+		}
+		rec = original
 	}
 	f.Stage = i.Stage
-	f.ActionReceipts = map[string]string{"action://" + action: "approved"}
+	f.ActionReceipts = map[string]string{"action://" + a.Result.Proposals[0].Action: "approved"}
 	decision := EvaluateOutcome(d.Outcome, f)
 	if decision == "" {
 		return ErrStale
@@ -158,7 +206,7 @@ func (s *Store) Reconcile(ctx context.Context, i Instance, d schema.JourneyDef, 
 	}
 	i.Revision++
 	i.Status, i.Waiting, i.OutcomeRef = decision, "", o.ID
-	if err = cas(ctx, tx, i, 1); err != nil {
+	if err = recordEvent(ctx, tx, i, origin, key, payload); err != nil {
 		return err
 	}
 	if _, err = tx.ExecContext(ctx, `INSERT INTO journey_outcome(tenant_id,instance_id,payload) VALUES(?,?,?)`, i.Tenant, i.ID, string(raw)); err != nil {

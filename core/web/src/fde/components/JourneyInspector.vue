@@ -76,6 +76,7 @@ const answer = ref('')
 const controller = new AbortController()
 const labels: Record<string, string> = {
   evidence_collection: '材料核验', risk_review: '风险复核', human_decision: '等待人工复核',
+  completion_pending_sync: '已审批，结果待核对',
   active: '办理中', waiting: '等待中', completed: '已完成', material_verified: '等待补件',
   pending: '未返回结果', blocked: '已阻断', action_proposals: '保证金提案', findings: '核验发现',
   missing_evidence: '缺少有效材料', no_progress: '无新增发现',
