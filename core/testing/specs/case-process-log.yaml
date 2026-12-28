@@ -1,0 +1,47 @@
+schema_version: "1.0"
+domain: case-process-log
+specs:
+  - id: AC-CASE-STATE-EVENT
+    requirement: "SC.09 案卷和状态事件同时提交"
+    acceptance_criteria: "建案、改派和送审依次返回版本 1、2、3。改派不生成状态事件。内存与 PostgreSQL 在建案、推进、封签的事件写入失败后均不留业务变更，恢复后可原键提交。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T08, T10]
+    invariants: [INV-02, INV-11]
+    positive_tests:
+      - go:ontology/operational:TestCaseRevisionTracksReviewerAndStatus
+      - go:ontology/operational:TestCaseProcessLog
+    negative_tests:
+      - go:ontology/operational:TestCaseEventFailureRollsBack
+      - go:testing/contracts:TestCaseStateWriteBoundary
+
+  - id: AC-CASE-COMMAND-REPLAY
+    requirement: "SC.09 原键重试只返回获准的原案卷响应"
+    acceptance_criteria: "同键并发只有一次提交，重放沿用原版本与复核人。异案、异内容、越权、过期版本均拒绝。兼容期缺头有提示，强制期不允许新命令省略必要条件。"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T07, T08, T09]
+    invariants: [INV-04, INV-11]
+    positive_tests:
+      - go:ontology/operational:TestCaseProcessConcurrentRetry
+      - go:platform/transport:TestCaseProcessLogHTTP
+    negative_tests:
+      - go:ontology/operational:TestCaseProcessConcurrentRetry
+      - go:ontology/operational:TestCaseEventFailureRollsBack
+      - go:platform/transport:TestCaseProcessLogHTTP
+
+  - id: AC-CASE-HISTORY
+    requirement: "SC.09 单案历史按版本复盘，分页逐次授权"
+    acceptance_criteria: "合成案审核 80 分钟、待封签 20 分钟、打回一次。整改和打回分开统计。游标固定截止点，换人、撤权、过期或篡改不得续读；存量首段、断链、严重时钟回拨不补造时长。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T03, T07, T09, T11]
+    invariants: [INV-02, INV-06, INV-09]
+    positive_tests:
+      - go:ontology/operational:TestCaseProcessLog
+      - go:ontology/operational:TestCaseProcessPagingAndRevocation
+    negative_tests:
+      - go:ontology/operational:TestCaseProcessPagingAndRevocation
+      - go:ontology/operational:TestCaseHistoryMigrationAndBrokenChain
+      - go:ontology/operational:TestCaseProcessClockAndExpiry
+      - go:platform/transport:TestCaseProcessLogHTTP

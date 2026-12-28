@@ -204,6 +204,11 @@ func TestOperationalHTTPTransport_EnforcesBranchIsolationSoDAndDefaultBlockingPr
 	// Advance to InReview; attempting to seal while prop-http-1 (submitted without "blocking") is still Pending MUST fail with 409 Conflict (M4)!
 	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/status", revBranch1, map[string]any{
 		"status": "InReview",
+	}); rec.Code != http.StatusForbidden {
+		t.Fatalf("reviewer cannot submit for the owner: %d %s", rec.Code, rec.Body.String())
+	}
+	if rec := doOIDC(http.MethodPost, "/api/operational/cases/case-br-1/status", rmBranch1, map[string]any{
+		"status": "InReview",
 	}); rec.Code != http.StatusOK {
 		t.Fatalf("advance status=%d body=%s", rec.Code, rec.Body.String())
 	}
@@ -311,4 +316,107 @@ func TestOperationalHTTPTransport_EnforcesBranchIsolationSoDAndDefaultBlockingPr
 	if crossDossier := doOIDC(http.MethodGet, "/api/operational/cases/case-br-1/dossier", attackerBranch2, nil); crossDossier.Code != http.StatusForbidden {
 		t.Fatalf("expected 403 on cross-branch dossier read, got %d", crossDossier.Code)
 	}
+}
+
+func TestCaseProcessLogHTTP(t *testing.T) {
+	model := &schema.OntologyModel{Version: "v1", Operational: &schema.OperationalSpecDef{
+		CasePolicy: schema.CasePolicyDef{IsolationScope: schema.CaseIsolationBranchOrg, RequireSoDReviewer: true},
+	}}
+	snap := snapshot.NewLive(model)
+	ops := operational.NewCoordinator(snap, operational.NewMemoryStore(), nil)
+	deps := transport.Deps{Snapshot: snap, Operational: ops}
+	handler := transport.NewHandler(deps)
+	owner := authn.Principal{Subject: "alice", OrgID: "north", TenantID: "bank", Permissions: []string{"operational:history:read"}}
+	reviewer, manager, other := owner, owner, owner
+	reviewer.Subject, manager.Subject, other.Subject = "bob", "manager", "unrelated"
+	manager.Roles = []string{"ROLE_DD_MANAGER"}
+	const root = "/api/operational/cases"
+	const status = "/A/status"
+	const history = "/A/process-log?dimension=status&limit=1"
+	const submit = `{"status":"InReview"}`
+	const create = `{"id":"A","subject_entity_id":"factory","owner_actor_id":"fake"}`
+	do := func(p authn.Principal, path, body, key, match string, want int) *httptest.ResponseRecorder {
+		t.Helper()
+		method := http.MethodPost
+		if body == "" {
+			method = http.MethodGet
+		}
+		req := httptest.NewRequest(method, root+path, strings.NewReader(body))
+		if p.Subject != "" {
+			req = req.WithContext(authn.WithPrincipal(req.Context(), p))
+		}
+		if key != "" {
+			req.Header.Set("Idempotency-Key", key)
+		}
+		if match != "" {
+			req.Header.Set("If-Match", match)
+		}
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != want {
+			t.Fatalf("%s %s %s: want %d, got %d %s", p.Subject, path, body, want, rec.Code, rec.Body)
+		}
+		return rec
+	}
+	do(authn.Principal{}, "", create, "", "", 403)
+	agent := owner
+	agent.Roles = []string{"ROLE_AGENT"}
+	do(agent, "", create, "", "", 403)
+	first := do(owner, "", create, "create", "", 201)
+	if first.Header().Get("ETag") != `"1"` || !strings.Contains(first.Body.String(), `"owner_actor_id":"alice"`) {
+		t.Fatal(first.Body.String())
+	}
+	initial := do(owner, status, submit, "send", "", 200)
+	if initial.Header().Get("X-Case-Missing-Preconditions") != "If-Match" {
+		t.Fatal("missing compatibility diagnostic")
+	}
+	deps.EnforceCasePreconditions = true
+	handler = transport.NewHandler(deps)
+	do(owner, "", create, "", "", 400)
+	do(owner, "", `{"id":"B","subject_entity_id":"factory"}`, "create", "", 409)
+	do(owner, "/B", "", "", "", 404)
+	do(owner, "", `{"id":"B","subject_entity_id":"factory"}`, "B", "", 201)
+	do(manager, "/A/reviewer", `{"reviewer_actor_id":"bob"}`, "", "", 200)
+	replay := do(owner, status, submit, "send", "", 200)
+	if replay.Body.String() != initial.Body.String() || replay.Header().Get("X-Idempotent-Replayed") != "true" {
+		t.Fatalf("original result lost: %s", replay.Body)
+	}
+	do(owner, status, `{"status":"ReadyToSeal"}`, "ready", "", 428)
+	do(owner, status, `{"status":"ReadyToSeal"}`, "ready", "*", 400)
+	do(owner, status, `{"status":"ReadyToSeal"}`, "ready", `"2"`, 412)
+	do(owner, status, `{"status":"ReadyToSeal"}`, "ready", `"3"`, 200)
+	do(manager, status, submit, "back", `"4"`, 403)
+	do(other, status, submit, "back", `"4"`, 403)
+	manager.Permissions = append(manager.Permissions, "operational:case:return")
+	do(manager, status, submit, "back", `"4"`, 200)
+	do(manager, "/A/seal", "{}", "seal", `"5"`, 403)
+	do(reviewer, "/A/seal", "{}", "seal", "", 428)
+	seal := do(reviewer, "/A/seal", "{}", "seal", `"5"`, 200)
+	sealRetry := do(reviewer, "/A/seal", "{}", "seal", `"5"`, 200)
+	if seal.Body.String() != sealRetry.Body.String() || sealRetry.Header().Get("X-Idempotent-Replayed") != "true" {
+		t.Fatalf("seal result not replayed: %s", sealRetry.Body)
+	}
+	do(owner, "/A", "", "", "", 200)
+	do(authn.Principal{}, history, "", "", "", 403)
+	do(other, history, "", "", "", 403)
+	wrongBranch := owner
+	wrongBranch.OrgID = "south"
+	do(wrongBranch, history, "", "", "", 403)
+	wrongTenant := owner
+	wrongTenant.TenantID = "other"
+	do(wrongTenant, history, "", "", "", 404)
+	do(owner, "/A/process-log?dimension=title", "", "", "", 400)
+	do(owner, "/A/process-log?limit=101", "", "", "", 400)
+	resp := do(manager, history, "", "", "", 200)
+	var result operational.CaseHistory
+	if err := json.Unmarshal(resp.Body.Bytes(), &result); err != nil || result.NextCursor == "" || len(result.Items) != 1 || result.Returns != 1 || result.Transitions != 4 ||
+		strings.Contains(resp.Body.String(), "digest") || strings.Contains(resp.Body.String(), "command_id") {
+		t.Fatalf("unexpected history: %s", resp.Body)
+	}
+	next := history + "&cursor=" + result.NextCursor
+	do(manager, next, "", "", "", 200)
+	do(owner, next, "", "", "", 422)
+	manager.Permissions = nil
+	do(manager, next, "", "", "", 403)
+	do(manager, status, submit, "back", `"4"`, 403)
 }

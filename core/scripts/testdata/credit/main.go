@@ -1077,7 +1077,8 @@ func seedJourneyCases(ctx context.Context, ops *operational.Coordinator, dir str
 		check(err)
 		_, err = ops.AssignReviewer(ctx, tenant, id, "manager", "reviewer")
 		check(err)
-		_, err = ops.AdvanceCaseStatus(ctx, tenant, id, schema.CaseStatusInReview)
+		submit := operational.WithCaseRequest(ctx, operational.CaseRequest{ActorID: "alice", Branch: creditScope.Org})
+		_, err = ops.AdvanceCaseStatus(submit, tenant, id, schema.CaseStatusInReview)
 		check(err)
 		line := "案卷 " + id + " 授信 FIN-A 核定敞口 3150000000 分，保证金比例 3700 基点"
 		blob, err := files.PutBlob(ctx, id, "review", "M41", "text/plain", []byte(line))

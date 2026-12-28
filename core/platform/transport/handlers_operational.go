@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"dintal.io/harvest/foundry/logicassets"
@@ -78,6 +79,16 @@ func (s *server) handleOperational(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, tail []string) {
+	if len(tail) == 2 && tail[1] == "process-log" {
+		s.handleProcessLog(w, r, tail[0])
+		return
+	}
+	if r.Method == http.MethodPost && (len(tail) == 0 || len(tail) == 2 && slices.Contains([]string{"reviewer", "status", "seal"}, tail[1])) {
+		r = s.caseWriteRequest(w, r, tail)
+		if r == nil {
+			return
+		}
+	}
 	if len(tail) == 0 {
 		if r.Method == http.MethodGet {
 			tenantID := resolveAuthenticatedTenant(r, r.URL.Query().Get("tenant_id"))
@@ -103,8 +114,14 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 			return
 		}
 		req.TenantID = resolveAuthenticatedTenant(r, req.TenantID)
+		principal, _ := authn.PrincipalFromContext(r.Context())
+		if !principal.AllowsAction("operational:case:create", "DDCase", strings.TrimSpace(req.ID)) && strings.TrimSpace(req.ID) != "" {
+			writeOperationalError(w, operational.ErrCaseForbidden)
+			return
+		}
 		callerID := resolveAuthenticatedActorID(r, req.OwnerActorID)
 		req.OwnerActorID = callerID
+		req.ReviewerAssignedBy = ""
 		if strings.TrimSpace(req.ReviewerActorID) != "" {
 			req.ReviewerAssignedBy = callerID
 		}
@@ -113,7 +130,7 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 			writeOperationalError(w, err)
 			return
 		}
-		writeJSONStatus(w, http.StatusCreated, res)
+		writeCase(w, http.StatusCreated, res)
 		return
 	}
 
@@ -130,7 +147,7 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 			writeOperationalError(w, err)
 			return
 		}
-		writeJSONStatus(w, http.StatusOK, res)
+		writeCase(w, http.StatusOK, res)
 		return
 	}
 
@@ -188,7 +205,7 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 				writeOperationalError(w, err)
 				return
 			}
-			writeJSONStatus(w, http.StatusOK, res)
+			writeCase(w, http.StatusOK, res)
 			return
 		case "status":
 			var body struct {
@@ -205,7 +222,7 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 				writeOperationalError(w, err)
 				return
 			}
-			writeJSONStatus(w, http.StatusOK, res)
+			writeCase(w, http.StatusOK, res)
 			return
 		case "seal":
 			var body struct {
@@ -229,11 +246,115 @@ func (s *server) handleOperationalCases(w http.ResponseWriter, r *http.Request, 
 				writeOperationalError(w, err)
 				return
 			}
-			writeJSONStatus(w, http.StatusOK, res)
+			writeCase(w, http.StatusOK, res)
 			return
 		}
 	}
 	writeJSONStatus(w, http.StatusNotFound, map[string]string{"error": "unknown operational case action"})
+}
+
+func writeCase(w http.ResponseWriter, status int, c *operational.DDCase) {
+	w.Header().Set("ETag", `"`+strconv.FormatInt(c.InstanceRev, 10)+`"`)
+	if c.Replayed {
+		w.Header().Set("X-Idempotent-Replayed", "true")
+	}
+	writeJSONStatus(w, status, c)
+}
+
+func authenticatedCaseRequest(r *http.Request) (operational.CaseRequest, bool) {
+	p, ok := authn.PrincipalFromContext(r.Context())
+	req := operational.CaseRequest{
+		ActorID: strings.TrimSpace(p.Subject), Branch: strings.TrimSpace(p.OrgID),
+		Manager:   p.HasRole("ROLE_DD_MANAGER") || p.HasRole("ROLE_RISK_MANAGER"),
+		CanReturn: slices.Contains(p.Permissions, "operational:case:return"),
+	}
+	return req, ok && req.ActorID != "" && req.Branch != "" && strings.TrimSpace(p.TenantID) != "" && !p.HasRole("ROLE_AGENT") && !p.HasRole("ROLE_PIPELINE_WORKER") && !p.HasRole("ROLE_SYSTEM_PIPELINE")
+}
+
+func (s *server) caseWriteRequest(w http.ResponseWriter, r *http.Request, tail []string) *http.Request {
+	req, ok := authenticatedCaseRequest(r)
+	if !ok {
+		writeOperationalError(w, operational.ErrCaseForbidden)
+		return nil
+	}
+	op := "create"
+	if len(tail) > 0 {
+		op = tail[1]
+		p, _ := authn.PrincipalFromContext(r.Context())
+		if !p.AllowsAction("operational:case:"+op, "DDCase", tail[0]) {
+			writeOperationalError(w, operational.ErrCaseForbidden)
+			return nil
+		}
+	}
+	if op == "reviewer" {
+		return r
+	}
+	var missing []string
+	keys := r.Header.Values("Idempotency-Key")
+	if (len(keys) == 0 || len(keys) == 1 && keys[0] == "") && !s.deps.EnforceCasePreconditions {
+		missing = append(missing, "Idempotency-Key")
+	} else if len(keys) != 1 || len(keys[0]) == 0 || len(keys[0]) > 128 || strings.IndexFunc(keys[0], func(ch rune) bool { return ch < 33 || ch > 126 || ch == ',' }) >= 0 {
+		writeJSONStatus(w, 400, map[string]string{"error": "expected one valid Idempotency-Key"})
+		return nil
+	} else {
+		req.Key = keys[0]
+	}
+	if op != "create" {
+		req.RequireRevision = s.deps.EnforceCasePreconditions
+		match := r.Header.Values("If-Match")
+		if len(match) == 0 {
+			missing = append(missing, "If-Match")
+		} else {
+			value := match[0]
+			rev, err := strconv.ParseInt(strings.Trim(value, `"`), 10, 64)
+			if len(match) != 1 || err != nil || rev < 1 || value != `"`+strconv.FormatInt(rev, 10)+`"` {
+				writeJSONStatus(w, 400, map[string]string{"error": `expected a single quoted positive revision in If-Match`})
+				return nil
+			}
+			req.ExpectedRev = rev
+		}
+	}
+	if len(missing) > 0 && !s.deps.EnforceCasePreconditions {
+		w.Header().Set("X-Case-Missing-Preconditions", strings.Join(missing, ","))
+		log.Printf("case request compatibility: operation=%s missing=%v", op, missing)
+	}
+	return r.WithContext(operational.WithCaseRequest(r.Context(), req))
+}
+
+func (s *server) handleProcessLog(w http.ResponseWriter, r *http.Request, caseID string) {
+	w.Header().Set("Cache-Control", "private, no-store")
+	if r.Method != http.MethodGet {
+		writeJSONStatus(w, http.StatusMethodNotAllowed, map[string]string{"error": "method not allowed"})
+		return
+	}
+	req, ok := authenticatedCaseRequest(r)
+	p, _ := authn.PrincipalFromContext(r.Context())
+	if !ok || !slices.Contains(p.Permissions, "operational:history:read") || !p.AllowsAction("operational:history:read", "DDCase", caseID) {
+		writeOperationalError(w, operational.ErrCaseForbidden)
+		return
+	}
+	query := r.URL.Query()
+	for k, values := range query {
+		if len(values) != 1 || !slices.Contains([]string{"dimension", "limit", "cursor"}, k) || k == "dimension" && values[0] != "status" {
+			writeJSONStatus(w, 400, map[string]string{"error": "invalid history query"})
+			return
+		}
+	}
+	limit := 20
+	if query.Has("limit") {
+		n, err := strconv.Atoi(query.Get("limit"))
+		if err != nil || n < 1 || n > 100 {
+			writeJSONStatus(w, 400, map[string]string{"error": "limit must be between 1 and 100"})
+			return
+		}
+		limit = n
+	}
+	result, err := s.deps.Operational.ProcessLog(operational.WithCaseRequest(r.Context(), req), strings.TrimSpace(p.TenantID), caseID, limit, query.Get("cursor"))
+	if err != nil {
+		writeOperationalError(w, err)
+		return
+	}
+	writeJSONStatus(w, http.StatusOK, result)
 }
 
 func (s *server) handleOperationalArtifacts(w http.ResponseWriter, r *http.Request, tail []string) {

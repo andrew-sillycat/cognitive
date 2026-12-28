@@ -311,7 +311,8 @@ func runOperationalEndToEndSuite(t *testing.T, store operational.Store) {
 		t.Fatalf("OpenIssue ConflictGap or MI-3 sanitization failed: %+v, err=%v", conflictIssue, err)
 	}
 
-	if _, err := coord.AdvanceCaseStatus(ctx, "bank-t1", "case-sz-01", schema.CaseStatusInReview); err != nil {
+	submit := operational.WithCaseRequest(ctx, operational.CaseRequest{ActorID: "rm-alice", Branch: "branch-futian"})
+	if _, err := coord.AdvanceCaseStatus(submit, "bank-t1", "case-sz-01", schema.CaseStatusInReview); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := coord.SealCase(ctx, "bank-t1", "case-sz-01", "rev-bob"); !errors.Is(err, operational.ErrCaseSealBlocked) {
@@ -517,7 +518,7 @@ func runOperationalEndToEndSuite(t *testing.T, store operational.Store) {
 	}
 
 	// 5. Final SealCase gate & post-seal immutability (cannot recreate or mutate)
-	if _, err := coord.AdvanceCaseStatus(ctx, "bank-t1", "case-sz-01", schema.CaseStatusReadyToSeal); err != nil {
+	if _, err := coord.AdvanceCaseStatus(submit, "bank-t1", "case-sz-01", schema.CaseStatusReadyToSeal); err != nil {
 		t.Fatalf("AdvanceCaseStatus ReadyToSeal: %v", err)
 	}
 	if _, err := coord.SealCase(ctx, "bank-t1", "case-sz-01", "rm-alice"); !errors.Is(err, operational.ErrSoDViolation) {
@@ -593,7 +594,8 @@ func TestSealCaseVsConcurrentChildWrites_NeverProducesSealedCaseWithOpenBlockers
 				if err != nil {
 					t.Fatal(err)
 				}
-				if _, err := coord.AdvanceCaseStatus(ctx, "t-race", caseID, schema.CaseStatusInReview); err != nil {
+				submit := operational.WithCaseRequest(ctx, operational.CaseRequest{ActorID: "rm-1", Branch: "br-1"})
+				if _, err := coord.AdvanceCaseStatus(submit, "t-race", caseID, schema.CaseStatusInReview); err != nil {
 					t.Fatal(err)
 				}
 

@@ -21,6 +21,10 @@ var (
 	ErrProposalWriteGateRequired     = errors.New("operational: direct domain mutation forbidden; must commit via accepted ChangeProposal")
 	ErrOperationalObjectInDomainGate = errors.New("operational: operational object is physically isolated from domain entity registry and business graph")
 	ErrCaseNotFound                  = errors.New("operational: dd_case not found")
+	ErrCaseForbidden                 = errors.New("operational: case access denied")
+	ErrCaseRevision                  = errors.New("operational: case revision no longer matches")
+	ErrCaseRevisionRequired          = errors.New("operational: If-Match required")
+	ErrCaseCommandConflict           = errors.New("operational: idempotency key already used for another request")
 	ErrCaseSealed                    = errors.New("operational: dd_case is already sealed and immutable")
 	ErrCaseNotSealed                 = errors.New("operational: dd_case is not sealed yet")
 	ErrCaseSealBlocked               = errors.New("operational: dd_case cannot be sealed while blocking issues or pending/applying proposals remain")
@@ -86,7 +90,10 @@ func IsHighRiskSeverity(severity string) bool {
 
 // DDCase 尽调作业案卷（一等作业运营对象，单向引用主审领域实体，严禁进入客户商业图谱）。
 type DDCase struct {
-	ID                   string     `json:"id"`
+	ID                   string `json:"id"`
+	InstanceRev          int64  `json:"instance_rev"`
+	Replayed             bool   `json:"-"`
+	historyFromCreation  bool
 	TenantID             string     `json:"tenant_id"`
 	BranchOrgID          string     `json:"branch_org_id,omitempty"`
 	SubjectEntityID      string     `json:"subject_entity_id"`

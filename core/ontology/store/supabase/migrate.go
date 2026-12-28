@@ -81,6 +81,9 @@ var alterMigrations = []string{
 	`ALTER TABLE op_dd_case ADD COLUMN IF NOT EXISTS reviewer_assigned_by VARCHAR(128) NOT NULL DEFAULT ''`,
 	`ALTER TABLE op_dd_case ADD COLUMN IF NOT EXISTS sealed_model_version VARCHAR(64) NOT NULL DEFAULT ''`,
 	`ALTER TABLE op_dd_case ALTER COLUMN title TYPE TEXT`,
+	// Existing rows predate logging. Only new inserts expect an initial event.
+	`ALTER TABLE op_dd_case ADD COLUMN IF NOT EXISTS history_from_creation BOOLEAN NOT NULL DEFAULT FALSE`,
+	`ALTER TABLE op_dd_case ALTER COLUMN history_from_creation SET DEFAULT TRUE`,
 }
 
 var migrations = []string{
@@ -875,6 +878,31 @@ var migrations = []string{
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_op_dd_case_tenant_branch ON op_dd_case (tenant_id, branch_org_id, status)`,
 	`CREATE INDEX IF NOT EXISTS idx_op_dd_case_subject ON op_dd_case (tenant_id, subject_entity_id)`,
+	`CREATE TABLE IF NOT EXISTS op_state_event (
+		tenant_id VARCHAR(64) NOT NULL,
+		case_id VARCHAR(128) NOT NULL,
+		branch_org_id VARCHAR(64) NOT NULL,
+		dimension TEXT NOT NULL DEFAULT 'status' CHECK (dimension='status'),
+		revision BIGINT NOT NULL CHECK (revision > 0),
+		prev_state_rev BIGINT NOT NULL CHECK (prev_state_rev >= 0 AND prev_state_rev < revision),
+		from_status TEXT NOT NULL,
+		to_status TEXT NOT NULL CHECK (to_status <> from_status),
+		actor_id VARCHAR(128) NOT NULL CHECK (actor_id <> ''),
+		operation TEXT NOT NULL CHECK (operation IN ('create','advance','seal')),
+		raw_at TIMESTAMPTZ NOT NULL,
+		effective_at TIMESTAMPTZ NOT NULL CHECK (effective_at >= raw_at),
+		time_quality TEXT NOT NULL CHECK (time_quality IN ('exact','adjusted','unreliable')),
+		command_id TEXT NOT NULL,
+		request_digest BYTEA NOT NULL,
+		response_digest BYTEA NOT NULL,
+		sealed_snapshot_digest TEXT NOT NULL,
+		sealed_model_version TEXT NOT NULL,
+		reviewer_actor_id VARCHAR(128) NOT NULL,
+		reviewer_assigned_by VARCHAR(128) NOT NULL,
+		PRIMARY KEY (tenant_id, case_id, revision),
+		UNIQUE (tenant_id, command_id),
+		FOREIGN KEY (tenant_id, case_id) REFERENCES op_dd_case(tenant_id, id)
+	)`,
 
 	`CREATE TABLE IF NOT EXISTS op_document_artifact (
 		id                      VARCHAR(128) NOT NULL,

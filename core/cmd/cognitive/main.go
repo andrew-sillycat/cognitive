@@ -124,6 +124,7 @@ func main() {
 	emptyWorkspace := flag.String("empty-workspace", "", "Local model pack directory for a new workspace without an installed ontology or sample data")
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
 	migrate := flag.Bool("migrate", true, "Run DB DDL migrations on startup")
+	enforceCasePreconditions := flag.Bool("enforce-case-preconditions", false, "Require Idempotency-Key on case creation, status changes and seals; require If-Match for status and seal")
 
 	operatorPacks := flag.String("operator-packs", envOr(envOperatorPacks, "operator_packs"), "Path to declarative pipeline operator packs, env "+envOperatorPacks)
 	pipelineArtifacts := flag.String("pipeline-artifacts", envOr(envPipelineArtifacts, "pipeline_artifacts"), "Path to immutable pipeline row artifacts, env "+envPipelineArtifacts)
@@ -673,6 +674,8 @@ func main() {
 	}
 	osdkRuntime := aiposdk.New(osdkStore, instances.NewScopedReader(db), logicRuntime, operationalCoordinator).WithLLM(fnLLM)
 	cognitiveHandler := transport.NewHandler(transport.Deps{
+		EnforceCasePreconditions: *enforceCasePreconditions,
+
 		OSDK:               osdkRuntime,
 		FunctionLLM:        fnLLM,
 		OSDKDemoTenant:     *demoTenant,

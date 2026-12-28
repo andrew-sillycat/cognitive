@@ -311,7 +311,8 @@ func (r *run) seed(dir string) error {
 		if _, err = r.ops.CreateCase(r.ctx, &dd); err != nil {
 			return err
 		}
-		if _, err = r.ops.AdvanceCaseStatus(r.ctx, dd.TenantID, id, schema.CaseStatusInReview); err != nil {
+		submit := operational.WithCaseRequest(r.ctx, operational.CaseRequest{ActorID: dd.OwnerActorID, Branch: dd.BranchOrgID})
+		if _, err = r.ops.AdvanceCaseStatus(submit, dd.TenantID, id, schema.CaseStatusInReview); err != nil {
 			return err
 		}
 	}

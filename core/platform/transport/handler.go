@@ -56,6 +56,8 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
+	EnforceCasePreconditions bool
+
 	JourneyRuntime     *journeyruntime.Store
 	PilotTenant        string
 	ActionArtifacts    *pipeline.FilePipelineArtifactStore

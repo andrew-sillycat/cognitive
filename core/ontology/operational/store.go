@@ -22,12 +22,12 @@ type SealDigestFunc func(ddCase *DDCase, artifacts []*DocumentArtifact, issues [
 
 // Store 抽象平台独立作业运营对象空间（Operational Namespace）持久化接口。
 // 所有子对象写入与状态变更均先在同一事务内锁定所属案卷行（PostgreSQL FOR SHARE），
-// SealCaseAtomic 对案卷行加排他锁（FOR UPDATE）后在锁内重读三类子对象、校验清零并计算摘要，彻底消除并发封签竞态（MA-1）。
+// changeCase 对案卷行加排他锁（FOR UPDATE）后在锁内重读三类子对象、校验清零并计算摘要，彻底消除并发封签竞态（MA-1）。
 type Store interface {
 	InsertCase(ctx context.Context, c *DDCase) error
-	AdvanceCaseStatusAtomic(ctx context.Context, tenantID, caseID, expectedFromStatus, nextStatus string, requireReviewer bool, at time.Time) (*DDCase, error)
-	AssignCaseReviewerAtomic(ctx context.Context, tenantID, caseID, reviewerID, assignedBy string, at time.Time) error
-	SealCaseAtomic(ctx context.Context, tenantID, caseID string, sealedAt time.Time, digestFn SealDigestFunc) (*DDCase, error)
+	changeCase(ctx context.Context, tenantID, caseID string, change caseChange) (*DDCase, error)
+	AssignCaseReviewerAtomic(ctx context.Context, tenantID, caseID, reviewerID, assignedBy string, at time.Time) (*DDCase, error)
+	readCaseHistory(ctx context.Context, tenantID, caseID string, q *historyQuery) error
 	GetCase(ctx context.Context, tenantID, caseID string) (*DDCase, error)
 	// ListCases 按租户与支行查询案卷列表；对外查询应走 Coordinator.ListCasesForBranch 以强制执行支行隔离。
 	ListCases(ctx context.Context, tenantID, branchOrgID string) ([]*DDCase, error)
@@ -60,6 +60,8 @@ func scopedKey(tenantID, id string) string {
 type MemoryStore struct {
 	mu        sync.RWMutex
 	cases     map[string]*DDCase
+	history   map[string][]CaseEvent
+	receipts  map[string]*caseReceipt
 	artifacts map[string]*DocumentArtifact
 	issues    map[string]*IssueAlert
 	proposals map[string]*ChangeProposal
@@ -68,6 +70,8 @@ type MemoryStore struct {
 func NewMemoryStore() *MemoryStore {
 	return &MemoryStore{
 		cases:     make(map[string]*DDCase),
+		history:   make(map[string][]CaseEvent),
+		receipts:  make(map[string]*caseReceipt),
 		artifacts: make(map[string]*DocumentArtifact),
 		issues:    make(map[string]*IssueAlert),
 		proposals: make(map[string]*ChangeProposal),
@@ -85,64 +89,87 @@ func (s *MemoryStore) requireUnsealedCaseLocked(tenantID, caseID string) (*DDCas
 	return c, nil
 }
 
-func (s *MemoryStore) InsertCase(_ context.Context, c *DDCase) error {
+func (s *MemoryStore) InsertCase(ctx context.Context, c *DDCase) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	k := scopedKey(c.TenantID, c.ID)
-	if _, exists := s.cases[k]; exists {
+	cmd, err := newCaseCommand(ctx, c, "create", c.Status, c.OwnerActorID)
+	if err != nil {
+		return err
+	}
+	if current := s.cases[scopedKey(c.TenantID, c.ID)]; current != nil {
+		if receipt := s.receipts[scopedKey(c.TenantID, cmd.Key)]; receipt != nil {
+			out, err := cmd.replay(current, receipt)
+			if err == nil {
+				*c = *out
+			}
+			return err
+		}
 		return fmt.Errorf("%w: dd_case %s/%s", ErrAlreadyExists, c.TenantID, c.ID)
 	}
-	s.cases[k] = cloneCase(c)
-	return nil
+	c.InstanceRev, c.historyFromCreation, c.Replayed = 1, true, false
+	return s.commitCase(c, "", cmd)
 }
 
-func (s *MemoryStore) AdvanceCaseStatusAtomic(_ context.Context, tenantID, caseID, expectedFromStatus, nextStatus string, requireReviewer bool, at time.Time) (*DDCase, error) {
+func (s *MemoryStore) changeCase(ctx context.Context, tenantID, caseID string, change caseChange) (*DDCase, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	c := cloneCase(s.cases[scopedKey(tenantID, caseID)])
+	if c == nil {
+		return nil, ErrCaseNotFound
+	}
+	cmd, err := newCaseCommand(ctx, c, change.operation, change.next, change.actor)
+	if err != nil {
+		return nil, err
+	}
+	if receipt := s.receipts[scopedKey(tenantID, cmd.Key)]; receipt != nil {
+		return cmd.replay(c, receipt)
+	}
+	if err := cmd.check(c, change.requireReviewer); err != nil {
+		return nil, err
+	}
+	from := c.Status
+	if change.digest != nil {
+		if err := s.prepareSeal(c, change.digest); err != nil {
+			return nil, err
+		}
+	}
+	c.Status = change.next
+	c.InstanceRev++
+	c.UpdatedAt = change.now().UTC()
+	if change.digest != nil {
+		ts := c.UpdatedAt
+		c.SealedAt = &ts
+	}
+	if err := s.commitCase(c, from, cmd); err != nil {
+		return nil, err
+	}
+	return c, nil
+}
+
+func (s *MemoryStore) AssignCaseReviewerAtomic(_ context.Context, tenantID, caseID, reviewerID, assignedBy string, at time.Time) (*DDCase, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	c, err := s.requireUnsealedCaseLocked(tenantID, caseID)
 	if err != nil {
 		return nil, err
-	}
-	if expectedFromStatus != "" && c.Status != expectedFromStatus {
-		return nil, validationErr("dd_case %q status changed concurrently (current=%s, expected=%s)", caseID, c.Status, expectedFromStatus)
-	}
-	if requireReviewer && (strings.TrimSpace(c.ReviewerActorID) == "" || c.ReviewerActorID == c.OwnerActorID) {
-		return nil, ErrSoDViolation
-	}
-	// MI-1: 仅更新 status 与 updated_at，绝不覆盖并发更新的 reviewer_actor_id / reviewer_assigned_by。
-	c.Status = nextStatus
-	c.UpdatedAt = at.UTC()
-	return cloneCase(c), nil
-}
-
-func (s *MemoryStore) AssignCaseReviewerAtomic(_ context.Context, tenantID, caseID, reviewerID, assignedBy string, at time.Time) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	c, err := s.requireUnsealedCaseLocked(tenantID, caseID)
-	if err != nil {
-		return err
 	}
 	if c.ReviewerActorID != "" && c.ReviewerActorID != reviewerID {
 		for _, p := range s.proposals {
 			if p.TenantID == tenantID && p.CaseID == caseID &&
 				(p.Status == schema.ProposalStatusPending || p.Status == schema.ProposalStatusApplying) {
-				return fmt.Errorf("%w: cannot reassign reviewer while proposal %q is %s", ErrProposalStateConflict, p.ID, p.Status)
+				return nil, fmt.Errorf("%w: cannot reassign reviewer while proposal %q is %s", ErrProposalStateConflict, p.ID, p.Status)
 			}
 		}
 	}
 	c.ReviewerActorID = reviewerID
 	c.ReviewerAssignedBy = assignedBy
+	c.InstanceRev++
 	c.UpdatedAt = at.UTC()
-	return nil
+	return cloneCase(c), nil
 }
 
-func (s *MemoryStore) SealCaseAtomic(_ context.Context, tenantID, caseID string, sealedAt time.Time, digestFn SealDigestFunc) (*DDCase, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	c, err := s.requireUnsealedCaseLocked(tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
+func (s *MemoryStore) prepareSeal(c *DDCase, digestFn SealDigestFunc) error {
+	tenantID, caseID := c.TenantID, c.ID
 	var caseArtifacts []*DocumentArtifact
 	for _, a := range s.artifacts {
 		if a.TenantID == tenantID && a.CaseID == caseID {
@@ -155,7 +182,7 @@ func (s *MemoryStore) SealCaseAtomic(_ context.Context, tenantID, caseID string,
 	for _, iss := range s.issues {
 		if iss.TenantID == tenantID && iss.CaseID == caseID {
 			if iss.IsUnresolvedBlocking() {
-				return nil, fmt.Errorf("%w: unresolved blocking issue %s (%s/%s)", ErrCaseSealBlocked, iss.ID, iss.GapKind, iss.Status)
+				return fmt.Errorf("%w: unresolved blocking issue %s (%s/%s)", ErrCaseSealBlocked, iss.ID, iss.GapKind, iss.Status)
 			}
 			caseIssues = append(caseIssues, cloneIssue(iss))
 		}
@@ -166,25 +193,19 @@ func (s *MemoryStore) SealCaseAtomic(_ context.Context, tenantID, caseID string,
 	for _, p := range s.proposals {
 		if p.TenantID == tenantID && p.CaseID == caseID {
 			if p.Status == schema.ProposalStatusPending || p.Status == schema.ProposalStatusApplying {
-				return nil, fmt.Errorf("%w: unfinished proposal %s (status=%s)", ErrCaseSealBlocked, p.ID, p.Status)
+				return fmt.Errorf("%w: unfinished proposal %s (status=%s)", ErrCaseSealBlocked, p.ID, p.Status)
 			}
 			caseProposals = append(caseProposals, cloneProposal(p))
 		}
 	}
 	sort.Slice(caseProposals, func(i, j int) bool { return caseProposals[i].ID < caseProposals[j].ID })
 
-	lockedCopy := cloneCase(c)
-	digest, err := digestFn(lockedCopy, caseArtifacts, caseIssues, caseProposals)
+	digest, err := digestFn(c, caseArtifacts, caseIssues, caseProposals)
 	if err != nil {
-		return nil, err
+		return err
 	}
-	ts := sealedAt.UTC()
-	c.Status = schema.CaseStatusSealed
 	c.SealedSnapshotDigest = digest
-	c.SealedModelVersion = lockedCopy.SealedModelVersion
-	c.SealedAt = &ts
-	c.UpdatedAt = ts
-	return cloneCase(c), nil
+	return nil
 }
 
 func (s *MemoryStore) GetCase(_ context.Context, tenantID, caseID string) (*DDCase, error) {
@@ -518,7 +539,7 @@ func NewSQLStore(db *sql.DB) *SQLStore {
 	return &SQLStore{db: sqlutil.Wrap(db)}
 }
 
-// lockUnsealedCaseForChildWrite 在事务内锁定所属案卷行，确保在事务提交前 SealCaseAtomic (FOR UPDATE) 无法并发封签（MA-1）。
+// lockUnsealedCaseForChildWrite 在事务内锁定所属案卷行，确保在事务提交前无法并发封签（MA-1）。
 func (s *SQLStore) lockUnsealedCaseForChildWrite(ctx context.Context, tx *sqlutil.Tx, tenantID, caseID string) error {
 	var status string
 	err := tx.QueryRowContext(ctx,
@@ -549,11 +570,13 @@ func (s *SQLStore) lockUnsealedCaseForSeal(ctx context.Context, tx *sqlutil.Tx, 
 	return dd, nil
 }
 
+const caseColumns = `id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id,
+	reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''),
+	CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT), instance_rev, history_from_creation`
+
 // A sealed case still permits reading an authorized, already committed receipt.
 func (s *SQLStore) lockCase(ctx context.Context, tx *sqlutil.Tx, tenantID, caseID string) (*DDCase, error) {
-	query := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''), CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
- FROM op_dd_case WHERE tenant_id=? AND id=?`
-	query += " FOR UPDATE"
+	query := `SELECT ` + caseColumns + ` FROM op_dd_case WHERE tenant_id=? AND id=? FOR UPDATE`
 	dd, err := scanCase(tx.QueryRowContext(ctx, query, tenantID, caseID))
 	if err == sql.ErrNoRows {
 		return nil, ErrCaseNotFound
@@ -562,68 +585,108 @@ func (s *SQLStore) lockCase(ctx context.Context, tx *sqlutil.Tx, tenantID, caseI
 }
 
 func (s *SQLStore) InsertCase(ctx context.Context, c *DDCase) error {
-	res, err := s.db.ExecContext(ctx,
-		`INSERT INTO op_dd_case (id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, sealed_model_version, sealed_at, created_at, updated_at)
-		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-		 ON CONFLICT (tenant_id, id) DO NOTHING`,
+	cmd, err := newCaseCommand(ctx, c, "create", c.Status, c.OwnerActorID)
+	if err != nil {
+		return err
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	row := tx.QueryRowContext(ctx,
+		`INSERT INTO op_dd_case (id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, created_at, updated_at)
+		 SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ts, ts FROM (SELECT clock_timestamp() AS ts) AS t
+		 ON CONFLICT (tenant_id, id) DO NOTHING RETURNING `+caseColumns,
 		c.ID, c.TenantID, c.BranchOrgID, c.SubjectEntityID, c.Title,
-		c.OwnerActorID, c.ReviewerActorID, c.ReviewerAssignedBy, c.Status, c.SealedSnapshotDigest, c.SealedModelVersion,
-		formatOptionalTime(c.SealedAt), formatTime(c.CreatedAt), formatTime(c.UpdatedAt),
+		c.OwnerActorID, c.ReviewerActorID, c.ReviewerAssignedBy, c.Status,
 	)
+	saved, err := scanCase(row)
+	if err == sql.ErrNoRows {
+		current, err := s.lockCase(ctx, tx, c.TenantID, c.ID)
+		if err != nil {
+			return err
+		}
+		replay, err := cmd.lookup(ctx, tx, current)
+		if err != nil {
+			return err
+		}
+		if replay == nil {
+			return ErrAlreadyExists
+		}
+		*c = *replay
+		return nil
+	}
 	if err != nil {
 		return err
 	}
-	affected, err := res.RowsAffected()
-	if err != nil {
+	if err := cmd.appendEvent(ctx, tx, saved, ""); err != nil {
 		return err
 	}
-	if affected == 0 {
-		return fmt.Errorf("%w: dd_case %s/%s", ErrAlreadyExists, c.TenantID, c.ID)
+	if err := tx.Commit(); err != nil {
+		return err
 	}
+	*c = *saved
 	return nil
 }
 
-// AdvanceCaseStatusAtomic 仅原子更新 status 与 updated_at（带 expectedFromStatus 乐观条件与可选审核人非空条件），绝不覆盖并发审核人改派（MI-1）。
-func (s *SQLStore) AdvanceCaseStatusAtomic(ctx context.Context, tenantID, caseID, expectedFromStatus, nextStatus string, requireReviewer bool, at time.Time) (*DDCase, error) {
+func (s *SQLStore) changeCase(ctx context.Context, tenantID, caseID string, change caseChange) (*DDCase, error) {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
 	}
 	defer tx.Rollback()
 
-	ddCase, err := s.lockUnsealedCaseForSeal(ctx, tx, tenantID, caseID)
+	current, err := s.lockCase(ctx, tx, tenantID, caseID)
 	if err != nil {
 		return nil, err
 	}
-	if expectedFromStatus != "" && ddCase.Status != expectedFromStatus {
-		return nil, validationErr("dd_case %q status changed concurrently (current=%s, expected=%s)", caseID, ddCase.Status, expectedFromStatus)
+	cmd, err := newCaseCommand(ctx, current, change.operation, change.next, change.actor)
+	if err != nil {
+		return nil, err
 	}
-	if requireReviewer && (strings.TrimSpace(ddCase.ReviewerActorID) == "" || ddCase.ReviewerActorID == ddCase.OwnerActorID) {
-		return nil, ErrSoDViolation
+	if replay, err := cmd.lookup(ctx, tx, current); replay != nil || err != nil {
+		return replay, err
 	}
-	ts := formatTime(at)
-	if _, err := tx.ExecContext(ctx,
-		`UPDATE op_dd_case SET status = ?, updated_at = ? WHERE tenant_id = ? AND id = ? AND status = ?`,
-		nextStatus, ts, tenantID, caseID, ddCase.Status,
-	); err != nil {
+	if err := cmd.check(current, change.requireReviewer); err != nil {
+		return nil, err
+	}
+	var row *sql.Row
+	if change.digest != nil {
+		digest, err := prepareSQLSeal(ctx, tx, current, change.digest)
+		if err != nil {
+			return nil, err
+		}
+		row = tx.QueryRowContext(ctx, `UPDATE op_dd_case SET status=?, sealed_snapshot_digest=?, sealed_model_version=?,
+			sealed_at=t.ts, updated_at=t.ts FROM (SELECT clock_timestamp() AS ts) AS t
+			WHERE tenant_id=? AND id=? RETURNING `+caseColumns, change.next, digest, current.SealedModelVersion, tenantID, caseID)
+	} else {
+		row = tx.QueryRowContext(ctx, `UPDATE op_dd_case SET status=?, updated_at=clock_timestamp()
+			WHERE tenant_id=? AND id=? RETURNING `+caseColumns, change.next, tenantID, caseID)
+	}
+	saved, err := scanCase(row)
+	if err != nil {
+		return nil, err
+	}
+	if err := cmd.appendEvent(ctx, tx, saved, current.Status); err != nil {
 		return nil, err
 	}
 	if err := tx.Commit(); err != nil {
 		return nil, err
 	}
-	return s.GetCase(ctx, tenantID, caseID)
+	return saved, nil
 }
 
-func (s *SQLStore) AssignCaseReviewerAtomic(ctx context.Context, tenantID, caseID, reviewerID, assignedBy string, at time.Time) error {
+func (s *SQLStore) AssignCaseReviewerAtomic(ctx context.Context, tenantID, caseID, reviewerID, assignedBy string, _ time.Time) (*DDCase, error) {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	defer tx.Rollback()
 
 	ddCase, err := s.lockUnsealedCaseForSeal(ctx, tx, tenantID, caseID)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if ddCase.ReviewerActorID != "" && ddCase.ReviewerActorID != reviewerID {
 		var inflight int
@@ -631,79 +694,56 @@ func (s *SQLStore) AssignCaseReviewerAtomic(ctx context.Context, tenantID, caseI
 			`SELECT COUNT(*) FROM op_change_proposal WHERE tenant_id = ? AND case_id = ? AND status IN (?, ?)`,
 			tenantID, caseID, schema.ProposalStatusPending, schema.ProposalStatusApplying,
 		).Scan(&inflight); err != nil {
-			return err
+			return nil, err
 		}
 		if inflight > 0 {
-			return fmt.Errorf("%w: cannot reassign reviewer while %d pending/applying proposals exist", ErrProposalStateConflict, inflight)
+			return nil, fmt.Errorf("%w: cannot reassign reviewer while %d pending/applying proposals exist", ErrProposalStateConflict, inflight)
 		}
 	}
-	if _, err := tx.ExecContext(ctx,
-		`UPDATE op_dd_case SET reviewer_actor_id = ?, reviewer_assigned_by = ?, updated_at = ? WHERE tenant_id = ? AND id = ?`,
-		reviewerID, assignedBy, formatTime(at), tenantID, caseID,
-	); err != nil {
-		return err
-	}
-	return tx.Commit()
-}
-
-// SealCaseAtomic 在同一数据库事务中：先排他锁死案卷行（FOR UPDATE），再在锁内重读全部原件/问题单/提案，
-// 核验零未决阻断项后计算摘要并封签提交（MA-1：零并发漏网、摘要与封签时刻数据库状态 100% 一致）。
-func (s *SQLStore) SealCaseAtomic(ctx context.Context, tenantID, caseID string, sealedAt time.Time, digestFn SealDigestFunc) (*DDCase, error) {
-	tx, err := s.db.BeginTx(ctx, nil)
+	saved, err := scanCase(tx.QueryRowContext(ctx,
+		`UPDATE op_dd_case SET reviewer_actor_id = ?, reviewer_assigned_by = ?, updated_at = clock_timestamp()
+		WHERE tenant_id = ? AND id = ? RETURNING `+caseColumns, reviewerID, assignedBy, tenantID, caseID))
 	if err != nil {
-		return nil, err
-	}
-	defer tx.Rollback()
-
-	ddCase, err := s.lockUnsealedCaseForSeal(ctx, tx, tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
-
-	artifacts, err := ReadCaseArtifacts(ctx, tx, tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
-	issues, err := queryCaseIssues(ctx, tx, tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
-	for _, iss := range issues {
-		if iss.IsUnresolvedBlocking() {
-			return nil, fmt.Errorf("%w: unresolved blocking issue %s (%s/%s)", ErrCaseSealBlocked, iss.ID, iss.GapKind, iss.Status)
-		}
-	}
-	proposals, err := queryCaseProposals(ctx, tx, tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
-	for _, p := range proposals {
-		if p.Status == schema.ProposalStatusPending || p.Status == schema.ProposalStatusApplying {
-			return nil, fmt.Errorf("%w: unfinished proposal %s (status=%s)", ErrCaseSealBlocked, p.ID, p.Status)
-		}
-	}
-
-	digest, err := digestFn(ddCase, artifacts, issues, proposals)
-	if err != nil {
-		return nil, err
-	}
-
-	ts := formatTime(sealedAt)
-	if _, err := tx.ExecContext(ctx,
-		`UPDATE op_dd_case SET status = ?, sealed_snapshot_digest = ?, sealed_model_version = ?, sealed_at = ?, updated_at = ? WHERE tenant_id = ? AND id = ?`,
-		schema.CaseStatusSealed, digest, ddCase.SealedModelVersion, ts, ts, tenantID, caseID,
-	); err != nil {
 		return nil, err
 	}
 	if err := tx.Commit(); err != nil {
 		return nil, err
 	}
-	return s.GetCase(ctx, tenantID, caseID)
+	return saved, nil
+}
+
+// The caller holds the case row FOR UPDATE, excluding child writes until commit.
+func prepareSQLSeal(ctx context.Context, tx *sqlutil.Tx, ddCase *DDCase, digestFn SealDigestFunc) (string, error) {
+	tenantID, caseID := ddCase.TenantID, ddCase.ID
+	artifacts, err := ReadCaseArtifacts(ctx, tx, tenantID, caseID)
+	if err != nil {
+		return "", err
+	}
+	issues, err := queryCaseIssues(ctx, tx, tenantID, caseID)
+	if err != nil {
+		return "", err
+	}
+	for _, iss := range issues {
+		if iss.IsUnresolvedBlocking() {
+			return "", fmt.Errorf("%w: unresolved blocking issue %s (%s/%s)", ErrCaseSealBlocked, iss.ID, iss.GapKind, iss.Status)
+		}
+	}
+	proposals, err := queryCaseProposals(ctx, tx, tenantID, caseID)
+	if err != nil {
+		return "", err
+	}
+	for _, p := range proposals {
+		if p.Status == schema.ProposalStatusPending || p.Status == schema.ProposalStatusApplying {
+			return "", fmt.Errorf("%w: unfinished proposal %s (status=%s)", ErrCaseSealBlocked, p.ID, p.Status)
+		}
+	}
+
+	return digestFn(ddCase, artifacts, issues, proposals)
 }
 
 func (s *SQLStore) GetCase(ctx context.Context, tenantID, caseID string) (*DDCase, error) {
 	row := s.db.QueryRowContext(ctx,
-		`SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''), CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
+		`SELECT `+caseColumns+`
 		 FROM op_dd_case WHERE tenant_id = ? AND id = ?`,
 		tenantID, caseID,
 	)
@@ -715,7 +755,7 @@ func (s *SQLStore) GetCase(ctx context.Context, tenantID, caseID string) (*DDCas
 }
 
 func (s *SQLStore) ListCases(ctx context.Context, tenantID, branchOrgID string) ([]*DDCase, error) {
-	q := `SELECT id, tenant_id, branch_org_id, subject_entity_id, title, owner_actor_id, reviewer_actor_id, reviewer_assigned_by, status, sealed_snapshot_digest, COALESCE(sealed_model_version, ''), CAST(sealed_at AS TEXT), CAST(created_at AS TEXT), CAST(updated_at AS TEXT)
+	q := `SELECT ` + caseColumns + `
 	      FROM op_dd_case WHERE tenant_id = ?`
 	args := []any{tenantID}
 	if branchOrgID != "" {
@@ -1202,7 +1242,7 @@ func scanCase(sc scanner) (*DDCase, error) {
 	var createdAt, updatedAt string
 	if err := sc.Scan(&c.ID, &c.TenantID, &c.BranchOrgID, &c.SubjectEntityID, &c.Title,
 		&c.OwnerActorID, &c.ReviewerActorID, &c.ReviewerAssignedBy, &c.Status, &c.SealedSnapshotDigest, &c.SealedModelVersion,
-		&sealedAt, &createdAt, &updatedAt); err != nil {
+		&sealedAt, &createdAt, &updatedAt, &c.InstanceRev, &c.historyFromCreation); err != nil {
 		return nil, err
 	}
 	c.CreatedAt = parseStoredTime(createdAt)

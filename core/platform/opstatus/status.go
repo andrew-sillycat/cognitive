@@ -11,16 +11,20 @@ import (
 
 func Code(err error) int {
 	switch {
+	case errors.Is(err, operational.ErrCaseRevisionRequired):
+		return http.StatusPreconditionRequired
+	case errors.Is(err, operational.ErrCaseRevision):
+		return http.StatusPreconditionFailed
 	case errors.Is(err, operational.ErrCaseNotFound):
 		return http.StatusNotFound
 	case errors.Is(err, sceneview.ErrDrift), errors.Is(err, sceneview.ErrNotFound), errors.Is(err, sceneview.ErrConflict),
-		errors.Is(err, operational.ErrCaseChanged), errors.Is(err, operational.ErrAlreadyExists),
+		errors.Is(err, operational.ErrCaseChanged), errors.Is(err, operational.ErrAlreadyExists), errors.Is(err, operational.ErrCaseCommandConflict),
 		errors.Is(err, operational.ErrProposalStateConflict),
 		errors.Is(err, operational.ErrCaseSealed),
 		errors.Is(err, operational.ErrCaseNotSealed),
 		errors.Is(err, operational.ErrCaseSealBlocked):
 		return http.StatusConflict
-	case errors.Is(err, operational.ErrSoDViolation),
+	case errors.Is(err, operational.ErrSoDViolation), errors.Is(err, operational.ErrCaseForbidden),
 		errors.Is(err, operational.ErrCrossBranchAccessDenied),
 		errors.Is(err, operational.ErrHumanAdjudicationRequired),
 		errors.Is(err, operational.ErrWaiverUnauthorized),

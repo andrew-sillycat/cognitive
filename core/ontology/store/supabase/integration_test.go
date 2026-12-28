@@ -124,7 +124,8 @@ func TestSupabaseIntegration(t *testing.T) {
 		}); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := coord.AdvanceCaseStatus(ctx, "pg-t1", rcID, schema.CaseStatusInReview); err != nil {
+		submit := operational.WithCaseRequest(ctx, operational.CaseRequest{ActorID: "rm-1", Branch: "branch-pg"})
+		if _, err := coord.AdvanceCaseStatus(submit, "pg-t1", rcID, schema.CaseStatusInReview); err != nil {
 			t.Fatal(err)
 		}
 		var wg sync.WaitGroup

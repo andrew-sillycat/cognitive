@@ -2,6 +2,7 @@ package operational
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -30,18 +31,20 @@ type DomainMutationApplier interface {
 }
 
 type Coordinator struct {
-	models  ModelProvider
-	store   Store
-	applier DomainMutationApplier
-	nowFn   func() time.Time
+	models    ModelProvider
+	store     Store
+	applier   DomainMutationApplier
+	nowFn     func() time.Time
+	cursorKey []byte
 }
 
 func NewCoordinator(models ModelProvider, store Store, applier DomainMutationApplier) *Coordinator {
 	return &Coordinator{
-		models:  models,
-		store:   store,
-		applier: applier,
-		nowFn:   func() time.Time { return time.Now().UTC() },
+		models:    models,
+		store:     store,
+		applier:   applier,
+		nowFn:     func() time.Time { return time.Now().UTC() },
+		cursorKey: []byte(rand.Text()),
 	}
 }
 
@@ -168,11 +171,7 @@ func (c *Coordinator) AssignReviewer(ctx context.Context, tenantID, caseID, assi
 			return nil, fmt.Errorf("%w: case owner %q cannot act as independent reviewer", ErrSoDViolation, reviewerActorID)
 		}
 	}
-	now := c.nowFn()
-	if err := c.store.AssignCaseReviewerAtomic(ctx, tenantID, caseID, reviewerActorID, assignerActorID, now); err != nil {
-		return nil, err
-	}
-	return c.store.GetCase(ctx, tenantID, caseID)
+	return c.store.AssignCaseReviewerAtomic(ctx, tenantID, caseID, reviewerActorID, assignerActorID, c.nowFn())
 }
 
 // GetCaseDossier 按租户与支行机构隔离策略读取完整尽调卷宗（案卷 + 收件原件 + 问题单 + 变更提案 + 封签就绪度诊断）。
@@ -274,6 +273,13 @@ func (c *Coordinator) ListCasesForBranch(ctx context.Context, tenantID, callerBr
 	return c.store.ListCases(ctx, tenantID, callerBranch)
 }
 
+type caseChange struct {
+	operation, next, actor string
+	requireReviewer        bool
+	digest                 SealDigestFunc
+	now                    func() time.Time
+}
+
 func (c *Coordinator) AdvanceCaseStatus(ctx context.Context, tenantID, caseID, nextStatus string) (*DDCase, error) {
 	_, spec, err := c.activeSpec()
 	if err != nil {
@@ -282,53 +288,22 @@ func (c *Coordinator) AdvanceCaseStatus(ctx context.Context, tenantID, caseID, n
 	if nextStatus == schema.CaseStatusSealed {
 		return nil, validationErr("use SealCase to transition into Sealed status")
 	}
-	ddCase, err := c.mustMutableCase(ctx, spec, tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
-	if !validCaseTransition(ddCase.Status, nextStatus) {
-		return nil, validationErr("invalid dd_case status transition %s -> %s", ddCase.Status, nextStatus)
-	}
-	requireReviewer := nextStatus == schema.CaseStatusReadyToSeal && spec.CasePolicy.RequireSoDReviewer
-	return c.store.AdvanceCaseStatusAtomic(ctx, tenantID, caseID, ddCase.Status, nextStatus, requireReviewer, c.nowFn())
+	return c.store.changeCase(ctx, tenantID, caseID, caseChange{
+		operation: "advance", next: nextStatus, now: c.nowFn,
+		requireReviewer: nextStatus == schema.CaseStatusReadyToSeal && spec.CasePolicy.RequireSoDReviewer,
+	})
 }
 
 // SealCase 执行案卷封签强门禁（B1 + MA-1 存储层排他行锁内重读与摘要计算）：
 //  1. 校验调用者所属支行与案卷一致；
 //  2. 校验独立审核人本人执行封签；
-//  3. 进入 SealCaseAtomic：排他锁定案卷行（FOR UPDATE），在锁内读取全部原件/问题单/提案，核验零阻断问题单与零未决提案后计算摘要并原子封签提交！
+//  3. 排他锁定案卷行，在锁内读取原件、问题单与提案，核验后写入摘要与封签事件。
 func (c *Coordinator) SealCase(ctx context.Context, tenantID, caseID, sealingActorID string) (*DDCase, error) {
 	model, spec, err := c.activeSpec()
 	if err != nil {
 		return nil, err
 	}
-	ddCase, err := c.mustMutableCase(ctx, spec, tenantID, caseID)
-	if err != nil {
-		return nil, err
-	}
-	if ddCase.Status != schema.CaseStatusReadyToSeal && ddCase.Status != schema.CaseStatusInReview && ddCase.Status != schema.CaseStatusMitigating {
-		return nil, validationErr("cannot seal dd_case from status %q", ddCase.Status)
-	}
-	if spec.CasePolicy.RequireSoDReviewer {
-		if strings.TrimSpace(ddCase.ReviewerActorID) == "" || ddCase.ReviewerActorID == ddCase.OwnerActorID {
-			return nil, ErrSoDViolation
-		}
-		if strings.TrimSpace(sealingActorID) == "" || sealingActorID == ddCase.OwnerActorID || sealingActorID != ddCase.ReviewerActorID {
-			return nil, fmt.Errorf("%w: sealing actor %q must be the assigned independent reviewer %q",
-				ErrSoDViolation, sealingActorID, ddCase.ReviewerActorID)
-		}
-	}
-
-	now := c.nowFn()
-	return c.store.SealCaseAtomic(ctx, tenantID, caseID, now, func(lockedCase *DDCase, artifacts []*DocumentArtifact, issues []*IssueAlert, proposals []*ChangeProposal) (string, error) {
-		if lockedCase.Status != schema.CaseStatusReadyToSeal && lockedCase.Status != schema.CaseStatusInReview && lockedCase.Status != schema.CaseStatusMitigating {
-			return "", validationErr("cannot seal dd_case from status %q", lockedCase.Status)
-		}
-		if spec.CasePolicy.RequireSoDReviewer {
-			if strings.TrimSpace(lockedCase.ReviewerActorID) == "" || lockedCase.ReviewerActorID != sealingActorID {
-				return "", ErrSoDViolation
-			}
-		}
+	digest := func(lockedCase *DDCase, artifacts []*DocumentArtifact, issues []*IssueAlert, proposals []*ChangeProposal) (string, error) {
 		if c.models.CurrentModel() != model {
 			return "", ErrCaseSealBlocked
 		}
@@ -337,6 +312,9 @@ func (c *Coordinator) SealCase(ctx context.Context, tenantID, caseID, sealingAct
 		}
 		lockedCase.SealedModelVersion = model.Version
 		return computeCaseSealDigest(model.Version, lockedCase, artifacts, issues, proposals), nil
+	}
+	return c.store.changeCase(ctx, tenantID, caseID, caseChange{
+		operation: "seal", next: schema.CaseStatusSealed, actor: sealingActorID, digest: digest, now: c.nowFn,
 	})
 }
 
