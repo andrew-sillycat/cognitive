@@ -35,6 +35,7 @@ func TestFacilityFormalHistory(t *testing.T) {
 		MaterialCatalog: []schema.MaterialSpecDef{{Code: "M", Name: "decision"}},
 		Operational:     &schema.OperationalSpecDef{CasePolicy: schema.CasePolicyDef{IsolationScope: schema.CaseIsolationBranchOrg, RequireSoDReviewer: true, RequiredMaterials: []string{"M"}}},
 		EntityTypes: map[string]schema.EntityTypeDef{"CreditFacility": {Properties: map[string]schema.PropertyDef{
+			"limit":               {Type: "money_fen"},
 			"approval_status":     {Type: "string", Validation: &schema.ValidationDef{Enum: []string{"Reviewing", "Approved"}}},
 			"disbursement_status": {Type: "string", Validation: &schema.ValidationDef{Enum: []string{"Blocked", "Eligible"}}},
 		}}},
@@ -57,7 +58,7 @@ func TestFacilityFormalHistory(t *testing.T) {
 	ops := operational.NewCoordinator(snap, operational.NewSQLStore(db), gateway.NewGatewayProposalApplier(gateway.NewObjectGateway(snap, gateway.NewRegistryGatewayAdapter(store))))
 	prepare := func(id, cmd string) operational.ActionCommand {
 		t.Helper()
-		must(store.Put(ctx, &registry.Entity{ID: id, TenantID: "tenant", EntityType: "CreditFacility", LifecycleState: "active", Props: map[string]any{"approval_status": "Reviewing", "disbursement_status": "Blocked"}}))
+		must(store.Put(ctx, &registry.Entity{ID: id, TenantID: "tenant", EntityType: "CreditFacility", LifecycleState: "active", Props: map[string]any{"approval_status": "Reviewing", "disbursement_status": "Blocked", "limit": 123}}))
 		dd, err := ops.CreateCase(ctx, &operational.DDCase{ID: "dd-" + id, TenantID: "tenant", BranchOrgID: "branch", SubjectEntityID: id, Title: id, OwnerActorID: "owner"})
 		must(err)
 		_, err = ops.AssignReviewer(ctx, "tenant", dd.ID, "manager", "reviewer")
@@ -71,6 +72,9 @@ func TestFacilityFormalHistory(t *testing.T) {
 		p := &operational.ChangeProposal{ID: "p-" + id, TenantID: "tenant", CaseID: dd.ID, TargetKind: operational.ProposalTargetEntity, TargetType: a.TargetEntity, TargetEntityID: id, ProposedByKind: schema.ActorKindHuman, ProposedByID: "owner", PatchProps: map[string]any{}}
 		for _, s := range a.StateTransitions {
 			p.PatchProps[s.Property] = s.To
+		}
+		if id == "FIN-C" {
+			p.PatchProps["limit"] = 456
 		}
 		must(ops.SubmitCaseProposal(ctx, p, dd, func(tx *sqlutil.Tx) error {
 			_, err := tx.ExecContext(ctx, `INSERT INTO action_proposal(tenant_id,proposal_id,action_id,binding) VALUES(?,?,?,?)`, "tenant", p.ID, a.ID, snap.CurrentModel().Version)
@@ -156,4 +160,48 @@ func TestFacilityFormalHistory(t *testing.T) {
 		check(2, "SELECT count(*) FROM "+table)
 	}
 	check(6, "SELECT count(*) FROM op_state_event")
+	if _, err = ops.AcceptAction(ctx, prepare("FIN-C", "C19"), recheck); err == nil {
+		t.Fatal("unlogged limit changed outside approved action")
+	}
+	check(1, `SELECT count(*) FROM entity WHERE id='FIN-C' AND instance_rev=1 AND props->>'limit'='123'`)
+	check(0, `SELECT count(*) FROM ot_log_entry WHERE object_id='FIN-C'`)
+	check(0, `SELECT count(*) FROM entity_provenance WHERE entity_id='FIN-C'`)
+	check(0, `SELECT count(*) FROM action_receipt WHERE command_id='C19'`)
+	revoked := prepare("FIN-D", "C20")
+	allowed := true
+	revoked.Authorize = func(string, string, string) bool { return allowed }
+	_, err = ops.AcceptAction(ctx, revoked, func(ctx context.Context, tx *sqlutil.Tx, dd *operational.DDCase, p *operational.ChangeProposal, arts []*operational.DocumentArtifact, raw string) (operational.ActionDecision, error) {
+		allowed = false
+		return recheck(ctx, tx, dd, p, arts, raw)
+	})
+	if err == nil {
+		t.Fatal("reviewer lost access during recheck")
+	}
+	check(1, `SELECT count(*) FROM entity WHERE id='FIN-D' AND instance_rev=1`)
+	check(0, `SELECT count(*) FROM ot_log_entry WHERE object_id='FIN-D'`)
+	check(0, `SELECT count(*) FROM action_receipt WHERE command_id='C20'`)
+	invalid := schema.CloneOntologyModel(next)
+	invalid.Version = "3"
+	invalid.Actions[0].Preconditions = []string{"unbound"}
+	if snap.Activate(ctx, invalid) == nil || snap.CurrentModel() != next {
+		t.Fatal("invalid gate replaced active plan")
+	}
+	scene := schema.CloneOntologyModel(next)
+	scene.Version = "4"
+	scene.GraphReasoning = &schema.GraphReasoningDef{Presets: []schema.GraphReasoningPreset{{Finance: &schema.GraphReasoningFinance{
+		ExposureEntity: "CreditFacility", RatioRule: "RULE_LIMIT",
+	}}}}
+	scene.Actions[0].Governance.RequiresApproval = true
+	scene.Actions[0].Preconditions = []string{"RULE_LIMIT == true", "limit > 0"}
+	must(snap.Activate(ctx, scene))
+	if snap.ActionPlan(scene, "release", "") != nil || snap.ActionPlan(scene, "release", "wrong") != nil ||
+		snap.ActionPlan(scene, "release", "RULE_LIMIT") == nil || snap.ActionPlan(next, "release", "RULE_LIMIT") != nil ||
+		snap.ActionPlan(scene, "other", "RULE_LIMIT") != nil {
+		t.Fatal("wrong scene rule or stale model")
+	}
+	collision := schema.CloneOntologyModel(scene)
+	collision.Logic = []schema.LogicDef{{ID: "RULE_LIMIT"}}
+	if snap.Activate(ctx, collision) == nil || snap.CurrentModel() != scene {
+		t.Fatal("external gate overrode model rule")
+	}
 }

@@ -10,6 +10,7 @@ import (
 	"slices"
 	"time"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/fact"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/sqlutil"
 )
@@ -24,13 +25,16 @@ type Commit struct {
 	Tenant, Actor, Ref string
 	At                 time.Time
 }
+
+// Keep the original transaction-only input type so a connection pool cannot
+// accidentally be passed to Begin. Capture retains SQL operations only.
 type Tx interface {
 	sqlutil.Executor
 	Rollback() error
 }
 type Capture struct {
 	plan   *Plan
-	tx     Tx
+	tx     sqlutil.Executor
 	commit Commit
 	scopes map[[2]string]*Scope
 	closed bool
@@ -46,6 +50,32 @@ type Scope struct {
 
 func (p *Plan) Begin(tx Tx, commit Commit) *Capture {
 	return &Capture{plan: p, tx: tx, commit: commit, scopes: make(map[[2]string]*Scope)}
+}
+
+// Stage projects the same final pair that action.Verify checked. Call once
+// per scope after the host has finished assembling its governed changes.
+func (c *Capture) Stage(revision int64, before, after fact.Surface) error {
+	s := before.Scope()
+	if s != after.Scope() || s.Tenant != c.commit.Tenant || c.scopes[[2]string{s.Namespace, s.ID}] != nil {
+		c.err = errors.New("mismatched or duplicate governed scope")
+		return c.err
+	}
+	project := func(surface fact.Surface) []State {
+		var states []State
+		for k, v := range surface.Cells() {
+			src := schema.LogSource{Namespace: s.Namespace, ObjectType: k.Type, Property: k.Property}
+			if _, ok := c.plan.bySource[src]; k.Relation || !ok {
+				continue
+			}
+			states = append(states, State{Type: k.Type, ID: k.ID, Property: k.Property, Value: v.Value, ValueDigest: v.Digest, EvidenceRef: v.Evidence, AuditRef: v.AuditRef})
+		}
+		return states
+	}
+	scope, err := c.Scope(s.Namespace, s.ID, func() (int64, []State, error) { return revision, project(before), nil })
+	if err != nil {
+		return err
+	}
+	return scope.Save(project(after))
 }
 
 // lock is invoked once per outer transaction and scope. The host locks/CASes
@@ -168,18 +198,13 @@ func (s *Scope) diffByStableIdentity() ([]change, error) {
 	return out, nil
 }
 
-// Flush never commits. Any failure poisons the entire transaction, including
-// earlier INSERT batches on SQLite, where statement failure alone does not.
-func (c *Capture) Flush(ctx context.Context) (err error) {
+// Flush never ends the transaction. On error the host must roll back the
+// whole command, including earlier INSERT batches on SQLite.
+func (c *Capture) Flush(ctx context.Context) error {
 	if c.closed {
 		return errors.New("capture already flushed")
 	}
 	c.closed = true
-	defer func() {
-		if err != nil {
-			_ = c.tx.Rollback()
-		}
-	}()
 	if c.err != nil {
 		return c.err
 	}

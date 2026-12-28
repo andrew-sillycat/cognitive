@@ -23,6 +23,31 @@ func uniqueCodes(values []string) bool {
 	return true
 }
 
+func checkHostTransitions(m *schema.OntologyModel, a schema.ActionDef) error {
+	var host *schema.HostObjectTypeDef
+	for i, h := range m.HostObjectTypes {
+		if h.ObjectType == a.TargetEntity {
+			if host != nil {
+				return fmt.Errorf("ambiguous host type")
+			}
+			host = &m.HostObjectTypes[i]
+		}
+	}
+	if host == nil || len(a.StateTransitions) == 0 || len(a.Effects) != 0 {
+		return fmt.Errorf("expected host state transitions only")
+	}
+	if err := a.ValidateStateChanges(); err != nil {
+		return err
+	}
+	for _, s := range a.StateTransitions {
+		values := host.Properties[s.Property].Enum
+		if s.ObjectType != a.TargetEntity || !slices.Contains(values, s.From) || !slices.Contains(values, s.To) || s.From == s.To {
+			return fmt.Errorf("invalid host transition for %s", s.Property)
+		}
+	}
+	return nil
+}
+
 // LogSources is shared by static validation and the runtime plan compiler.
 func LogSources(m *schema.OntologyModel) (map[schema.LogSource]schema.HostStateDef, error) {
 	hosts := map[[2]string]schema.HostObjectTypeDef{}

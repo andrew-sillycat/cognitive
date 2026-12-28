@@ -227,6 +227,7 @@ func (s *Service) AcceptAction(ctx context.Context, ops *operational.Coordinator
 			version = pub.model.Version
 		}
 		decision = operational.ActionDecision{ActionID: confirmLTV, Name: plan.name(), Version: version, Revision: dep.Entity, Preflight: b.Preflight, RuleID: b.Runs[0].ID, Anchor: anchor}
+		decision.RuleMatched = result.RuleRuns[0].Matched
 		for _, edge := range dep.Edges {
 			if edge.Relation == "facility_mitigation" && edge.Type == "CollateralAsset" {
 				decision.RelationIDs = append(decision.RelationIDs, edge.ID)

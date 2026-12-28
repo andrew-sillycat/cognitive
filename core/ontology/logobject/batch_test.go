@@ -8,6 +8,38 @@ import (
 	"testing"
 )
 
+func TestHostOwnsRollback(t *testing.T) {
+	both(t, func(t *testing.T, db *sql.DB, pg bool) {
+		tx, err := db.Begin()
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer tx.Rollback()
+		if _, err = tx.Exec("SAVEPOINT business_command"); err != nil {
+			t.Fatal(err)
+		}
+		c := mount(t, fixtureModel()).Begin(tx, Commit{Tenant: "t", Actor: "user", Ref: "r", At: at(0)})
+		s, err := c.Scope("harvest", "one", func() (int64, []State, error) {
+			return 2, []State{proposal("A", "accepted")}, nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := s.Save([]State{proposal("A", "superseded")}); err != nil {
+			t.Fatal(err)
+		}
+		if c.Flush(t.Context()) == nil {
+			t.Fatal("missing replacement was accepted")
+		}
+		if _, err := tx.Exec("ROLLBACK TO SAVEPOINT business_command"); err != nil {
+			t.Fatalf("host lost its transaction: %v", err)
+		}
+		if err := tx.Commit(); err != nil {
+			t.Fatal(err)
+		}
+	})
+}
+
 func TestBatchRollbackAndConflict(t *testing.T) {
 	both(t, func(t *testing.T, db *sql.DB, pg bool) {
 		ctx := t.Context()

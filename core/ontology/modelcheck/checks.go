@@ -346,8 +346,12 @@ func checkActions(m *schema.OntologyModel, r *ModelValidationReport) {
 			loc = "action." + action.ID
 		}
 		if action.TargetEntity != "" && !m.IsEntityOrInterface(action.TargetEntity) {
-			r.add(SeverityError, "action.target_entity_dangling", loc,
-				"target_entity %q is neither a declared entity_type nor an interface", action.TargetEntity)
+			// Host states are not graph entities. Only explicitly declared
+			// enum transitions on one unambiguous host type may target them.
+			if err := checkHostTransitions(m, action); err != nil {
+				r.add(SeverityError, "action.target_entity_dangling", loc,
+					"target_entity %q is not a declared entity, interface or supported host transition: %v", action.TargetEntity, err)
+			}
 		}
 	}
 }

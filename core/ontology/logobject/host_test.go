@@ -10,6 +10,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/action"
+	"github.com/andrew-sillycat/cognitive/core/ontology/fact"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/testsupabase"
 	_ "modernc.org/sqlite"
@@ -205,5 +207,66 @@ func TestHostDecisions(t *testing.T) {
 		count(t, db, 0, "WHERE scope_id='skip'")
 		must(save(ctx, db, skip, "skip", 2, 1, []State{proposal("A", "pending")}, []State{proposal("A", "rejected")}))
 		count(t, db, 1, "WHERE scope_id='skip' AND entry_kind='transition' AND prev_log_id IS NULL")
+	})
+}
+
+func TestVerifiedReplacementHistory(t *testing.T) {
+	both(t, func(t *testing.T, db *sql.DB, pg bool) {
+		m := fixtureModel()
+		m.Actions = []schema.ActionDef{{ID: "replace", TargetEntity: "ChangeProposal",
+			Parameters: []schema.ActionParamDef{{Name: "replaces", Type: "string", Required: true}},
+			StateTransitions: []schema.ActionStateTransitionDef{
+				{ObjectType: "ChangeProposal", Property: "status", From: "pending", To: "accepted"},
+				{ObjectType: "ChangeProposal", Property: "status", From: "accepted", To: "superseded"},
+			}}}
+		p := mount(t, m)
+		guards, err := action.Compile(m, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		scope := fact.Scope{Tenant: "tenant", Namespace: "harvest", ID: "DD-17"}
+		fields := map[fact.Field]fact.Cell{}
+		image := func() fact.Surface {
+			s, err := fact.Freeze(scope, fields)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return s
+		}
+		k := fact.Field{Type: "ChangeProposal", Property: "status", ID: "A"}
+		n := k
+		n.ID = "C"
+		a := fact.Cell{Value: "accepted", Digest: "old", Dimension: "income", Evidence: "original"}
+		c := fact.Cell{Value: "pending", Digest: "corrected", Dimension: "income", Evidence: "new"}
+		fields[k], fields[n] = a, c
+		fields[fact.Field{Type: "GapItem", ID: "G", Property: "status"}] = fact.Cell{Value: "resolved"}
+		before := image()
+		a.Value, c.Value, c.Replaces = "superseded", "accepted", "A"
+		fields[k], fields[n] = a, c
+		after := image()
+		e := []schema.EvidenceRef{{ID: "new"}}
+		in := action.Input{Scope: scope, Before: before, Actor: "reviewer", ActorKind: "human", At: at(43), ModelVersion: "1", ActionVersion: "1",
+			Authorized: true, VerifiedEvidence: e, ExpectedRevision: 42, Revision: 42, Proposal: schema.ActionProposal{
+				ID: "P", ActionRef: "replace", Parameters: map[string]any{"replaces": "A"}, EvidenceRefs: e, TargetRef: schema.ObjectRef{Type: k.Type, ID: n.ID}}}
+		if d, err := guards.Verify(t.Context(), in, action.Outcome{After: after}); err != nil || d.Decision != "allow" {
+			t.Fatal(d, err)
+		}
+		tx, err := db.Begin()
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer tx.Rollback()
+		capture := p.Begin(tx, Commit{Tenant: scope.Tenant, Actor: in.Actor, Ref: "R43", At: in.At})
+		if err = capture.Stage(43, before, after); err != nil {
+			t.Fatal(err)
+		}
+		if err = capture.Flush(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		if err = tx.Commit(); err != nil {
+			t.Fatal(err)
+		}
+		count(t, db, 2, "WHERE commit_ref='R43' AND object_id IN ('A','C')")
+		count(t, db, 0, "WHERE object_id='G'")
 	})
 }

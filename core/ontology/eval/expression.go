@@ -1,4 +1,5 @@
-package logic
+// Package eval interprets deterministic, side-effect-free expressions.
+package eval
 
 import (
 	"fmt"

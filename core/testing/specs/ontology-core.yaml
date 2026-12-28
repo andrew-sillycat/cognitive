@@ -1,0 +1,55 @@
+schema_version: "1.0"
+domain: ontology-core
+specs:
+  - id: AC-ONTOLOGY-CORE-CONSUMER
+    requirement: "RT.12 OC01、OC03、OC08 候选版独立消费与授权快照"
+    acceptance_criteria: "临时模块关闭工作区与依赖下载，本地替换 ontology 后完成查询、检查、提交和回查；公共包不反向导入宿主，守住空集合和字段边界。正式发布包、重启和原键重试另验。"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T08]
+    invariants: [INV-01, INV-06]
+    positive_tests:
+      - go:ontology:TestStandaloneOntologyConsumer
+      - go:ontology:TestPublicOntologyImports
+      - go:ontology:TestOntologyCoreDomainLeavesStayStorageFree
+      - go:ontology/query:TestSnapshotObjectSet
+    negative_tests:
+      - go:ontology:TestEvaluateOntologyClosureRejectsLeakedPackages
+      - go:ontology/query:TestSnapshotObjectSet
+
+  - id: AC-ONTOLOGY-CORE-GUARD
+    requirement: "RT.12 OC02、OC04、OC07 正式状态行动检查实际受管写集"
+    acceptance_criteria: "拒绝未绑定规则、错误版本和覆盖内置表达式；冻结模型与投影，复核授权、原件及合法迁移，阻止夹带未留痕属性或关系。正式网关以隔离 PostgreSQL 验证新旧版、幂等和整笔回滚。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T08, T10]
+    invariants: [INV-02, INV-06, INV-11]
+    positive_tests:
+      - go:ontology/action:TestModelOwnedGates
+      - go:ontology/action:TestRuleRequiresTypedFacts
+      - go:ontology/action:TestGovernedChanges
+      - go:foundry/gateway:TestFacilityFormalHistory
+    negative_tests:
+      - go:ontology/action:TestModelOwnedGates
+      - go:ontology/action:TestRuleRequiresTypedFacts
+      - go:ontology/action:TestGovernedChanges
+      - go:foundry/gateway:TestFacilityFormalHistory
+
+  - id: AC-ONTOLOGY-CORE-FACT
+    requirement: "RT.12 OT.21 OC05、OC06 改判、事务归属与授权回查"
+    acceptance_criteria: "合成改判固定同案同口径的原件和替代关系，不依赖启用日志。双库复用受管快照记录两条，失败由宿主回滚；共享密钥续读，撤权与换钥均拒绝。真实 Harvest 尚未验收。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T08, T10]
+    invariants: [INV-02, INV-06, INV-10]
+    positive_tests:
+      - go:ontology/fact:TestPinnedReplacement
+      - go:ontology/action:TestUnloggedReplacement
+      - go:ontology/logobject:TestVerifiedReplacementHistory
+      - go:ontology/logobject:TestReplicaCursor
+    negative_tests:
+      - go:ontology/fact:TestPinnedReplacement
+      - go:ontology/action:TestUnloggedReplacement
+      - go:ontology/logobject:TestHostOwnsRollback
+      - go:ontology/logobject:TestBatchRollbackAndConflict
+      - go:ontology/logobject:TestReplicaCursor

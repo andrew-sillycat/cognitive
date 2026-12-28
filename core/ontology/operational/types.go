@@ -300,6 +300,8 @@ type RuleWaiverTelemetry struct {
 type proposalGrantContextKey struct{}
 
 type ProposalWriteGrant struct {
+	decision            *ActionDecision
+	release             *schema.OntologyModel
 	proposalID          string
 	caseID              string
 	tenantID            string
@@ -313,6 +315,14 @@ type ProposalWriteGrant struct {
 	nonce               string
 	mintedByCoordinator bool
 	consumed            atomic.Bool
+}
+
+// FormalDecision is available only on the one-use grant minted by AcceptAction.
+func (g *ProposalWriteGrant) FormalDecision(model *schema.OntologyModel) (ActionDecision, bool) {
+	if g.decision == nil || model == nil || g.release != model || !g.consumed.Load() {
+		return ActionDecision{}, false
+	}
+	return *g.decision, true
 }
 
 func (g *ProposalWriteGrant) ProposalID() string        { return g.proposalID }

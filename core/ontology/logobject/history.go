@@ -68,11 +68,39 @@ type Reader struct {
 }
 
 func NewReader(db sqlutil.Executor) *Reader {
-	var secret [32]byte
-	rand.Read(secret[:])
-	block, _ := aes.NewCipher(secret[:])
-	aead, _ := cipher.NewGCMWithRandomNonce(block)
-	return &Reader{db: db, aead: aead}
+	r, err := NewReaderWithOptions(db)
+	if err != nil {
+		panic(err) // fixed-size local key and standard AES-GCM
+	}
+	return r
+}
+
+type ReaderOption struct{ secret []byte }
+
+// WithCursorSecret enables continuation on replicas in the same trust domain.
+func WithCursorSecret(secret []byte) ReaderOption {
+	return ReaderOption{secret: append([]byte(nil), secret...)}
+}
+
+func NewReaderWithOptions(db sqlutil.Executor, opts ...ReaderOption) (*Reader, error) {
+	var key [32]byte
+	switch {
+	case len(opts) == 0:
+		rand.Read(key[:])
+	case len(opts) == 1 && len(opts[0].secret) == len(key):
+		copy(key[:], opts[0].secret)
+	default:
+		return nil, errors.New("expected one 32-byte cursor secret")
+	}
+	block, err := aes.NewCipher(key[:])
+	if err != nil {
+		return nil, err
+	}
+	aead, err := cipher.NewGCMWithRandomNonce(block)
+	if err != nil {
+		return nil, err
+	}
+	return &Reader{db: db, aead: aead}, nil
 }
 
 type position struct{ AsOf, Cutoff, Before int64 }

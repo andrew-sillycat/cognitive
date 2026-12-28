@@ -10,7 +10,7 @@ parent: README.md
 
 # Ontology Core 职责与公共接口
 
-**P0 设计已通过 · `RT.12` · 2026-12-29**。批准职责、调用契约和验收条件，先在本仓推进 P1 至 P3。设计获批不代表代码已经实现、真实尽调已接入或已发布新版本。
+**`RT.12` · P0 已批准，P1 至 P3 本仓候选实现 · 2026-12-29**。本仓已验证正式状态行动、合成改判和独立消费示例。真实尽调尚未接入，未发布新版本。
 
 > 客户经理把青川集团 2025 年营业收入从 8,600 万元改认成 8,350 万元。如果今天连不上 Cognitive Studio，也没有智能体，尽调系统还能办吗？明天换一位复核人，还能说清楚是谁根据哪份材料改的吗？
 
@@ -50,7 +50,7 @@ parent: README.md
 | 本次用哪一版 | 校验模型、编译计划，提供同一版本的定义和执行依据 | 宿主验证发布来源、选择版本、装载和回退；有依赖未满足就拒绝启用 |
 | 能查什么 | 在已授权的对象、字段、关系和时点内查询、聚合、遍历，区分正式事实与推演 | 宿主认证、核实租户和案卷权限、限制原件读取，标注范围与截断 |
 | 什么算事实 | 表达事实、有效期、记录时间、证据和前一版本；按声明检查不可变约束 | 宿主保管原件和当前事实，决定候选是否可采信、哪些缺口随之关闭 |
-| 这次变更是否合法 | 统一求值声明式规则和纯表达式，检查参数、状态迁移、必需证据和受管写集；通用行动检查尚待提取 | 行业定义前置条件、规则和函数版本；宿主提供可信输入、必要的原生函数、审批、锁与写入实现 |
+| 这次变更是否合法 | 用 `action.Check/Verify` 统一检查声明式规则、参数、状态迁移、必需证据和受管写集 | 行业定义前置条件、规则和函数版本；宿主提供可信输入、必要的原生函数、审批、锁与写入实现 |
 | 怎样回查 | 按定义计算净变化、追加日志、检查前驱、按权限读取和统计 | 宿主负责命令去重、回执、当次审计、原件定位及恢复 |
 | 谁推进下一步 | 提供可复核的条件与结果，不维持第二份业务状态 | [Journey](15-Journey长期业务执行协议与JourneyDef差距.md)记录长期目标进度；Harness 执行委托；高风险事项由获授权的真人裁决 |
 
@@ -66,7 +66,7 @@ parent: README.md
 
 **“已有”指 `dev` 的 `13d2ab44` 中有相应符号，不等于每个已发布版本都有。** 模块路径为 `github.com/andrew-sillycat/cognitive/core/ontology`。Cognitive [本地装配](../../../go.mod)使用 `replace` 指向工作区；Harvest `1fa8e7a` 的 `go.mod` 引用 `v0.3.0`。本仓 `core/ontology/v0.3.0` 标签中没有 `logobject`。首轮联调只引用本体模块，正式接入须锁定含所需能力的发布版本。
 
-公共调用面分两层：**宿主业务代码**使用下列模型、读、检查和留痕接口；**宿主适配器**负责把本地存储、授权结果和数据格式接进来。现有导出符号不会因此删除。下列签名省略包内类型前缀，新增建议单独列在第 3 节。
+公共调用面分两层：**宿主业务代码**使用下列模型、读、检查和留痕接口；**宿主适配器**负责把本地存储、授权结果和数据格式接进来。下列签名省略包内类型前缀，第 3 节列出本轮新增接口。
 
 ### I1 装载模型
 
@@ -104,7 +104,7 @@ parent: README.md
 
 当前已有 [`schema.ActionDef`](../../../ontology/schema/meta_models.go) 的前置条件、效果、迁移及审批声明，以及 [`ActionProposal`、`GuardDecision`、`ActionReceipt`](../../../ontology/schema/runtime_contracts.go) 三种数据结构。它们分别表示申请、检查结论和结果，**不是三个已经实现的通用执行接口**。
 
-本仓的 [`Coordinator.AcceptAction`](../../../ontology/operational/action.go) 与 [正式行动网关](../../../foundry/gateway/action.go) 有真实写入路径，但依赖案卷、提案和原件等具体类型。Harvest 不应为了调用它构造一个虚假的 `DDCase`。通用检查的建议签名见第 3 节。
+本仓的 [`Coordinator.AcceptAction`](../../../ontology/operational/action.go) 与 [正式行动网关](../../../foundry/gateway/action.go) 有真实写入路径，但依赖案卷、提案和原件等具体类型。Harvest 不应为了调用它构造一个虚假的 `DDCase`。通用检查的签名见第 3 节。
 
 ### I5 在宿主事务内留痕与回查
 
@@ -113,23 +113,23 @@ parent: README.md
 | [`Migrate(ctx, tx, postgres)`](../../../ontology/logobject/store.go) | 宿主在部署迁移事务准备本库共享表。不能在每个业务请求里建表 |
 | [`Plan.Begin(tx, commit)`](../../../ontology/logobject/capture.go) | 传入已开启的外层事务及可信 `Tenant / Actor / Ref / At`，返回一次提交的 `*Capture`。不另开事务 |
 | `Capture.Scope(ns, id, lock)` | 首次执行回调 `func() (int64, []State, error)`，由宿主锁内分配修订号、取旧值。同一命名空间和范围复用该 `*Scope`；租户由 `Commit` 固定 |
-| `Scope.Save(states)`、`Capture.Flush(ctx)` | `Save` 交付该范围完整的最终投影，可多次替换，不能只交变化项。最外层只 `Flush` 一次，计算净变化并追加。`13d2ab44` 的 `Flush` 失败时会尝试回滚；v0.2 要求改为只返回错误，由宿主负责回滚 |
+| `Scope.Save(states)`、`Capture.Flush(ctx)` | `Save` 交付该范围完整的最终投影，可多次替换，不能只交变化项。最外层只 `Flush` 一次，计算净变化并追加。**行为变化：** 本轮 `Flush` 失败只返回错误，由宿主负责回滚。升级旧调用方时须检查所有失败分支 |
 | [`NewReader(db)`、`Reader.ReadHistory(ctx, plan, q, auth)`](../../../ontology/logobject/history.go) | 返回 `*History, error`。`Authorize(Resource) Access` 每次核验范围、实例、属性、策略，缺一整维拒绝。按当前页日志 ID 展开同次提交，各项分别授权 |
 
 `State` 只投影类型、稳定 ID、属性、枚举值及所需引用。采信保护使用 `ValueDigest` 和 `EvidenceRef` 在内存中比较，不复制金额和原文。日志只对已声明维度生效；**关闭某项跟踪不能使原本禁止的业务改写变得合法。**
 
-查询默认每页 20，最多 100。当前阅读器按固定截止点扫描整条授权链计算统计，页长不等于扫描上限。游标绑定主体、范围、维度、页长和版本；当前实现限同一阅读器、5 分钟内续读。`ErrDenied` 不返回链，`ErrQuery` 要求修正条件或重开第一页。`Incomplete` 表示不能把可见区间当作完整历史。
+查询默认每页 20，最多 100。当前阅读器按固定截止点扫描整条授权链计算统计，页长不等于扫描上限。游标绑定主体、范围、维度、页长和版本；默认限同一阅读器、5 分钟内续读，可显式配置共享密钥。`ErrDenied` 不返回链，`ErrQuery` 要求修正条件或重开第一页。`Incomplete` 表示不能把可见区间当作完整历史。
 
 **v0.2 的两项接入要求：**
 
 - 宿主开启事务即安排 `defer tx.Rollback()`，任一检查或批次失败立即返回错误，绝不继续提交部分成功的批次。需要保存点时必须同时覆盖业务变更、审计、回执与全部日志；回退后丢弃捕获器，不能只回退失败的一批。内核只接收执行 SQL 所需的最小接口。
 - 保留 `NewReader(db)` 的原签名和实例级随机密钥。增加可返回配置错误的 `NewReaderWithOptions(db, WithCursorSecret(secret))`。同一信任域内的副本可使用同一份 32 字节密钥，继续使用认证加密。显式配置无效应启动失败，不得回退到随机密钥；密钥不入模型、日志或版本库。换密钥使旧游标失效，跨副本仍需逐页鉴权。
 
-## 3. 需要补的公共接口
+## 3. 本轮新增的公共接口
 
 ### 只提取“能否这样改”和“是否按约定改了”
 
-**以下是拟新增的 Go 签名，不是现有 SDK。** 建议先把两个宿主都需要的检查放进 `ontology/action`，不提供通用 `Execute`、`Approve` 或 `SaveCase`。预检不写库；最终检查也不代替宿主的授权、持久化与提交。
+**以下是[本仓候选实现](../../../ontology/action/plan.go)，尚未发布。** 不提供通用 `Execute`、`Approve` 或 `SaveCase`。预检不写库；最终检查也不代替宿主的授权、持久化与提交。
 
 ```go
 // package action
@@ -142,10 +142,20 @@ func (p *Plan) Verify(ctx context.Context, in Input, out Outcome) (schema.GuardD
 | --- | --- | --- |
 | `Bindings` | 只按 `(id, version)` 登记 `registered` 原生扩展函数的只读实现；不得覆盖 `Rule` 条件树或 `expression` 纯表达式。缺必需能力、版本不符或存在未知写目标时编译失败 | 宿主启动时登记；可信受管对象声明独立核对，不能从模型中直接获取执行权限 |
 | `Input` | 租户、命名空间、业务范围、操作者及类型、业务时点、发布版本、目标修订、`schema.ActionProposal`、可信旧值及已核验的审批和证据引用 | 宿主从会话、权威存储和发布记录组装。客户端只能提出意图、参数和期望版本 |
-| `Outcome` | 首次锁内 `Before` 与最终 `After` 的受管快照，包含对象、属性、关系、事实版本及证据关联。包括联动效果和未配置日志的受管字段 | 宿主只投影一次；`Verify` 与日志捕获消费同一对快照，禁止分别手填 |
+| `Outcome` | `Input.Before` 是首次锁内快照，`Outcome.After` 是最终快照，包含对象、属性、关系、事实版本及证据关联。包括联动效果和未配置日志的受管字段 | 宿主只投影一次；`Verify` 与 `Capture.Stage(revision, in.Before, out.After)` 消费同一对快照，禁止分别手填 |
 | `schema.GuardDecision` | 复用检查项、原因、规则和证据引用。建议 `allow / deny / review` 三种结果。只有无错误且为 `allow` 才能继续；空值、未知结果一律拒绝 | 内核返回给宿主，不签发永久写权限 |
 
 模型内的 `Rule` 条件树、`expression` 纯表达式由内核统一解释；宿主不能替换其求值口径。未支持的表达式或运算符必须明确拒绝，不能改用宿主实现或默认为通过。
+
+**宿主怎样接。** 见[独立 Go 示例](../../../ontology/testdata/consumer/main.go)。按租户、命名空间和范围调用 [`fact.Freeze`](../../../ontology/fact/surface.go)。键是类型、实例、属性及是否为关系，值是标量文本及不可变引用。字符串不带引号，整数保留十进制原文。`Stage` 只接收已完成检查的一对快照，每个范围一次，不与 `Scope/Save` 混用。调用方对投影完整性负责，内核无法发现两份快照都故意省略的变化。
+
+**候选版支持范围：**
+
+- 在通过模型检查的发布包中选择该写入方负责的行动。缺独立行动版本时沿用模型版本。允许既有实例的枚举迁移、由 `params.<参数>` 赋值的同类型属性更新。额外的关系变更、增删对象、未知效果均拒绝。`state_transitions` 只给出合法边，不授予执行权。
+- [前置检查](../../../ontology/action/gates.go)支持 `preconditions` 里的规则 ID、`pre_validation` 和 `governs` 确定性硬规则，以及 `function://id@version` 布尔函数。条件支持 `all/any/not` 的等值和大小比较；表达式使用与 AIP 共用的[解释器](../../../ontology/eval/expression_exact.go)，走精确整数路径。函数入参按同名同类型参数绑定。`expr://` 由内核求值，只有 `registered` 允许原生绑定。未适配的规则阶段、时效、豁免、依赖会阻止装载。
+- 改判时将原值摘要、原件引用、事实口径随状态放入 `Cell`。行动显式声明字符串参数 `replaces` 和两条迁移，C 的 `Replaces` 指向 A。`VerifyAcceptance` 要求同案同口径、原引用不变且只剩一个生效候选。未开日志也检查。此处的 A、C 是合成数据。
+- 平台在 `snapshot.NewProtected/Activate` 编译含 `state_transitions` 的正式实体行动，固定同版计划。复核后协调器再次调用宿主授权，签发绑定本次裁决与模型的单次凭据。现有 HTTP 授权来自本次请求身份，不保证主动感知请求中途的外部权限库刷新。未声明状态迁移的旧场景计算和关系终止仍由各自专用入口检查。
+- 授信试点的 `exposure_amount_fen > 0` 由内核按锁内值求解；跨对象押品覆盖率来自已有场景规则库。对于模型 `finance.ratio_rule` 指定、要求审批的外部 `规则名 == true`，场景先锁内复算并核对提案绑定版本，网关只接受同名且命中的结果，再由内核检查其他条件与实际写集。同名规则若也声明在模型 `Logic` 中，拒绝启用，防止用外部结果覆盖模型。
 
 `Check` 检查行动版本、目标、参数、操作者类型、前置规则、审批和证据。缺授权直接拒绝；具备申请资格但待真人审批，返回 `review`。`Verify` 在同一版输入上重新执行必需检查，再核对最终受管写集。遗漏必需效果、越界改属性、非法迁移、改写已采信值或原件均拒绝。未声明为可写的字段，即使没有启用日志，也不能放行。
 
@@ -168,7 +178,7 @@ func (p *Plan) Verify(ctx context.Context, in Input, out Outcome) (schema.GuardD
 
 ## 4. 一次改判怎样完成
 
-沿用 [16 号设计的 `DD-17 / R43`](16-日志对象类型.md#以一次裁决为例)。A 为生效的旧候选，C 是刚收到的更正候选。**目标流程**如下，通用 `Check/Verify` 和真实 Harvest 适配均待开发。
+沿用 [16 号设计的 `DD-17 / R43`](16-日志对象类型.md#以一次裁决为例)。A 为生效的旧候选，C 是刚收到的更正候选。**目标流程**如下，通用检查和日志已用合成宿主验证，真实 Harvest 适配待开发。
 
 | 顺序 | 宿主做什么 | 内核做什么 | 出错怎么办 |
 | --- | --- | --- | --- |
@@ -202,20 +212,20 @@ func (p *Plan) Verify(ctx context.Context, in Input, out Outcome) (schema.GuardD
 
 | 编号 | 可重复的检查 | 通过条件 | 2026-12-29 状态 |
 | --- | --- | --- | --- |
-| OC01 依赖 | 在本体模块关闭 Go 工作区，检查直接和间接依赖，注入禁止依赖反例 | 无宿主反向依赖；纯领域包不依赖存储驱动；违规样例被拒绝 | 3 项现有测试通过；尚未验证独立发布包消费 |
-| OC02 装载 | 给新版本加入未登记的属性或策略，再换为有效版本 | 前者拒绝且旧版可用；后者同一事务不混版，重启仍能选回正确版本 | 合成绑定拒绝已测；整套切换待测 |
+| OC01 依赖 | 在本体模块关闭 Go 工作区，检查直接和间接依赖，注入禁止依赖反例 | 无宿主反向依赖；纯领域包不依赖存储驱动；违规样例被拒绝 | 依赖检查与临时独立模块消费通过，使用本地 `replace` |
+| OC02 装载 | 给新版本加入未登记的属性或策略，再换为有效版本 | 前者拒绝且旧版可用；后者同一事务不混版，重启仍能选回正确版本 | 已测绑定拒绝、未绑定规则拒绝、旧版保留及进程内切换；重启待验 |
 | OC03 读取 | 同企业两案，只授甲案。空集合、越权字段和跨案关系分别查询 | 返回限定范围，不得因空集合扩大查询；原件另验权限 | [双库快照测试](../../../ontology/query/snapshot_test.go)通过空集合、字段和精确汇总检查；跨宿主对照待测 |
-| OC04 行动 | 预检后撤权、改版本、改原件、夹带未留痕的受管关系或让助手代批；对照仅改运维字段 | 越界不产生已生效事实、成功回执或状态日志；运维字段不误拦。两宿主对同一声明式规则结果一致 | 通用检查待实现 |
+| OC04 行动 | 预检后撤权、改版本、改原件、夹带未留痕的受管关系或让助手代批；对照仅改运维字段 | 越界不产生已生效事实、成功回执或状态日志；运维字段不误拦。两宿主对同一声明式规则结果一致 | 通用检查、合成宿主和正式网关反例已测，待真实双宿主对照 |
 | OC05 改判 | 两版模型复核同一组候选，再执行 `R43` 和重试；批量 300 项第 173 项注入故障 | 首次采信从 2 条变 3 条，改判 2 条，重试 0 条；故障整笔回滚 | 双库合成测试通过，真实 Harvest 待验 |
-| OC06 回查 | 共享密钥跨副本翻页，换密钥、撤权或展开无权对象；另移除旧原件 | 同密钥且仍有权方可续读，展开不泄漏；缺原件时不虚构金额 | 双库历史授权已测；跨副本与原件解释待验 |
-| OC07 替换业务 | 用授信审批与放款验证同一编译和留痕机制，不把财报或案卷字段加进通用检查 | 同一条行动按版本产生 1 条或 2 条状态日志；第二维失败全回滚 | [正式网关测试](../../../foundry/gateway/log_object_test.go)在隔离 PostgreSQL 通过，复核输入为合成数据；通用行动检查仍待验 |
+| OC06 回查 | 共享密钥跨副本翻页，换密钥、撤权或展开无权对象；另移除旧原件 | 同密钥且仍有权方可续读，展开不泄漏；缺原件时不虚构金额 | 双库跨阅读器续读、换钥与撤权通过；真实原件解释待验 |
+| OC07 替换业务 | 用授信审批与放款验证同一编译和留痕机制，不把财报或案卷字段加进通用检查 | 同一条行动按版本产生 1 条或 2 条状态日志；第二维失败全回滚 | [正式网关测试](../../../foundry/gateway/log_object_test.go)在隔离 PostgreSQL 通过，含 `Check/Verify`、夹带额度和复核撤权反例；复核输入为合成数据 |
 | OC08 独立运行 | 在空白消费工程锁定正式发布版本，不引用平台源码、`go.work` 或本机替换路径。关闭 Studio 和 Harness 后办理、重启、回查 | 只靠已批准模型和宿主可完成一次查询、一次受控提交和原键重试 | 待发布与真实宿主验收 |
 
-本轮复验命令（前三条从 `core/ontology` 运行，最后一条从 `core` 运行）。现有[日志验收规格](../../../testing/specs/log-object-type.yaml)不代替真实尽调验收。
+本轮复验命令（前三条从 `core/ontology` 运行，最后一条从 `core` 运行）。[内核验收规格](../../../testing/specs/ontology-core.yaml)和[日志验收规格](../../../testing/specs/log-object-type.yaml)不代替真实尽调验收。
 
 ```sh
-GOWORK=off go test -mod=readonly -count=1 -run '^Test(OntologyImportClosureWhitelist|OntologyCoreDomainLeavesStayStorageFree|EvaluateOntologyClosureRejectsLeakedPackages)$' .
-GOWORK=off go test -mod=readonly -count=1 -run '^Test(HostDecisions|ReadHistory|BatchRollbackAndConflict)$' ./logobject
+GOWORK=off go test -mod=readonly -count=1 . ./action ./fact
+GOWORK=off go test -mod=readonly -count=1 ./logobject
 GOWORK=off go test -mod=readonly -count=1 -run '^TestSnapshotObjectSet$' ./query
 go test -count=1 -run '^TestFacilityFormalHistory$' ./foundry/gateway
 ```
@@ -224,10 +234,10 @@ go test -count=1 -run '^TestFacilityFormalHistory$' ./foundry/gateway
 
 | 阶段 | 代码范围与交付条件 |
 | --- | --- |
-| P0 本次 | `RT.12` 设计已批准，直接依赖 `RT.01`、`RT.02`、`OT.21`。仅登记设计与决策，未发布代码 |
+| P0 | `RT.12` 设计基线 `3c9a305f`，直接依赖 `RT.01`、`RT.02`、`OT.21` |
 | P1 | 在 `core/ontology/archguard_test.go` 及独立消费样例中锁定公共依赖；盘点 `operational/` 和 `logobject/domain.go` 的应用耦合，不先移动目录 |
 | P2 | 在 `schema/`、`fact/` 和宿主适配器验证事实、候选、证据与替代引用；未确认直接关联时不猜测 |
-| P3 | 拟新增 `core/ontology/action/`，由 `core/foundry/gateway/` 验证 `Check/Verify`，对照 `logobject/` 的最终投影。实现时同步 `core/testing/specs/` 正反测试 |
+| P3 | 已新增 `core/ontology/action/`，由 `core/foundry/gateway/` 验证 `Check/Verify`，与 `logobject/` 共用冻结快照。已登记正反测试 |
 | P4 | Harvest 用候选版本在自己的 `internal/spine/`、`internal/storage/`、`internal/server/` 适配，按 16 号设计 H01 至 H08 验收 |
 | P5 | 用候选版本做独立消费和旧版本兼容测试；通过后正式发布，再以正式版本复跑 OC08 |
 

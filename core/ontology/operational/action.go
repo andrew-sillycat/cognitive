@@ -34,6 +34,7 @@ type ActionReceipt struct {
 type ActionDecision struct {
 	RelationIDs, ContractIDs                   []string
 	ActionID, Name, Version, Preflight, RuleID string
+	RuleMatched                                bool
 	Revision                                   int64
 	Parameters, Basis, Changes                 json.RawMessage
 	Anchor                                     SourceAnchorRef
@@ -143,6 +144,9 @@ func (c *Coordinator) AcceptAction(ctx context.Context, cmd ActionCommand, check
 	if err = checkDecisionEvidence(spec, dd, arts, decision.Anchor, evaluateProposalGovernance(model, p).maxSourceAgeDays, c.nowFn()); err != nil {
 		return nil, err
 	}
+	if !cmd.Authorize(id, p.TargetType, actionObject(p)) {
+		return nil, ErrProposalWriteGateRequired
+	}
 	p.SourceAnchors = []SourceAnchorRef{decision.Anchor}
 	p.ArtifactIDs = []string{decision.Anchor.ArtifactID}
 	p.AdjudicatedByKind, p.AdjudicatedByID, p.AdjudicationNote = schema.ActorKindHuman, cmd.Actor, cmd.Note
@@ -151,6 +155,7 @@ func (c *Coordinator) AcceptAction(ctx context.Context, cmd ActionCommand, check
 		return nil, err
 	}
 	receipt.LogID = rand.Text()
+	grant.decision, grant.release = &decision, model
 	commit := logobject.Commit{Tenant: cmd.Tenant, Actor: cmd.Actor, Ref: receipt.LogID, At: c.nowFn()}
 	version, err = applier.ApplyAction(grantCtx, tx, p, decision.Revision, commit)
 	if err != nil {

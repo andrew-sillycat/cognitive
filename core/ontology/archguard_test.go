@@ -1,11 +1,35 @@
 package integration_test
 
 import (
+	"os"
 	"os/exec"
+	"path/filepath"
 	"sort"
 	"strings"
 	"testing"
 )
+
+// A separate module cannot import ontology/internal or rely on the server's
+// go.work. The local replacement is only in the disposable consumer module.
+func TestStandaloneOntologyConsumer(t *testing.T) {
+	root, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	run := func(args ...string) {
+		t.Helper()
+		cmd := exec.Command("go", args...)
+		cmd.Dir = dir
+		cmd.Env = append(os.Environ(), "GOWORK=off", "GOPROXY=off")
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("go %v: %v\n%s", args, err, out)
+		}
+	}
+	run("mod", "init", "example.org/consumer")
+	run("mod", "edit", "-require="+ontologyModulePrefix+"@v0.0.0", "-replace="+ontologyModulePrefix+"="+root)
+	run("run", "-mod=mod", filepath.Join(root, "testdata", "consumer", "main.go"))
+}
 
 const ontologyModulePrefix = "github.com/andrew-sillycat/cognitive/core/ontology"
 
@@ -121,11 +145,25 @@ func TestOntologyImportClosureWhitelist(t *testing.T) {
 }
 
 func TestOntologyCoreDomainLeavesStayStorageFree(t *testing.T) {
-	leaves := []string{"./schema", "./fact", "./derivation", "./overlay"}
+	leaves := []string{"./schema", "./fact", "./derivation", "./overlay", "./action", "./eval"}
 	for _, leaf := range leaves {
 		deps := listNonStandardDeps(t, leaf)
 		if violations := evaluateDomainLeafViolations(leaf, deps); len(violations) > 0 {
 			t.Fatalf("domain leaf purity guard failed for %s:\n- %s", leaf, strings.Join(violations, "\n- "))
+		}
+	}
+}
+
+func TestPublicOntologyImports(t *testing.T) {
+	deps := listNonStandardDeps(t, "./loader", "./modelcheck", "./runtime", "./query", "./oag", "./action", "./fact", "./logobject")
+	for _, imp := range deps {
+		if matchesApprovedPrefix(imp, []string{
+			ontologyModulePrefix + "/operational",
+			ontologyModulePrefix + "/store/supabase",
+			ontologyModulePrefix + "/store/sqlite",
+			ontologyModulePrefix + "/store/testsupabase",
+		}) {
+			t.Fatalf("public packages must not pull host adapters: %s", imp)
 		}
 	}
 }
