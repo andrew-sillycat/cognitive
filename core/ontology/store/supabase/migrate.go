@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/logobject"
 	"github.com/andrew-sillycat/cognitive/core/ontology/store/actionlog"
 )
 
@@ -28,6 +29,9 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 		}
 	}
 	if err := actionlog.Migrate(ctx, tx); err != nil {
+		return err
+	}
+	if err := logobject.Migrate(ctx, tx, true); err != nil {
 		return err
 	}
 	return tx.Commit()

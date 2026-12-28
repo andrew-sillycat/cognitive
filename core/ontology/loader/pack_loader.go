@@ -297,6 +297,22 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 			return nil, fmt.Errorf("%s: %w", manifest.EvidenceTypesFile, err)
 		}
 	}
+	if manifest.LogObjectTypesFile != "" {
+		body, err := readPackSubfile(rootPath, manifest.LogObjectTypesFile, "log object types")
+		if err != nil {
+			return nil, err
+		}
+		var defs struct {
+			Logs  []schema.LogObjectTypeDef  `yaml:"log_object_types"`
+			Hosts []schema.HostObjectTypeDef `yaml:"host_object_types"`
+		}
+		dec := yaml.NewDecoder(strings.NewReader(string(body)))
+		dec.KnownFields(true)
+		if err := dec.Decode(&defs); err != nil {
+			return nil, fmt.Errorf("log object types: %w", err)
+		}
+		model.LogObjectTypes, model.HostObjectTypes = defs.Logs, defs.Hosts
+	}
 	if manifest.JourneysFile != "" {
 		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.JourneysFile))
 		if err != nil {

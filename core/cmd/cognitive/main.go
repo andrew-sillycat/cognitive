@@ -77,6 +77,7 @@ import (
 	"dintal.io/harvest/platform/modelcatalog"
 	"dintal.io/harvest/platform/transport"
 	"github.com/andrew-sillycat/cognitive/core/ontology/loader"
+	"github.com/andrew-sillycat/cognitive/core/ontology/logobject"
 	"github.com/andrew-sillycat/cognitive/core/ontology/oag"
 	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
@@ -196,7 +197,10 @@ func main() {
 
 	// LiveSnapshot 是可热换的 SnapshotProvider：T-025 换包经 SetModel 原子提交，
 	// 全域依赖 CurrentModel() 的认知服务下次请求即见新模型（红线 2）。
-	snap := snapshot.NewLive(model)
+	snap, err := snapshot.NewProtected(ctx, db, model)
+	if err != nil {
+		log.Fatalf("cognitive-server: activate history: %v", err)
+	}
 	oagService := oag.NewLiveService(snap.CurrentModel, regStore, regStore)
 	resourceRuntimeRegistry := catalog.NewRuntimeBusinessResourceRegistry()
 	oagClient := foundryoag.ServiceClient{Service: oagService}
@@ -743,6 +747,7 @@ func main() {
 		OAG:                oagClient,
 		Vocabulary:         vocabularyService,
 		ObjectGateway:      objectGateway,
+		History:            logobject.NewReader(db),
 		Operational:        operationalCoordinator,
 		Workspace:          workspaceService,
 		KnowledgeEvolution: factingestion.NewKnowledgeEvolutionService(ingestService),

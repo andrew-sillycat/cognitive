@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/andrew-sillycat/cognitive/core/ontology/derivation"
+	"github.com/andrew-sillycat/cognitive/core/ontology/logobject"
 	"time"
 
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
@@ -39,7 +40,7 @@ type ActionDecision struct {
 }
 type ActionRecheck func(context.Context, *sqlutil.Tx, *DDCase, *ChangeProposal, []*DocumentArtifact, string) (ActionDecision, error)
 type transactionApplier interface {
-	ApplyAction(context.Context, *sqlutil.Tx, *ChangeProposal, int64) (int64, error)
+	ApplyAction(context.Context, *sqlutil.Tx, *ChangeProposal, int64, logobject.Commit) (int64, error)
 }
 
 // AcceptAction uses the same case lock as sealing, assignment and rejection.
@@ -149,15 +150,16 @@ func (c *Coordinator) AcceptAction(ctx context.Context, cmd ActionCommand, check
 	if err != nil {
 		return nil, err
 	}
-	version, err = applier.ApplyAction(grantCtx, tx, p, decision.Revision)
+	receipt.LogID = rand.Text()
+	commit := logobject.Commit{Tenant: cmd.Tenant, Actor: cmd.Actor, Ref: receipt.LogID, At: c.nowFn()}
+	version, err = applier.ApplyAction(grantCtx, tx, p, decision.Revision, commit)
 	if err != nil {
 		return nil, err
 	}
 	if !grant.consumed.Load() || version != decision.Revision+1 {
 		return nil, ErrProposalWriteGateRequired
 	}
-	receipt.LogID = rand.Text()
-	if err = recordAction(ctx, tx, cmd, receipt, decision, model.Version, version, digest, c.nowFn()); err != nil {
+	if err = recordAction(ctx, tx, cmd, receipt, decision, model.Version, version, digest, commit.At); err != nil {
 		return nil, err
 	}
 	if cmd.OnApplied != nil {

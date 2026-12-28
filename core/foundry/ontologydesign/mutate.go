@@ -44,7 +44,10 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 	if !validText(c.Label, c.Description) {
 		return invalid("名称或说明过长，或包含非法字符")
 	}
-	if c.Action == "create" && c.Label == "" && c.Kind != "entity_interface" {
+	if c.Kind != "log_object_type" && c.LogObjectType != nil {
+		return invalid("仅日志对象类型允许声明捕获契约")
+	}
+	if c.Action == "create" && c.Label == "" && c.Kind != "entity_interface" && c.Kind != "log_object_type" {
 		return invalid("名称不能为空")
 	}
 	if (c.Kind != "entity" || c.Action != "create") && (c.Properties != nil || c.PrimaryDisplay != "" || c.DataSource != "") {
@@ -83,6 +86,30 @@ func (s *Service) apply(ctx context.Context, d *draft, c Change) error {
 	}
 	var err error
 	switch c.Kind {
+	case "log_object_type":
+		match := func(v schema.LogObjectTypeDef) bool { return v.ID == c.Key }
+		i := slices.IndexFunc(m.LogObjectTypes, match)
+		if err := checkExistence(c, i >= 0); err != nil {
+			return err
+		}
+		def := c.LogObjectType
+		if c.Action != "delete" && (def == nil || def.ID != c.Key) {
+			return invalid("缺少匹配的日志定义")
+		}
+		if j := slices.IndexFunc(d.published.LogObjectTypes, match); j >= 0 {
+			old := d.published.LogObjectTypes[j]
+			if c.Action == "delete" || old.Source != def.Source || old.Version == def.Version && !sameDefinition(old, *def) {
+				return invalid("不可删除、改绑或原地修改已发布的日志定义")
+			}
+		}
+		switch c.Action {
+		case "create":
+			m.LogObjectTypes = append(m.LogObjectTypes, *def)
+		case "update":
+			m.LogObjectTypes[i] = *def
+		case "delete":
+			m.LogObjectTypes = slices.Delete(m.LogObjectTypes, i, i+1)
+		}
 	case "graph_template":
 		err = d.changeGraphTemplate(c)
 	case "entity":

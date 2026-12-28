@@ -28,6 +28,8 @@ type OntologyModel struct {
 	PolicyPacks       []PolicyPack             `yaml:"policy_packs,omitempty"`
 	Actions           []ActionDef              `yaml:"actions,omitempty"`
 	EventTypes        []EventTypeDef           `yaml:"event_types,omitempty"`
+	HostObjectTypes   []HostObjectTypeDef      `yaml:"host_object_types,omitempty" json:"host_object_types,omitempty"`
+	LogObjectTypes    []LogObjectTypeDef       `yaml:"log_object_types,omitempty" json:"log_object_types,omitempty"`
 	Interfaces        []InterfaceDef           `yaml:"interfaces,omitempty"`
 	Hypotheses        []HypothesisDef          `yaml:"hypotheses,omitempty"`
 	ModelVersions     []ModelVersionDef        `yaml:"model_versions,omitempty"`

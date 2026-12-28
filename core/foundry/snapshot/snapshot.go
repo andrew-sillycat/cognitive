@@ -5,8 +5,12 @@
 package snapshot
 
 import (
+	"context"
+	"database/sql"
+	"sync"
 	"sync/atomic"
 
+	"github.com/andrew-sillycat/cognitive/core/ontology/logobject"
 	"github.com/andrew-sillycat/cognitive/core/ontology/schema"
 )
 
@@ -20,18 +24,70 @@ type Provider interface {
 }
 
 type Live struct {
-	model atomic.Pointer[schema.OntologyModel]
+	active atomic.Pointer[release]
+	mu     sync.Mutex
+	db     *sql.DB
+}
+
+type release struct {
+	model *schema.OntologyModel
+	plan  *logobject.Plan
 }
 
 func NewLive(model *schema.OntologyModel) *Live {
 	s := &Live{}
-	s.model.Store(model)
+	s.active.Store(&release{model: model})
 	return s
 }
 
-func (s *Live) CurrentModel() *schema.OntologyModel { return s.model.Load() }
+// NewProtected is the PostgreSQL writer's startup path. Design-only users of
+// NewLive can publish host definitions without activating external writers.
+func NewProtected(ctx context.Context, db *sql.DB, model *schema.OntologyModel) (*Live, error) {
+	s := &Live{db: db}
+	if err := s.Activate(ctx, model); err != nil {
+		return nil, err
+	}
+	return s, nil
+}
 
-func (s *Live) SetModel(model *schema.OntologyModel) { s.model.Store(model) }
+func (s *Live) Activate(ctx context.Context, model *schema.OntologyModel) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	candidate := model
+	if candidate == nil {
+		candidate = &schema.OntologyModel{}
+	}
+	plan, err := logobject.Compile(candidate)
+	if err != nil {
+		return err
+	}
+	if s.db != nil {
+		if err = plan.ProtectDomain(ctx, s.db, true); err != nil {
+			return err
+		}
+	}
+	s.active.Store(&release{model: model, plan: plan})
+	return nil
+}
+
+func (s *Live) LogPlan(model *schema.OntologyModel) *logobject.Plan {
+	r := s.active.Load()
+	if r == nil || r.model != model || s.db == nil {
+		return nil
+	}
+	return r.plan
+}
+
+func (s *Live) CurrentModel() *schema.OntologyModel {
+	if r := s.active.Load(); r != nil {
+		return r.model
+	}
+	return nil
+}
+
+func (s *Live) SetModel(model *schema.OntologyModel) error {
+	return s.Activate(context.Background(), model)
+}
 
 type Static struct{ Model *schema.OntologyModel }
 

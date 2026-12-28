@@ -85,6 +85,9 @@ func ValidateModel(m *schema.OntologyModel) *ModelValidationReport {
 	allMappingKeys := collectAllMappingKeys(m)
 	checkRelations(m, materialCodes, allMappingKeys, report)
 	checkActions(m, report)
+	if _, err := LogSources(m); err != nil {
+		report.add(SeverityError, "log_object.invalid", "log_object_types", "%v", err)
+	}
 	checkEntities(m, logicIDs, functionIDs, materialCodes, slotIDs, report)
 	checkCapabilities(m, report)
 	checkSolutionAssets(m, report)

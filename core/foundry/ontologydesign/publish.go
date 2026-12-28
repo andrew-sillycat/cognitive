@@ -20,7 +20,7 @@ import (
 // *snapshot.Live) enabling atomic runtime model replacement after precheck.
 type Publisher interface {
 	snapshot.Provider
-	SetModel(model *schema.OntologyModel)
+	Activate(context.Context, *schema.OntologyModel) error
 }
 
 var validVersionPattern = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$`)
@@ -577,6 +577,21 @@ func diffModels(base, next *schema.OntologyModel) []DraftDiffItem {
 		}
 	}
 
+	for _, v := range next.LogObjectTypes {
+		action := "added"
+		for _, old := range base.LogObjectTypes {
+			if old.ID == v.ID {
+				action = "modified"
+				if sameDefinition(old, v) {
+					action = ""
+				}
+				break
+			}
+		}
+		if action != "" {
+			diffs = append(diffs, DraftDiffItem{Kind: "log_object_type", Key: v.ID, Label: v.Source.ObjectType + "." + v.Source.Property, Action: action})
+		}
+	}
 	return append(diffs, templateDiffs(base, next)...)
 }
 
@@ -998,7 +1013,10 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 	}
 
 	prevBase, prevVersion := d.base, d.published.Version
-	pub.SetModel(candidate)
+	if err := pub.Activate(ctx, candidate); err != nil {
+		compensateViews()
+		return nil, invalid("日志契约未生效，保留旧模型：%v", err)
+	}
 
 	nextDoc, err := s.ReadForScope(ctx, tenant, org)
 	if err != nil {

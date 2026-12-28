@@ -47,6 +47,7 @@ type Manifest struct {
 	FunctionsFile         string               `yaml:"functions_file,omitempty"`
 	EvidenceTypesFile     string               `yaml:"evidence_types_file,omitempty"`
 	JourneysFile          string               `yaml:"journeys_file,omitempty"`
+	LogObjectTypesFile    string               `yaml:"log_object_types_file,omitempty"`
 	ResourceBindingsFile  string               `yaml:"resource_bindings_file,omitempty"`
 	HarnessBindingsFile   string               `yaml:"harness_bindings_file,omitempty"`
 	DeliveryManifestsFile string               `yaml:"delivery_manifests_file,omitempty"`

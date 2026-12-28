@@ -649,7 +649,9 @@ func (s *ModelPackService) SwitchActive(ctx context.Context, req *SwitchRequest)
 	}
 
 	// 全 pass —— 原子提交（红线 2：原子失效缓存并重读；旧包数据保留可切回）
-	s.snap.SetModel(loaded.Model)
+	if err := s.snap.Activate(ctx, loaded.Model); err != nil {
+		return &SwitchResponse{OldPreserved: true, Message: fmt.Sprintf("日志契约未生效，保留旧模型：%v", err)}, nil
+	}
 
 	return &SwitchResponse{
 		Success: true,
@@ -886,7 +888,9 @@ func (s *ModelPackService) InvalidateCache(ctx context.Context, req *CacheInvali
 		return &CacheInvalidateResponse{Scope: scope, Success: false, Message: "无激活包，无缓存可复位"}, nil
 	}
 	// 原子重读：把当前模型重新 Set 一遍，触发全域下次请求重读（红线 2 同机制）。
-	s.snap.SetModel(cur)
+	if err := s.snap.Activate(ctx, cur); err != nil {
+		return nil, err
+	}
 	return &CacheInvalidateResponse{
 		Scope:   scope,
 		Success: true,

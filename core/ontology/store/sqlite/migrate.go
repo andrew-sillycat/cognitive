@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+
+	"github.com/andrew-sillycat/cognitive/core/ontology/logobject"
 )
 
 // Migrate initializes the local SQLite ledger schema idempotently inside a
@@ -23,6 +25,9 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 		if _, err := tx.ExecContext(ctx, ddl); err != nil {
 			return fmt.Errorf("sqlite migrate: %w", err)
 		}
+	}
+	if err := logobject.Migrate(ctx, tx, false); err != nil {
+		return err
 	}
 	return tx.Commit()
 }

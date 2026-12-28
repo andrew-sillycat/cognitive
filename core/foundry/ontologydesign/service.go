@@ -28,6 +28,7 @@ var (
 )
 
 type Change struct {
+	LogObjectType     *schema.LogObjectTypeDef     `json:"log_object_type,omitempty"`
 	JourneyContract   *schema.JourneyDef           `json:"journey_contract,omitempty"`
 	GraphTemplate     *schema.GraphReasoningPreset `json:"graph_template,omitempty"`
 	Base              string                       `json:"base"`
@@ -86,6 +87,8 @@ type Change struct {
 }
 
 type Document struct {
+	LogObjectTypes        []schema.LogObjectTypeDef     `json:"log_object_types,omitempty"`
+	HostObjectTypes       []schema.HostObjectTypeDef    `json:"host_object_types,omitempty"`
 	GraphTemplates        []schema.GraphReasoningPreset `json:"graph_templates"`
 	AddedTemplates        []string                      `json:"added_templates,omitempty"`
 	ChangedTemplates      []string                      `json:"changed_templates,omitempty"`
@@ -230,6 +233,7 @@ func New(ctx context.Context, db *sql.DB, snap snapshot.Provider) (*Service, err
 // Only the editable sections are stored. Other declarations (including
 // legacy policies omitted by JSON) are always taken from the same pinned base.
 type definitions struct {
+	LogObjectTypes  []schema.LogObjectTypeDef
 	Governance      *schema.GovernanceDef
 	Operational     *schema.OperationalSpecDef
 	GraphReasoning  *schema.GraphReasoningDef
@@ -283,6 +287,9 @@ func (s *Service) load(ctx context.Context, tenant string) (*draft, error) {
 		d.model.GraphReasoning = defs.GraphReasoning
 	}
 	d.model.EntityTypes = defs.Entities
+	if defs.LogObjectTypes != nil {
+		d.model.LogObjectTypes = defs.LogObjectTypes
+	}
 	d.model.Relations = defs.Relations
 	// Existing drafts predate struct editing; preserve the pinned model's
 	// definitions unless the draft explicitly saved a (possibly empty) map.
@@ -357,6 +364,7 @@ func (s *Service) ChangeForScope(ctx context.Context, tenant, org, user string, 
 		}
 	}
 	raw, err := json.Marshal(definitions{
+		LogObjectTypes:  nonNilSlice(d.model.LogObjectTypes),
 		Governance:      d.model.Governance,
 		Operational:     d.model.Operational,
 		GraphReasoning:  d.model.GraphReasoning,
@@ -500,6 +508,8 @@ func (d *draft) document() *Document {
 	d.describeActions(doc)
 	d.describeJourneys(doc)
 	doc.GraphTemplates = graphreasoning.EditablePresets(m)
+	doc.HostObjectTypes, doc.LogObjectTypes = m.HostObjectTypes, nonNilSlice(m.LogObjectTypes)
+	doc.Dirty = doc.Dirty || !sameDefinition(nonNilSlice(b.LogObjectTypes), nonNilSlice(m.LogObjectTypes))
 	for _, diff := range templateDiffs(b, m) {
 		doc.ChangedTemplates = append(doc.ChangedTemplates, diff.Key)
 		if diff.Action == "added" {

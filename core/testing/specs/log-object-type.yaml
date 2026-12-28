@@ -1,0 +1,61 @@
+schema_version: "1.0"
+domain: log-object-type
+specs:
+  - id: AC-LOG-OBJECT-MODEL
+    requirement: "OT.21 L01 模型驱动、来源闭合与只读关联"
+    acceptance_criteria: "行业包、草稿、导出和发布保留来源、留存分类及统计口径。错属性、未知值、重复边、重复来源、重绑、缺创建能力和行动写只读目标均拒绝。"
+    category: contract
+    status: enforced
+    principles: [T01, T02, T08]
+    invariants: [INV-02, INV-10]
+    positive_tests:
+      - go:ontology/loader:TestLogObjectPack
+      - go:foundry/ontologydesign:TestLogDraftRoundTrip
+    negative_tests:
+      - go:ontology/loader:TestLogObjectPack
+      - go:foundry/ontologydesign:TestLogDraftRoundTrip
+      - go:ontology/logobject:TestHostDecisions
+
+  - id: AC-LOG-OBJECT-ACTION
+    requirement: "OT.21 L02、L04 正式行动按生效版本留痕，SC.09 案卷不双写"
+    acceptance_criteria: "隔离 PostgreSQL 经提案及复核从单维切换到双维。C17 原键重试复用同一行动回执。第二维写失败全部回滚。双库拒绝旁路改值、清空和删除，允许无关属性写入。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T08, T10]
+    invariants: [INV-02, INV-10, INV-11]
+    positive_tests:
+      - go:foundry/gateway:TestFacilityFormalHistory
+      - go:ontology/logobject:TestProtectedDomain
+      - go:ontology/operational:TestCaseProcessLog
+    negative_tests:
+      - go:foundry/gateway:TestFacilityFormalHistory
+      - go:ontology/logobject:TestProtectedDomain
+
+  - id: AC-LOG-OBJECT-HOST
+    requirement: "OT.21 H01 至 H05 合成宿主事务，不代替外部 Harvest 验收"
+    acceptance_criteria: "两版模型的同一操作分别记录两条和三条；补件、改判共六条。禁止改写采信值与原件引用。同案多次保存只看净变化，300 项分批写，第 173 项故障全回滚。原键重试不增行，并发相反裁决只允许一笔成功。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T08, T10]
+    invariants: [INV-02, INV-10, INV-11]
+    positive_tests:
+      - go:ontology/logobject:TestHostDecisions
+      - go:ontology/logobject:TestBatchRollbackAndConflict
+    negative_tests:
+      - go:ontology/logobject:TestHostDecisions
+      - go:ontology/logobject:TestBatchRollbackAndConflict
+
+  - id: AC-LOG-OBJECT-HISTORY
+    requirement: "OT.21 L03、L05、H05、H06 整维授权与按版本计时"
+    acceptance_criteria: "每页及批次各项重验授权，禁止跨案、换人、换维度及撤权后续读。审批 50 分钟、打回一次；缺口开放 30 分钟、重开一次。起点不全、时钟回拨或未声明口径时不推算。"
+    category: integration
+    status: enforced
+    principles: [T01, T02, T07, T09]
+    invariants: [INV-02, INV-06, INV-10]
+    positive_tests:
+      - go:ontology/logobject:TestReadHistory
+      - go:ontology/logobject:TestFacilityDurations
+      - go:platform/transport:TestLogObjectHistoryHTTP
+    negative_tests:
+      - go:ontology/logobject:TestReadHistory
+      - go:platform/transport:TestLogObjectHistoryHTTP

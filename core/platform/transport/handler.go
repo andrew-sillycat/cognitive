@@ -51,11 +51,13 @@ import (
 	"dintal.io/harvest/foundry/skills"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/platform/modelcatalog"
+	"github.com/andrew-sillycat/cognitive/core/ontology/logobject"
 	"github.com/andrew-sillycat/cognitive/core/ontology/operational"
 )
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
+	History                  *logobject.Reader
 	EnforceCasePreconditions bool
 
 	JourneyRuntime     *journeyruntime.Store
@@ -297,6 +299,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/terms", s.handleTerms)
 	mux.HandleFunc("/api/cognitive/business-domains", s.handleBusinessDomains)
 	mux.HandleFunc("/api/objects/", s.handleObjectGateway)
+	mux.HandleFunc("/api/objects/{object}/history/{log}", s.handleObjectHistory)
 	mux.HandleFunc("/api/objects", s.handleObjectGatewayRoot)
 	mux.HandleFunc("/api/relations", s.handleRelationGateway)
 	mux.HandleFunc("/api/operational/", s.handleOperational)
