@@ -1,0 +1,102 @@
+schema_version: "1.0"
+domain: business-runtime
+specs:
+  - id: AC-BUSINESS-RESPONSIBILITY
+    requirement: "OP.09 OP.06 BR01 职责版本与发布"
+    acceptance_criteria: "合法职责可发布，未绑定执行方、无异常责任岗或允许自批的定义拒绝发布；在途工作仍引用原版本。"
+    category: contract
+    status: gap_tracked
+    principles: [T01, T02, T03, T11]
+    invariants: [INV-01, INV-11]
+    gap_reason: "蓝图泳道尚未绑定运行时职责与完成凭据。"
+    remediation_target: "P1 验证声明与引用，P2 增加 Studio 发布正反测试。"
+
+  - id: AC-BUSINESS-WORK-IDENTITY
+    requirement: "OP.10 BR02 一轮工作只建立一次"
+    acceptance_criteria: "同案同轮首送与重复投递只产生一个工作和一次有效尝试，原号改参冲突，另一案不受影响。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T05, T07, T12]
+    invariants: [INV-01, INV-02]
+    gap_reason: "已有提案请求去重，尚未建立独立于送审次数的工作身份。"
+    remediation_target: "P1 在案卷正式送审事务验证请求去重与业务轮次唯一性。"
+
+  - id: AC-BUSINESS-HANDOVER
+    requirement: "OP.03 OP.10 BR03 无模型时交接并重新送审"
+    acceptance_criteria: "交接保留工作、期限和旧核验依据，旧提案失效。新人重验、经办人重送后才可批准一次；重送前不能封签。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T08, T11, T12]
+    invariants: [INV-02, INV-03, INV-09]
+    gap_reason: "普通指派会阻止在途换人，尚无主管交接命令。"
+    remediation_target: "P1 断开模型执行完整案卷交接，核对签名、原件、回执和旁路。"
+
+  - id: AC-BUSINESS-AUTHORITY
+    requirement: "OP.09 OP.03 BR04 当前任职、撤权和独立复核"
+    acceptance_criteria: "本人有效任职按范围办理；拒绝跨岗拼权、双账号自批、跨租户及跨支行调用、空授权、失效代理和撤权后重放，未完义务仍有异常责任岗。"
+    category: security
+    status: gap_tracked
+    principles: [T02, T03, T07, T09]
+    invariants: [INV-02, INV-06]
+    gap_reason: "已有身份与案卷边界，缺任职有效期、资格修订和代理检查。"
+    remediation_target: "P1 在命令和查询复验当前授权，P2 验证限时代理。"
+
+  - id: AC-BUSINESS-WORK-TRANSACTION
+    requirement: "OP.03 OP.10 BR05 并发与事务失败"
+    acceptance_criteria: "交接与批准、驳回或封签互斥，旧入口不能绕过。交接记录、重送绑定或裁决凭据写入失败时整笔回滚，SQLite 与隔离 PostgreSQL 一致。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T05, T08, T10]
+    invariants: [INV-02, INV-10]
+    gap_reason: "未将工作记录和交接约束纳入宿主事务。"
+    remediation_target: "P1 双库对照并发竞态、故障注入和普通指派等旧入口。"
+
+  - id: AC-BUSINESS-WORK-RECOVERY
+    requirement: "OP.03 OP.10 BR06 交接和回执恢复"
+    acceptance_criteria: "多在途、执行中、已批准待同步一律先核对；重启可恢复旧绑定，迟到事件不改变新尝试，不重复执行。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T03, T08, T11]
+    invariants: [INV-02, INV-06]
+    gap_reason: "现有 Journey 恢复测试未覆盖换人和重送。"
+    remediation_target: "P1 验证绑定与未绑定 Journey 两种案卷的恢复及迟到事件。"
+
+  - id: AC-BUSINESS-WORK-DECISION
+    requirement: "OP.10 OP.07 BR07 区分真实驳回与交接替代"
+    acceptance_criteria: "只有具名驳回结束该轮复核并计入业务驳回，交接替代保留未完工作；重开页面可追查原版本和结果。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T06, T11]
+    invariants: [INV-03, INV-11]
+    gap_reason: "现有送审结果将驳回与替代都映射为 REJECTED。"
+    remediation_target: "P1 增加驳回凭据与原因区分，P2 对照工作台和历史查询。"
+
+  - id: AC-BUSINESS-WORK-EXPLAIN
+    requirement: "OP.07 BR08 页面和助手解释同一工作"
+    acceptance_criteria: "页面、手选与自动识别共用授权解释；歧义补问、受限不猜，切案或撤权后丢弃迟到结果，助手不可改派或代签。"
+    category: e2e
+    status: gap_tracked
+    principles: [T02, T07, T09, T12]
+    invariants: [INV-04, INV-06, INV-09]
+    gap_reason: "尚无授权工作查询和对应页面技能。"
+    remediation_target: "P2 以同一工作版本对照页面、K01 和无模型结果。"
+
+  - id: AC-BUSINESS-WORK-CLAIM
+    requirement: "OP.03 OP.10 BR09 认领与限时代理"
+    acceptance_criteria: "低风险工作并发认领仅一人成功；代理到期拒办，超期重启可接管，不刷新期限或授予额外权限。"
+    category: security
+    status: gap_tracked
+    principles: [T02, T03, T08, T09]
+    invariants: [INV-02, INV-06]
+    gap_reason: "缺少独立的工作认领、超期恢复及代理策略。"
+    remediation_target: "P2 验证并发认领、代理失效、撤销和超期后接管。"
+
+  - id: AC-BUSINESS-OFFICE-ROUTING
+    requirement: "OP.07 OP.10 BR10 办公室分拨复用"
+    acceptance_criteria: "重复通知只映射一个外部节点，职责交叉由分拨员确认，丢失响应按原号回查。不得重复投递或将分拨成功当作部门签收。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T08, T11, T12]
+    invariants: [INV-03, INV-04, INV-06]
+    gap_reason: "外部 OA 节点、权威回执与职责对照尚未接入。"
+    remediation_target: "P3 接入 OA 适配器，验证 K02、失联核对、重复通知与人工接手。"

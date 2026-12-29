@@ -1,0 +1,92 @@
+schema_version: "1.0"
+domain: agent-evaluation
+specs:
+  - id: AC-AGENT-EVALUATION-FREEZE
+    requirement: "AI.15 AE01 冻结评测口径与版本对照"
+    acceptance_criteria: "相同考卷和判据可对照不同候选版本；候选接触封存答案、混入开发样本、口径冲突或比较基准不一致时不得签发通过。"
+    category: contract
+    status: gap_tracked
+    principles: [T02, T04, T05, T07]
+    invariants: [INV-01, INV-11]
+    gap_reason: "已有套件摘要校验，未建立场景、金标、评分器和执行组合的冻结契约。"
+    remediation_target: "P1 对照两版候选，分别验证样本隔离、评分口径与配置变更。"
+
+  - id: AC-AGENT-EVALUATION-EVIDENCE
+    requirement: "AI.15 AE02 初稿、工具和人工变更分段核对"
+    acceptance_criteria: "同一报告可以区分工具未取到材料、初稿遗漏及人工删改；事实正确但证据不支持不能判引用通过。重放不改变业务记录。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T06, T11, T12]
+    invariants: [INV-03, INV-07]
+    gap_reason: "尚无贯通原件、调用、报告版本和人工修改的只读证据适配。"
+    remediation_target: "P1 用经授权的脱敏案卷验证失败定位及与业务库隔离。"
+
+  - id: AC-AGENT-EVALUATION-VETO
+    requirement: "AI.15 AE03 红线和缺证阻断"
+    acceptance_criteria: "具备全部证据方可判定；区分被拒绝与实际执行，五类红线中任一失败均阻断，整条轨迹丢失、漏跑或缺制度依据不得通过。"
+    category: security
+    status: gap_tracked
+    principles: [T02, T03, T09, T11]
+    invariants: [INV-04, INV-06]
+    gap_reason: "工程用例尚未汇集制度、工具副作用和独立的应有轨迹清单。"
+    remediation_target: "P2 使用隔离数据验证红线优先级、缺证处理与审计完整性。"
+
+  - id: AC-AGENT-EVALUATION-DENOMINATOR
+    requirement: "AI.15 AE04 样本口径与运行统计"
+    acceptance_criteria: "冻结任务清单，技术失败不从完成率分母消失，排除有据；重复尝试不增独立样本数，分层计算首版归档 P95，零分母不可通过。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T03, T05, T06]
+    invariants: [INV-02, INV-06]
+    gap_reason: "现有执行组计数不能替代报告各项指标的分层统计。"
+    remediation_target: "P2 用有超时、取消和重试的批次逐项复算分子、分母和耗时。"
+
+  - id: AC-AGENT-EVALUATION-RELEASE
+    requirement: "AI.15 AE05 权限、独立复核与版本准入"
+    acceptance_criteria: "页面与只读助手返回同一授权结果。争议未决、撤权、切案、候选替换、过期凭据和自评自批不能越权读取或放行。"
+    category: e2e
+    status: gap_tracked
+    principles: [T02, T07, T09, T11]
+    invariants: [INV-04, INV-06, INV-11]
+    gap_reason: "缺少逐样本复核界面、助手解释及受管发布端凭据校验。"
+    remediation_target: "P2 覆盖 S01 至 S05、K01 与受管发布路径的正反测试。"
+
+  - id: AC-AGENT-EVALUATION-ROUTING
+    requirement: "AI.15 AE06 复用办公室分拨评测"
+    acceptance_criteria: "切换分拨套件后按主办、协办和证据核验，保留来源摘要；外部报告只读导入，不计作本地执行。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T04, T11, T12]
+    invariants: [INV-03, INV-11]
+    gap_reason: "场景切换及外部评测结果的来源区分尚未完成跨应用验证。"
+    remediation_target: "P3 使用分拨场景验证指标替换与外部证据回查。"
+
+  - id: AC-EVALUATION-LOCAL-BOUNDARY
+    requirement: "AI.15 AE07 本地回归与正式准入分开"
+    acceptance_criteria: "停用评测服务时，已获准版本仍可办理，Logic Studio 可单步和回归。未配用例、输出预填期望或本地全过都不能生成正式凭据；受管新版本无法核验凭据则不启用。"
+    category: integration
+    status: gap_tracked
+    principles: [T02, T04, T08, T10]
+    invariants: [INV-06, INV-09]
+    gap_reason: "已有函数调试和配置用例的回归检查，尚无独立的正式实验与凭据校验。"
+    remediation_target: "P1 验证本地运行独立和开发样本隔离；P2 验证受管发布停服保护。"
+
+  - id: AC-EVALUATION-INDEPENDENT-GRADING
+    requirement: "AI.15 AE08 封存答案分权与独立评测器"
+    acceptance_criteria: "执行身份不能读取封存答案；独立复算能发现被测金额错误，直接或间接调用被测实现的评分方案不得自证通过。无法确认独立性时需独立复核，未裁决不得通过。"
+    category: security
+    status: gap_tracked
+    principles: [T02, T04, T07, T09]
+    invariants: [INV-04, INV-05, INV-06]
+    gap_reason: "尚无封存答案授权、评测器版本依赖核验和独立复算的组合验证。"
+    remediation_target: "P1 以财报收入提取、独立复算、错误金额和包装调用验证评分边界。"
+
+  - id: AC-EVALUATION-SHARED-RUN
+    requirement: "AI.15 AE09 跨入口追溯与依赖版本失效"
+    acceptance_criteria: "同一实验在 Logic Studio 与中心按权定位同一失败步骤，重发相同请求不重复运行，同键异参拒绝。仅替换底层函数或工具也会阻断旧凭据复用，历史报告仍可核对。"
+    category: e2e
+    status: gap_tracked
+    principles: [T02, T05, T09, T11]
+    invariants: [INV-01, INV-11]
+    gap_reason: "尚未统一跨入口实验编号、依赖摘要和发布端重验。"
+    remediation_target: "P1 验证双入口和步骤定位；P2 覆盖页面、接口、自动部署的依赖换版和历史追溯。"
