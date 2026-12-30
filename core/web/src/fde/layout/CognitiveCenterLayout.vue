@@ -18,6 +18,12 @@
         :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
       <SolutionNav v-else-if="inSolution" :mobile="mobileOntology" :collapsed="compactOntology"
         :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
+      <EvaluationNav v-else-if="inEvaluation" :mobile="mobileOntology" :collapsed="compactOntology"
+        :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
+      <SceneNav v-else-if="inSceneStudio" :mobile="mobileOntology" :collapsed="compactOntology"
+        :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
+      <DataConnectionsNav v-else-if="inDataConnections" :mobile="mobileOntology" :collapsed="compactOntology"
+        :docked="copilotDocked" @toggle="collapseOntology = !collapseOntology" @navigate="focusPage" />
       <CognitiveNav
         :open="panel === 'apps'"
         @toggle="panel = panel === 'apps' ? undefined : 'apps'"
@@ -73,7 +79,7 @@
       </div>
     </header>
 
-    <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling, 'in-ontology-shell': inOntology }" :inert="copilotModal">
+    <main ref="main" tabindex="-1" class="cognitive-main" :class="{ 'copilot-docked': copilotDocked, 'ontology-modeling': isModeling, 'in-ontology-shell': inOntology || inEvaluation || inSceneStudio || inDataConnections }" :inert="copilotModal">
       <n-config-provider class="cognitive-provider">
         <router-view :key="viewKey" />
       </n-config-provider>
@@ -91,10 +97,16 @@ import { NConfigProvider } from 'naive-ui'
 import { computed, nextTick, onMounted, provide, reactive, ref, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
+import DataConnectionsNav from '../components/DataConnectionsNav.vue'
+import EvaluationNav from '../components/EvaluationNav.vue'
 import OntologyNav from '../components/OntologyNav.vue'
+import SceneNav from '../components/SceneNav.vue'
 import SolutionNav from '../components/SolutionNav.vue'
-import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, ontologyRoutes, resourceCountsKey, type DefinitionCounts, type ResourceCounts } from '../composables/ontologyNavigation'
+import { dataConnectionRoutes, dataConnectionsDirectoryKey, emptyDataConnectionsDirectory } from '../composables/dataConnectionsNavigation'
+import { emptyEvaluationDirectory, evaluationDirectoryKey } from '../composables/evaluationLibrary'
+import { catalogFiltersKey, definitionCountsKey, emptyCatalogFilters, emptyOntologyVersionBar, ontologyRoutes, ontologyVersionBarKey, resourceCountsKey, type DefinitionCounts, type ResourceCounts } from '../composables/ontologyNavigation'
 import { provideOntologyDetailNav } from '../composables/ontologyDetailNav'
+import { emptySceneDirectory, sceneDirectoryKey, sceneStudioRoutes } from '../composables/sceneNavigation'
 import { emptySolutionDirectory, solutionDirectoryKey, solutionRoutes } from '../composables/solutionNavigation'
 import { provideExploration } from '../composables/explorationNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
@@ -113,12 +125,22 @@ provide(definitionCountsKey, definitionCounts)
 provideOntologyDetailNav()
 const solutionDirectory = reactive(emptySolutionDirectory())
 provide(solutionDirectoryKey, solutionDirectory)
+const evaluationDirectory = reactive(emptyEvaluationDirectory())
+provide(evaluationDirectoryKey, evaluationDirectory)
+const sceneDirectory = reactive(emptySceneDirectory())
+provide(sceneDirectoryKey, sceneDirectory)
+const dataConnectionsDirectory = reactive(emptyDataConnectionsDirectory())
+provide(dataConnectionsDirectoryKey, dataConnectionsDirectory)
 const inOntology = computed(() => ontologyRoutes.includes(String(route.name)))
 const inSolution = computed(() => solutionRoutes.includes(String(route.name)))
-const hasLeftRail = computed(() => inOntology.value || inSolution.value)
+const inEvaluation = computed(() => route.name === 'CognitiveEvaluationCenter')
+const inSceneStudio = computed(() => sceneStudioRoutes.includes(String(route.name)))
+const inDataConnections = computed(() => dataConnectionRoutes.includes(String(route.name)))
+const hasLeftRail = computed(() => inOntology.value || inSolution.value || inEvaluation.value || inSceneStudio.value || inDataConnections.value)
 // Only invalidate the local view. Identity and permissions are checked by the server.
 const auth = useAuthStore()
 const identityBoundView = computed(() => [
+  'CognitiveEvaluationCenter',
   'CognitiveSolutionDesigner', 'CognitiveBusinessBlueprints', 'CognitiveOntologyDesign', 'CognitiveSharedProperties', 'CognitiveOntologyInterfaces', 'CognitiveOntologyProperties', 'CognitiveGlossary', 'CognitiveGroups', 'CognitiveSceneViewPublished', 'CognitiveDeveloperConsole'
 ].includes(String(route.name)))
 const identityKey = computed(() => {
@@ -130,20 +152,28 @@ const viewKey = computed(() => {
   // Each graph URL has its own canvas, selection and outstanding requests.
   if (onGraph.value) return JSON.stringify([explorationScope.value, route.fullPath])
   if (inExploration.value) return explorationScope.value
-  if (route.name === 'CognitiveSceneViews') return JSON.stringify([identityKey.value, route.fullPath])
+  if (route.name === 'CognitiveSceneViews') {
+    return JSON.stringify([identityKey.value, route.query.entity || '', route.query.record || ''])
+  }
   return identityBoundView.value ? identityKey.value : undefined
 })
 // Keep searches in memory while visiting sibling definitions. Never carry them into another workspace.
 const resourceCounts = reactive<ResourceCounts>({})
 provide(resourceCountsKey, resourceCounts)
+const ontologyVersionBar = reactive(emptyOntologyVersionBar())
+provide(ontologyVersionBarKey, ontologyVersionBar)
 const catalogFilters = reactive(emptyCatalogFilters())
 provide(catalogFiltersKey, catalogFilters)
 watch([identityKey, inOntology, () => JSON.stringify(workspaceQuery(route.query))], () => {
-  resourceCounts.blueprints = resourceCounts.properties = resourceCounts.shared = resourceCounts.interfaces = resourceCounts.glossary = resourceCounts.groups = resourceCounts.logic = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
+  resourceCounts.versions = resourceCounts.blueprints = resourceCounts.properties = resourceCounts.shared = resourceCounts.interfaces = resourceCounts.glossary = resourceCounts.groups = resourceCounts.logic = resourceCounts.actions = resourceCounts.functions = resourceCounts.journeys = undefined
+  Object.assign(ontologyVersionBar, emptyOntologyVersionBar())
   Object.assign(catalogFilters, emptyCatalogFilters())
 })
 watch([identityKey, () => JSON.stringify(workspaceQuery(route.query))], () => {
   Object.assign(solutionDirectory, emptySolutionDirectory())
+  Object.assign(evaluationDirectory, emptyEvaluationDirectory())
+  Object.assign(sceneDirectory, emptySceneDirectory())
+  Object.assign(dataConnectionsDirectory, emptyDataConnectionsDirectory())
 })
 const isModeling = computed(() => ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveGroups', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail'].includes(String(route.name)))
 onMounted(() => {

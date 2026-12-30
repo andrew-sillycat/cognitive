@@ -85,7 +85,7 @@ func (s *Service) Published(ctx context.Context, scope Scope, base, id string, r
 				visible = append(visible, link.Fields...)
 			}
 			if entity.Key == view.Entity {
-				filtered.Relations = append(filtered.Relations, EntityRelationOption{link.Relation, link.Label, link.Direction, link.TargetEntity})
+				filtered.Relations = append(filtered.Relations, EntityRelationOption{Relation: link.Relation, Label: link.Label, Direction: link.Direction, TargetEntity: link.TargetEntity})
 			}
 		}
 		if len(visible) == 0 {

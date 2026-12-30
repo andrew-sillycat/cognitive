@@ -46,6 +46,17 @@
           </span>
         </section>
 
+        <label class="summary-note-field">
+          <span>版本发布说明（落入不可变历史快照库）</span>
+          <input
+            v-model.trim="releaseSummary"
+            aria-label="版本发布说明"
+            maxlength="200"
+            :disabled="!report.can_publish || publishing"
+            placeholder="记录本次模型演进重点，供后续版本对比与回滚查验"
+          />
+        </label>
+
         <section class="block" aria-label="发布门禁检查">
           <h3>发布门禁检查 <span>{{ report.gates.length }}</span></h3>
           <div class="gate-list">
@@ -64,7 +75,7 @@
           <h3>本次变更差异 <span>{{ report.diffs.length }}</span></h3>
           <div v-if="report.diffs.length" class="diff-list">
             <div v-for="item in report.diffs" :key="item.kind + ':' + item.key" class="diff-row">
-              <OntologyBadge :kind="item.key" :resource="item.kind === 'entity' ? 'object' : item.kind === 'graph_template' ? 'logic' : item.kind" :size="24" />
+              <OntologyBadge :kind="item.key" :resource="item.kind === 'entity' ? 'object' : item.kind === 'graph_template' ? 'logic' : item.kind === 'log_object_type' ? 'property' : item.kind" :size="24" />
               <div class="diff-copy">
                 <div class="diff-title">
                   <span class="diff-action" :class="item.action">{{ actionLabel(item.action) }}</span>
@@ -158,6 +169,7 @@ const submitError = ref('')
 const publishing = ref(false)
 const report = ref<PrecheckReport>()
 const targetVersion = ref('')
+const releaseSummary = ref('')
 const acknowledgedImpact = ref(false)
 
 const hasImpactedViews = computed(() =>
@@ -195,7 +207,7 @@ async function submit() {
   publishing.value = true
   submitError.value = ''
   try {
-    const published = await publishOntologyDraft(props.draft, targetVersion.value)
+    const published = await publishOntologyDraft(props.draft, targetVersion.value, releaseSummary.value || undefined)
     emit('published', published)
   } catch (reason) {
     submitError.value = reason instanceof DesignError
@@ -335,6 +347,24 @@ code {
   background: var(--panel, #fff);
   color: var(--ink, #18263b);
   font: 600 12.5px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.summary-note-field {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 580;
+  color: var(--ink, #18263b);
+}
+.summary-note-field input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line, #dee4eb);
+  border-radius: 6px;
+  background: var(--panel, #fff);
+  color: var(--ink, #18263b);
+  font: 12.5px/1.4 inherit;
 }
 .summary-pill {
   padding: 3px 9px;

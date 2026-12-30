@@ -1,10 +1,55 @@
 <template>
   <CompositeReview v-if="reviewing && CompositeReview" :draft="draft" :error="error" />
   <section v-else class="studio oma-page" aria-label="本体管理">
+    <!-- Read-Only Historical Release Time-Machine Banner -->
+    <div v-if="draft?.viewing_release" class="flat-banner release-time-banner" role="status">
+      <div class="release-banner-text">
+        <strong>
+          只读历史快照回看：快照 #{{ draft.viewing_release.seq }} · v{{ draft.viewing_release.semver }}
+          (<code>{{ draft.viewing_release.snapshot_digest.slice(0, 8) }}</code>)
+        </strong>
+        <span class="muted">
+          当前线上生效版本为 v{{ draft.active_version || draft.version }}；回看模式下所有编辑按钮已锁定。
+        </span>
+      </div>
+      <div class="row-actions">
+        <button v-if="!isVersioningCatalog" type="button" class="oma-btn sm" @click="goToVersioning">
+          对比与回滚 →
+        </button>
+        <button type="button" class="oma-btn sm primary" @click="switchReleaseView('')">
+          返回当前工作草稿
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- STATE 0: PALANTIR OMA GLOBAL VERSIONING, PROPOSALS & LOG OBJECTS        -->
+    <!-- ======================================================================= -->
+    <template v-if="isVersioningCatalog">
+      <div v-if="error" role="alert" class="flat-banner warn">{{ error }}</div>
+      <div v-if="loading && !draft" class="oma-empty" role="status">正在读取服务端本体版本与草稿契约…</div>
+      <OntologyVersioningWorkbench
+        v-else-if="draft"
+        mode="global"
+        :draft="draft"
+        :releases="releases"
+        :can-publish="canPublishLive"
+        :loading="loading"
+        @updated="onVersioningUpdated"
+        @published="onPublished"
+        @rolled-back="onRolledBack"
+        @switch-release="switchReleaseView"
+        @reset="editor = { action: 'reset' }"
+        @refresh="load()"
+        @open-entity="openEntityVersioning"
+        @open-relation="openDefinition('relation', $event)"
+      />
+    </template>
+
     <!-- ======================================================================= -->
     <!-- STATE 1: PALANTIR OMA FULL-WIDTH BORDERLESS CATALOG TABLE               -->
     <!-- ======================================================================= -->
-    <template v-if="!selected">
+    <template v-else-if="!selected">
       <header class="oma-topbar">
         <div class="oma-title-wrap">
           <h1>{{ kind === 'struct' ? '结构体' : nouns[kind] + '类型' }}</h1>
@@ -63,6 +108,9 @@
           >
             {{ reviewLinks.label }}
           </router-link>
+          <button v-if="draft" type="button" class="oma-btn" :disabled="loading" @click="goToVersioning">
+            v{{ draft.active_version || draft.version || '0.1.0' }} · 历史快照 ({{ releases.length || 1 }})
+          </button>
           <button v-if="draft?.can_write" type="button" class="oma-btn" :disabled="loading || downloading" @click="download">
             {{ downloading ? '导出中…' : '导出 YAML' }}
           </button>
@@ -328,6 +376,7 @@
                   <th v-if="entity.data_source">来源列</th>
                   <th>类型</th>
                   <th>约束</th>
+                  <th>历史留痕</th>
                   <th v-if="entityHasMaterials">来源材料</th>
                   <th v-if="draft.can_write" class="col-right">操作</th>
                 </tr>
@@ -370,6 +419,26 @@
                     <span v-else class="muted">可选</span>
                     <span v-if="p.key === entity.primary_display" class="oma-badge">标题</span>
                     <span v-if="propertyUsageSummary(p.key)" class="oma-badge" :title="propertyUsageSummary(p.key)!.title">{{ propertyUsageSummary(p.key)!.label }}</span>
+                  </td>
+                  <td>
+                    <span v-if="entity.primary_keys.includes(p.key)" class="muted">主键不可变</span>
+                    <button
+                      v-else-if="entityLogForProp(p.key)"
+                      type="button"
+                      class="oma-link-btn"
+                      @click="entityTab = 'versioning'"
+                    >
+                      已留痕 · {{ entityLogForProp(p.key)!.id }}
+                    </button>
+                    <button
+                      v-else-if="p.enum_values?.length"
+                      type="button"
+                      class="oma-link-btn"
+                      @click="entityTab = 'versioning'"
+                    >
+                      可配状态留痕 →
+                    </button>
+                    <span v-else class="muted" title="采信事实走 Fact 替代链；通用标量列留痕待实现">标量留痕待实现</span>
                   </td>
                   <td v-if="entityHasMaterials">
                     <div v-if="propMaterials(p.description).length" class="mat-chips">
@@ -519,6 +588,17 @@
         <div v-else-if="entityTab === 'usages'" class="oma-section-body" aria-label="下游消费血缘">
           <EntityUsagesPanel :entity="entity" />
         </div>
+
+        <!-- Entity Tab 5: 版本与历史留痕 -->
+        <OntologyVersioningWorkbench
+          v-else-if="entityTab === 'versioning'"
+          mode="entity"
+          :draft="draft"
+          :entity="entity"
+          :loading="loading"
+          @updated="onVersioningUpdated"
+          @published="onPublished"
+        />
       </template>
 
       <!-- ── STRUCT DETAIL TABS ── -->
@@ -605,6 +685,7 @@ import EntityInterfaceModal from '../components/EntityInterfaceModal.vue'
 import EntityUsagesPanel from '../components/EntityUsagesPanel.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
 import OntologyPublishModal from '../components/OntologyPublishModal.vue'
+import OntologyVersioningWorkbench from '../components/OntologyVersioningWorkbench.vue'
 import RelationDetails from '../components/RelationDetails.vue'
 import RelationWizard from '../components/RelationWizard.vue'
 import { useOntologyDetailNav } from '../composables/ontologyDetailNav'
@@ -618,10 +699,10 @@ import { useMessage } from 'naive-ui'
 import OntologyDesignEditor from '../components/OntologyDesignEditor.vue'
 import ObjectTypeWizard from '../components/ObjectTypeWizard.vue'
 import StructFieldSummary from '../components/StructFieldSummary.vue'
-import { catalogFiltersKey, definitionCategory, definitionCountsKey, emptyCatalogFilters, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
+import { catalogFiltersKey, definitionCategory, definitionCountsKey, emptyCatalogFilters, emptyOntologyVersionBar, ontologyVersionBarKey, resourceCountsKey, syncOntologyDraftCounts } from '../composables/ontologyNavigation'
 import { draftSelectionKey } from '../composables/draftSelection'
-import { DesignError, downloadOntologyDraft, getOntologyDraft, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
-  type DesignProperty, type EntityInterfaceBinding, type Kind, type OntologyDraft, type PublishOntologyResponse } from '../api/ontologyDesign.api'
+import { DesignError, downloadOntologyDraft, getOntologyDraft, listOntologyReleases, type Command, type Definition, type DesignEntity, type DesignRelation, type DesignStruct,
+  type DesignProperty, type EntityInterfaceBinding, type Kind, type OntologyDraft, type PublishOntologyResponse, type ReleaseSummary, type RollbackOntologyResponse } from '../api/ontologyDesign.api'
 
 type CatalogKind = 'entity' | 'relation' | 'struct'
 type Entry = DesignEntity | DesignRelation | DesignStruct
@@ -640,21 +721,50 @@ function reviewTarget(owner: string, property: DesignProperty) {
 const message = useMessage()
 const draftSelection = inject(draftSelectionKey)
 const draft = shallowRef<OntologyDraft>()
+const releases = shallowRef<ReleaseSummary[]>([])
+const canPublishLive = ref(false)
 const counts = inject(definitionCountsKey)
 const resourceCounts = inject(resourceCountsKey)
+const versionBar = inject(ontologyVersionBarKey, emptyOntologyVersionBar())
+const releaseQuery = computed(() => (typeof route.query.release === 'string' ? route.query.release.trim() : ''))
+
+function syncVersionBarState(doc?: OntologyDraft, relItems?: ReleaseSummary[], draftDirtyOverride?: boolean, draftRevOverride?: number) {
+  const list = relItems ?? releases.value
+  if (resourceCounts) {
+    resourceCounts.versions = list.length || (doc ? 1 : undefined)
+  }
+  if (!doc) return
+  versionBar.domain = doc.domain
+  versionBar.activeVersion = doc.active_version || doc.version
+  versionBar.activeBase = doc.active_base || doc.base
+  versionBar.draftDirty = draftDirtyOverride ?? (doc.viewing_release ? versionBar.draftDirty : doc.dirty)
+  versionBar.draftRevision = draftRevOverride ?? (doc.viewing_release ? versionBar.draftRevision : doc.revision)
+  versionBar.viewingDigest = doc.viewing_release?.snapshot_digest ?? ''
+  versionBar.viewingVersion = doc.viewing_release?.semver ?? ''
+  versionBar.releases = list.map(r => ({
+    seq: r.seq,
+    snapshot_digest: r.snapshot_digest,
+    semver: r.semver,
+    release_kind: r.release_kind,
+    active: r.active,
+  }))
+}
+
 watch(draft, doc => {
   if (!doc) {
     if (counts) counts.value = undefined
     return
   }
   syncOntologyDraftCounts(doc, counts, resourceCounts)
+  syncVersionBarState(doc)
 })
 const selected = shallowRef<Entry>()
 const expandedProperty = ref<string>()
-type EntityDetailTab = 'properties' | 'overview' | 'relations' | 'usages'
+type EntityDetailTab = 'properties' | 'overview' | 'relations' | 'usages' | 'versioning'
 type StructDetailTab = 'fields' | 'refs'
 const entityTab = ref<EntityDetailTab>('properties')
 const structTab = ref<StructDetailTab>('fields')
+const isVersioningCatalog = computed(() => !selected.value && route.query.category === 'versions')
 const kind = ref<CatalogKind>(definitionCategory(route.query))
 const filters = inject(catalogFiltersKey, () => reactive(emptyCatalogFilters()), true)
 const searchBox = ref<HTMLInputElement>()
@@ -713,8 +823,20 @@ const filteredEntityProps = computed(() => {
   )
 })
 const propertyColumnCount = computed(() =>
-  3 + Number(!!entity.value?.data_source) + Number(entityHasMaterials.value) + Number(!!draft.value?.can_write),
+  4 + Number(!!entity.value?.data_source) + Number(entityHasMaterials.value) + Number(!!draft.value?.can_write),
 )
+function entityLogForProp(propKey: string) {
+  const entKey = entity.value?.key
+  if (!entKey) return undefined
+  return draft.value?.log_object_types?.find(
+    l => l.source.namespace === 'domain' && l.source.object_type === entKey && l.source.property === propKey,
+  )
+}
+const entityLogCount = computed(() => {
+  const entKey = entity.value?.key
+  if (!entKey) return 0
+  return (draft.value?.log_object_types ?? []).filter(l => l.source.object_type === entKey).length
+})
 function propertyUsageSummary(propKey: string): { label: string; title: string } | undefined {
   const usages = entity.value?.usages
   if (!usages?.length) return undefined
@@ -765,6 +887,7 @@ const changes = computed(() => {
     ...(d.interfaces ?? []).filter(i => i.changed).map(i => '接口 · ' + i.label),
     ...(d.actions ?? []).filter(a => a.changed).map(a => '行动 · ' + a.label),
     ...(d.journeys ?? []).filter(j => j.changed).map(j => '旅程 · ' + j.label),
+    ...(d.log_object_types ?? []).filter(l => !(d.published_log_ids ?? []).includes(l.id)).map(l => '日志留痕 · ' + l.id),
     ...(d.changed_templates ?? []).map(k => '分析模板 · ' + (d.graph_templates?.find(t => t.id === k)?.label || k)),
     ...(d.removed_structs ?? []).map(k => '已删除结构体 · ' + k),
     ...(d.removed_interfaces ?? []).map(k => '已删除接口 · ' + k),
@@ -852,6 +975,7 @@ const activeDetailHeading = computed(() => {
       case 'overview': return '概览与数据源'
       case 'relations': return '关系与实现接口'
       case 'usages': return '下游消费血缘'
+      case 'versioning': return '版本与历史留痕'
     }
   }
   if (struct.value) {
@@ -876,6 +1000,7 @@ useOntologyDetailNav(() => {
         { id: 'properties', label: '属性定义', count: e.properties.length, icon: 'M3 5h18v14H3zM3 10h18M9 10v9' },
         { id: 'overview', label: '概览与数据源', icon: 'M4 6h16M4 12h16M4 18h10' },
         { id: 'relations', label: '关系与实现接口', count: connected.value.length + (e.implements?.length || 0), icon: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' },
+        { id: 'versioning', label: '版本与历史留痕', count: entityLogCount.value, icon: 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12-12a9 9 0 0 1-9 9' },
         { id: 'usages', label: '下游消费血缘', count: e.usages?.length || 0, icon: 'M22 12h-4l-3 9L9 3l-3 9H2' },
       ],
       activeTab: entityTab.value,
@@ -1020,7 +1145,14 @@ watch(() => route.query, (query, previous) => {
   const { which, id } = routeSelection()
   const request = query.add || query.edit || query.property || query.manageInterfaces
   const currentId = ambiguousRelation.value ? undefined : selected.value?.key
-  if (!(import.meta.env.DEV && previous.review) && !request && query.modelBase === draft.value.base && which === kind.value && id === currentId) return
+  const sameVersioning = (query.category === 'versions') === (previous.category === 'versions')
+  const prevRel = typeof previous.release === 'string' ? previous.release.trim() : ''
+  const nextRel = typeof query.release === 'string' ? query.release.trim() : ''
+  if (prevRel !== nextRel) {
+    void load(false)
+    return
+  }
+  if (!(import.meta.env.DEV && previous.review) && !request && sameVersioning && (!query.modelBase || query.modelBase === draft.value.base) && which === kind.value && id === currentId) return
   editor.value = null
   showRouteSelection(true)
 })
@@ -1030,7 +1162,13 @@ watch(() => route.query, (query, previous) => {
 function showRouteSelection(openRequested: boolean) {
   const { add, edit, property, manageInterfaces, modelBase } = route.query
   const { which, id } = routeSelection()
-  if (modelBase && modelBase !== draft.value?.base) {
+  if (route.query.category === 'versions' && !id) {
+    selected.value = undefined
+    selectionNotice.value = ''
+    if (draftSelection) draftSelection.value = undefined
+    return
+  }
+  if (!releaseQuery.value && modelBase && modelBase !== draft.value?.base) {
     setSelection(which, undefined, '生效本体已切换，请在当前目录中重新选择定义。')
     return
   }
@@ -1142,14 +1280,78 @@ function onSaved(next: OntologyDraft, change: Command) {
   message.success((reset ? '共享草稿已重置' : '共享草稿已保存') + ' · 修订 ' + next.revision)
 }
 
+function goToVersioning() {
+  void router.push({
+    name: 'CognitiveOntologyDesign',
+    query: {
+      ...workspaceQuery(route.query),
+      category: 'versions',
+      ...(releaseQuery.value ? { release: releaseQuery.value } : draft.value?.base ? { modelBase: draft.value.base } : {}),
+    },
+  })
+}
+
+function switchReleaseView(digest: string) {
+  const nextQuery: Record<string, string | undefined> = {
+    ...workspaceQuery(route.query),
+    category: typeof route.query.category === 'string' ? route.query.category : kind.value,
+    release: digest || undefined,
+  }
+  void router.push({ name: 'CognitiveOntologyDesign', query: nextQuery })
+}
+
+async function refreshReleasesMeta() {
+  try {
+    const relRes = await listOntologyReleases()
+    releases.value = relRes.items
+    canPublishLive.value = relRes.can_publish
+    syncVersionBarState(draft.value, relRes.items, relRes.draft_dirty, relRes.draft_revision)
+  } catch {
+    // Keep existing snapshot fallback if older backend
+  }
+}
+
+async function openEntityVersioning(entityKey: string) {
+  openDefinition('entity', entityKey)
+  await nextTick()
+  entityTab.value = 'versioning'
+}
+
+function onVersioningUpdated(next: OntologyDraft, summary: string) {
+  draft.value = next
+  syncVersionBarState(next)
+  if (selected.value) select(kind.value, selected.value.key)
+  message.success(summary)
+}
+
 function onPublished(next: PublishOntologyResponse) {
   publishingDraft.value = false
   showChanges.value = false
   filters.base = next.base
   draft.value = next
-  select(kind.value, selected.value?.key)
+  void refreshReleasesMeta()
+  if (route.query.category === 'versions') {
+    void router.replace({
+      name: 'CognitiveOntologyDesign',
+      query: { ...workspaceQuery(route.query), category: 'versions', modelBase: next.base },
+    })
+  } else {
+    select(kind.value, selected.value?.key)
+  }
   const viewNote = next.migrated_views ? `（已延续 ${next.migrated_views} 张兼容视图）` : ''
-  message.success(`生效本体已更新至 ${next.version} · 基线 ${next.base.slice(0, 8)}${viewNote}`)
+  message.success(`已发布并落库本体快照 v${next.version} · 基线 ${next.base.slice(0, 8)}${viewNote}`)
+}
+
+function onRolledBack(next: RollbackOntologyResponse) {
+  showChanges.value = false
+  filters.base = next.base
+  draft.value = next
+  void refreshReleasesMeta()
+  void router.replace({
+    name: 'CognitiveOntologyDesign',
+    query: { ...workspaceQuery(route.query), category: 'versions', modelBase: next.base },
+  })
+  message.success(`已安全向前回滚并发布快照 v${next.version}（恢复自 v${next.release.rollback_target}）`)
 }
 
 async function load(openRequested = false) {
@@ -1163,10 +1365,20 @@ async function load(openRequested = false) {
   lastRow = undefined
   if (draftSelection) draftSelection.value = undefined
   try {
-    const doc = await getOntologyDraft()
+    const [doc, relRes] = await Promise.all([
+      getOntologyDraft(releaseQuery.value || undefined),
+      listOntologyReleases().catch(() => null),
+    ])
     if (!active || route.name !== 'CognitiveOntologyDesign') return
+    if (relRes) {
+      releases.value = relRes.items
+      canPublishLive.value = relRes.can_publish
+    }
     if (filters.base !== doc.base) Object.assign(filters, emptyCatalogFilters(doc.base))
     draft.value = doc
+    if (relRes) {
+      syncVersionBarState(doc, relRes.items, relRes.draft_dirty, relRes.draft_revision)
+    }
     if (!reviewing.value) showRouteSelection(openRequested)
   } catch (reason) {
     error.value = reason instanceof DesignError && reason.status === 404
@@ -1200,6 +1412,25 @@ onMounted(() => load(true))
   font-size: 12.5px;
 }
 .flat-banner.warn { color: #b91c1c; background: rgba(254, 242, 242, 0.7); }
+.release-time-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+}
+html[data-theme="dark"] .release-time-banner {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+.release-banner-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
 .changes-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .changes-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .review-strip { display: grid; gap: 8px; }
@@ -1574,11 +1805,12 @@ button.item:focus-visible { box-shadow: inset 3px 0 var(--blue); }
   background: var(--panel);
 }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
-th, td { padding: 9.5px 12px; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
+th, td { padding: 9.5px 9px; vertical-align: middle; border-top: 1px solid var(--line); white-space: nowrap; }
 .entity-table-wrap thead tr th { border-top: 0; }
 th { font-weight: 600; background: var(--paper-2); color: var(--muted); font-size: 11.5px; padding-block: 8px; }
-th:first-child,td:first-child { padding-left: 18px; }
-td:first-child { white-space: normal; min-width: 110px; overflow-wrap: anywhere; }
+th:first-child,td:first-child { padding-left: 16px; }
+td:first-child { white-space: normal; min-width: 164px; overflow-wrap: break-word; }
+.oma-name-stack code { white-space: nowrap; overflow-wrap: normal; }
 td:first-child code.pk-code { color: var(--blue); font-weight: 620; }
 td p { font-size: 12px; color: var(--muted); margin-top: 3px; }
 th:last-child,td:last-child { text-align: right; padding-right: 18px; }

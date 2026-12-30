@@ -45,6 +45,7 @@ type EntityRelationOption struct {
 	Label        string `json:"label"`
 	Direction    string `json:"direction"`
 	TargetEntity string `json:"target_entity"`
+	TargetLabel  string `json:"target_label,omitempty"`
 }
 type CheckOption struct {
 	Kind    string   `json:"kind"`
@@ -52,15 +53,19 @@ type CheckOption struct {
 	Label   string   `json:"label"`
 	Inputs  []string `json:"inputs"`
 	Version string   `json:"version,omitempty"`
-	Host    string   `json:"-"`
-	Joined  []string `json:"-"`
-	Formula string   `json:"-"`
+	Host    string   `json:"host_entity,omitempty"`
+	Joined  []string `json:"joined_relations,omitempty"`
+	Formula string   `json:"formula,omitempty"`
 }
 type ActionOption struct {
 	ID               string      `json:"id"`
 	Name             string      `json:"name"`
+	Description      string      `json:"description,omitempty"`
 	Parameters       []Parameter `json:"parameters"`
 	RequiresApproval bool        `json:"requires_approval"`
+	GateRefs         []string    `json:"gate_refs,omitempty"`
+	RequiredFields   []string    `json:"required_fields,omitempty"`
+	TouchedFields    []string    `json:"touched_fields,omitempty"`
 }
 type Parameter struct {
 	Name     string `json:"name"`
@@ -80,10 +85,12 @@ func (entity *Entity) options(model *schema.OntologyModel) {
 				}
 				label := cmp.Or(relation.Alias, relation.Type)
 				if from == entity.Key {
-					entity.Relations = append(entity.Relations, EntityRelationOption{relation.Type, label, "forward", to})
+					targetLabel := cmp.Or(model.EntityTypes[to].Alias, to)
+					entity.Relations = append(entity.Relations, EntityRelationOption{Relation: relation.Type, Label: label, Direction: "forward", TargetEntity: to, TargetLabel: targetLabel})
 				}
 				if to == entity.Key {
-					entity.Relations = append(entity.Relations, EntityRelationOption{relation.Type, label, "inverse", from})
+					sourceLabel := cmp.Or(model.EntityTypes[from].Alias, from)
+					entity.Relations = append(entity.Relations, EntityRelationOption{Relation: relation.Type, Label: label, Direction: "inverse", TargetEntity: from, TargetLabel: sourceLabel})
 				}
 			}
 		}
@@ -92,9 +99,52 @@ func (entity *Entity) options(model *schema.OntologyModel) {
 		if action.TargetEntity != entity.Key {
 			continue
 		}
-		option := ActionOption{ID: action.ID, Name: cmp.Or(action.Alias, action.Name, action.ID), Parameters: []Parameter{}, RequiresApproval: action.Governance.RequiresApproval || model.Governance != nil && model.Governance.RiskTier == schema.RiskTierHighRiskDecision}
+		option := ActionOption{
+			ID:               action.ID,
+			Name:             cmp.Or(action.Alias, action.Name, action.ID),
+			Description:      strings.TrimSpace(action.Description),
+			Parameters:       []Parameter{},
+			RequiresApproval: action.Governance.RequiresApproval || model.Governance != nil && model.Governance.RiskTier == schema.RiskTierHighRiskDecision,
+		}
 		for _, param := range action.Parameters {
 			option.Parameters = append(option.Parameters, Parameter{param.Name, param.Type, param.Required})
+		}
+		addUniq := func(dst *[]string, v string) {
+			v = strings.TrimSpace(v)
+			if v != "" && !slices.Contains(*dst, v) {
+				*dst = append(*dst, v)
+			}
+		}
+		for _, ref := range action.AppliedLogics {
+			addUniq(&option.GateRefs, ref.LogicID)
+		}
+		for _, rule := range model.Logic {
+			if slices.Contains(rule.Governs, action.ID) {
+				addUniq(&option.GateRefs, rule.ID)
+			}
+		}
+		for _, pre := range action.Preconditions {
+			if parts := conditionPattern.FindStringSubmatch(strings.TrimSpace(pre)); parts != nil {
+				token := parts[2]
+				isRule := strings.HasPrefix(token, "RULE_") || slices.ContainsFunc(model.Logic, func(r schema.LogicDef) bool { return r.ID == token })
+				if isRule {
+					addUniq(&option.GateRefs, token)
+				} else if entity.field(token).Path != "" {
+					addUniq(&option.RequiredFields, token)
+				}
+			}
+		}
+		for _, eff := range action.Effects {
+			if path, ok := strings.CutPrefix(eff.Target, entity.Key+"."); ok && path != "" && !strings.Contains(path, ".") {
+				addUniq(&option.RequiredFields, path)
+				addUniq(&option.TouchedFields, path)
+			}
+		}
+		for _, tr := range action.StateTransitions {
+			if tr.ObjectType == entity.Key && tr.Property != "" {
+				addUniq(&option.RequiredFields, tr.Property)
+				addUniq(&option.TouchedFields, tr.Property)
+			}
 		}
 		entity.AvailableActions = append(entity.AvailableActions, option)
 	}

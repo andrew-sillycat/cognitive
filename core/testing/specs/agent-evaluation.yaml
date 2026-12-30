@@ -90,3 +90,69 @@ specs:
     invariants: [INV-01, INV-11]
     gap_reason: "尚未统一跨入口实验编号、依赖摘要和发布端重验。"
     remediation_target: "P1 验证双入口和步骤定位；P2 覆盖页面、接口、自动部署的依赖换版和历史追溯。"
+
+  - id: AC-EVALUATION-DEVELOPMENT-COMPARISON
+    requirement: "AI.15 AE10 确定性函数开发试算"
+    acceptance_criteria: "同一输入集正反对照能逐例检出修复和退化；缺答或执行错误不从分母消失；拒绝重复样本、异构契约和外部调用，不修改已保存定义。"
+    category: contract
+    status: enforced
+    principles: [T02, T04, T05]
+    invariants: [INV-02, INV-09]
+    positive_tests:
+      - go:aip/eval/decision:TestRevenueComparison
+      - go:aip/eval/decision:TestExpressionNumericInputs
+    negative_tests:
+      - go:aip/eval/decision:TestRejectNonComparable
+      - go:aip/eval/decision:TestIncompleteComparison
+      - go:aip/eval/decision:TestExperimentDoesNotEditPublishedVersion
+
+  - id: AC-EVALUATION-DEVELOPMENT-ISOLATION
+    requirement: "AI.15 AE11 工作区函数引用与试算隔离"
+    acceptance_criteria: "服务端只读取当前命名空间的指定版本；拒绝撤权、错工作区、跨租户、过期修订和自带函数实现；不写入函数运行记录。"
+    category: integration
+    status: enforced
+    principles: [T02, T09, T11]
+    invariants: [INV-04, INV-06]
+    positive_tests:
+      - go:platform/transport:TestEvaluationTrialIsolation
+    negative_tests:
+      - go:platform/transport:TestEvaluationTrialIsolation
+
+  - id: AC-EVALUATION-DATASET-LIFECYCLE
+    requirement: "AI.15 AE12 评测数据集与来源管理"
+    acceptance_criteria: "新库为空，来源与字段模板分开保留。可保存、检索旧版、归档和恢复。拒绝无写权限、错误模板、缺少字段、空样本、同版覆盖和跨租户或工作区读取。"
+    category: integration
+    status: enforced
+    principles: [T02, T09, T11]
+    invariants: [INV-04, INV-06]
+    positive_tests:
+      - go:platform/transport:TestEvaluationDatasetLifecycle
+      - go:platform/transport:TestEvaluationDatasetTemplate
+    negative_tests:
+      - go:platform/transport:TestEvaluationDatasetLifecycle
+      - go:platform/transport:TestEvaluationDatasetTemplate
+
+  - id: AC-EVALUATION-PLAN-RUNS
+    requirement: "AI.15 AE13 评测创建与独立运行记录"
+    acceptance_criteria: "保存评测不自动运行；每次主动运行按绑定的数据集修订执行并保存独立报告。拒绝无权限、跨租户、过期或归档评测的执行，历史报告可按权限回看。"
+    category: integration
+    status: enforced
+    principles: [T02, T05, T09]
+    invariants: [INV-04, INV-06]
+    positive_tests:
+      - go:platform/transport:TestEvaluationPlanRunsPinnedDataset
+    negative_tests:
+      - go:platform/transport:TestEvaluationPlanRunsPinnedDataset
+
+
+  - id: AC-EVALUATION-GOVERNANCE-REDLINE-GATE
+    requirement: "AI.15 AE14 套件布尔红线否决、独立函数复算防自评、复核沉淀回归集与未实现能力零模拟拦截"
+    acceptance_criteria: "拒绝样本派生自环、未实现的封存盲测分层或未实现评测器绑定，以及引用被测函数自身循环自评；布尔红线端口违规一票否决；独立工作区纯计算函数交叉复算不一致判失败；失败归因可原子追加为新修订回归集。"
+    category: integration
+    status: enforced
+    principles: [T02, T04, T05, T09]
+    invariants: [INV-04, INV-06, INV-11]
+    positive_tests:
+      - go:platform/transport:TestEvaluationGovernanceRedlineAntiSelfGradeAndGates
+    negative_tests:
+      - go:platform/transport:TestEvaluationGovernanceRedlineAntiSelfGradeAndGates

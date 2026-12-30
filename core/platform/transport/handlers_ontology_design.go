@@ -23,6 +23,9 @@ func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+designRoot+"/blueprints/{key}/pack", s.ontologyDesignHandler("blueprint", "export-solution-pack"))
 	mux.HandleFunc("GET "+designRoot+"/solution-designer/references", s.ontologyDesignHandler("blueprint", "list-solution-references"))
 	mux.HandleFunc("GET "+designRoot, s.ontologyDesignHandler("", "read"))
+	mux.HandleFunc("GET "+designRoot+"/releases", s.ontologyDesignHandler("", "list-releases"))
+	mux.HandleFunc("GET "+designRoot+"/releases/diff", s.ontologyDesignHandler("", "diff-releases"))
+	mux.HandleFunc("POST "+designRoot+"/releases/rollback", s.ontologyDesignHandler("", "rollback-release"))
 	mux.HandleFunc("GET "+designRoot+"/precheck", s.ontologyDesignHandler("", "precheck"))
 	mux.HandleFunc("POST "+designRoot+"/publish", s.ontologyDesignHandler("", "publish"))
 	mux.HandleFunc("GET "+designRoot+"/export", s.ontologyDesignHandler("", "export"))
@@ -37,6 +40,7 @@ func (s *server) registerOntologyDesign(mux *http.ServeMux) {
 		"/graph-templates":             "graph_template",
 		"/journeys":                    "journey",
 		"/blueprints":                  "blueprint",
+		"/log-object-types":            "log_object_type",
 		"/relations":                   "relation",
 		"/structs":                     "struct",
 	} {
@@ -107,12 +111,13 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 		}
 		canWrite := hasFactoryPermission(r, "factory:write")
 		canPublish := canWrite && hasOntologyPublishPermission(r) && service.CanPublish()
-		isReadOnlyAction := action == "read" || action == "precheck" || action == "extract-blueprint" ||
+		isReadOnlyAction := action == "read" || action == "precheck" || action == "list-releases" ||
+			action == "diff-releases" || action == "extract-blueprint" ||
 			action == "diagnose-blueprint" || action == "critique-solution" || action == "export-solution-pack" ||
 			action == "list-solution-references"
 		if !hasFactoryPermission(r, "factory:read") ||
 			(!isReadOnlyAction && !canWrite) ||
-			(action == "publish" && !hasOntologyPublishPermission(r)) {
+			((action == "publish" || action == "rollback-release") && !hasOntologyPublishPermission(r)) {
 			fail(http.StatusForbidden, "当前账号无权执行该本体操作。")
 			return
 		}
@@ -242,8 +247,9 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 				Base     string `json:"base"`
 				Revision *int   `json:"revision"`
 				Version  string `json:"version"`
+				Summary  string `json:"summary"`
 			}
-			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
+			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
 			decoder.DisallowUnknownFields()
 			if decoder.Decode(&body) != nil || decoder.Decode(new(any)) != io.EOF || body.Base == "" || body.Revision == nil || *body.Revision < 0 {
 				fail(http.StatusBadRequest, "请提供有效的草稿基线和修订号。")
@@ -253,6 +259,7 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 				Base:     body.Base,
 				Revision: *body.Revision,
 				Version:  body.Version,
+				Summary:  body.Summary,
 			})
 			if pubErr == nil {
 				writeJSONStatus(w, http.StatusOK, publishResponse{
@@ -283,7 +290,85 @@ func (s *server) ontologyDesignHandler(kind, action string) http.HandlerFunc {
 				_, _ = w.Write(data)
 				return
 			}
+		case "list-releases":
+			list, listErr := service.ListReleases(ctx, tenant)
+			if listErr == nil {
+				writeJSONStatus(w, http.StatusOK, struct {
+					*ontologydesign.ReleaseListResponse
+					CanWrite   bool `json:"can_write"`
+					CanPublish bool `json:"can_publish"`
+				}{list, canWrite, canPublish})
+				return
+			}
+			err = listErr
+		case "diff-releases":
+			diff, diffErr := service.DiffReleases(ctx, tenant, r.URL.Query().Get("from"), r.URL.Query().Get("to"))
+			if diffErr == nil {
+				writeJSONStatus(w, http.StatusOK, diff)
+				return
+			}
+			err = diffErr
+		case "rollback-release":
+			if t, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); t != "application/json" {
+				fail(http.StatusUnsupportedMediaType, "请以 JSON 格式提交回滚请求。")
+				return
+			}
+			var req ontologydesign.RollbackRequest
+			decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(&req) != nil || decoder.Decode(new(any)) != io.EOF {
+				fail(http.StatusBadRequest, "请提供有效的目标快照摘要与当前基线。")
+				return
+			}
+			if req.DryRun {
+				preview, prevErr := service.PreviewRollback(ctx, tenant, org, req.CurrentBase, req.TargetDigest)
+				if prevErr == nil {
+					if preview.Precheck != nil {
+						preview.Precheck.Ready = preview.Precheck.Dirty && preview.Precheck.BlockingCount == 0 && canPublish
+					}
+					writeJSONStatus(w, http.StatusOK, struct {
+						*ontologydesign.RollbackPreview
+						CanPublish bool `json:"can_publish"`
+					}{preview, canPublish})
+					return
+				}
+				err = prevErr
+				break
+			}
+			rbOut, rbErr := service.Rollback(ctx, tenant, org, actor, req)
+			if rbErr == nil {
+				writeJSONStatus(w, http.StatusOK, struct {
+					*ontologydesign.Document
+					CanWrite          bool                          `json:"can_write"`
+					CanPublish        bool                          `json:"can_publish"`
+					PreviousBase      string                        `json:"previous_base"`
+					PreviousVersion   string                        `json:"previous_version"`
+					MigratedViews     int                           `json:"migrated_views"`
+					Release           ontologydesign.ReleaseSummary `json:"release"`
+					PreservedLogTypes []string                      `json:"preserved_log_types,omitempty"`
+				}{
+					Document:          rbOut.Document,
+					CanWrite:          canWrite,
+					CanPublish:        canPublish,
+					PreviousBase:      rbOut.PreviousBase,
+					PreviousVersion:   rbOut.PreviousVersion,
+					MigratedViews:     rbOut.MigratedViews,
+					Release:           rbOut.Release,
+					PreservedLogTypes: rbOut.PreservedLogTypes,
+				})
+				return
+			}
+			err = rbErr
 		case "read":
+			if relDigest := strings.TrimSpace(r.URL.Query().Get("release")); relDigest != "" {
+				relDoc, relErr := service.ReadRelease(ctx, tenant, org, relDigest)
+				if relErr == nil {
+					writeJSONStatus(w, http.StatusOK, designResponse{relDoc, false, false})
+					return
+				}
+				err = relErr
+				break
+			}
 			doc, err = service.ReadForScope(ctx, tenant, org)
 		default:
 			if mediaType, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type")); mediaType != "application/json" {

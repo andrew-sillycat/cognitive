@@ -71,6 +71,7 @@ type PrecheckReport struct {
 type PublishRequest struct {
 	Base     string `json:"base"`
 	Revision int    `json:"revision"`
+	Summary  string `json:"summary,omitempty"`
 	Version  string `json:"version,omitempty"`
 }
 
@@ -611,7 +612,7 @@ func (s *Service) precheckDraft(ctx context.Context, tenant, org string, d *draf
 	report := &PrecheckReport{
 		Domain:           d.model.Domain,
 		CurrentVersion:   d.published.Version,
-		SuggestedVersion: bumpPatchVersion(d.published.Version),
+		SuggestedVersion: s.nextAvailableSemver(ctx, tenant, d.published.Domain, d.published.Version),
 		Base:             d.base,
 		Revision:         d.revision,
 		Dirty:            doc.Dirty,
@@ -939,11 +940,19 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 		return nil, invalid("发布预检未通过，请先修正阻断项")
 	}
 
+	if err := s.ensureBootstrapSnapshot(ctx, tenant, d.published, d.base); err != nil {
+		return nil, err
+	}
 	nextVersion := strings.TrimSpace(req.Version)
 	if nextVersion == "" {
 		nextVersion = report.SuggestedVersion
 	} else if !validVersionPattern.MatchString(nextVersion) {
 		return nil, invalid("版本号格式无效，请使用字母、数字、点或连字符（不超过 64 个字符）")
+	}
+	if used, err := s.semverExists(ctx, tenant, d.published.Domain, nextVersion); err != nil {
+		return nil, err
+	} else if used {
+		return nil, invalid("版本号 %s 已存在于历史发布快照中，请使用新的递增版本号", nextVersion)
 	}
 
 	candidate := schema.CloneOntologyModel(d.model)
@@ -1016,6 +1025,9 @@ func (s *Service) Publish(ctx context.Context, tenant, org, user string, req Pub
 	if err := pub.Activate(ctx, candidate); err != nil {
 		compensateViews()
 		return nil, invalid("日志契约未生效，保留旧模型：%v", err)
+	}
+	if _, err := s.recordReleaseSnapshot(ctx, tenant, user, prevBase, "publish", "", strings.TrimSpace(req.Summary), candidate); err != nil {
+		return nil, err
 	}
 
 	nextDoc, err := s.ReadForScope(ctx, tenant, org)

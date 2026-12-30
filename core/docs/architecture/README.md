@@ -18,7 +18,7 @@ last_updated: 2026-12-29
 | 定义业务目标（Goal）、完成条件、技能（Skill）、可读范围和停止条件 | **Agent Runtime**：Harness 在授权范围内根据证据选择工具和下一步，缺证时暂停相关判断，返回建议和依据 |
 | 定义规则、函数和 [AIP Logic](technical/aip-logic.md) 的步骤、分支与测试样例 | **Logic Runtime**：AIP Logic 引擎按已发布版本执行。应用可直接调用，Harness 也可通过获准工具调用 |
 
-**横向验收：[评测中心（Evaluation Center）](平台/交付/04-评测与发布门禁.md)（`AI.15`，待评审）。** 独立一级入口和各设计工作台共用评测服务，检验函数与规则、AIP Logic 步骤、技能与智能体、应用与 Journey。Logic Studio 保留单步调试和单元测试。正式实验隔离运行，独立复核后签发准入凭据，有权发布人另行批准。运行中的业务不依赖评测中心在线。
+**横向验收：[评测中心（Evaluation Center）](平台/交付/04-评测与发布门禁.md)（`AI.15`，部分实现）。** 可从一级入口和函数目录创建开发评测，管理版本化数据集，对照纯计算函数与 AIP Logic，回看独立运行报告。Logic Studio 保留单步调试和单元测试。规则、技能与智能体、应用与 Journey 的正式实验、独立复核和发布准入仍在设计中。运行中的业务不依赖评测中心在线。
 
 **固定编排不保证每个结果都确定。** 同版纯计算在相同输入下应能复算；若步骤包含模型抽取，输出仍是待核实的候选。办公室智能分拨同理：按有效职责清单筛选部门可直接执行；职责交叉时可委托探索，正式分拨仍需授权。
 
@@ -69,7 +69,7 @@ last_updated: 2026-12-29
 | 场景视图 | [办事流程](../ux/spec/2026-12-16-scene-views/prd.md)、[已发布记录核对](../../aip/copilot/README.md)、[尽调案卷办理历史](05-本体/16-日志对象类型.md#尽调案卷办理历史) | 单案留痕与查询后端已实现，页面和助手待接入。不启用流程探索 |
 | 资源目录 | [数据接入](01-数据接入/00-数据接入总览.md)、[目录说明](../../foundry/catalog/README.md) | 待区分资源查找、接入诊断与连接变更 |
 | AI 编排 | [AIP Logic 技术架构](technical/aip-logic.md)、[Harness 底座与 Skill 统一管理和发布](09-方案运行时/09-Harness底座与Skill统一管理和发布.md)、[业务能力运行时](09-方案运行时/01-业务能力运行时.md)、[编排入口](../../web/src/fde/views/AiOrchestrationView.vue) | 已接入 [AIP Logic 多块执行](../../aip/function/aip_logic.go)与 [Harness 委托包编译](../../aip/dshcompiler/compiler.go)。跨环境技能发布与回退另见台账 `AI.08` |
-| 评测中心（提议） | [评测与发布门禁](平台/交付/04-评测与发布门禁.md)、[评测运行器](../../aip/eval/runner.go) | 已有函数回归、工程用例与命令行；跨入口的实验、独立裁决和版本准入待评审。尽调 18 项指标只适用于该试点 |
+| 评测中心 | [评测与发布门禁](平台/交付/04-评测与发布门禁.md)、[开发评测](../../aip/eval/decision/plans.go) | 已有数据集、评测与运行记录管理、逐例版本对照、函数回归与工程命令行；正式实验、独立裁决和版本准入待评审。尽调 18 项指标只适用于该试点 |
 | 开发者控制台 | [控制台](../../web/src/fde/views/DeveloperConsoleView.vue)、[OSDK 范围](../../foundry/osdk/scope.go) | 待对照文档查询、调用示例和应用授权 |
 | 系统设置 | [设置入口](../../web/src/fde/views/FactorySettingsView.vue)、[模型与助手工程计划](../engineering/2026-12-12-llm-capability-and-kernel-plan.md) | 待明确哪些配置只允许人工修改，哪些状态可只读诊断 |
 

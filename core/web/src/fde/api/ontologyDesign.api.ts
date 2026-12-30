@@ -10,10 +10,56 @@ export interface Definition {
 
 export interface DesignProperty extends Definition {
   type: string
+  enum_values?: string[]
   source_column?: string
   struct_ref?: string
   term_ref?: string
   required: boolean
+}
+
+export interface LogSource {
+  namespace: string
+  object_type: string
+  property: string
+}
+
+export interface LogCapture {
+  initial: boolean
+  on_change: boolean
+}
+
+export interface LogTransition {
+  from: string
+  to: string
+}
+
+export interface LogSemantics {
+  terminal_values?: string[]
+  rework_transitions?: LogTransition[]
+}
+
+export interface LogObjectTypeDef {
+  id: string
+  version: string
+  kind: 'state_transition' | string
+  source: LogSource
+  capture: LogCapture
+  read_policy: string
+  retention_class?: string
+  semantics?: LogSemantics
+}
+
+export interface HostStateDef {
+  enum: string[]
+  initial: boolean
+  on_change: boolean
+  acceptance?: { accepted: string; superseded: string }
+}
+
+export interface HostObjectTypeDef {
+  namespace: string
+  object_type: string
+  properties: Record<string, HostStateDef>
 }
 
 export type StructField = Omit<DesignProperty, 'label' | 'source_column'>
@@ -633,7 +679,61 @@ export interface DesignRelation extends Definition, RelationOptions {
   readonly: boolean
 }
 
+export interface ReleaseSummary {
+  seq: number
+  snapshot_digest: string
+  domain: string
+  semver: string
+  parent_digest?: string
+  release_kind: 'bootstrap' | 'publish' | 'rollback' | string
+  rollback_target?: string
+  summary?: string
+  entity_count: number
+  relation_count: number
+  action_count: number
+  log_count: number
+  published_by: string
+  published_at: string
+  active: boolean
+}
+
+export interface ReleaseListResponse {
+  domain: string
+  current_base: string
+  current_version: string
+  draft_dirty: boolean
+  draft_revision: number
+  can_write: boolean
+  can_publish: boolean
+  items: ReleaseSummary[]
+}
+
+export interface ReleaseDiffReport {
+  domain: string
+  from_ref: string
+  from_label: string
+  to_ref: string
+  to_label: string
+  added_count: number
+  modified_count: number
+  deleted_count: number
+  diffs: DraftDiffItem[]
+}
+
+export interface RollbackPreview {
+  target_release: ReleaseSummary
+  preserved_log_types?: string[]
+  precheck: PrecheckReport
+  can_publish: boolean
+}
+
 export interface OntologyDraft {
+  viewing_release?: ReleaseSummary
+  active_base?: string
+  active_version?: string
+  log_object_types?: LogObjectTypeDef[]
+  published_log_ids?: string[]
+  host_object_types?: HostObjectTypeDef[]
   graph_templates?: GraphReasoningPreset[]
   changed_templates?: string[]
   added_templates?: string[]
@@ -758,8 +858,74 @@ async function readDraft(path = '', init?: RequestInit): Promise<OntologyDraft> 
   return doc
 }
 
-export function getOntologyDraft() {
-  return readDraft()
+export function getOntologyDraft(releaseDigest?: string) {
+  const qs = releaseDigest ? '?' + new URLSearchParams({ release: releaseDigest }) : ''
+  return readDraft(qs)
+}
+
+export async function listOntologyReleases(): Promise<ReleaseListResponse> {
+  const reply = await request('/releases')
+  return reply.json()
+}
+
+export async function diffOntologyReleases(fromRef: string, toRef: string): Promise<ReleaseDiffReport> {
+  const reply = await request('/releases/diff?' + new URLSearchParams({ from: fromRef, to: toRef }))
+  return reply.json()
+}
+
+export async function previewOntologyRollback(currentBase: string, targetDigest: string): Promise<RollbackPreview> {
+  const reply = await request('/releases/rollback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ current_base: currentBase, target_digest: targetDigest, dry_run: true }),
+  })
+  return reply.json()
+}
+
+export interface RollbackOntologyResponse extends PublishOntologyResponse {
+  release: ReleaseSummary
+  preserved_log_types?: string[]
+}
+
+export async function executeOntologyRollback(
+  currentBase: string,
+  targetDigest: string,
+  newVersion?: string,
+  summary?: string,
+): Promise<RollbackOntologyResponse> {
+  const reply = await request('/releases/rollback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      current_base: currentBase,
+      target_digest: targetDigest,
+      dry_run: false,
+      ...(newVersion ? { new_version: newVersion } : {}),
+      ...(summary ? { summary } : {}),
+    }),
+  })
+  const doc = await reply.json()
+  if (doc && doc.structs === undefined && doc.removed_structs === undefined) {
+    doc.structs = []
+    doc.removed_structs = []
+  }
+  if (doc && doc.interfaces === undefined && doc.removed_interfaces === undefined) {
+    doc.interfaces = []
+    doc.removed_interfaces = []
+  }
+  if (doc && doc.actions === undefined && doc.removed_actions === undefined) {
+    doc.actions = []
+    doc.removed_actions = []
+  }
+  if (doc && doc.journeys === undefined && doc.removed_journeys === undefined) {
+    doc.journeys = []
+    doc.removed_journeys = []
+  }
+  if (doc && doc.blueprints === undefined && doc.removed_blueprints === undefined) {
+    doc.blueprints = []
+    doc.removed_blueprints = []
+  }
+  return doc
 }
 
 export async function generateJoinTable({ base, revision }: OntologyDraft, source: string, target: string): Promise<RelationMapping> {
@@ -810,6 +976,20 @@ export function saveOntologyDraft(draft: OntologyDraft, edit: Command, scope?: G
   })
 }
 
+export function saveLogObjectType(
+  { base, revision }: OntologyDraft,
+  action: 'create' | 'update' | 'delete',
+  key: string,
+  log_object_type?: LogObjectTypeDef,
+) {
+  const url = '/log-object-types' + (action === 'create' ? '' : '/' + encodeURIComponent(key))
+  return readDraft(url, {
+    method: action === 'create' ? 'POST' : action === 'delete' ? 'DELETE' : 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ base, revision, action, kind: 'log_object_type', key, ...(log_object_type ? { log_object_type } : {}) }),
+  })
+}
+
 export function saveGraphTemplate({ base, revision }: OntologyDraft, item: GraphReasoningPreset, action: 'create' | 'update' | 'delete') {
   const url = '/graph-templates' + (action === 'create' ? '' : '/' + encodeURIComponent(item.id))
   return readDraft(url, {
@@ -820,7 +1000,7 @@ export function saveGraphTemplate({ base, revision }: OntologyDraft, item: Graph
 }
 
 export interface DraftDiffItem {
-  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey' | 'blueprint' | 'graph_template'
+  kind: 'entity' | 'relation' | 'struct' | 'interface' | 'action' | 'journey' | 'blueprint' | 'log_object_type' | 'graph_template'
   action: 'added' | 'modified' | 'deleted'
   key: string
   label: string
@@ -875,11 +1055,20 @@ export async function precheckOntologyDraft({ base, revision }: OntologyDraft): 
   return reply.json()
 }
 
-export async function publishOntologyDraft({ base, revision }: OntologyDraft, version?: string): Promise<PublishOntologyResponse> {
+export async function publishOntologyDraft(
+  { base, revision }: OntologyDraft,
+  version?: string,
+  summary?: string,
+): Promise<PublishOntologyResponse> {
   const reply = await request('/publish', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ base, revision, ...(version ? { version } : {}) }),
+    body: JSON.stringify({
+      base,
+      revision,
+      ...(version ? { version } : {}),
+      ...(summary ? { summary } : {}),
+    }),
   })
   const doc = await reply.json()
   if (doc && doc.structs === undefined && doc.removed_structs === undefined) {

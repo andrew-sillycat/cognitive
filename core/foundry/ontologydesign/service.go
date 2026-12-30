@@ -87,7 +87,11 @@ type Change struct {
 }
 
 type Document struct {
+	ViewingRelease        *ReleaseSummary               `json:"viewing_release,omitempty"`
+	ActiveBase            string                        `json:"active_base,omitempty"`
+	ActiveVersion         string                        `json:"active_version,omitempty"`
 	LogObjectTypes        []schema.LogObjectTypeDef     `json:"log_object_types,omitempty"`
+	PublishedLogIDs       []string                      `json:"published_log_ids,omitempty"`
 	HostObjectTypes       []schema.HostObjectTypeDef    `json:"host_object_types,omitempty"`
 	GraphTemplates        []schema.GraphReasoningPreset `json:"graph_templates"`
 	AddedTemplates        []string                      `json:"added_templates,omitempty"`
@@ -136,10 +140,11 @@ type Entity struct {
 }
 
 type Property struct {
-	Key              string `json:"key"`
-	Label            string `json:"label"`
-	Type             string `json:"type"`
-	StructRef        string `json:"struct_ref,omitempty"`
+	Key              string   `json:"key"`
+	Label            string   `json:"label"`
+	Type             string   `json:"type"`
+	EnumValues       []string `json:"enum_values,omitempty"`
+	StructRef        string   `json:"struct_ref,omitempty"`
 	TermRef          string `json:"term_ref,omitempty"`
 	ValueTypeRef     string `json:"value_type_ref,omitempty"`     // Retired(A+): 仅用于输入拦截
 	ValueTypeVersion string `json:"value_type_version,omitempty"` // Retired(A+): 仅用于输入拦截
@@ -227,7 +232,11 @@ func New(ctx context.Context, db *sql.DB, snap snapshot.Provider) (*Service, err
 	if err != nil {
 		return nil, fmt.Errorf("create ontology draft store: %w", err)
 	}
-	return &Service{db: sqlutil.Wrap(db), snap: snap}, nil
+	svc := &Service{db: sqlutil.Wrap(db), snap: snap}
+	if err := svc.initReleaseTables(ctx); err != nil {
+		return nil, err
+	}
+	return svc, nil
 }
 
 // Only the editable sections are stored. Other declarations (including
@@ -451,10 +460,17 @@ func (d *draft) document() *Document {
 				label = nonempty(p.Semantic.Alias, label)
 				desc = nonempty(p.Semantic.Description, desc)
 			}
+			var enumVals []string
+			if name == "business_state" && len(e.States.Values) > 0 {
+				enumVals = slices.Clone(e.States.Values)
+			} else if p.Validation != nil && len(p.Validation.Enum) > 0 {
+				enumVals = slices.Clone(p.Validation.Enum)
+			}
 			item.Properties = append(item.Properties, Property{
 				Key:          name,
 				Label:        nonempty(label, name),
 				Type:         p.Type,
+				EnumValues:   enumVals,
 				StructRef:    p.StructRef,
 				TermRef:      p.TermRef,
 				Description:  desc,
@@ -509,6 +525,10 @@ func (d *draft) document() *Document {
 	d.describeJourneys(doc)
 	doc.GraphTemplates = graphreasoning.EditablePresets(m)
 	doc.HostObjectTypes, doc.LogObjectTypes = m.HostObjectTypes, nonNilSlice(m.LogObjectTypes)
+	for _, pubLog := range b.LogObjectTypes {
+		doc.PublishedLogIDs = append(doc.PublishedLogIDs, pubLog.ID)
+	}
+	slices.Sort(doc.PublishedLogIDs)
 	doc.Dirty = doc.Dirty || !sameDefinition(nonNilSlice(b.LogObjectTypes), nonNilSlice(m.LogObjectTypes))
 	for _, diff := range templateDiffs(b, m) {
 		doc.ChangedTemplates = append(doc.ChangedTemplates, diff.Key)

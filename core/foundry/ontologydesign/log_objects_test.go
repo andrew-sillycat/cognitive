@@ -43,3 +43,66 @@ func TestLogDraftRoundTrip(t *testing.T) {
 	log.Source.Property = "other"
 	reject(t, s, out.Document, c, ErrInvalid)
 }
+
+func TestDomainEnumLogObjectDraftAndProjection(t *testing.T) {
+	m, err := loader.LoadYAML("../../ontology/testdata/model_packs/njcb_credit_dd_sample/ontology.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	live := snapshot.NewLive(m)
+	s := openStore(t, ":memory:", live)
+	doc := read(t, s, "a")
+
+	var scopeEnums []string
+	for _, e := range doc.Entities {
+		if e.Key == "CreditFacility" {
+			for _, p := range e.Properties {
+				if p.Key == "scope" {
+					scopeEnums = p.EnumValues
+				}
+			}
+		}
+	}
+	if len(scopeEnums) == 0 {
+		t.Fatal("expected CreditFacility.scope enum_values in design Document")
+	}
+
+	logDef := schema.LogObjectTypeDef{
+		ID:         "credit_facility_scope_history",
+		Version:    "1.0.0",
+		Kind:       "state_transition",
+		Source:     schema.LogSource{Namespace: "domain", ObjectType: "CreditFacility", Property: "scope"},
+		Capture:    schema.LogCapture{Initial: false, OnChange: true},
+		ReadPolicy: "credit_facility_history_read",
+		Semantics:  schema.LogSemantics{TerminalValues: []string{scopeEnums[len(scopeEnums)-1]}},
+	}
+	doc = change(t, s, doc, Change{
+		Kind:          "log_object_type",
+		Key:           logDef.ID,
+		Action:        "create",
+		LogObjectType: &logDef,
+	})
+	if !doc.Dirty || len(doc.LogObjectTypes) != 1 || len(doc.PublishedLogIDs) != 0 {
+		t.Fatalf("unexpected draft log projection: dirty=%v logs=%d pub=%d", doc.Dirty, len(doc.LogObjectTypes), len(doc.PublishedLogIDs))
+	}
+
+	report, err := s.Precheck(t.Context(), "a", "", doc.Base, doc.Revision)
+	if err != nil {
+		t.Fatalf("precheck err: %v", err)
+	}
+	if report.BlockingCount != 0 {
+		t.Fatalf("precheck blocking=%d gates=%+v", report.BlockingCount, report.Gates)
+	}
+
+	pubOut, err := s.Publish(t.Context(), "a", "", "alice", PublishRequest{
+		Base:     doc.Base,
+		Revision: doc.Revision,
+		Version:  "2.1.1",
+	})
+	if err != nil {
+		t.Fatalf("publish failed: %v", err)
+	}
+	if len(pubOut.Document.PublishedLogIDs) != 1 || pubOut.Document.PublishedLogIDs[0] != logDef.ID {
+		t.Fatalf("expected published_log_ids=[%s], got %v", logDef.ID, pubOut.Document.PublishedLogIDs)
+	}
+}

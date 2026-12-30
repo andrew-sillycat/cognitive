@@ -28,13 +28,22 @@
         <code v-if="catalog" class="oma-mono" :title="catalog.base">
           {{ catalog.domain }} v{{ catalog.version }}
         </code>
+        <span v-if="draft?.id" class="oma-badge pending">草稿修订 r{{ draft.revision }}</span>
         <span v-if="!draft && !current && catalog" class="oma-count-text">
           共 {{ catalog.views.length }} 项视图
         </span>
       </div>
 
       <div class="oma-tools">
-        <template v-if="!recordTarget && !draft && !current && catalog">
+        <template v-if="draft">
+          <button type="button" class="oma-btn" :disabled="busy" @click="cancel">取消</button>
+          <button type="button" class="oma-btn" :disabled="busy || !draft.fields.length" @click="preview = !preview">
+            {{ preview ? '返回传导图' : '预览布局' }}
+          </button>
+          <button type="button" class="oma-btn" :disabled="!canSave" @click="change('save')">保存草稿</button>
+          <button type="button" class="oma-btn primary" :disabled="!canSave" @click="change('publish')">发布视图</button>
+        </template>
+        <template v-else-if="!recordTarget && !current && catalog">
           <div class="oma-pills" role="tablist" aria-label="视图状态筛选">
             <button
               v-for="tab in statusTabs"
@@ -42,7 +51,7 @@
               type="button"
               class="oma-pill"
               :class="{ active: catalogStatusFilter === tab.key }"
-              @click="catalogStatusFilter = tab.key; catalogOffset = 0"
+              @click="selectStatusFilter(tab.key)"
             >
               {{ tab.label }} <b>{{ tab.count }}</b>
             </button>
@@ -58,28 +67,29 @@
               @input="catalogOffset = 0"
             />
           </label>
-        </template>
 
-        <button
-          v-if="!recordTarget && !draft && !current && catalog?.solution_views?.length"
-          type="button"
-          class="oma-btn"
-          :aria-expanded="showSolutions"
-          @click="showSolutions = !showSolutions"
-        >
-          方案视图诊断 ({{ catalog.solution_views.length }})
-        </button>
-        <button type="button" class="oma-btn" :disabled="busy" @click="reload">刷新</button>
-        <button
-          v-if="!recordTarget && catalog?.can_write && !draft && !current"
-          type="button"
-          class="oma-btn primary"
-          data-testid="create-scene-view-btn"
-          :disabled="busy || !catalog.entities.length"
-          @click="create"
-        >
-          ＋ 新建视图
-        </button>
+          <button
+            v-if="catalog.solution_views?.length"
+            type="button"
+            class="oma-btn"
+            :aria-expanded="showSolutions"
+            @click="toggleSolutionDiagnostics(!showSolutions)"
+          >
+            方案视图诊断 ({{ catalog.solution_views.length }})
+          </button>
+          <button type="button" class="oma-btn" :disabled="busy" @click="reload">刷新</button>
+          <button
+            v-if="catalog.can_write"
+            type="button"
+            class="oma-btn primary"
+            data-testid="create-scene-view-btn"
+            :disabled="busy || !catalog.entities.length"
+            @click="create"
+          >
+            ＋ 新建视图
+          </button>
+        </template>
+        <button v-else type="button" class="oma-btn" :disabled="busy" @click="reload">刷新</button>
       </div>
     </header>
 
@@ -91,7 +101,7 @@
       <div class="row wrap">
         <h3>方案声明视图编译诊断 <code>solutions/**/views/*.yaml</code></h3>
         <div class="grow"></div>
-        <button type="button" @click="showSolutions = false">收起</button>
+        <button type="button" @click="toggleSolutionDiagnostics(false)">收起</button>
       </div>
       <div class="solutions-grid">
         <article v-for="sv in catalog.solution_views" :key="sv.id" class="solution-card">
@@ -247,223 +257,50 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- STATE 2: FULL-WIDTH BUILDER OR PUBLISHED PREVIEW WORKBENCH          -->
+    <!-- STATE 2: GRAPH CONDUCTION DESIGNER OR PUBLISHED PREVIEW WORKBENCH   -->
     <!-- =================================================================== -->
     <div v-else-if="catalog" class="sv-detail-stage">
-      <!-- Builder Mode -->
-      <article v-if="draft">
-        <form @submit.prevent="change('save')">
-          <div class="row wrap">
-            <h2>{{ draft.id ? '编辑视图' : '新建视图' }}</h2>
-            <span v-if="draft.id" class="muted">草稿修订 {{ draft.revision }}</span>
-            <div class="grow actions-gap"></div>
-            <button type="button" :disabled="busy" @click="cancel">取消</button>
-            <button type="button" :disabled="busy || !draft.fields.length" @click="preview = !preview">
-              {{ preview ? '继续编辑' : '预览布局' }}
-            </button>
-            <button type="submit" :disabled="!canSave">保存草稿</button>
-            <button type="button" class="primary" :disabled="!canSave" @click="change('publish')">发布视图</button>
-          </div>
-
+      <!-- Graph Conduction Builder Mode -->
+      <div v-if="draft" class="sv-builder-host">
+        <SceneConductionDesigner
+          v-if="!preview"
+          :catalog="catalog"
+          :draft="draft"
+          :active-persp-idx="editPerspectiveIdx"
+          :published-fields="draft.id === current?.id ? current.published_fields : undefined"
+          @entity-change="onDraftEntityChange"
+          @source-change="onDraftSourceChange"
+          @select-perspective="editPerspectiveIdx = $event"
+          @add-perspective="addPerspective"
+          @remove-perspective="removePerspective($event)"
+          @toggle-field="toggleBuilderField"
+          @move-field="move"
+          @sync-union="syncDraftUnionFields"
+        />
+        <article v-else>
           <ScenePublicationSummary
             class="hint"
             :fields="draft.fields"
             :published="draft.id === current?.id ? current.published_fields : undefined"
           />
-
-          <fieldset v-if="!preview" :disabled="busy">
-            <div class="columns inputs three-cols">
-              <label>视图名称
-                <input v-model="draft.name" required placeholder="例如，授信押品与敞口复核台" maxlength="80" />
-              </label>
-              <label>主对象类型
-                <select v-model="draft.entity" :disabled="!!draft.id" @change="onDraftEntityChange">
-                  <option v-for="e in catalog.entities" :key="e.key" :value="e.key">{{ e.label }} · {{ e.key }}</option>
-                </select>
-              </label>
-              <label>记录来源
-                <select v-model="draftSource" @change="onDraftSourceChange">
-                  <option value="sample">合成样例（只读核对）</option>
-                  <option value="instances">业务实例库（支持受控行动）</option>
-                </select>
-              </label>
-            </div>
-
-            <p class="summary">最多选择 128 个主对象标量叶字段。保存草稿不会更新已发布视图；发布时自动校验体检与行动的字段依赖闭包。</p>
-
-            <!-- Perspective Bar in Builder -->
-            <div v-if="draft.perspectives?.length" class="builder-perspectives">
-              <div class="row wrap">
-                <strong>业务视角页签 ({{ draft.perspectives.length }}/6)</strong>
-                <div class="persp-chips">
-                  <button
-                    v-for="(p, idx) in draft.perspectives"
-                    :key="p.id"
-                    type="button"
-                    class="persp-chip"
-                    :class="{ active: editPerspectiveIdx === idx }"
-                    @click="editPerspectiveIdx = idx"
-                  >
-                    {{ p.name || p.id }} ({{ p.fields.length }})
-                  </button>
-                </div>
-                <button
-                  v-if="draft.perspectives.length < 6"
-                  type="button"
-                  @click="addPerspective"
-                >＋ 新增视角</button>
-              </div>
-              <div v-if="currentDraftPerspective" class="row wrap persp-edit-row">
-                <label class="inline-label">当前视角名称
-                  <input v-model="currentDraftPerspective.name" maxlength="40" placeholder="例如：敞口与增信押品" />
-                </label>
-                <button
-                  v-if="draft.perspectives.length > 1"
-                  type="button"
-                  class="danger"
-                  @click="removePerspective(editPerspectiveIdx)"
-                >移除此视角</button>
-              </div>
-            </div>
-            <div v-else class="builder-perspectives">
-              <button type="button" @click="enableMultiPerspectives">启用多视角与 1 跳关联配置</button>
-            </div>
-
-            <div class="columns">
-              <div>
-                <div class="row"><h3>可用字段</h3><small>{{ fieldMap.size }}</small></div>
-                <section v-for="[group, fields] in fieldGroups" :key="group" class="group">
-                  <h4>{{ group }}</h4>
-                  <label v-for="field in fields" :key="field.path" class="choice">
-                    <input
-                      type="checkbox"
-                      :checked="activeBuilderFields.includes(field.path)"
-                      :disabled="draft.fields.length >= 128 && !activeBuilderFields.includes(field.path)"
-                      @change="toggleBuilderField(field.path, ($event.target as HTMLInputElement).checked)"
-                    />
-                    <span>{{ fieldLabel(field.path) }}<code>{{ field.path }}</code></span>
-                    <small>{{ field.type }}</small>
-                  </label>
-                </section>
-                <p v-if="!fieldMap.size" class="muted">该对象还没有可用字段。</p>
-              </div>
-
-              <div>
-                <div class="row"><h3>显示顺序</h3><small>{{ activeBuilderFields.length }} 项</small></div>
-                <p v-if="!activeBuilderFields.length" class="muted">至少选择一个字段。</p>
-                <div v-for="(path, i) in activeBuilderFields" :key="path" class="ordered">
-                  <small>{{ i + 1 }}</small>
-                  <span class="grow">{{ fieldLabel(path) }}<code>{{ path }}</code></span>
-                  <button type="button" :aria-label="'上移' + fieldLabel(path)" :disabled="i === 0" @click="move(i, -1)">↑</button>
-                  <button type="button" :aria-label="'下移' + fieldLabel(path)" :disabled="i === activeBuilderFields.length - 1" @click="move(i, 1)">↓</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Advanced Declarative Blocks: 1-Hop Links, 3-State Checks, Governed Actions -->
-            <details v-if="draftEntityMeta?.relations?.length || currentDraftPerspective?.links?.length" class="builder-section">
-              <summary>1 跳关联对象分列卡片（{{ currentDraftPerspective?.links?.length || 0 }}）</summary>
-              <div class="builder-section-body">
-                <p class="muted">围绕主对象展开 1 跳关联对象关键字段，默认分列展示、不自动求和。</p>
-                <div v-for="(lnk, lIdx) in currentDraftPerspective?.links || []" :key="lnk.id" class="sub-box">
-                  <div class="row wrap">
-                    <strong>{{ lnk.label }}</strong>
-                    <code>{{ lnk.relation }} ({{ lnk.direction }}) → {{ lnk.target_entity }}</code>
-                    <div class="grow"></div>
-                    <button type="button" class="danger" @click="removeLinkSection(lIdx)">移除</button>
-                  </div>
-                  <div class="mini-checks">
-                    <label
-                      v-for="tf in entity(lnk.target_entity)?.fields || []"
-                      :key="tf.path"
-                      class="mini-check"
-                    >
-                      <input
-                        type="checkbox"
-                        :checked="lnk.fields.includes(tf.path)"
-                        @change="toggleLinkField(lnk, tf.path, ($event.target as HTMLInputElement).checked)"
-                      />
-                      <span>{{ tf.label }} <code>{{ tf.path }}</code></span>
-                    </label>
-                  </div>
-                </div>
-                <div v-if="draftEntityMeta?.relations?.length" class="row wrap">
-                  <select v-model="selectedRelationIdx">
-                    <option v-for="(rel, rIdx) in draftEntityMeta.relations" :key="`${rel.relation}-${rel.direction}-${rel.target_entity}`" :value="rIdx">
-                      {{ rel.label || rel.relation }} ({{ rel.direction === 'inverse' ? '反向' : '正向' }} → {{ rel.target_label || rel.target_entity }})
-                    </option>
-                  </select>
-                  <button type="button" @click="addLinkSection">＋ 添加 1 跳关联区</button>
-                </div>
-              </div>
-            </details>
-
-            <details v-if="draftEntityMeta?.available_checks?.length || draft.checks?.length" class="builder-section">
-              <summary>确定性三态体检规则与函数（{{ draft.checks?.length || 0 }}）</summary>
-              <div class="builder-section-body">
-                <p class="muted">输出「通过 / 提示 / 缺证停算」三态及 FORMULA 输入快照；发布时校验依赖字段必须在视图内。</p>
-                <label
-                  v-for="opt in draftEntityMeta?.available_checks || []"
-                  :key="`${opt.kind}:${opt.ref}`"
-                  class="binding-choice"
-                >
-                  <input
-                    type="checkbox"
-                    :checked="hasDraftCheck(opt)"
-                    @change="toggleDraftCheck(opt, ($event.target as HTMLInputElement).checked)"
-                  />
-                  <span>
-                    {{ opt.label }}
-                    <code>{{ opt.kind }}://{{ opt.ref }}</code>
-                    <small v-if="(opt.inputs || opt.required_fields)?.length">依赖字段：{{ (opt.inputs || opt.required_fields)!.join(', ') }}</small>
-                  </span>
-                </label>
-              </div>
-            </details>
-
-            <details v-if="draftSource === 'instances' && (draftEntityMeta?.available_actions?.length || draft.actions?.length)" class="builder-section">
-              <summary>受控业务行动挂载（{{ draft.actions?.length || 0 }}）</summary>
-              <div class="builder-section-body">
-                <p class="muted">仅对业务实例视图开放；运行态由真人先预检门禁与后果，再确认提交 L3 提案。</p>
-                <label
-                  v-for="act in draftEntityMeta?.available_actions || []"
-                  :key="act.id"
-                  class="binding-choice"
-                >
-                  <input
-                    type="checkbox"
-                    :checked="(draft.actions || []).includes(act.id)"
-                    @change="toggleDraftAction(act.id, ($event.target as HTMLInputElement).checked)"
-                  />
-                  <span>
-                    {{ act.name || act.label || act.id }}
-                    <code>{{ act.id }}{{ act.requires_approval ? ' · L3 需审批' : '' }}</code>
-                  </span>
-                </label>
-              </div>
-            </details>
-          </fieldset>
-
-          <template v-else>
-            <p class="hint">预览「{{ draft.name || '未命名视图' }}」的字段和顺序。发布后才会读取记录与证据。</p>
-            <table aria-label="草稿布局">
-              <thead><tr><th>字段</th><th>类型</th><th>约束</th></tr></thead>
-              <tbody>
-                <template v-for="(path, i) in draft.fields" :key="path">
-                  <tr v-if="groupName(path) !== groupName(draft.fields[i - 1])" class="section-row">
-                    <th class="divider" colspan="3">{{ groupName(path) }}</th>
-                  </tr>
-                  <tr class="data">
-                    <td>{{ fieldLabel(path) }}<code>{{ path }}</code></td>
-                    <td>{{ fieldMap.get(path)?.type }}</td>
-                    <td>{{ fieldMap.get(path)?.required ? '必填' : '可选' }}</td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
-          </template>
-        </form>
-      </article>
+          <p class="hint">预览「{{ draft.name || '未命名视图' }}」的字段和顺序。发布后才会读取记录与证据。</p>
+          <table aria-label="草稿布局">
+            <thead><tr><th>字段</th><th>类型</th><th>约束</th></tr></thead>
+            <tbody>
+              <template v-for="(path, i) in draft.fields" :key="path">
+                <tr v-if="groupName(path) !== groupName(draft.fields[i - 1])" class="section-row">
+                  <th class="divider" colspan="3">{{ groupName(path) }}</th>
+                </tr>
+                <tr class="data">
+                  <td>{{ fieldLabel(path) }}<code>{{ path }}</code></td>
+                  <td>{{ fieldMap.get(path)?.type }}</td>
+                  <td>{{ fieldMap.get(path)?.required ? '必填' : '可选' }}</td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </article>
+      </div>
 
       <!-- Published Preview & Studio Inspection Mode -->
       <article v-else-if="current">
@@ -607,14 +444,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchEffect } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import { useMessage } from 'naive-ui'
 import ListPagination from '../components/ListPagination.vue'
 import OntologyBadge from '../components/OntologyBadge.vue'
+import SceneConductionDesigner from '../components/SceneConductionDesigner.vue'
 import ScenePublicationSummary from '../components/ScenePublicationSummary.vue'
 import SceneViewPanel from '../components/SceneViewPanel.vue'
-import { publishedInstanceViews, sceneForRecord } from '../composables/sceneNavigation'
+import { useOntologyDetailNav, type OntologyDetailTab } from '../composables/ontologyDetailNav'
+import { emptySceneDirectory, publishedInstanceViews, sceneDirectoryKey, sceneForRecord } from '../composables/sceneNavigation'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import {
   effectivePerspectives,
@@ -622,15 +461,12 @@ import {
   sceneRecordDetail,
   sceneRecords,
   SceneError,
-  type CheckOption,
   type LinkSectionSpec,
   type PerspectiveSpec,
   type SceneCatalog,
   type SceneEntityMeta,
-  type SceneField,
   type SceneRecord,
   type SceneRecordDetail,
-  type SceneSource,
   type SceneSourceKind,
   type SceneView,
   type ViewAction,
@@ -665,13 +501,165 @@ const detailLoading = ref(false)
 const detailError = ref('')
 const activePerspectiveId = ref('')
 const editPerspectiveIdx = ref(0)
-const selectedRelationIdx = ref(0)
 const linkedDrawer = shallowRef<{ title: string; view: SceneView; record: SceneRecord }>()
 
 const catalogQuery = ref('')
 const catalogStatusFilter = ref<'all' | 'published' | 'draft'>('all')
 const catalogOffset = ref(0)
 const catalogLimit = ref(20)
+const directory = inject(sceneDirectoryKey, emptySceneDirectory())
+
+function selectStatusFilter(next: 'all' | 'published' | 'draft') {
+  catalogStatusFilter.value = next
+  catalogOffset.value = 0
+  const q = { ...route.query }
+  delete q.section
+  delete q.mode
+  if (next === 'all') delete q.status
+  else q.status = next
+  void router.replace({ query: q })
+}
+
+function toggleSolutionDiagnostics(open: boolean) {
+  showSolutions.value = open
+  if (!open && route.query.section === 'solutions') {
+    const q = { ...route.query }
+    delete q.section
+    void router.replace({ query: q })
+  }
+}
+
+watchEffect(() => {
+  const data = catalog.value
+  if (!data) {
+    directory.loaded = false
+    directory.views = []
+    directory.solutionViewCount = 0
+    return
+  }
+  directory.loaded = true
+  directory.canWrite = Boolean(data.can_write)
+  directory.base = data.base
+  directory.domain = data.domain
+  directory.version = data.version
+  directory.solutionViewCount = data.solution_views?.length ?? 0
+  directory.views = data.views.map(v => ({
+    id: v.id,
+    name: v.published_name || v.name || v.id,
+    entity: v.entity,
+    entityLabel: data.entities.find(e => e.key === v.entity)?.label || v.entity,
+    fieldCount: (v.published_fields || v.fields).length,
+    perspectiveCount: v.perspectives?.length || 1,
+    checkCount: v.checks?.length || 0,
+    actionCount: v.actions?.length || 0,
+    publishedRevision: v.published_revision || 0,
+    revision: v.revision || 0,
+    source: (v.published_source || v.source) === 'instances' ? 'instances' : 'sample',
+    status: !v.published_revision ? 'draft' : v.revision > v.published_revision ? 'pending' : 'published',
+  }))
+})
+
+useOntologyDetailNav(() => {
+  if (recordTarget.value || (!draft.value && !current.value)) return null
+  const activeDraft = draft.value
+  const activeView = current.value
+  const entKey = activeDraft?.entity || activeView?.entity || ''
+  const entLabel = entityName(entKey)
+  const totalCount = catalog.value?.views.length ?? 0
+  const backLabel = totalCount ? `返回视图目录 (${totalCount})` : '返回视图目录'
+
+  if (activeDraft) {
+    const tabs: OntologyDetailTab[] = [
+      {
+        id: 'builder',
+        label: '图传导设计画布',
+        count: activeDraft.fields.length,
+        icon: 'M5 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm14 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm2-5.5 10 3m-10 4 10-3',
+      },
+      {
+        id: 'layout',
+        label: '草稿布局预览',
+        icon: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 9.5h18M9.5 9.5V20',
+      },
+    ]
+    if (activeView) {
+      tabs.push({
+        id: 'published_preview',
+        label: '已发布视图预览',
+        icon: 'M9 12.5 11.2 14.8 15.5 10M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+      })
+    }
+    return {
+      backLabel,
+      title: activeDraft.name.trim() || (activeDraft.id ? activeDraft.id : '新建场景视图'),
+      subtitle: activeDraft.id || entKey,
+      badgeKind: entKey,
+      badgeResource: 'object',
+      statusLabel: activeDraft.id ? `草稿 · r${activeDraft.revision}` : '新建草稿',
+      statusTone: 'pending',
+      tabs,
+      activeTab: preview.value ? 'layout' : 'builder',
+      summary: [
+        { label: '主对象类型', value: `${entLabel} (${entKey || '—'})` },
+        { label: '视角与字段', value: `${activeDraft.perspectives?.length || 1} 个视角 · ${activeDraft.fields.length} 项字段` },
+        { label: '体检与行动', value: `${activeDraft.checks?.length || 0} 项体检 · ${activeDraft.actions?.length || 0} 项行动` },
+        { label: '记录来源', value: (activeDraft.source || 'sample') === 'instances' ? '业务实例库' : '合成样例' },
+      ],
+      onBack: backToCatalog,
+      onSelectTab: tabId => {
+        if (tabId === 'layout') {
+          if (activeDraft.fields.length) preview.value = true
+        } else if (tabId === 'builder') {
+          preview.value = false
+        } else if (tabId === 'published_preview' && activeView) {
+          cancel()
+        }
+      },
+    }
+  }
+
+  if (!activeView) return null
+  const tabs: OntologyDetailTab[] = [
+    {
+      id: 'preview',
+      label: '视图与记录预览',
+      count: records.value.length || undefined,
+      icon: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 9.5h18M9.5 9.5V20',
+    },
+  ]
+  if (catalog.value?.can_write) {
+    tabs.push({
+      id: 'edit',
+      label: '图传导设计',
+      count: activeView.fields.length,
+      icon: 'M5 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm14 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm2-5.5 10 3m-10 4 10-3',
+    })
+  }
+  const status = viewStatus(activeView)
+  return {
+    backLabel,
+    title: activeView.published_name || activeView.name,
+    subtitle: activeView.id,
+    badgeKind: entKey,
+    badgeResource: 'object',
+    statusLabel: `${status}${activeView.published_revision ? ` · v${activeView.published_revision}` : ` · r${activeView.revision}`}`,
+    statusTone: status === '已发布' ? 'ok' : 'pending',
+    tabs,
+    activeTab: 'preview',
+    summary: [
+      { label: '主对象类型', value: `${entLabel} (${entKey})` },
+      { label: '视角与字段', value: `${activeView.perspectives?.length || 1} 个视角 · ${shownFields.value.length} 项字段` },
+      { label: '体检与行动', value: `${activeView.checks?.length || 0} 项体检 · ${activeView.actions?.length || 0} 项行动` },
+      { label: '记录来源', value: (activeView.published_source || activeView.source) === 'instances' ? '业务实例库' : '合成样例' },
+    ],
+    onBack: backToCatalog,
+    onSelectTab: tabId => {
+      if (tabId === 'edit' && catalog.value?.can_write) {
+        edit(activeView)
+      }
+    },
+  }
+})
 
 const statusTabs = computed(() => {
   const all = catalog.value?.views ?? []
@@ -707,12 +695,6 @@ const entityDictionary = computed(() => {
   return out
 })
 
-const draftSource = computed<SceneSource>({
-  get: () => draft.value?.source || 'sample',
-  set: val => { if (draft.value) draft.value.source = val }
-})
-
-const draftEntityMeta = computed(() => entity(draft.value?.entity))
 const currentDraftPerspective = computed<PerspectiveSpec | undefined>(() =>
   draft.value?.perspectives?.[editPerspectiveIdx.value]
 )
@@ -726,15 +708,6 @@ const shownFields = computed(() => current.value?.published_revision ? current.v
 const entity = (key?: string) => catalog.value?.entities.find(e => e.key === key)
 const entityName = (key: string) => entity(key)?.label || key
 const fieldMap = computed(() => new Map(entity(draft.value?.entity ?? current.value?.entity)?.fields.map(f => [f.path, f])))
-const fieldGroups = computed(() => {
-  const groups = new Map<string, SceneField[]>()
-  for (const field of fieldMap.value.values()) {
-    const name = groupName(field.path)
-    if (!groups.has(name)) groups.set(name, [])
-    groups.get(name)!.push(field)
-  }
-  return groups
-})
 
 const context = new AbortController()
 let recordRequest: AbortController | undefined
@@ -979,64 +952,6 @@ function removePerspective(idx: number) {
   syncDraftUnionFields()
 }
 
-function addLinkSection() {
-  if (!draft.value) return
-  if (!draft.value.perspectives?.length) enableMultiPerspectives()
-  const rel = draftEntityMeta.value?.relations?.[selectedRelationIdx.value]
-  const persp = currentDraftPerspective.value
-  if (!rel || !persp) return
-  if (!persp.links) persp.links = []
-  if (persp.links.length >= 4) return
-  const targetFields = (entity(rel.target_entity)?.fields ?? []).slice(0, 3).map(f => f.path)
-  persp.links.push({
-    id: `link-${persp.links.length + 1}-${rel.relation}`,
-    label: `${rel.target_label || rel.target_entity}（${rel.label || rel.relation}）`,
-    relation: rel.relation,
-    direction: rel.direction,
-    target_entity: rel.target_entity,
-    fields: targetFields,
-    aggregate: 'none'
-  })
-}
-
-function removeLinkSection(idx: number) {
-  currentDraftPerspective.value?.links?.splice(idx, 1)
-}
-
-function toggleLinkField(lnk: LinkSectionSpec, path: string, checked: boolean) {
-  if (checked && !lnk.fields.includes(path)) lnk.fields.push(path)
-  else if (!checked && lnk.fields.length > 1) {
-    const i = lnk.fields.indexOf(path)
-    if (i >= 0) lnk.fields.splice(i, 1)
-  }
-}
-
-function hasDraftCheck(opt: CheckOption) {
-  return Boolean(draft.value?.checks?.some(c => c.kind === opt.kind && c.ref === opt.ref))
-}
-
-function toggleDraftCheck(opt: CheckOption, checked: boolean) {
-  if (!draft.value) return
-  if (!draft.value.checks) draft.value.checks = []
-  if (checked && !hasDraftCheck(opt)) {
-    draft.value.checks.push({
-      id: opt.id || `${opt.kind}-${opt.ref}`,
-      label: opt.label,
-      kind: opt.kind,
-      ref: opt.ref
-    })
-  } else if (!checked) {
-    draft.value.checks = draft.value.checks.filter(c => !(c.kind === opt.kind && c.ref === opt.ref))
-  }
-}
-
-function toggleDraftAction(actionId: string, checked: boolean) {
-  if (!draft.value) return
-  if (!draft.value.actions) draft.value.actions = []
-  if (checked && !draft.value.actions.includes(actionId)) draft.value.actions.push(actionId)
-  else if (!checked) draft.value.actions = draft.value.actions.filter(id => id !== actionId)
-}
-
 function onDraftEntityChange() {
   if (!draft.value) return
   draft.value.fields = []
@@ -1045,7 +960,6 @@ function onDraftEntityChange() {
   draft.value.actions = undefined
   draft.value.queue = undefined
   editPerspectiveIdx.value = 0
-  selectedRelationIdx.value = 0
 }
 
 function onDraftSourceChange() {
@@ -1059,7 +973,6 @@ function edit(view: SceneView | ViewDraft) {
   clearRecords()
   error.value = ''
   editPerspectiveIdx.value = 0
-  selectedRelationIdx.value = 0
   const nextDraft: ViewDraft = {
     id: view.id,
     name: view.name,
@@ -1220,12 +1133,50 @@ async function sync(command?: Parameters<typeof sceneCatalog>[1]) {
 }
 
 watch(
+  () => [route.query.status, route.query.section, route.query.mode] as const,
+  ([statusParam, sectionParam, modeParam]) => {
+    if (statusParam === 'published' || statusParam === 'draft') {
+      if (catalogStatusFilter.value !== statusParam) {
+        catalogStatusFilter.value = statusParam
+        catalogOffset.value = 0
+      }
+    } else if (catalogStatusFilter.value !== 'all') {
+      catalogStatusFilter.value = 'all'
+      catalogOffset.value = 0
+    }
+    if (sectionParam === 'solutions') {
+      showSolutions.value = true
+    } else if (showSolutions.value && typeof sectionParam === 'undefined' && !catalog.value) {
+      showSolutions.value = false
+    }
+    if (modeParam === 'create' && catalog.value?.can_write && !draft.value) {
+      create()
+      const q = { ...route.query }
+      delete q.mode
+      void router.replace({ query: q })
+    }
+  },
+  { immediate: true },
+)
+
+watch(
+  () => route.query.section,
+  (nextSec, prevSec) => {
+    if (nextSec === 'solutions') showSolutions.value = true
+    else if (prevSec === 'solutions') showSolutions.value = false
+  },
+)
+
+watch(
   () => route.query.view,
   viewParam => {
     if (!catalog.value || recordTarget.value) return
     const targetId = typeof viewParam === 'string' ? viewParam : ''
     if (!targetId) {
-      if (current.value && !draft.value) selectView(undefined)
+      if ((current.value || draft.value) && canDiscard()) {
+        draft.value = undefined
+        selectView(undefined)
+      }
       return
     }
     if (current.value?.id !== targetId) {

@@ -3,20 +3,55 @@ import type { InjectionKey, ShallowRef } from 'vue'
 import type { LocationQuery, RouteLocationNormalizedLoaded } from 'vue-router'
 
 type Category = 'entity' | 'relation' | 'struct'
-export type OntologySection = Category | 'blueprints' | 'shared' | 'interfaces' | 'properties' | 'glossary' | 'groups' | 'overview' | 'logic' | 'actions' | 'functions' | 'skills' | 'journeys'
+export type OntologySection = Category | 'versions' | 'blueprints' | 'shared' | 'interfaces' | 'properties' | 'glossary' | 'groups' | 'overview' | 'logic' | 'actions' | 'functions' | 'skills' | 'journeys'
 
 // The sidebar reflects only the open editor's draft, never a second fetch or cached counts from another model.
 export type DefinitionCounts = Record<Category, number>
 export const definitionCountsKey: InjectionKey<ShallowRef<DefinitionCounts | undefined>> = Symbol('definitionCounts')
 
 // Only show counts reported by the corresponding model or workspace, never inferred from draft field names.
-export type ResourceCounts = Partial<Record<'blueprints' | 'properties' | 'interfaces' | 'shared' | 'glossary' | 'groups' | 'logic' | 'actions' | 'functions' | 'skills' | 'journeys', number>>
+export type ResourceCounts = Partial<Record<'versions' | 'blueprints' | 'properties' | 'interfaces' | 'shared' | 'glossary' | 'groups' | 'logic' | 'actions' | 'functions' | 'skills' | 'journeys', number>>
 export const resourceCountsKey: InjectionKey<ResourceCounts> = Symbol('resourceCounts')
+
+export interface VersionBarReleaseItem {
+  seq: number
+  snapshot_digest: string
+  semver: string
+  release_kind: string
+  active: boolean
+}
+
+export interface OntologyVersionBarState {
+  domain: string
+  activeVersion: string
+  activeBase: string
+  draftDirty: boolean
+  draftRevision: number
+  viewingDigest: string
+  viewingVersion: string
+  releases: VersionBarReleaseItem[]
+}
+
+export function emptyOntologyVersionBar(): OntologyVersionBarState {
+  return {
+    domain: '',
+    activeVersion: '',
+    activeBase: '',
+    draftDirty: false,
+    draftRevision: 0,
+    viewingDigest: '',
+    viewingVersion: '',
+    releases: [],
+  }
+}
+
+export const ontologyVersionBarKey: InjectionKey<OntologyVersionBarState> = Symbol('ontologyVersionBar')
 
 export interface DraftCountSource {
   entities: Array<{ properties: unknown[] }>
   relations: unknown[]
   structs: unknown[]
+  log_object_types?: unknown[]
   blueprints?: unknown[]
   interfaces?: Array<{ shared_properties?: unknown[] }>
   actions?: unknown[]
@@ -38,6 +73,9 @@ export function syncOntologyDraftCounts(
   }
   if (resources) {
     resources.properties = doc.entities.reduce((sum, e) => sum + e.properties.length, 0)
+    if (resources.versions === undefined) {
+      resources.versions = Array.isArray(doc.log_object_types) && doc.log_object_types.length > 0 ? doc.log_object_types.length : 1
+    }
     if (Array.isArray(doc.blueprints)) resources.blueprints = doc.blueprints.length
     if (Array.isArray(doc.interfaces)) {
       resources.interfaces = doc.interfaces.length
@@ -86,7 +124,10 @@ const sections: Record<string, OntologySection> = {
 export const ontologyRoutes = Object.keys(sections)
 
 export function ontologySection({ name, query }: RouteLocationNormalizedLoaded): OntologySection | undefined {
-  if (name === 'CognitiveOntologyDesign') return definitionCategory(query)
+  if (name === 'CognitiveOntologyDesign') {
+    if (query.category === 'versions') return 'versions'
+    return definitionCategory(query)
+  }
   if (name === 'CognitiveBusinessMap') {
     if (query.page === 'entities') return 'entity'
     if (query.page === 'relations') return 'relation'

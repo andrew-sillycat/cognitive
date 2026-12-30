@@ -76,17 +76,21 @@ const items = [
     related: ['CognitiveSceneViewPublished']
   },
   {
-    name: 'CognitiveResourceCatalog', label: '资源目录', description: '查找数据源、服务、工具和外部资产',
-    icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    name: 'CognitiveResourceCatalog', label: '数据与连接', description: '管理外部连接器、数据集同步、文档入图流水线与本体供数对账',
+    icon: 'M9 7H6a4 4 0 0 0 0 8h3m6-8h3a4 4 0 0 1 0 8h-3m-7-4h8',
     related: ['CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule',
       'CognitiveMetaGovernance', 'CognitiveFileCollector', 'CognitiveAssetMarket', 'CognitiveModelPackLoading',
       'CognitiveKnowledgeIntoGraph', 'CognitiveKnowledgePipeline', 'CognitivePipelineBackfillDetail',
-      'CognitiveGraphFormationDetail', 'CognitiveFileAssetProcessing']
+      'CognitiveGraphFormationDetail', 'CognitiveLineage', 'CognitiveFileAssetProcessing']
   },
   {
     name: 'CognitiveAiOrchestration', label: 'AI 编排', description: '建模任务委托契约并编译输出 DeepSeek Harness 运行包',
     icon: 'M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6',
     related: ['CognitiveAiWorkbench']
+  },
+  {
+    name: 'CognitiveEvaluationCenter', label: '评测中心', description: '对照函数与 AIP Logic 版本，核查逐例结果和步骤',
+    icon: 'M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4M9 3h6v4H9zM8 14l3 3 5-6'
   },
   {
     name: 'CognitiveDeveloperConsole', label: '开发者控制台', description: '管理 OSDK 应用范围、实时 SDK 文档与 Ontology MCP',

@@ -59,6 +59,9 @@ export interface CheckOption {
   inputs?: string[]
   description?: string
   required_fields?: string[]
+  host_entity?: string
+  joined_relations?: string[]
+  formula?: string
 }
 
 export interface ActionParameterOption {
@@ -75,6 +78,8 @@ export interface ActionOption {
   description?: string
   requires_approval: boolean
   parameters: ActionParameterOption[]
+  gate_refs?: string[]
+  required_fields?: string[]
   touched_fields?: string[]
 }
 

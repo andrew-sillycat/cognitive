@@ -69,27 +69,61 @@
         </dl>
       </div>
 
-      <!-- Palantir OMA State 1: Global Ontology Resource Categories -->
-      <nav v-else aria-label="本体功能">
-        <template v-for="item in items" :key="item.id">
-          <hr v-if="item.divider" />
-          <router-link v-slot="{ href, navigate }" custom :to="{ name: item.route, query: item.query }">
-            <a :href="item.disabled ? undefined : href" :aria-label="item.label"
-              :aria-current="active === item.id ? 'page' : undefined"
-              :aria-disabled="item.disabled || undefined"
-              :title="item.disabled ? '当前模型未提供结构体定义' : collapsed ? item.label : undefined"
-              @click="!item.disabled && select($event, navigate)">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path :d="item.icon" /></svg>
-              <span v-if="!collapsed" class="item-title">
-                <span>{{ item.label }}</span>
-                <span class="term" lang="en">{{ item.term }}</span>
-              </span>
-              <small v-if="!collapsed && item.count !== undefined"
-                :title="['glossary','groups'].includes(item.id) ? '当前工作区' : ['interfaces','shared'].includes(item.id) ? '生效模型' : '共享草稿'">{{ item.count }}</small>
-            </a>
-          </router-link>
-        </template>
-      </nav>
+      <!-- Palantir OMA State 1: Global Ontology Version Context Switcher + Resource Categories -->
+      <template v-else>
+        <div v-if="!collapsed && versionBar.activeVersion" class="rail-version-box" aria-label="本体设计版本切换器">
+          <div class="rail-version-head">
+            <span class="rail-version-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12-12a9 9 0 0 1-9 9" />
+              </svg>
+              <span>本体版本</span>
+            </span>
+            <button type="button" class="rail-version-link" @click="openVersionHistory">
+              历史 ({{ versionBar.releases.length || 1 }})
+            </button>
+          </div>
+          <select
+            class="rail-version-select"
+            :class="{ 'is-readonly': !!currentReleaseQuery }"
+            aria-label="切换本体工作草稿或历史发布快照"
+            :value="currentReleaseQuery"
+            @change="onSwitchRelease(($event.target as HTMLSelectElement).value)"
+          >
+            <option value="">
+              草稿 · v{{ versionBar.activeVersion }}{{ versionBar.draftDirty ? ` (r${versionBar.draftRevision})` : ' (生效)' }}
+            </option>
+            <option
+              v-for="rel in versionBar.releases"
+              :key="rel.snapshot_digest"
+              :value="rel.snapshot_digest"
+            >
+              #{{ rel.seq }} · v{{ rel.semver }}{{ rel.active ? ' (生效只读)' : ' (历史只读)' }}
+            </option>
+          </select>
+        </div>
+
+        <nav aria-label="本体功能">
+          <template v-for="item in items" :key="item.id">
+            <hr v-if="item.divider" />
+            <router-link v-slot="{ href, navigate }" custom :to="{ name: item.route, query: item.query }">
+              <a :href="item.disabled ? undefined : href" :aria-label="item.label"
+                :aria-current="active === item.id ? 'page' : undefined"
+                :aria-disabled="item.disabled || undefined"
+                :title="item.disabled ? '当前模型未提供结构体定义' : collapsed ? item.label : undefined"
+                @click="!item.disabled && select($event, navigate)">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path :d="item.icon" /></svg>
+                <span v-if="!collapsed" class="item-title">
+                  <span>{{ item.label }}</span>
+                  <span class="term" lang="en">{{ item.term }}</span>
+                </span>
+                <small v-if="!collapsed && item.count !== undefined"
+                  :title="['glossary','groups'].includes(item.id) ? '当前工作区' : ['interfaces','shared'].includes(item.id) ? '生效模型' : item.id === 'versions' ? '历史发布快照数' : '共享草稿'">{{ item.count }}</small>
+              </a>
+            </router-link>
+          </template>
+        </nav>
+      </template>
       <button v-if="!mobile && !docked" type="button" class="compress" :aria-expanded="!collapsed"
         :aria-label="collapsed ? '展开本体功能栏' : '收起本体功能栏'"
         :title="collapsed ? '展开本体功能栏' : '收起本体功能栏'" @click="emit('toggle')">
@@ -106,8 +140,8 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
 import { computed, inject, ref } from 'vue'
-import { isNavigationFailure, NavigationFailureType, useRoute, type LocationQuery, type NavigationFailure } from 'vue-router'
-import { ontologySection, resourceCountsKey, type DefinitionCounts, type OntologySection } from '../composables/ontologyNavigation'
+import { isNavigationFailure, NavigationFailureType, useRoute, useRouter, type LocationQuery, type NavigationFailure } from 'vue-router'
+import { emptyOntologyVersionBar, ontologySection, ontologyVersionBarKey, resourceCountsKey, type DefinitionCounts, type OntologySection } from '../composables/ontologyNavigation'
 import { ontologyDetailNavKey } from '../composables/ontologyDetailNav'
 import { workspaceQuery } from '../composables/workspaceQuery'
 import OntologyBadge from './OntologyBadge.vue'
@@ -115,10 +149,41 @@ import OntologyBadge from './OntologyBadge.vue'
 const props = defineProps<{ counts?: DefinitionCounts; mobile: boolean; collapsed: boolean; docked: boolean }>()
 const emit = defineEmits<{ toggle: []; navigate: [] }>()
 const route = useRoute()
+const router = useRouter()
 const active = computed(() => ontologySection(route))
 const rail = ref<HTMLElement>()
 const resources = inject(resourceCountsKey, {})
+const versionBar = inject(ontologyVersionBarKey, emptyOntologyVersionBar())
 const detailCtx = inject(ontologyDetailNavKey, undefined)
+const currentReleaseQuery = computed(() => (typeof route.query.release === 'string' ? route.query.release : ''))
+
+function onSwitchRelease(digest: string) {
+  const ctx = workspaceQuery(route.query)
+  const category =
+    route.name === 'CognitiveOntologyDesign' && typeof route.query.category === 'string'
+      ? route.query.category
+      : 'entity'
+  void router.push({
+    name: 'CognitiveOntologyDesign',
+    query: {
+      ...ctx,
+      category,
+      ...(digest ? { release: digest } : {}),
+    },
+  })
+  closeDrawer()
+  emit('navigate')
+}
+
+function openVersionHistory() {
+  const ctx = workspaceQuery(route.query)
+  void router.push({
+    name: 'CognitiveOntologyDesign',
+    query: { ...ctx, category: 'versions' },
+  })
+  closeDrawer()
+  emit('navigate')
+}
 
 function handleContextBack() {
   detailCtx?.value?.onBack()
@@ -145,9 +210,10 @@ interface Item {
 
 const items = computed<Item[]>(() => {
   const context = workspaceQuery(route.query)
+  const relCarry: LocationQuery = currentReleaseQuery.value ? { release: currentReleaseQuery.value } : {}
   const catalog = (category: keyof DefinitionCounts) => ({
     route: 'CognitiveOntologyDesign',
-    query: { ...context, category, ...(route.name === 'CognitiveOntologyDesign' && route.query.modelBase
+    query: { ...context, category, ...relCarry, ...(route.name === 'CognitiveOntologyDesign' && route.query.modelBase && !currentReleaseQuery.value
       ? { modelBase: route.query.modelBase } : {}) },
     count: props.counts?.[category]
   })
@@ -176,7 +242,11 @@ const items = computed<Item[]>(() => {
       icon: 'M12 3a4 4 0 0 1 4 4v1h2a2 2 0 0 1 2 2v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7a2 2 0 0 1 2-2h2V7a4 4 0 0 1 4-4Zm-3 9h.01M15 12h.01M9.5 16c1.5 1 3.5 1 5 0' },
     { id: 'journeys', label: '智能体旅程', term: 'Agent Journeys', route: 'CognitiveJourneyDefinitions', query: context, count: resources.journeys,
       icon: 'M6 7a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM18 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5ZM8.5 4.5H16a3.75 3.75 0 0 1 0 7.5H8a3.75 3.75 0 0 0 0 7.5h7.5' },
-    { id: 'glossary', label: '术语词典', term: 'Glossary', route: 'CognitiveGlossary', query: context, count: resources.glossary, divider: true,
+    { id: 'versions', label: '版本与留痕', term: 'Versions & History', route: 'CognitiveOntologyDesign',
+      query: { ...context, category: 'versions', ...(route.name === 'CognitiveOntologyDesign' && route.query.modelBase && !currentReleaseQuery.value ? { modelBase: route.query.modelBase } : {}) },
+      count: versionBar.releases.length || resources.versions, divider: true,
+      icon: 'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12-12a9 9 0 0 1-9 9' },
+    { id: 'glossary', label: '术语词典', term: 'Glossary', route: 'CognitiveGlossary', query: context, count: resources.glossary,
       icon: 'M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15' },
     { id: 'groups', label: '资产分组', term: 'Groups', route: 'CognitiveGroups', query: context, count: resources.groups,
       icon: 'M3 6h6l2 2h10v12H3zM3 12h18' }
@@ -220,6 +290,63 @@ async function select(event: MouseEvent, navigate: (event: MouseEvent) => Promis
   font: inherit;
 }
 .rail-content { display: flex; flex-direction: column; padding: 14px 10px 12px; box-sizing: border-box; height: 100%; }
+.rail-version-box {
+  margin: -4px 2px 10px;
+  padding: 8px 9px;
+  border: 1px solid var(--nav-line);
+  border-radius: 6px;
+  background: var(--nav-hover);
+  display: grid;
+  gap: 6px;
+}
+.rail-version-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.rail-version-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--nav-ink);
+}
+.rail-version-label svg {
+  width: 13.5px;
+  height: 13.5px;
+  stroke: var(--nav-blue);
+}
+.rail-version-link {
+  min-height: 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 560;
+  color: var(--nav-blue);
+}
+.rail-version-link:hover {
+  background: var(--nav-selected);
+}
+.rail-version-select {
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--nav-line);
+  border-radius: 5px;
+  background: var(--nav-paper);
+  color: var(--nav-ink);
+  font: 560 11.5px/1.3 inherit;
+  cursor: pointer;
+}
+.rail-version-select.is-readonly {
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #b45309;
+}
+html[data-theme='dark'] .rail-version-select.is-readonly {
+  color: #fcd34d;
+}
 nav { flex: 1; overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
 svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 a, button {

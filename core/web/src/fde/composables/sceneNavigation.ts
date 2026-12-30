@@ -1,6 +1,48 @@
+import type { InjectionKey } from 'vue'
 import type { LocationQuery } from 'vue-router'
 import type { SceneCatalog, SceneView } from '../api/sceneViews.api'
 import { workspaceQuery } from './workspaceQuery'
+
+export interface SceneDirectoryEntry {
+  id: string
+  name: string
+  entity: string
+  entityLabel: string
+  fieldCount: number
+  perspectiveCount: number
+  checkCount: number
+  actionCount: number
+  publishedRevision: number
+  revision: number
+  source: 'instances' | 'sample'
+  status: 'published' | 'pending' | 'draft'
+}
+
+export interface SceneDirectoryState {
+  loaded: boolean
+  canWrite: boolean
+  base: string
+  domain: string
+  version: string
+  views: SceneDirectoryEntry[]
+  solutionViewCount: number
+}
+
+export const sceneDirectoryKey: InjectionKey<SceneDirectoryState> = Symbol('sceneDirectory')
+
+export function emptySceneDirectory(): SceneDirectoryState {
+  return {
+    loaded: false,
+    canWrite: false,
+    base: '',
+    domain: '',
+    version: '',
+    views: [],
+    solutionViewCount: 0,
+  }
+}
+
+export const sceneStudioRoutes = ['CognitiveSceneViews']
 
 export function publishedInstanceViews(catalog: SceneCatalog | undefined, entity: string) {
   return (catalog?.views ?? []).filter(view =>

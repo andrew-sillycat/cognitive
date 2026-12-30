@@ -968,7 +968,7 @@ export function usePageCopilotProfile(route: RouteLocationNormalizedLoaded) {
     const fallbackLabelMap: Record<string, string> = {
       CognitiveGroups: '资产分组 · 跨资源包治理与权限归属',
       CognitiveDataSourceWorkbench: '数据源工作台 · 接入、调度与元数据画像',
-      CognitiveResourceCatalog: '资源目录 · 跨域本体与方案资产检索',
+      CognitiveResourceCatalog: '数据与连接 · 外部连接器、入图算子探活与本体供数对账',
       CognitiveAssetMarket: '资产市场 · 行业模板与标准包复用',
       CognitiveEnterpriseOntologyLibrary: '企业本体库 · 已发布基线模型管理',
     }

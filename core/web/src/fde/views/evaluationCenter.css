@@ -1,0 +1,787 @@
+/* Palantir AIP Evals Workbench — Unified Cognitive OMA Hairline Surface */
+.ev-workbench {
+  --ev-pass: #047857;
+  --ev-pass-bg: rgba(16, 185, 129, 0.11);
+  --ev-pass-bd: rgba(16, 185, 129, 0.28);
+  --ev-fail: #b91c1c;
+  --ev-fail-bg: rgba(239, 68, 68, 0.1);
+  --ev-fail-bd: rgba(239, 68, 68, 0.28);
+  --ev-warn: #b45309;
+  --ev-warn-bg: rgba(245, 158, 11, 0.12);
+  --ev-warn-bd: rgba(245, 158, 11, 0.3);
+  --ev-muted-ink: #475569;
+
+  min-height: var(--app-content-height);
+  display: flex;
+  flex-direction: column;
+  background: var(--om-canvas);
+  color: var(--om-ink);
+  font-family: var(--om-font);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--om-accent);
+  scrollbar-color: var(--om-border-strong) transparent;
+  container-type: inline-size;
+}
+
+html[data-theme='dark'] .ev-workbench {
+  --ev-pass: #34d399;
+  --ev-pass-bg: rgba(16, 185, 129, 0.16);
+  --ev-pass-bd: rgba(52, 211, 153, 0.32);
+  --ev-fail: #fca5a5;
+  --ev-fail-bg: rgba(239, 68, 68, 0.18);
+  --ev-fail-bd: rgba(248, 113, 113, 0.34);
+  --ev-warn: #fcd34d;
+  --ev-warn-bg: rgba(245, 158, 11, 0.18);
+  --ev-warn-bd: rgba(252, 211, 77, 0.34);
+  --ev-muted-ink: #94a3b8;
+}
+
+.ev-workbench ::selection {
+  background: var(--om-wash);
+  color: var(--om-ink);
+}
+
+.ev-workbench :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--om-accent);
+  outline-offset: 2px;
+}
+
+.ev-workbench :where(fieldset) {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.ev-workbench svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Status & Alert Hairline Banners */
+.ev-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--om-border);
+  font-size: 12.5px;
+  font-weight: 540;
+}
+
+.ev-banner-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ev-banner.is-error {
+  background: var(--ev-fail-bg);
+  color: var(--ev-fail);
+}
+
+.ev-banner.is-ok {
+  background: var(--ev-pass-bg);
+  color: var(--ev-pass);
+}
+
+/* Semantic Verdict Chips & Progress Bars */
+.ev-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-width: 0 !important;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--om-border);
+  background: var(--om-surface-2);
+  color: var(--ev-muted-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ev-verdict.passed,
+.ev-verdict.is-fixed {
+  color: var(--ev-pass);
+  background: var(--ev-pass-bg);
+  border-color: var(--ev-pass-bd);
+}
+
+.ev-verdict.failed,
+.ev-verdict.is-regressed {
+  color: var(--ev-fail);
+  background: var(--ev-fail-bg);
+  border-color: var(--ev-fail-bd);
+}
+
+.ev-verdict.incomplete {
+  color: var(--ev-warn);
+  background: var(--ev-warn-bg);
+  border-color: var(--ev-warn-bd);
+}
+
+.ev-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  flex: none;
+}
+
+.ev-mini-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ev-seg-bar {
+  display: flex;
+  gap: 2px;
+  width: 72px;
+  height: 5px;
+}
+
+.ev-seg-bar > i {
+  flex: 1;
+  border-radius: 1.5px;
+  background: var(--om-border-strong);
+}
+
+.ev-seg-bar > i.passed { background: var(--ev-pass); }
+.ev-seg-bar > i.failed { background: var(--ev-fail); }
+.ev-seg-bar > i.incomplete { background: var(--ev-warn); }
+
+/* Version Comparison Pill */
+.ev-version-flow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--om-mono);
+  font-size: 11.5px;
+  color: var(--ev-muted-ink);
+}
+
+.ev-version-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--om-border);
+  background: var(--om-surface-2);
+  color: var(--om-ink-2);
+}
+
+.ev-version-chip.is-candidate {
+  border-color: rgba(37, 99, 235, 0.28);
+  background: var(--om-wash);
+  color: var(--om-accent);
+  font-weight: 600;
+}
+
+/* Table Refinements */
+.ev-workbench .oma-table td {
+  vertical-align: middle;
+}
+
+.ev-workbench .oma-table :is(th, td).col-right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ev-workbench .oma-table td.ev-col-primary {
+  min-width: 185px;
+}
+
+.ev-nowrap {
+  white-space: nowrap;
+}
+
+.ev-workbench .oma-table tbody tr.is-selected {
+  background: var(--om-wash);
+}
+
+.ev-cell-stack {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ev-cell-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 7px;
+  font-weight: 620;
+  color: var(--om-ink);
+}
+
+.ev-cell-desc {
+  font-size: 12px;
+  color: var(--ev-muted-ink);
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ev-dataset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  min-width: 0 !important;
+  max-width: 148px;
+  padding: 2px 7px;
+  border: 1px solid var(--om-border);
+  border-radius: 4px;
+  background: var(--om-surface-2);
+  color: var(--om-ink-2);
+  font: 550 12px/1.3 var(--om-font);
+  cursor: pointer;
+}
+
+.ev-dataset-link > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ev-dataset-link:hover:not(:disabled) {
+  border-color: var(--om-accent);
+  color: var(--om-accent);
+  background: var(--om-wash);
+}
+
+/* Palantir-Style Onboarding Empty State (Task-Oriented, Zero Nested Cards) */
+.ev-onboarding {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 28px 48px;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  gap: 24px;
+}
+
+.ev-onboarding-head {
+  display: grid;
+  gap: 8px;
+  max-width: 62ch;
+}
+
+.ev-onboarding-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 660;
+  letter-spacing: -0.015em;
+  color: var(--om-ink);
+}
+
+.ev-onboarding-head p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ev-muted-ink);
+}
+
+.ev-workflow-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--om-border);
+  border-radius: 8px;
+  background: var(--om-surface);
+  overflow: hidden;
+}
+
+.ev-workflow-step {
+  padding: 16px 18px;
+  border-right: 1px solid var(--om-border);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.ev-workflow-step:last-child {
+  border-right: 0;
+}
+
+.ev-step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ev-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--om-wash);
+  color: var(--om-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ev-step-head strong {
+  font-size: 13.5px;
+  font-weight: 640;
+  color: var(--om-ink);
+}
+
+.ev-workflow-step p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ev-muted-ink);
+}
+
+.ev-onboarding-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Suite Configuration & Form Controls */
+.ev-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ev-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ev-field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 580;
+  color: var(--om-ink-2);
+}
+
+.ev-field-hint {
+  font-size: 11.5px;
+  font-weight: 450;
+  color: var(--ev-muted-ink);
+}
+
+.ev-input,
+.ev-select,
+.ev-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--om-border);
+  border-radius: 5px;
+  background: var(--om-surface);
+  color: var(--om-ink);
+  font: 13px/1.4 var(--om-font);
+  padding: 7px 10px;
+  transition: border-color 0.15s ease;
+}
+
+.ev-input,
+.ev-select {
+  height: 34px;
+}
+
+.ev-textarea {
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.ev-textarea.is-mono,
+.ev-input.is-mono {
+  font-family: var(--om-mono);
+  font-size: 12.5px;
+}
+
+.ev-input::placeholder,
+.ev-textarea::placeholder {
+  color: var(--ev-muted-ink);
+  opacity: 0.78;
+}
+
+.ev-input:hover:not(:disabled),
+.ev-select:hover:not(:disabled),
+.ev-textarea:hover:not(:disabled) {
+  border-color: var(--om-border-strong);
+}
+
+.ev-input:focus,
+.ev-select:focus,
+.ev-textarea:focus {
+  border-color: var(--om-accent);
+}
+
+/* Evaluator & Objectives Specification Box (Palantir AIP Evals Pattern) */
+.ev-evaluator-box {
+  border: 1px solid var(--om-border);
+  border-radius: 6px;
+  background: var(--om-surface-2);
+  overflow: hidden;
+}
+
+.ev-evaluator-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface);
+}
+
+.ev-evaluator-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 630;
+  color: var(--om-ink);
+}
+
+.ev-evaluator-rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ev-evaluator-cell {
+  padding: 10px 14px;
+  border-right: 1px solid var(--om-border);
+  display: grid;
+  gap: 3px;
+}
+
+.ev-evaluator-cell:last-child {
+  border-right: 0;
+}
+
+.ev-evaluator-cell span {
+  font-size: 11.5px;
+  color: var(--ev-muted-ink);
+}
+
+.ev-evaluator-cell strong {
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--om-ink);
+}
+
+/* Function Port Contract Strip */
+.ev-port-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--om-border);
+  border-radius: 6px;
+  background: var(--om-surface-2);
+}
+
+.ev-port-col {
+  padding: 10px 14px;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+
+.ev-port-col + .ev-port-col {
+  border-left: 1px solid var(--om-border);
+}
+
+.ev-port-col > span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ev-muted-ink);
+}
+
+.ev-port-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ev-port-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--om-border);
+  background: var(--om-surface);
+  font-family: var(--om-mono);
+  font-size: 11.5px;
+  color: var(--om-ink);
+}
+
+.ev-port-tag em {
+  font-style: normal;
+  color: var(--om-accent);
+}
+
+/* Dataset Preview & Inspector Tables */
+.ev-preview-list {
+  border: 1px solid var(--om-border);
+  border-radius: 6px;
+  background: var(--om-surface);
+  overflow: hidden;
+}
+
+.ev-preview-item {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--om-border);
+  display: grid;
+  gap: 5px;
+}
+
+.ev-preview-item:last-child {
+  border-bottom: 0;
+}
+
+.ev-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ev-preview-kv {
+  font-family: var(--om-mono);
+  font-size: 11.5px;
+  color: var(--ev-muted-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-width: 920px) {
+  .ev-workflow-strip,
+  .ev-field-grid,
+  .ev-port-strip,
+  .ev-evaluator-rows {
+    grid-template-columns: 1fr;
+  }
+  .ev-workflow-step,
+  .ev-evaluator-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--om-border);
+  }
+  .ev-workflow-step:last-child,
+  .ev-evaluator-cell:last-child {
+    border-bottom: 0;
+  }
+  .ev-port-col + .ev-port-col {
+    border-left: 0;
+    border-top: 1px solid var(--om-border);
+  }
+}
+
+/* 5-Column Full-Bleed Hairline Governance Strip (Screen 1) */
+.ev-health-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface);
+}
+
+.ev-health-cell {
+  padding: 10px 18px;
+  border-right: 1px solid var(--om-border);
+  display: grid;
+  gap: 3px;
+}
+
+.ev-health-cell:last-child {
+  border-right: 0;
+}
+
+.ev-health-cell > span {
+  font-size: 11.5px;
+  color: var(--ev-muted-ink);
+}
+
+.ev-health-cell > strong {
+  font-size: 14px;
+  font-weight: 660;
+  color: var(--om-ink);
+}
+
+.ev-health-cell > strong.is-pass { color: var(--ev-pass); }
+.ev-health-cell > strong.is-fail { color: var(--ev-fail); }
+.ev-health-cell > strong.is-warn { color: var(--ev-warn); }
+
+.ev-health-link {
+  justify-self: start;
+  padding-left: 0 !important;
+}
+
+/* Directory Table Body */
+.ev-dir-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ev-dir-main .oma-table th,
+.ev-dir-main .oma-table td {
+  padding-inline: 10px;
+}
+
+.ev-dir-main {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-dir-main .oma-chip-list {
+  max-width: 185px;
+}
+
+/* Honest Pending Capability Boundary Rows (Zero Nested Cards) */
+.ev-pending-grid {
+  display: grid;
+}
+
+.ev-pending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--om-border);
+  font-size: 12.5px;
+  color: var(--om-ink-2);
+}
+
+.ev-pending-item:first-child {
+  padding-top: 0;
+}
+
+.ev-pending-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Suite 4-Tab Workbench Refinements */
+.ev-suite-host {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-triple-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 1.3fr;
+  gap: 12px;
+}
+
+.ev-id-title-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.ev-redline-input {
+  border-color: var(--ev-fail-bd) !important;
+  color: var(--ev-fail) !important;
+}
+
+.ev-redline-callout {
+  padding: 10px 12px;
+  border: 1px solid var(--ev-fail-bd);
+  border-radius: 5px;
+  background: var(--ev-fail-bg);
+  color: var(--ev-fail);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ev-worlds-tab,
+.ev-exp-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-worlds-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--om-border);
+  background: var(--om-surface-2);
+}
+
+.ev-worlds-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ev-inline-diffs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ev-inline-diff-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--om-border);
+  font-family: var(--om-mono);
+  font-size: 11px;
+}
+
+.ev-inline-diff-chip.is-remove {
+  background: var(--ev-fail-bg);
+  border-color: var(--ev-fail-bd);
+  color: var(--ev-fail);
+}
+
+.ev-inline-diff-chip.is-add {
+  background: var(--ev-pass-bg);
+  border-color: var(--ev-pass-bd);
+  color: var(--ev-pass);
+}
+
+.ev-inline-diff-chip.is-change {
+  background: var(--om-wash);
+  border-color: rgba(37, 99, 235, 0.24);
+  color: var(--om-accent);
+}
+
+@container (max-width: 980px) {
+  .ev-health-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ev-triple-grid {
+    grid-template-columns: 1fr;
+  }
+}

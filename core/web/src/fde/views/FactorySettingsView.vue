@@ -162,9 +162,9 @@ const settings = computed<
   {
     key: 'resource',
     iconPath: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
-    title: '工具与数据连接',
-    meta: '数据源 · MCP',
-    description: '统一管理物理数据库、文件库、外部 API、MCP 工具与 Skill 的凭据托管及访问边界。',
+    title: '数据与连接',
+    meta: '数据源 · 外部接口',
+    description: '统一管理物理数据库、文件影像库、外部系统 API/Webhook 与 MCP 连接器的凭据托管、同步管道及本体供数对账。',
     route: { name: 'CognitiveResourceCatalog', query: context.value },
   },
   {

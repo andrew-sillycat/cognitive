@@ -131,6 +131,11 @@
                 </td>
                 <td class="col-right" @click.stop>
                   <div class="fc-foot-actions">
+                    <router-link
+                      v-if="canEvaluate(fn)"
+                      class="oma-btn"
+                      :to="{ name: 'CognitiveEvaluationCenter', query: { ...context, function_id: fn.spec.id, version: fn.spec.version, revision: fn.revision } }"
+                    >评测</router-link>
                     <button
                       v-if="fn.spec.status !== 'published' && !isSeededBaseline(fn)"
                       type="button"
@@ -614,6 +619,14 @@ function backToFunctionCatalog() {
   delete nextQuery.function_id
   delete nextQuery.version
   void router.replace({ query: nextQuery })
+}
+
+function canEvaluate(fn: FunctionDefinition) {
+  if (fn.spec.mode !== 'calculation' || !fn.spec.deterministic || fn.binding_status !== 'ready' || !fn.revision) return false
+  if (fn.implementation.kind === 'expression') return true
+  const graph = fn.implementation.logic_graph
+  return fn.implementation.kind === 'aip_logic' && graph?.output_mode !== 'proposed_actions' &&
+    Array.isArray(graph?.blocks) && graph.blocks.every(block => ['expression', 'conditional'].includes(block.kind))
 }
 
 function openFunctionRow(fn: FunctionDefinition) {

@@ -10,6 +10,7 @@ package transport
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"sync"
 
@@ -17,6 +18,7 @@ import (
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/copilot"
 	"dintal.io/harvest/aip/dshbridge"
+	"dintal.io/harvest/aip/eval/decision"
 	aipfunction "dintal.io/harvest/aip/function"
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
@@ -153,9 +155,10 @@ type FactoryReleaseControl interface {
 }
 
 type server struct {
-	deps    Deps
-	dshOnce sync.Once
-	dshHub  *dshRuntimeHub
+	deps        Deps
+	evaluations *decision.Library
+	dshOnce     sync.Once
+	dshHub      *dshRuntimeHub
 }
 
 // GraphService wires the same calculation and pinned rule runtimes for
@@ -187,6 +190,13 @@ func NewHandler(deps Deps) http.Handler {
 		deps.Copilot = deps.Copilot.WithGraph(deps.GraphReasoning, deps.PilotTenant)
 	}
 	s := &server{deps: deps}
+	if db := deps.Functions.RawDB(); db != nil {
+		var err error
+		s.evaluations, err = decision.NewLibrary(context.Background(), db)
+		if err != nil {
+			log.Printf("evaluation library unavailable: %v", err)
+		}
+	}
 	mux := http.NewServeMux()
 	if deps.OSDK != nil {
 		s.registerOSDK(mux)
@@ -196,6 +206,17 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/groups/", s.handleGroups)
 	mux.HandleFunc("/api/cognitive/value-types", s.handleValueTypes)
 	mux.HandleFunc("/api/cognitive/functions", s.handleFunctions)
+	mux.HandleFunc("GET /api/cognitive/evaluations/catalog", s.evaluationCatalog)
+	mux.HandleFunc("POST /api/cognitive/evaluations/run", s.runEvaluation)
+	mux.HandleFunc("GET /api/cognitive/evaluations/library", s.evaluationLibrary)
+	mux.HandleFunc("GET /api/cognitive/evaluations/{kind}/{id}", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/datasets", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/plans", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/plans/{id}/run", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/evaluators", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/reviews", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/reviews/{id}/promote", s.evaluationLibrary)
+	mux.HandleFunc("POST /api/cognitive/evaluations/{kind}/{id}/archive", s.evaluationLibrary)
 	mux.HandleFunc("/api/cognitive/skills", s.handleSkills)
 	mux.HandleFunc("/api/cognitive/skills/", s.handleSkills)
 	mux.HandleFunc("/api/cognitive/dsh/compile-task", s.handleDSHCompileTask)

@@ -144,12 +144,14 @@ describe('Solution Designer & Ontology Management left-rail directory isolation'
         actions: [1, 2, 3],
         journeys: [1],
         blueprints: [1, 2],
+        log_object_types: [1],
       },
       defCounts,
       resCounts,
     )
     assert.deepEqual(defCounts.value, { entity: 2, relation: 4, struct: 2 })
     assert.equal(resCounts.properties, 5)
+    assert.equal(resCounts.versions, 1)
     assert.equal(resCounts.interfaces, 2)
     assert.equal(resCounts.shared, 3)
     assert.equal(resCounts.actions, 3)
